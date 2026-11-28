@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.RestartAlt
@@ -391,6 +392,26 @@ fun AutoTunnelScreen(
                 description = { DescriptionText(stringResource(R.string.start_on_boot_desc)) },
                 onClick = { viewModel.setStartAtBoot(!uiState.autoTunnelSettings.startOnBoot) },
             )
+            if (!isTv) {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.DirectionsCar, contentDescription = null) },
+                    title = stringResource(R.string.android_auto_settle),
+                    trailing = {
+                        ThemedSwitch(
+                            checked = uiState.autoTunnelSettings.isAndroidAutoSettleEnabled,
+                            onClick = { viewModel.setAndroidAutoSettle(it) },
+                        )
+                    },
+                    description = {
+                        DescriptionText(stringResource(R.string.android_auto_settle_desc))
+                    },
+                    onClick = {
+                        viewModel.setAndroidAutoSettle(
+                            !uiState.autoTunnelSettings.isAndroidAutoSettleEnabled,
+                        )
+                    },
+                )
+            }
         }
     }
 }

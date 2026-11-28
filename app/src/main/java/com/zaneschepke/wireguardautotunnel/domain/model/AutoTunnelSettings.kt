@@ -17,4 +17,5 @@ data class AutoTunnelSettings(
     val disableTunnelOnCaptivePortal: Boolean = true,
     val trustedNetworkBSSIDs: List<String> = emptyList(),
     val isWifiWithoutInternetAsMobileEnabled: Boolean = true,
+    val isAndroidAutoSettleEnabled: Boolean = true,
 )

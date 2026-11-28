@@ -19,6 +19,7 @@ fun Entity.toDomain(): Domain =
         disableTunnelOnCaptivePortal = disableTunnelOnCaptivePortal,
         trustedNetworkBSSIDs = trustedNetworkBSSIDs,
         isWifiWithoutInternetAsMobileEnabled = isWifiWithoutInternetAsMobileEnabled,
+        isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
     )
 
 fun Domain.toEntity(): Entity =
@@ -37,4 +38,5 @@ fun Domain.toEntity(): Entity =
         disableTunnelOnCaptivePortal = disableTunnelOnCaptivePortal,
         trustedNetworkBSSIDs = trustedNetworkBSSIDs,
         isWifiWithoutInternetAsMobileEnabled = isWifiWithoutInternetAsMobileEnabled,
+        isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
     )

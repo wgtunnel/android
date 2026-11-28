@@ -47,6 +47,12 @@
     
 	<uses-feature android:name="android.hardware.wifi"
 		android:required="false"/>
+
+    <!--Android Auto connection state, for pausing auto tunnel-->
+    <queries>
+        <provider android:authorities="androidx.car.app.connection" />
+    </queries>
+
     <application
         android:name=".WireGuardAutoTunnel"
         android:allowBackup="false"

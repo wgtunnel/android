@@ -34,4 +34,8 @@ class RoomAutoTunnelSettingsRepository(private val autoTunnelSettingsDao: AutoTu
     override suspend fun updateWifiWithoutInternetAsMobile(enabled: Boolean) {
         autoTunnelSettingsDao.updateWifiWithoutInternetAsMobile(enabled)
     }
+
+    override suspend fun updateAndroidAutoSettle(enabled: Boolean) {
+        autoTunnelSettingsDao.updateAndroidAutoSettle(enabled)
+    }
 }

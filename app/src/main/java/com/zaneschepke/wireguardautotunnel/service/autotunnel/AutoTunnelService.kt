@@ -26,19 +26,21 @@ import com.zaneschepke.wireguardautotunnel.notification.NotificationService
 import com.zaneschepke.wireguardautotunnel.service.tile.AutoTunnelTileRefresher
 import com.zaneschepke.wireguardautotunnel.util.Constants
 import com.zaneschepke.wireguardautotunnel.util.extensions.debounceFalling
+import com.zaneschepke.wireguardautotunnel.util.extensions.settle
 import com.zaneschepke.wireguardautotunnel.util.extensions.to
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import org.koin.android.ext.android.inject
@@ -77,13 +79,33 @@ class AutoTunnelService : LifecycleService() {
         val ssidReadRequired: Boolean,
     )
 
-    @OptIn(FlowPreview::class)
+    private val androidAutoProjecting: Flow<Boolean> by lazy {
+        AndroidAutoConnection.projecting(this)
+            .onEach { Timber.i("Android Auto projecting: $it") }
+            .shareIn(lifecycleScope, SharingStarted.WhileSubscribed(), replay = 1)
+    }
+
     private val autoTunnelStateFlow: Flow<AutoTunnelState> by lazy {
+        // Some head units drop and rejoin their Wi-Fi repeatedly, and each tunnel change can
+        // restart Android Auto, so network changes must hold longer while it is connected
+        val settleLonger =
+            combine(
+                    androidAutoProjecting,
+                    autoTunnelRepository.flow.map { it.isAndroidAutoSettleEnabled },
+                ) { projecting, enabled ->
+                    projecting && enabled
+                }
+                .distinctUntilChanged()
+
         // Add stabilization to network identity
         val networkFlow =
             networkEngine.stableState
                 .mapNotNull { it?.state?.toDomain() }
-                .debounce(NETWORK_IDENTITY_SETTLE_MS.milliseconds)
+                .settle(
+                    NETWORK_IDENTITY_SETTLE_MS.milliseconds,
+                    ANDROID_AUTO_SETTLE_MS.milliseconds,
+                    settleLonger,
+                )
 
         val settingsFlow = combineSettings()
 
@@ -296,5 +318,6 @@ class AutoTunnelService : LifecycleService() {
         private const val NO_INTERNET_CONFIRM_MS = 8_000L
         private const val STARTUP_SETTLE_MS = 2_000L
         private const val NETWORK_IDENTITY_SETTLE_MS = 500L
+        private const val ANDROID_AUTO_SETTLE_MS = 30_000L
     }
 }

@@ -33,4 +33,6 @@ data class AutoTunnelSettings(
     val trustedNetworkBSSIDs: List<String> = emptyList(),
     @ColumnInfo(name = "is_wifi_without_internet_as_mobile_enabled", defaultValue = "1")
     val isWifiWithoutInternetAsMobileEnabled: Boolean = true,
+    @ColumnInfo(name = "is_android_auto_settle_enabled", defaultValue = "1")
+    val isAndroidAutoSettleEnabled: Boolean = true,
 )

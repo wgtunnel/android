@@ -15,4 +15,6 @@ interface AutoTunnelSettingsRepository {
     suspend fun updateDisableOnCaptivePortal(enabled: Boolean)
 
     suspend fun updateWifiWithoutInternetAsMobile(enabled: Boolean)
+
+    suspend fun updateAndroidAutoSettle(enabled: Boolean)
 }

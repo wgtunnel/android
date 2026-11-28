@@ -283,6 +283,10 @@ class AutoTunnelViewModel(
         autoTunnelRepository.updateWifiWithoutInternetAsMobile(enabled)
     }
 
+    fun setAndroidAutoSettle(enabled: Boolean) = intent {
+        autoTunnelRepository.updateAndroidAutoSettle(enabled)
+    }
+
     fun removeTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {
         tunnelsRepository.save(
             tunnel.copy(
