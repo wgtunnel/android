@@ -119,13 +119,22 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>249913 words</b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/gustvroch"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18012629/medium/3d1956df7495a5738f711d82b2e4f374.jpeg" />
+          <br />
+          <sub><b>Gustavo Rocha</b></sub>
+          <br />
+          <sub><b>(gustvroch)</b></sub></a>
+        <br />
+        <sub><b>5408 words</b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/martinellimarco"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17936585/medium/3e4a64d969fa19dca9cda5134eb75ace.png" />
           <br />
           <sub><b>Marco Martinelli</b></sub>
           <br />
           <sub><b>(martinellimarco)</b></sub></a>
         <br />
-        <sub><b>4805 words</b></sub>
+        <sub><b>4911 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Pida88"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17799913/medium/ac2cec66927300857724bef7bd432cd3.jpg" />
@@ -137,11 +146,20 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>2211 words</b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/sosboy-san"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18007463/medium/097318a3b23c3de1eb32ef09893be3a5.png" />
+          <br />
+          <sub><b>HIDE</b></sub>
+          <br />
+          <sub><b>(sosboy-san)</b></sub></a>
+        <br />
+        <sub><b>2168 words</b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Matthaiks"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13139078/medium/27126ff13e6785d239e4cf1d47016adc.png" />
           <br />
           <sub><b>Matthaiks</b></sub></a>
         <br />
-        <sub><b>2005 words</b></sub>
+        <sub><b>2130 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Surfoo"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12385147/medium/2d69c468ab233ce1d371a4323309190e_default.png" />
@@ -149,6 +167,17 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <sub><b>Surfoo</b></sub></a>
         <br />
         <sub><b>1984 words</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/cyanwolfg"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15465504/medium/c294e2b66970ece817e0639c12319b48.png" />
+          <br />
+          <sub><b>CyanWolf</b></sub>
+          <br />
+          <sub><b>(cyanwolfg)</b></sub></a>
+        <br />
+        <sub><b>1306 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/solokot"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12939368/medium/23417b511371f5884018368baa1de8f3.jpg" />
@@ -166,8 +195,13 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <br />
         <sub><b>1120 words</b></sub>
       </td>
-    </tr>
-    <tr>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/Kachelkaiser"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14763406/medium/41a6a5b4c31c125385ed16dc64bcdc3e.jpg" />
+          <br />
+          <sub><b>Kachelkaiser</b></sub></a>
+        <br />
+        <sub><b>1058 words</b></sub>
+      </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/alis36"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17816977/medium/be84bd9763853d31c10c09f3708fb72b.jpeg" />
           <br />
@@ -193,15 +227,8 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <br />
         <sub><b>950 words</b></sub>
       </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/cyanwolfg"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15465504/medium/c294e2b66970ece817e0639c12319b48.png" />
-          <br />
-          <sub><b>CyanWolf</b></sub>
-          <br />
-          <sub><b>(cyanwolfg)</b></sub></a>
-        <br />
-        <sub><b>891 words</b></sub>
-      </td>
+    </tr>
+    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/tehb29"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17950253/medium/73287160ada318e24dae684912e5f3d5.png" />
           <br />
@@ -227,8 +254,6 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <br />
         <sub><b>320 words</b></sub>
       </td>
-    </tr>
-    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/ppac"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14481388/medium/a640e3856ebc6794ff424b663627bf6f.png" />
           <br />
@@ -258,6 +283,24 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <sub><b>georgybog</b></sub></a>
         <br />
         <sub><b>257 words</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/ufukart"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/12724106/medium/158aab39c13c4ee751d500c8fdc7b751.png" />
+          <br />
+          <sub><b>Ufuk Baser</b></sub>
+          <br />
+          <sub><b>(ufukart)</b></sub></a>
+        <br />
+        <sub><b>187 words</b></sub>
+      </td>
+      <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/noname000"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18006399/medium/d6ef0eced0af368dcb3ce35e3a07b696_default.png" />
+          <br />
+          <sub><b>noname000</b></sub></a>
+        <br />
+        <sub><b>131 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/darbrzozo"><img alt="logo" style="width: 100px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17844297/medium/80791831ba4d2a563c6044832cd1a9e7.png" />
