@@ -35,10 +35,12 @@ fun AppListItem(
     val icon by remember {
         derivedStateOf {
             try {
-                context.packageManager.getApplicationIcon(installedPackage.packageName)
+                context.packageManager.getApplicationIcon(installedPackage.packageName).takeIf {
+                    it.intrinsicWidth != 0 && it.intrinsicHeight != 0
+                }
             } catch (_: PackageManager.NameNotFoundException) {
-                AppCompatResources.getDrawable(context, R.drawable.resource_package)!!
-            }
+                null
+            } ?: AppCompatResources.getDrawable(context, R.drawable.resource_package)!!
         }
     }
 
