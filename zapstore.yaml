@@ -2,3 +2,8 @@ repository: https://github.com/wgtunnel/android
 match: 'wgtunnel-fdroid-v[0-9.]+\.apk$'
 
 metadata_sources: [playstore, github]
+images:
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/main_screen.png
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/config_screen.png
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/auto_screen.png
+  - ./fastlane/metadata/android/en-US/images/phoneScreenshots/settings_screen.png
