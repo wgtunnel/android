@@ -10,17 +10,23 @@ data class EditablePeer(
     val persistentKeepalive: String = "",
     val endpoint: String = "",
     val allowedIps: String = AllowedIpsCalculator.ALL_IPS.joinAndTrim(),
+    val disallowedIps: String = "",
 ) {
 
     fun toPeerSection(): PeerSection =
         PeerSection(
             publicKey = publicKey.trim(),
             allowedIPs = allowedIps.ifBlank { null },
+            disallowedIPs = disallowedIps.trim().ifBlank { null },
             endpoint = endpoint.ifBlank { null },
             presharedKey = preSharedKey.ifBlank { null },
             // Scalar or AWG 3.0 range (e.g. 22-30)
             persistentKeepalive = persistentKeepalive.trim().ifBlank { null },
         )
+
+    /** AllowedIPs with DisallowedIPs taken out, or null when there is nothing to take out. */
+    fun effectiveAllowedIps(): String? =
+        disallowedIps.takeIf { it.isNotBlank() }?.let { toPeerSection().effectiveAllowedIPs }
 
     fun isLanExcluded(): Boolean {
         val current = allowedIps.split(",").map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -44,6 +50,7 @@ data class EditablePeer(
                 persistentKeepalive = peer.persistentKeepalive ?: "",
                 endpoint = peer.endpoint ?: "",
                 allowedIps = peer.allowedIPs ?: AllowedIpsCalculator.ALL_IPS.joinAndTrim(),
+                disallowedIps = peer.disallowedIPs ?: "",
             )
     }
 }

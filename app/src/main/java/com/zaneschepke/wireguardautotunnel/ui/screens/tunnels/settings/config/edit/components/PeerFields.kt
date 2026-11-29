@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -23,6 +24,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.ConfigurationTextBox
 import com.zaneschepke.wireguardautotunnel.ui.state.EditablePeer
 
@@ -94,6 +96,26 @@ fun PeerFields(peer: EditablePeer, onPeerChange: (EditablePeer) -> Unit, showKey
             hint =
                 stringResource(R.string.hint_template, stringResource(R.string.comma_separated))
                     .lowercase(locale),
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+        )
+        val effective =
+            remember(peer.allowedIps, peer.disallowedIps) {
+                runCatching { peer.effectiveAllowedIps() }.getOrNull()
+            }
+        ConfigurationTextBox(
+            value = peer.disallowedIps,
+            onValueChange = { onPeerChange(peer.copy(disallowedIps = it)) },
+            label = stringResource(R.string.disallowed_ips),
+            hint = stringResource(R.string.optional),
+            supportingText = {
+                DescriptionText(
+                    effective?.let {
+                        stringResource(R.string.effective_allowed_ips, it.ifEmpty { "-" })
+                    } ?: stringResource(R.string.disallowed_ips_description),
+                )
+            },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,

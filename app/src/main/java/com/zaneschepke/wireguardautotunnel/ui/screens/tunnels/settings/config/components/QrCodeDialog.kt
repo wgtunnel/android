@@ -79,7 +79,10 @@ private fun QrCodeContent(tunnelConfig: TunnelConfig, onDismiss: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.Top),
     ) {
         val qrCodePainter =
-            rememberQrCodePainter(data = tunnelConfig.quickConfig, options = createQrOptions())
+            rememberQrCodePainter(
+                data = tunnelConfig.exportQuickConfig(),
+                options = createQrOptions(),
+            )
         Image(
             painter = qrCodePainter,
             contentDescription = stringResource(R.string.show_qr),

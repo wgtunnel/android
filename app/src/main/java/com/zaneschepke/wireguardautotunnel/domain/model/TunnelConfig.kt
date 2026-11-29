@@ -30,6 +30,16 @@ data class TunnelConfig(
 
     fun toSummary() = TunnelSummary(id = id, name = name)
 
+    /**
+     * The config text for an export. DisallowedIPs is a WG Tunnel key, so a config that uses it is
+     * written in the form other WireGuard apps can read, which WG Tunnel restores on import.
+     */
+    fun exportQuickConfig(): String {
+        val config = runCatching { getConfig() }.getOrNull() ?: return quickConfig
+        if (config.peers.none { !it.disallowedIPs.isNullOrBlank() }) return quickConfig
+        return config.asCompatibleQuickString()
+    }
+
     fun getConfig(): Config {
         return Config.parseQuickString(quickConfig)
     }

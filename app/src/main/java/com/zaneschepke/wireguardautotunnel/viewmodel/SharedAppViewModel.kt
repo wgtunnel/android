@@ -873,7 +873,7 @@ class SharedAppViewModel(
                     if (selectedTunnels.size == 1) {
                         val tunnel = selectedTunnels.first()
                         shareFile.writeText(
-                            ConfigArchive.withNameComment(tunnel.quickConfig, tunnel.name),
+                            ConfigArchive.withNameComment(tunnel.exportQuickConfig(), tunnel.name),
                         )
                         if (shareFile.length() == 0L) {
                             throw IOException("Failed to create config file")
@@ -896,7 +896,7 @@ class SharedAppViewModel(
     private fun Collection<TunnelConfig>.asArchiveEntries(): List<ConfigArchive.Entry> = filter {
         it.quickConfig.isNotBlank()
     }
-        .map { ConfigArchive.Entry(it.name, it.quickConfig) }
+        .map { ConfigArchive.Entry(it.name, it.exportQuickConfig()) }
 }
 
 private data class ReorderDraft(

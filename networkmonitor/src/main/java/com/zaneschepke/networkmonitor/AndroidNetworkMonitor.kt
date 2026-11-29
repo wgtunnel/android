@@ -912,8 +912,12 @@ class AndroidNetworkMonitor(
                 configurationListener.detectionMethod,
                 privateDnsFlow,
                 configurationListener.wifiWithoutInternetAsMobile,
-            ) { networkData, isAirplaneOn, detectionMethod, privateDnsSettings, wifiWithoutInternetAsMobile
-                ->
+            ) {
+                networkData,
+                isAirplaneOn,
+                detectionMethod,
+                privateDnsSettings,
+                wifiWithoutInternetAsMobile ->
                 val defaultEvent = networkData.defaultNetworkEvent
                 val permissions =
                     when (defaultEvent) {
@@ -1037,17 +1041,17 @@ class AndroidNetworkMonitor(
                                             routedOverMobile(network, caps)
                                         }
                                         ?.let { (network, caps) ->
-                                        val method =
-                                            if (detectionMethod == DEFAULT) {
-                                                LEGACY
-                                            } else detectionMethod
-                                        buildWifiNetwork(
-                                            network,
-                                            caps,
-                                            method,
-                                            lastKnownActiveNetwork.value,
-                                        )
-                                    }
+                                            val method =
+                                                if (detectionMethod == DEFAULT) {
+                                                    LEGACY
+                                                } else detectionMethod
+                                            buildWifiNetwork(
+                                                network,
+                                                caps,
+                                                method,
+                                                lastKnownActiveNetwork.value,
+                                            )
+                                        }
                                 } else null
                             if (oemFallbackWifiNetwork == null) {
                                 val bestCellularEntry =

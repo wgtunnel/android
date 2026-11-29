@@ -93,7 +93,7 @@ fun ConfigScreen(
     sharedViewModel.collectSideEffect { sideEffect ->
         when (sideEffect) {
             is LocalSideEffect.Modal.QR -> {
-                if (tunnel.quickConfig.isTextTooLargeForQr()) {
+                if (tunnel.exportQuickConfig().isTextTooLargeForQr()) {
                     sharedViewModel.postSideEffect(
                         GlobalSideEffect.Snackbar(
                             StringValue.StringResource(R.string.text_too_large_for_qr),

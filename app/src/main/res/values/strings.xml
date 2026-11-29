@@ -38,6 +38,9 @@
     <string name="mtu" translatable="false">MTU</string>
     <string name="peer">Peer</string>
     <string name="allowed_ips">Allowed IPs</string>
+    <string name="disallowed_ips">Disallowed IPs</string>
+    <string name="disallowed_ips_description">Ranges to keep out of the tunnel, like your LAN</string>
+    <string name="effective_allowed_ips">Effective Allowed IPs: %1$s</string>
     <string name="endpoint">Endpoint</string>
     <string name="name">Name</string>
     <string name="always_on_vpn_support">Allow Always-On VPN </string>
