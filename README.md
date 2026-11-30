@@ -2,7 +2,7 @@
 
 <img src="assets/logo.svg" alt="WG Tunnel logo" width="96" height="96" />
 
-# WG Tunnel
+# WG Tunnel Android
 
 **An advanced, open-source client for [WireGuard](https://www.wireguard.com/) and [AmneziaWG](https://docs.amnezia.org/documentation/amnezia-wg/) on Android.**
 
