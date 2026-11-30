@@ -5,7 +5,8 @@ Features:
 
 - **Auto-Tunneling:** Automatically activate tunnels based on your device's active network details.
 - **Deferred Endpoint Bootstrapping:** Safely resolves endpoints and updates peers after the tunnel is up for better reliability and leak protection on startup.
-- **Handshake Monitoring:** Real-time handshake monitoring for instant tunnel health feedback.
+- **Multihop:** Tunnel through another tunnel so traffic passes through more than one hop.
+- **Handshake Monitoring:** Real-time handshake monitoring for tunnel health feedback.
 - **AmneziaWG Support:** Full support for AmneziaWG 2.0 through 3.1, providing robust censorship protection.
 - **Split Tunneling:** Flexible support for routing specific apps or traffic through the VPN.
 - **Split & Encrypted DNS:** Resolve DNS through the tunnel using plain DNS, DoT, or DoH, and optionally split by domain suffix (tunnel or system).
