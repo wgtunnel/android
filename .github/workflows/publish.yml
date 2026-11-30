@@ -135,6 +135,24 @@ jobs:
           echo "$RELEASE_NOTES" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
 
+      # Thanks the Sponsor and Top Sponsor tiers, as promised on GitHub Sponsors. A failed fetch
+      # only skips the section; it never blocks a release.
+      - name: Thank sponsors
+        run: |
+          THANKS="$(curl -fsSL https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/sponsors.json \
+            | jq -r '[.sponsors[] | select(.tier == "Top Sponsor" or .tier == "Sponsor")
+                | "[\(.name | gsub("[\\[\\]]"; ""))](\(.url))"] | join(" · ")' || true)"
+          {
+            echo "SPONSOR_THANKS<<EOF_SPONSOR_THANKS"
+            if [ -n "$THANKS" ]; then
+              echo "### ❤️ Thank you to our sponsors"
+              echo "$THANKS"
+              echo
+              echo "WG Tunnel is made possible by its sponsors. [Become a sponsor](https://wgtunnel.com/sponsors/)"
+            fi
+            echo "EOF_SPONSOR_THANKS"
+          } >> "$GITHUB_ENV"
+
       - name: Get checksum
         id: checksum
         run: |
@@ -154,6 +172,8 @@ jobs:
           token: ${{ secrets.PAT }}
           body: |
             ${{ env.RELEASE_NOTES }}
+
+            ${{ env.SPONSOR_THANKS }}
 
             SHA-256 fingerprints for the 4096-bit signing certificate:
             ```sh
