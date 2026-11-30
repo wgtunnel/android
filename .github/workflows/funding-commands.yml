@@ -1,0 +1,42 @@
+name: Feature funding commands
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  forward:
+    if: >-
+      !github.event.issue.pull_request && (
+        startsWith(github.event.comment.body, '/fund') ||
+        startsWith(github.event.comment.body, '/assign') ||
+        startsWith(github.event.comment.body, '/unfund')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.WGTUNNEL_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.WGTUNNEL_BOT_PRIVATE_KEY }}
+          owner: wgtunnel
+          repositories: sponsors
+
+      - name: Forward to wgtunnel/sponsors
+        run: |
+          jq -n \
+            --arg repo "${{ github.event.repository.name }}" \
+            --argjson issue "${{ github.event.issue.number }}" \
+            --argjson comment_id "${{ github.event.comment.id }}" \
+            --arg author "${{ github.event.comment.user.login }}" \
+            --rawfile event "$GITHUB_EVENT_PATH" \
+            '{event_type: "funding-command", client_payload: {
+              repo: $repo, issue: $issue, comment_id: $comment_id, author: $author,
+              body: ($event | fromjson | .comment.body | split("\n")[0] | .[0:200])
+            }}' |
+            gh api repos/wgtunnel/sponsors/dispatches --input -
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}

@@ -15,9 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: andrii-bodnar/action-crowdin-contributors@v3.3.1
+        with:
+          max_contributors: 20
+          image_size: 32
+          contributors_per_line: 7
+          crowdin_project_link: https://translate.wgtunnel.com/project/wgtunnel/invite?h=11b5b7bf2099293095775d4477320c772818907
         env:
           CROWDIN_PROJECT_ID: 911151
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_CI_TOKEN }}
+      # GitHub strips the style attribute the action sizes avatars with, but keeps width.
+      - name: Apply avatar size
+        run: |
+          sed -i -E 's/style="width: ([0-9]+)px"/width="\1"/g' README.md
       - uses: peter-evans/create-pull-request@v8.1.3
         with:
           commit-message: 'docs: update Crowdin translators'

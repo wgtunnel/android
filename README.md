@@ -16,6 +16,12 @@ WG Tunnel is an Android client for [WireGuard](https://www.wireguard.com/) and [
 [![Telegram](https://img.shields.io/badge/Telegram-26A5E4.svg?style=for-the-badge&logo=Telegram&logoColor=white)](https://t.me/wgtunnel)
 [![Matrix](https://img.shields.io/badge/Matrix-000000.svg?style=for-the-badge&logo=Matrix&logoColor=white)](https://matrix.to/#/#wg-tunnel-space:matrix.org)
 
+<!-- TOP-SPONSORS-START -->
+**Sponsored by**
+
+<a href="https://getblancvpn.com"><img src="https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/top/blancvpn.svg" alt="BlancVPN" height="64" /></a>
+<!-- TOP-SPONSORS-END -->
+
 ## Screenshots
 
 <p>
@@ -100,6 +106,18 @@ includeBuild("../core") {
 ```
 
 Please restore the commented `includeBuild` before opening a PR.
+
+## Sponsors
+
+WG Tunnel would not be possible without the sponsors that keep it going. Thank you so much to everyone below, and to everyone who supports the project privately. ❤️
+
+If WG Tunnel is useful to you, please consider [sponsoring the project](https://github.com/sponsors/zaneschepke).
+
+<p align="center">
+  <a href="https://github.com/wgtunnel/sponsors">
+    <img src="https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/sponsors.svg" alt="WG Tunnel sponsors" />
+  </a>
+</p>
 
 ## Translation
 
