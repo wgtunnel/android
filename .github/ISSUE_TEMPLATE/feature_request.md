@@ -7,6 +7,11 @@ assignees: zaneschepke
 
 ---
 
+<!--
+Want this feature sooner? Once this issue is open, you can put a one-time donation toward it.
+See https://wgtunnel.com/sponsors/#fund-a-feature
+-->
+
 **Is your feature request related to a problem? Please describe.**
 A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
 
