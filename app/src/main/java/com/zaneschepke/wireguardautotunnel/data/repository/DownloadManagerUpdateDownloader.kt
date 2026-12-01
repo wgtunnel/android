@@ -2,6 +2,7 @@ package com.zaneschepke.wireguardautotunnel.data.repository
 
 import android.app.DownloadManager
 import android.content.Context
+import android.os.SystemClock
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
@@ -17,6 +18,7 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.UpdateDownloader
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.lifecyle.AppVisibilityObserver
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
+import com.zaneschepke.wireguardautotunnel.util.extensions.isRunningOnTv
 import java.io.File
 import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
@@ -80,15 +82,19 @@ class DownloadManagerUpdateDownloader(
                     return@withLock Result.failure(IOException("Update has no APK to download"))
                 }
                 discardPrevious()
-                val viaManager = runCatching { enqueueWithManager(update, url, fileName) }
-                if (viaManager.isSuccess) return@withLock viaManager
+                // Some TVs (Google TV Streamer) accept a download and never run it, and have no
+                // notification shade to show its progress anyway
+                if (!context.isRunningOnTv()) {
+                    val viaManager = runCatching { enqueueWithManager(update, url, fileName) }
+                    if (viaManager.isSuccess) return@withLock viaManager
 
-                // Also when the provider is missing, enqueue then throws instead of returning
-                Timber.w(
-                    viaManager.exceptionOrNull(),
-                    "DownloadManager unusable, downloading in app",
-                )
-                prefs.edit { clear() }
+                    // Also when the provider is missing, enqueue then throws instead of returning
+                    Timber.w(
+                        viaManager.exceptionOrNull(),
+                        "DownloadManager unusable, downloading in app",
+                    )
+                    prefs.edit { clear() }
+                }
                 runCatching { startFallback(update, url, fileName) }
                     .onFailure {
                         Timber.e(it, "Failed to start update download")
@@ -96,6 +102,38 @@ class DownloadManagerUpdateDownloader(
                     }
             }
         }
+
+    // Called with mutex held, for a DownloadManager download that stopped making progress
+    private fun switchToFallback(id: Long) {
+        val update = storedUpdate()
+        Timber.w(
+            "DownloadManager made no progress for ${STALL_MS / 1000}s (${statusOf(id)}), " +
+                "downloading in app",
+        )
+        discardFailed(id)
+        val url = update?.apkUrl
+        val fileName = update?.apkFileName
+        if (url.isNullOrBlank() || fileName.isNullOrBlank()) {
+            _state.value = UpdateDownloadState.Failed
+            return
+        }
+        runCatching { startFallback(update, url, fileName) }
+            .onFailure {
+                Timber.e(it, "Failed to start update download")
+                _state.value = UpdateDownloadState.Failed
+            }
+    }
+
+    private fun statusOf(id: Long): String =
+        runCatching {
+            downloadManager?.query(DownloadManager.Query().setFilterById(id))?.use { c ->
+                if (!c.moveToFirst()) return@use "gone"
+                val status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                val reason = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
+                "status=$status reason=$reason"
+            }
+        }
+            .getOrNull() ?: "unknown"
 
     private fun enqueueWithManager(update: AppUpdate, url: String, fileName: String) {
         val manager = downloadManager ?: throw IOException("DownloadManager is not available")
@@ -262,6 +300,8 @@ class DownloadManagerUpdateDownloader(
         pollJob?.cancel()
         pollJob =
             scope.launch(ioDispatcher) {
+                var lastBytes = -1L
+                var lastProgressAt = SystemClock.elapsedRealtime()
                 while (isActive) {
                     val next = query(id)
                     val keepPolling = mutex.withLock {
@@ -275,8 +315,22 @@ class DownloadManagerUpdateDownloader(
                                 false
                             }
                             is UpdateDownloadState.Downloading -> {
-                                _state.value = next
-                                true
+                                val now = SystemClock.elapsedRealtime()
+                                // Waiting for a network is a reason to wait, not a stall
+                                val waiting =
+                                    next.pause == DownloadPause.WAITING_FOR_NETWORK ||
+                                        next.pause == DownloadPause.WAITING_FOR_WIFI
+                                if (waiting || next.bytesDownloaded != lastBytes) {
+                                    lastBytes = next.bytesDownloaded
+                                    lastProgressAt = now
+                                }
+                                if (now - lastProgressAt >= STALL_MS) {
+                                    switchToFallback(id)
+                                    false
+                                } else {
+                                    _state.value = next
+                                    true
+                                }
                             }
                             is UpdateDownloadState.Completed -> {
                                 _state.value = next
@@ -416,6 +470,7 @@ class DownloadManagerUpdateDownloader(
         const val NONE = -1L
         const val FAST_POLL_MS = 500L
         const val SLOW_POLL_MS = 5_000L
+        const val STALL_MS = 30_000L
         const val APK_MIME_TYPE = "application/vnd.android.package-archive"
     }
 }
