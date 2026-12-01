@@ -1,0 +1,7 @@
+What's new:
+- Disallowed IPs: exclude ranges from a tunnel's Allowed IPs
+- Multihop: each destination goes through the hop that covers it best, plus MTU fixes
+- DNS over HTTPS authentication support
+- Auto-tunnel treats Wi-Fi without internet as mobile data, and waits during Android Auto
+- More reliable tunnel recovery and IPv6 fallback
+- Fixes for Always-on VPN, restore on boot, and Meta Quest split tunneling
