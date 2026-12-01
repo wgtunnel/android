@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">ڈبلیو جی ٹنل کنٹرول برج</string>
-    <string name="app_permission_description">ڈبلیو جی ٹنل کنٹرول برج</string>
     <string name="error_file_extension">فائل conf یا zip نہیں ہے</string>
     <string name="tunnels">ٹنلز</string>
     <string name="tunnel_mobile_data">موبائل ڈیٹا پر ٹنل</string>

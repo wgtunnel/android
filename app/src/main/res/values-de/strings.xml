@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Steuere Tunnel und Auto-Tunnel Funktionen.</string>
-    <string name="app_permission_description">Steuere Tunnel und Auto-Tunnel Funktionen.</string>
     <string name="error_file_extension">Datei ist keine .conf oder .zip</string>
     <string name="tunnels">Tunnel</string>
     <string name="tunnel_mobile_data">Tunnel für mobile Daten</string>

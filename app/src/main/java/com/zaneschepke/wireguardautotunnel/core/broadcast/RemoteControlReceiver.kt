@@ -10,6 +10,7 @@ import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.util.Constants
+import java.security.MessageDigest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
@@ -107,12 +108,9 @@ class RemoteControlReceiver : BroadcastReceiver(), KoinComponent {
     }
 
     private fun validateKey(settings: GeneralSettings, intent: Intent): Boolean {
-
-        val expected = settings.remoteKey?.trim() ?: return false
-
-        val actual = intent.getStringExtra(EXTRA_KEY)?.trim()
-
-        return expected == actual
+        val expected = settings.remoteKey?.trim()?.takeIf { it.isNotEmpty() } ?: return false
+        val actual = intent.getStringExtra(EXTRA_KEY)?.trim() ?: return false
+        return MessageDigest.isEqual(expected.toByteArray(), actual.toByteArray())
     }
 
     private suspend fun resolveTunnel(intent: Intent) =

@@ -25,13 +25,6 @@
     <!--start service on boot permission-->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
-	<permission
-		android:name="${applicationId}.permission.CONTROL_TUNNELS"
-		android:label="@string/app_permission_title"
-		android:description="@string/app_permission_description"
-		android:icon="@mipmap/ic_launcher"
-		android:protectionLevel="dangerous" />
-
     <uses-feature
         android:name="android.software.leanback"
         android:required="false" />
@@ -266,8 +259,6 @@
                 <action android:name="com.zaneschepke.wireguardautotunnel.TOGGLE_TUNNEL" />
 				<action android:name="com.zaneschepke.wireguardautotunnel.START_AUTO_TUNNEL" />
 				<action android:name="com.zaneschepke.wireguardautotunnel.STOP_AUTO_TUNNEL" />
-				<action android:name="com.zaneschepke.wireguardautotunnel.START_KILL_SWITCH" />
-				<action android:name="com.zaneschepke.wireguardautotunnel.STOP_KILL_SWITCH" />
 			</intent-filter>
 		</receiver>
 		<!--DownloadManager events for in-app updates. Must be exported -->
@@ -281,8 +272,6 @@
 		</receiver>
 		<receiver
 			android:name=".core.broadcast.NotificationActionReceiver"
-			android:exported="false"
-			android:permission="${applicationId}.permission.CONTROL_TUNNELS">
-		</receiver>
+			android:exported="false" />
     </application>
 </manifest>

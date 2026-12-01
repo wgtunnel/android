@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Control de túneles y funciones de túnel automatico.</string>
-    <string name="app_permission_description">Control de funciones de túneles y túnel automático.</string>
     <string name="error_file_extension">No es un archivo .conf o .zip</string>
     <string name="tunnels">Túneles</string>
     <string name="tunnel_mobile_data">Activar túnel en datos móviles</string>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Kontrolatu tunelak eta tunel-automatikoaren eginbideak.</string>
-    <string name="app_permission_description">Kontrolatu tunelak eta tunel-automatikoaren eginbideak.</string>
     <string name="error_file_extension">Fitxategia ez da .conf edo .zip</string>
     <string name="tunnels">Tunelak</string>
     <string name="tunnel_mobile_data">Tunela datu mugikorretan</string>

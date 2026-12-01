@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Halda tunneleid ja automaatset tunneldust.</string>
-    <string name="app_permission_description">Halda tunneleid ja automaatset tunneldust.</string>
     <string name="error_file_extension">See pole .conf või .zip fail</string>
     <string name="tunnels">Tunnelid</string>
     <string name="tunnel_mobile_data">Loo tunnel mobiilse andmesidega</string>

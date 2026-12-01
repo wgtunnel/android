@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Ponte di controllo WG Tunnel</string>
-    <string name="app_permission_description">Controllo tunnel e funzionalità automatiche.</string>
     <string name="error_file_extension">Il file non è di tipo \".conf\" o \".zip\"</string>
     <string name="tunnels">Tunnel</string>
     <string name="tunnel_mobile_data">Tunnel su dati mobili</string>

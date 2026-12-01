@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">隧道控制和自动隧道功能。</string>
-    <string name="app_permission_description">隧道控制和自动隧道功能。</string>
     <string name="error_file_extension">文件类型不是 .conf 或 .zip</string>
     <string name="tunnels">隧道列表</string>
     <string name="tunnel_mobile_data">允许隧道使用数据流量</string>
