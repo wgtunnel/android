@@ -191,6 +191,7 @@ fun DnsValidationError.labelRes(): Int {
         DnsValidationError.InvalidHost -> R.string.dns_error_invalid_host
         DnsValidationError.InvalidPort -> R.string.dns_error_invalid_port
         DnsValidationError.InvalidIpOrHost -> R.string.dns_error_invalid_ip_or_host
+        DnsValidationError.InvalidIp -> R.string.dns_error_invalid_ip
     }
 }
 

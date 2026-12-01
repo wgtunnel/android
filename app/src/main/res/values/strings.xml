@@ -490,6 +490,10 @@
     <string name="dns_error_invalid_ip_or_host">Invalid IP address or hostname</string>
     <string name="dns_endpoint_label">DNS server endpoint</string>
     <string name="dns_endpoint_hint">IP, hostname, or DoH URL (user:pass@ for auth)</string>
+    <string name="dns_error_invalid_ip">Invalid IP address</string>
+    <string name="dns_resolver_label">Endpoint lookup DNS (optional)</string>
+    <string name="dns_resolver_hint">Plain DNS IPs, through the tunnel</string>
+    <string name="dns_resolver_description">Resolves the endpoint hostname inside the tunnel, for servers only reachable on the remote network. Leave empty to use bootstrap DNS.</string>
     <string name="no_system_dns_information">No system DNS information</string>
     <string name="private_dns_automatic">Private DNS: automatic</string>
     <string name="private_dns_hostname">Private DNS: hostname (%1$s)</string>

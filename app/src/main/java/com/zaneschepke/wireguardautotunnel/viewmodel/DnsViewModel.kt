@@ -124,6 +124,12 @@ class DnsViewModel(
                 settings.tunnelDnsProtocol == TunnelDnsProtocol.Plain &&
                 settings.useTunnelDnsServersInSplit
 
+        val usesEncryptedEndpoint =
+            (settings.tunnelDnsMode == TunnelDnsMode.Encrypted ||
+                settings.tunnelDnsMode.isSplitMode()) && !usesTunnelDns
+        val usesResolver =
+            usesEncryptedEndpoint && settings.tunnelDnsProtocol != TunnelDnsProtocol.Plain
+
         if (
             settings.tunnelDnsMode == TunnelDnsMode.Encrypted ||
                 settings.tunnelDnsMode.isSplitMode()
@@ -147,6 +153,23 @@ class DnsViewModel(
                         return@intent
                     }
                     DnsValidator.Result.Valid -> Unit
+                }
+                if (usesResolver) {
+                    when (
+                        val r = DnsValidator.validateUpstreamResolvers(settings.tunnelDnsResolver)
+                    ) {
+                        is DnsValidator.Result.Invalid -> {
+                            reduce { state.copy(tunnelResolverError = r.error) }
+                            postSideEffect(
+                                GlobalSideEffect.Snackbar(
+                                    StringValue.StringResource(r.error.labelRes()),
+                                    type = ToastType.Error,
+                                ),
+                            )
+                            return@intent
+                        }
+                        DnsValidator.Result.Valid -> Unit
+                    }
                 }
             }
         }
@@ -194,6 +217,13 @@ class DnsViewModel(
                                 null
                             }
                         else -> null
+                    },
+                tunnelDnsResolver =
+                    if (usesResolver) {
+                        DnsValidator.normalizeUpstreamResolvers(settings.tunnelDnsResolver)
+                            .ifEmpty { null }
+                    } else {
+                        null
                     },
                 localSuffixes =
                     when {
@@ -263,6 +293,15 @@ class DnsViewModel(
             state.copy(
                 dnsSettings = state.dnsSettings.copy(tunnelDnsEndpoint = input),
                 tunnelEndpointError = null,
+            )
+        }
+    }
+
+    fun setTunnelDnsResolver(input: String) = intent {
+        reduce {
+            state.copy(
+                dnsSettings = state.dnsSettings.copy(tunnelDnsResolver = input),
+                tunnelResolverError = null,
             )
         }
     }

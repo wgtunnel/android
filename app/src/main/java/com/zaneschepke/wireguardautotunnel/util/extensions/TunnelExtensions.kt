@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.util.extensions
 
 import com.wgtunnel.backend.exception.BackendException
+import com.wgtunnel.backend.model.dns.DnsValidator
 import com.wgtunnel.backend.model.dns.TunnelDnsConfig
 import com.wgtunnel.backend.util.DnsHostUtils
 import com.wgtunnel.backend.util.parseDnsServersOnly
@@ -89,6 +90,13 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
         }
     }
 
+    fun upstreamResolver(): List<String> =
+        when (tunnelDnsProtocol) {
+            TunnelDnsProtocol.Doh,
+            TunnelDnsProtocol.Dot -> DnsValidator.parseUpstreamResolvers(tunnelDnsResolver)
+            TunnelDnsProtocol.Plain -> emptyList()
+        }
+
     fun parseSuffixes(): List<String> =
         localSuffixes?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
 
@@ -120,6 +128,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 upstream = listOf(endpoint),
                 serverName = host,
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
+                upstreamResolver = upstreamResolver(),
             )
         }
 
@@ -132,6 +141,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 serverName = host,
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
                 splitMode = splitSuffixTarget.toCore(),
+                upstreamResolver = if (host != null) upstreamResolver() else emptyList(),
             )
         }
     }
