@@ -385,6 +385,23 @@ fun DnsSettingsScreen(
                                 isError = uiState.tunnelEndpointError != null,
                                 onValueChange = viewModel::setTunnelDnsEndpoint,
                             )
+                            if (uiState.dnsSettings.tunnelDnsProtocol != TunnelDnsProtocol.Plain) {
+                                ConfigurationTextBox(
+                                    modifier =
+                                        Modifier.padding(horizontal = 16.dp)
+                                            .padding(top = 8.dp)
+                                            .fillMaxWidth(),
+                                    hint = stringResource(R.string.dns_resolver_hint),
+                                    label = stringResource(R.string.dns_resolver_label),
+                                    value = uiState.dnsSettings.tunnelDnsResolver ?: "",
+                                    isError = uiState.tunnelResolverError != null,
+                                    onValueChange = viewModel::setTunnelDnsResolver,
+                                )
+                                DescriptionText(
+                                    stringResource(R.string.dns_resolver_description),
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                )
+                            }
                         }
                         AnimatedVisibility(isSplitMode) {
                             Column {

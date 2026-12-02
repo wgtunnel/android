@@ -14,6 +14,8 @@ data class DnsSettings(
     val tunnelDnsMode: TunnelDnsMode = TunnelDnsMode.Off,
     val tunnelDnsProtocol: TunnelDnsProtocol = TunnelDnsProtocol.Doh,
     val tunnelDnsEndpoint: String? = null,
+    // Plain DNS server IPs used, through the tunnel, to resolve a DoH/DoT endpoint hostname
+    val tunnelDnsResolver: String? = null,
     val useTunnelDnsServersInSplit: Boolean = true,
     val localSuffixes: String? = null,
     val foreignDnsPolicy: ForeignDnsPolicy = ForeignDnsPolicy.Redirect,

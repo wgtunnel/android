@@ -37,7 +37,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             DnsSettings::class,
             LockdownSettings::class,
         ],
-    version = 44,
+    version = 45,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -80,6 +80,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 41, to = 42),
             AutoMigration(from = 42, to = 43),
             AutoMigration(from = 43, to = 44),
+            AutoMigration(from = 44, to = 45),
         ],
     exportSchema = true,
 )

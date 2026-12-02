@@ -12,6 +12,7 @@ data class DnsUiState(
     val globalDnsServers: String = "",
     val bootstrapEndpointError: DnsValidationError? = null,
     val tunnelEndpointError: DnsValidationError? = null,
+    val tunnelResolverError: DnsValidationError? = null,
     val localSuffixesError: DnsValidationError? = null,
     val systemDnsInfo: DnsInfo? = null,
     val hasActiveTunnel: Boolean = false,
