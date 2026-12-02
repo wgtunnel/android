@@ -61,8 +61,6 @@ class AndroidNetworkMonitor(
     private val applicationScope: CoroutineScope,
 ) : NetworkMonitor {
 
-    private val actionPermissionCheck = "${appContext.packageName}.PERMISSION_CHECK"
-
     interface ConfigurationListener {
         val detectionMethod: Flow<WifiDetectionMethod>
 
@@ -142,35 +140,6 @@ class AndroidNetworkMonitor(
         manufacturer in problematic || brand in problematic
     }
 
-    private val permissionCheckFlow: Flow<Unit> = callbackFlow {
-        val receiver =
-            object : BroadcastReceiver() {
-                override fun onReceive(context: Context, intent: Intent) {
-                    if (intent.action == actionPermissionCheck) {
-                        val isGranted = appContext.hasRequiredLocationPermissions()
-                        Timber.d("Received permission check broadcast, isGranted: $isGranted")
-
-                        if (
-                            connectivityStateFlow.replayCache
-                                .firstOrNull()
-                                ?.locationPermissionsGranted != isGranted
-                        ) {
-                            Timber.d("Location permissions changed, restarting flows")
-                            permissionsChangedFlow.update { !permissionsChangedFlow.value }
-                        }
-                    }
-                }
-            }
-
-        val flags =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                Context.RECEIVER_NOT_EXPORTED
-            } else 0
-
-        appContext.registerReceiver(receiver, IntentFilter(actionPermissionCheck), flags)
-        awaitClose { appContext.unregisterReceiver(receiver) }
-    }
-
     private val locationServicesFlow: Flow<Unit> = callbackFlow {
         val receiver =
             object : BroadcastReceiver() {
@@ -236,7 +205,6 @@ class AndroidNetworkMonitor(
     }
 
     init {
-        applicationScope.launch { permissionCheckFlow.collect() }
         applicationScope.launch { locationServicesFlow.collect() }
         applicationScope.launch { airplaneModeReceiverFlow.collect() }
 
@@ -1205,14 +1173,15 @@ class AndroidNetworkMonitor(
         )
     }
 
-    // utility to send local broadcast to trigger a recheck of location permissions onResume,
-    // especially for getting SSID
-    // that we did not have permission to read before, will trigger a recreation of the Wi-Fi flows
-    // if permission was changed
+    // rechecks location permissions onResume, recreating the Wi-Fi flows if they changed so we can
+    // read an SSID we didn't have permission for before
     override fun checkPermissionsAndUpdateState() {
-        val action = actionPermissionCheck
-        val intent = Intent(action).apply { setPackage(appContext.packageName) }
-        Timber.d("Sending broadcast: $action")
-        appContext.sendBroadcast(intent)
+        val isGranted = appContext.hasRequiredLocationPermissions()
+        if (
+            connectivityStateFlow.replayCache.firstOrNull()?.locationPermissionsGranted != isGranted
+        ) {
+            Timber.d("Location permissions changed, restarting flows")
+            permissionsChangedFlow.update { !permissionsChangedFlow.value }
+        }
     }
 }
