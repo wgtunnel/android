@@ -439,8 +439,8 @@ private fun ListRow(
                 },
                 selected = selected || isDragging,
                 expandedContent =
-                    if (isRunning && !uiState.isReorderMode) {
-                        { TunnelStatisticsRow(activeTunnel) }
+                    if (isRunning && !uiState.isReorderMode && uiState.display.showsAnyStat) {
+                        { TunnelStatisticsRow(activeTunnel, uiState.display) }
                     } else {
                         null
                     },

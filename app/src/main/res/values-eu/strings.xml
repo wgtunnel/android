@@ -551,9 +551,6 @@
     <string name="tunnel_recovery">Tunelaren berreskurapena</string>
     <string name="recovery_bounce_delay">Berreskurapen jarraituaren atzerapena</string>
     <string name="recovery_bounce_delay_desc">Berreskurapen jarraitua abiarazi aurretik onartutako eskuemate-hutsegiteen muga</string>
-    <string name="recovery_details">Berreskurapenaren xehetasunak</string>
-    <string name="recovery_events">Berreskurapenak: %d</string>
-    <string name="recovery_last_event">Azken berreskurapena: %s</string>
     <string name="protocol_desc">Tunelaren bidezko DNS eskaeretarako erabiltzen den garraioa</string>
     <string name="tunnel_dns_mode_desc">DNSa nola ebazten den tunela aktibo dagoen bitartean</string>
     <string name="split_suffix_target_sheet_desc">Goiko domeinu-atzizkiak zein ebazlek kudeatzen dituen</string>

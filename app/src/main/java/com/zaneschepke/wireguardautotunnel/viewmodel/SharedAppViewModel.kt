@@ -14,13 +14,16 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordina
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelBackendCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.tunnel.StrictSplitDefaults
+import com.zaneschepke.wireguardautotunnel.domain.enums.MainScreenItem
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SecuritySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.SelectedTunnelsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SettingsStore
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelGroupRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelsSelection
@@ -87,7 +90,9 @@ class SharedAppViewModel(
     private val globalEffectRepository: GlobalEffectRepository,
     private val tunnelRepository: TunnelRepository,
     private val tunnelGroupRepository: TunnelGroupRepository,
-    private val settingsRepository: GeneralSettingRepository,
+    private val settingsStore: SettingsStore,
+    private val displayRepository: DisplaySettingsRepository,
+    private val securityRepository: SecuritySettingsRepository,
     private val autoTunnelStateHolder: AutoTunnelStateHolder,
     private val selectedTunnelsRepository: SelectedTunnelsRepository,
     private val tunnelBackendCoordinator: TunnelBackendCoordinator,
@@ -187,10 +192,12 @@ class SharedAppViewModel(
                     )
                 },
                 pingLatencies,
-            ) { ui, latencies ->
+                displayRepository.flow,
+            ) { ui, latencies, display ->
                 ui.copy(
                     pingLatencies =
                         if (ui.backendStatus.activeTunnels.isEmpty()) latencies else emptyMap(),
+                    display = display,
                 )
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), TunnelsUiState())
@@ -205,7 +212,7 @@ class SharedAppViewModel(
                         tunnelRepository.userTunnelsFlow
                             .map { tuns -> tuns.associate { it.id to it.name } }
                             .distinctUntilChanged(),
-                        settingsRepository.flow,
+                        settingsStore.flow,
                         autoTunnelStateHolder.active,
                         tunnelsUiState
                             .map {
@@ -224,10 +231,10 @@ class SharedAppViewModel(
                         appStateRepository.flow,
                     ) { tunNames, settings, autoTunnelActive, chrome, appState ->
                         state.copy(
-                            theme = settings.theme,
-                            tunnelMode = settings.tunnelMode,
+                            theme = settings.display.theme,
+                            tunnelMode = settings.general.tunnelMode,
                             tunnelNames = tunNames,
-                            alreadyDonated = settings.alreadyDonated,
+                            alreadyDonated = settings.display.alreadyDonated,
                             isAutoTunnelActive = autoTunnelActive,
                             isLocationDisclosureShown = appState.isLocationDisclosureShown,
                             isBatteryOptimizationShown = appState.isBatteryOptimizationDisableShown,
@@ -240,9 +247,10 @@ class SharedAppViewModel(
                             hasGroups = chrome.hasGroups,
                             canReorder = chrome.canReorder,
                             hasActiveTunnel = chrome.hasActiveTunnel,
-                            pinLockEnabled = settings.isPinLockEnabled,
+                            pinLockEnabled = settings.security.isPinLockEnabled,
                             isScreenRecordingProtectionEnabled =
-                                settings.screenRecordingSecurityEnabled,
+                                settings.security.screenRecordingSecurityEnabled,
+                            display = settings.display,
                             isAppLoaded = !chrome.loading,
                         )
                     }
@@ -295,23 +303,27 @@ class SharedAppViewModel(
         appStateRepository.setLocationDisclosureShown(true)
     }
 
-    fun setTheme(theme: Theme) = intent { settingsRepository.updateTheme(theme) }
+    fun setTheme(theme: Theme) = intent { displayRepository.updateTheme(theme) }
+
+    fun setMainScreenItem(item: MainScreenItem, visible: Boolean) = intent {
+        displayRepository.updateMainScreenItem(item, visible)
+    }
 
     fun setLocale(locale: String) = intent {
         // pre-T the stored value is reapplied on startup, on T+ the system persists it
-        if (!LocaleUtil.isSystemManaged) settingsRepository.updateLocale(locale)
+        if (!LocaleUtil.isSystemManaged) displayRepository.updateLocale(locale)
         withContext(Dispatchers.Main) { LocaleUtil.changeLocale(locale) }
     }
 
     fun syncLocale() = intent {
-        val stored = settingsRepository.flow.firstOrNull()?.locale ?: return@intent
+        val stored = displayRepository.flow.firstOrNull()?.locale ?: return@intent
         if (stored == LocaleUtil.OPTION_PHONE_LANGUAGE) return@intent
         if (LocaleUtil.isSystemManaged) {
             // one-time handoff to the system, without overriding a locale set in system settings
             if (AppCompatDelegate.getApplicationLocales().isEmpty) {
                 withContext(Dispatchers.Main) { LocaleUtil.changeLocale(stored) }
             }
-            settingsRepository.updateLocale(LocaleUtil.OPTION_PHONE_LANGUAGE)
+            displayRepository.updateLocale(LocaleUtil.OPTION_PHONE_LANGUAGE)
         } else {
             withContext(Dispatchers.Main) { LocaleUtil.changeLocale(stored) }
         }
@@ -319,7 +331,7 @@ class SharedAppViewModel(
 
     fun setPinLockEnabled(enabled: Boolean) = intent {
         if (!enabled) PinManager.clearPin()
-        settingsRepository.updatePinLockEnabled(enabled)
+        securityRepository.updatePinLockEnabled(enabled)
     }
 
     fun stopTunnel(tunnelConfig: TunnelConfig) = intent {
@@ -890,7 +902,7 @@ class SharedAppViewModel(
     }
 
     fun setScreenRecordingSecurity(to: Boolean) = intent {
-        settingsRepository.updateScreenRecordingSecurity(to)
+        securityRepository.updateScreenRecordingSecurity(to)
     }
 
     private fun Collection<TunnelConfig>.asArchiveEntries(): List<ConfigArchive.Entry> = filter {

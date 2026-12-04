@@ -2,11 +2,11 @@ package com.zaneschepke.wireguardautotunnel.core.orchestration
 
 import android.content.Intent
 import com.zaneschepke.wireguardautotunnel.core.shortcut.ShortcutContract
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 
 class ShortcutCoordinator(
-    private val settingsRepository: GeneralSettingRepository,
+    private val integrationRepository: IntegrationSettingsRepository,
     private val tunnelsRepository: TunnelRepository,
     private val tunnelCoordinator: TunnelCoordinator,
     private val autoTunnelCoordinator: AutoTunnelCoordinator,
@@ -14,7 +14,7 @@ class ShortcutCoordinator(
 
     suspend fun handle(intent: Intent) {
 
-        val settings = settingsRepository.getGeneralSettings()
+        val settings = integrationRepository.getIntegrationSettings()
 
         if (!settings.isShortcutsEnabled) return
 

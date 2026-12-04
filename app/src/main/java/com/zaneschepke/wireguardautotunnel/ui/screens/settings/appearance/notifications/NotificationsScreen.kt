@@ -49,7 +49,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                 onClick = { context.launchNotificationSettings() },
             )
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA && !settingsState.isLoading) {
-                val settings = settingsState.settings
+                val settings = settingsState.notifications
                 SurfaceRow(
                     leading = {
                         Icon(Icons.Outlined.NotificationsActive, contentDescription = null)
@@ -69,7 +69,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.notification_show_origin),
                     trailing = {
                         ThemedSwitch(
-                            checked = settings.isNotificationOriginEnabled,
+                            checked = settings.showOrigin,
                             onClick = { viewModel.setNotificationOriginEnabled(it) },
                         )
                     },
@@ -78,7 +78,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     onClick = {
                         viewModel.setNotificationOriginEnabled(
-                            !settings.isNotificationOriginEnabled,
+                            !settings.showOrigin,
                         )
                     },
                 )
@@ -87,7 +87,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.notification_show_transfer),
                     trailing = {
                         ThemedSwitch(
-                            checked = settings.isNotificationTransferEnabled,
+                            checked = settings.showTransfer,
                             onClick = { viewModel.setNotificationTransferEnabled(it) },
                         )
                     },
@@ -96,7 +96,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     onClick = {
                         viewModel.setNotificationTransferEnabled(
-                            !settings.isNotificationTransferEnabled,
+                            !settings.showTransfer,
                         )
                     },
                 )
@@ -105,7 +105,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.notification_show_recovery),
                     trailing = {
                         ThemedSwitch(
-                            checked = settings.isNotificationRecoveryEnabled,
+                            checked = settings.showRecovery,
                             onClick = { viewModel.setNotificationRecoveryEnabled(it) },
                         )
                     },
@@ -114,7 +114,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     onClick = {
                         viewModel.setNotificationRecoveryEnabled(
-                            !settings.isNotificationRecoveryEnabled,
+                            !settings.showRecovery,
                         )
                     },
                 )
@@ -123,7 +123,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.notification_failure_tint),
                     trailing = {
                         ThemedSwitch(
-                            checked = settings.isNotificationFailureTintEnabled,
+                            checked = settings.failureTint,
                             onClick = { viewModel.setNotificationFailureTintEnabled(it) },
                         )
                     },
@@ -132,7 +132,7 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     onClick = {
                         viewModel.setNotificationFailureTintEnabled(
-                            !settings.isNotificationFailureTintEnabled,
+                            !settings.failureTint,
                         )
                     },
                 )

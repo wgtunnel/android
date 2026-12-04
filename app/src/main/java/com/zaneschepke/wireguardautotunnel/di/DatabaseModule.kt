@@ -11,24 +11,35 @@ import com.zaneschepke.wireguardautotunnel.data.backup.DatabaseBackup
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_23_24
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_25_26
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_28_29
+import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_44_45
 import com.zaneschepke.wireguardautotunnel.data.repository.DataStoreAppStateRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.InstalledAndroidPackageRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomAutoTunnelSettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomDisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomDnsSettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomIntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomLockdownSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomMonitoringSettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomNotificationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomProxySettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomSecuritySettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomSettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomSettingsStore
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomTunnelGroupRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomTunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DnsSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.InstalledPackageRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.MonitoringSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.NotificationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.ProxySettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SecuritySettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SettingsStore
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelGroupRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import org.koin.android.ext.koin.androidContext
@@ -55,6 +66,7 @@ val databaseModule = module {
                 MIGRATION_23_24(get<DataStoreManager>().dataStore),
                 MIGRATION_25_26,
                 MIGRATION_28_29,
+                MIGRATION_44_45,
             )
             .fallbackToDestructiveMigration(true)
             .addCallback(get())
@@ -62,6 +74,10 @@ val databaseModule = module {
     }
 
     single { get<AppDatabase>().generalSettingsDao() }
+    single { get<AppDatabase>().displaySettingsDao() }
+    single { get<AppDatabase>().notificationSettingsDao() }
+    single { get<AppDatabase>().securitySettingsDao() }
+    single { get<AppDatabase>().integrationSettingsDao() }
     single { get<AppDatabase>().lockdownSettingsDao() }
     single { get<AppDatabase>().dnsSettingsDao() }
     single { get<AppDatabase>().autoTunnelSettingsDao() }
@@ -81,6 +97,25 @@ val databaseModule = module {
     singleOf(::RoomMonitoringSettingsRepository) bind MonitoringSettingsRepository::class
     singleOf(::RoomProxySettingsRepository) bind ProxySettingsRepository::class
     singleOf(::RoomSettingsRepository) bind GeneralSettingRepository::class
+    singleOf(::RoomDisplaySettingsRepository) bind DisplaySettingsRepository::class
+    singleOf(::RoomNotificationSettingsRepository) bind NotificationSettingsRepository::class
+    singleOf(::RoomSecuritySettingsRepository) bind SecuritySettingsRepository::class
+    singleOf(::RoomIntegrationSettingsRepository) bind IntegrationSettingsRepository::class
+    single<SettingsStore> {
+        RoomSettingsStore(
+            general = get(),
+            display = get(),
+            notifications = get(),
+            security = get(),
+            integrations = get(),
+            monitoring = get(),
+            dns = get(),
+            lockdown = get(),
+            autoTunnel = get(),
+            proxy = get(),
+            scope = get(named(Scope.APPLICATION)),
+        )
+    }
     singleOf(::RoomTunnelRepository) bind TunnelRepository::class
     singleOf(::RoomTunnelGroupRepository) bind TunnelGroupRepository::class
     single {

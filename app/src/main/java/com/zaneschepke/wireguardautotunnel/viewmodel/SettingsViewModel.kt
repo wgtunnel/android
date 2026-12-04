@@ -7,9 +7,13 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.shortcut.ShortcutManager
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.MonitoringSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.NotificationSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SettingsStore
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.SettingUiState
@@ -23,7 +27,11 @@ import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
 
 class SettingsViewModel(
+    settingsStore: SettingsStore,
     private val settingsRepository: GeneralSettingRepository,
+    private val displayRepository: DisplaySettingsRepository,
+    private val notificationRepository: NotificationSettingsRepository,
+    private val integrationRepository: IntegrationSettingsRepository,
     private val shortcutManager: ShortcutManager,
     private val tunnelsRepository: TunnelRepository,
     private val monitoringRepository: MonitoringSettingsRepository,
@@ -39,34 +47,23 @@ class SettingsViewModel(
         ) {
             intent {
                 combine(
-                        settingsRepository.flow,
+                        settingsStore.flow,
                         tunnelsRepository.globalTunnelFlow,
                         tunnelsRepository.userTunnelsFlow,
-                        monitoringRepository.flow,
                         tunnelCoordinator.backendStatus
-                            .map { status ->
-                                val active = status.activeTunnels.values
-                                Triple(
-                                    active.isNotEmpty(),
-                                    active.sumOf { it.recoveryAttempts },
-                                    active.maxOfOrNull { it.lastRecoveryAttemptMs } ?: 0L,
-                                )
-                            }
+                            .map { it.activeTunnels.isNotEmpty() }
                             .distinctUntilChanged(),
-                    ) { settings, tunnel, tunnels, monitoring, recovery ->
-                        val (tunnelActive, recoveryEventCount, lastRecoveryEventMs) = recovery
+                    ) { settings, global, tunnels, tunnelActive ->
                         state.copy(
-                            settings = settings,
-                            remoteKey = settings.remoteKey,
-                            isRemoteEnabled = settings.isRemoteControlEnabled,
-                            isPinLockEnabled = settings.isPinLockEnabled,
+                            settings = settings.general,
+                            display = settings.display,
+                            notifications = settings.notifications,
+                            integrations = settings.integrations,
+                            monitoring = settings.monitoring,
                             isLoading = false,
                             tunnelActive = tunnelActive,
-                            globalTunnelConfig = tunnel,
-                            monitoring = monitoring,
+                            globalTunnelConfig = global,
                             tunnels = tunnels,
-                            recoveryEventCount = recoveryEventCount,
-                            lastRecoveryEventMs = lastRecoveryEventMs,
                         )
                     }
                     .collect { reduce { it } }
@@ -75,43 +72,39 @@ class SettingsViewModel(
 
     fun setShortcutsEnabled(to: Boolean) = intent {
         if (to) shortcutManager.addShortcuts() else shortcutManager.removeShortcuts()
-        settingsRepository.upsert(state.settings.copy(isShortcutsEnabled = to))
+        integrationRepository.updateShortcuts(to)
     }
 
     suspend fun postSideEffect(globalSideEffect: GlobalSideEffect) {
         globalEffectRepository.post(globalSideEffect)
     }
 
-    fun setAlwaysOnVpnEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isAlwaysOnVpnEnabled = to))
-    }
+    fun setAlwaysOnVpnEnabled(to: Boolean) = intent { integrationRepository.updateAlwaysOnVpn(to) }
 
-    fun setLiveUpdatesEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isLiveUpdatesEnabled = to))
-    }
+    fun setLiveUpdatesEnabled(to: Boolean) = intent { notificationRepository.updateLiveUpdates(to) }
 
     fun setNotificationOriginEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isNotificationOriginEnabled = to))
+        notificationRepository.updateShowOrigin(to)
     }
 
     fun setNotificationTransferEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isNotificationTransferEnabled = to))
+        notificationRepository.updateShowTransfer(to)
     }
 
     fun setNotificationRecoveryEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isNotificationRecoveryEnabled = to))
+        notificationRepository.updateShowRecovery(to)
     }
 
     fun setNotificationFailureTintEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isNotificationFailureTintEnabled = to))
+        notificationRepository.updateFailureTint(to)
     }
 
     fun setRestoreOnBootEnabled(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(isRestoreOnBootEnabled = to))
+        integrationRepository.updateRestoreOnBoot(to)
     }
 
     fun setGlobalSplitTunneling(to: Boolean, restart: Boolean = false) = intent {
-        settingsRepository.upsert(state.settings.copy(isGlobalSplitTunnelEnabled = to))
+        settingsRepository.updateGlobalSplitTunnel(to)
         if (restart) {
             settingsRepository.flow.first { it.isGlobalSplitTunnelEnabled == to }
             tunnelCoordinator.restartActiveTunnels()
@@ -124,25 +117,23 @@ class SettingsViewModel(
 
     fun setStrictSplitTunnel(to: Boolean, restart: Boolean) = intent {
         appStateRepository.setStrictSplitDecided(true)
-        settingsRepository.upsert(state.settings.copy(strictSplitTunnelEnabled = to))
+        settingsRepository.updateStrictSplitTunnel(to)
         if (restart) {
             settingsRepository.flow.first { it.strictSplitTunnelEnabled == to }
             tunnelCoordinator.restartActiveTunnels()
         }
     }
 
-    fun setLocalLogging(to: Boolean) = intent {
-        monitoringRepository.upsert(state.monitoring.copy(isLocalLogsEnabled = to))
-    }
+    fun setLocalLogging(to: Boolean) = intent { monitoringRepository.updateLocalLogs(to) }
 
     fun setRemoteEnabled(to: Boolean) = intent {
         val key =
-            state.settings.remoteKey?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
-        settingsRepository.upsert(state.settings.copy(isRemoteControlEnabled = to, remoteKey = key))
+            state.integrations.remoteKey?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString()
+        integrationRepository.updateRemoteControl(to, key)
     }
 
     fun rotateRemoteKey() = intent {
-        settingsRepository.upsert(state.settings.copy(remoteKey = UUID.randomUUID().toString()))
+        integrationRepository.updateRemoteKey(UUID.randomUUID().toString())
         postSideEffect(
             GlobalSideEffect.Snackbar(
                 StringValue.StringResource(R.string.remote_key_rotated),
@@ -168,18 +159,24 @@ class SettingsViewModel(
                 ),
             )
         }
-        settingsRepository.upsert(state.settings.copy(tunnelScriptingEnabled = to))
+        settingsRepository.updateTunnelScripting(to)
     }
 
     fun setSeamlessRecovery(enabled: Boolean) = intent {
-        settingsRepository.updateSeamlessRecovery(enabled)
+        monitoringRepository.updateSeamlessRecovery(enabled)
     }
 
     fun setSeamlessRecoveryBounceDelay(seconds: Int) = intent {
-        settingsRepository.updateSeamlessRecoveryBounceDelay(seconds)
+        monitoringRepository.updateSeamlessRecoveryBounceDelay(seconds)
     }
 
-    fun setAlreadyDonated(to: Boolean) = intent {
-        settingsRepository.upsert(state.settings.copy(alreadyDonated = to))
+    fun setPacketTtl(ttl: Int?, restart: Boolean) = intent {
+        settingsRepository.updatePacketTtl(ttl)
+        if (restart) {
+            settingsRepository.flow.first { it.packetTtl == ttl }
+            tunnelCoordinator.restartActiveTunnels()
+        }
     }
+
+    fun setAlreadyDonated(to: Boolean) = intent { displayRepository.updateAlreadyDonated(to) }
 }

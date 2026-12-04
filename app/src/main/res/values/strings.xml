@@ -501,6 +501,20 @@
     <string name="tunnel_state_starting">Starting</string>
 
     <string name="status_template">status: %1$s</string>
+    <string name="tunnel_details">Tunnel details</string>
+    <string name="tunnel_details_desc">Choose what\'s shown under a running tunnel on the main screen</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_status_desc">Whether the tunnel is connected, connecting or having trouble</string>
+    <string name="detail_uptime">Uptime</string>
+    <string name="detail_uptime_desc">How long the tunnel has been running</string>
+    <string name="detail_recovery_attempts">Recovery attempts</string>
+    <string name="detail_recovery_attempts_desc">How many times seamless recovery has restarted the tunnel. Shown after the first</string>
+    <string name="detail_peer">Peer details</string>
+    <string name="detail_peer_desc">Each peer\'s shortened public key, data transferred and last handshake</string>
+    <string name="detail_endpoint_desc">The server address each peer connects to</string>
+    <string name="detail_proxy">Proxy addresses</string>
+    <string name="detail_proxy_desc">The local SOCKS5 and HTTP proxy addresses, in proxy mode</string>
+    <string name="recovery_attempts_template">recovery attempts: %1$d</string>
     <string name="uptime_template">uptime: %1$s</string>
     <string name="socks5_proxy_template">socks5 proxy: %1$s</string>
     <string name="socks5_proxy_protected_template">socks5 proxy: %1$s (password protected)</string>
@@ -563,6 +577,13 @@
     <string name="advanced">Advanced</string>
     <string name="privacy_and_censorship">Privacy and censorship</string>
     <string name="strict_split_tunnel">Strict split tunneling</string>
+    <string name="packet_ttl">Packet TTL</string>
+    <string name="packet_ttl_desc">Used to hide hotspot sharing. 65 suits most carriers</string>
+    <string name="packet_ttl_hint">1–255, blank for system default</string>
+    <string name="packet_ttl_hotspot">%1$d (hotspot)</string>
+    <string name="packet_ttl_custom">Custom</string>
+    <string name="packet_ttl_custom_value">Custom (%1$d)</string>
+    <string name="system_default">System default</string>
     <string name="strict_split_tunnel_desc">Prevent excluded apps from using the tunnel and detecting your server\'s IP</string>
     <string name="strict_split_notice_title">Strict split tunneling is on</string>
     <string name="strict_split_notice_body">Apps excluded from the VPN can no longer send traffic through the tunnel to learn your VPN server\'s IP address. That address can be used to detect your VPN and block it.</string>
@@ -635,7 +656,7 @@
     <string name="tunnel_globals_desc">Global configuration overrides for all tunnels</string>
     <string name="tunnel_configuration">Tunnel configuration</string>
     <string name="amnezia_configuration">Amnezia configuration</string>
-    <string name="screen_recording_protection_desc">Block screen recording on screens with sensitive data</string>
+    <string name="screen_recording_protection_desc">Block screenshots and recording of screens with keys or server addresses. The main screen is only protected while it shows endpoints</string>
     <string name="app_lock">App lock</string>
     <string name="app_lock_desc">Require a PIN to access the app</string>
     <string name="app_shortcuts">App shortcuts</string>
@@ -698,9 +719,6 @@
     <string name="tunnel_recovery">Tunnel recovery</string>
     <string name="recovery_bounce_delay">Seamless recovery delay</string>
     <string name="recovery_bounce_delay_desc">Handshake failure threshold before seamless recovery triggers</string>
-    <string name="recovery_details">Recovery details</string>
-    <string name="recovery_events">Recoveries: %d</string>
-    <string name="recovery_last_event">Last recovery: %s</string>
     <string name="now_in_template">Now in %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Connection issue detected. Recovering %s…</string>
     <string name="seamless_recovery_attempt_title">Seamless Recovery</string>

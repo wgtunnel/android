@@ -529,9 +529,6 @@
     <string name="tunnel_recovery">Recupero del tunnel</string>
     <string name="recovery_bounce_delay">Ritardo del recupero senza interruzioni</string>
     <string name="recovery_bounce_delay_desc">Soglia di handshake non riusciti prima che scatti il recupero senza interruzioni</string>
-    <string name="recovery_details">Dettagli del recupero</string>
-    <string name="recovery_events">Recuperi: %d</string>
-    <string name="recovery_last_event">Ultimo recupero: %s</string>
     <string name="now_in_template">Ora in %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problema di connessione rilevato. Recupero %s…</string>
     <string name="seamless_recovery_attempt_title">Recupero senza interruzioni</string>

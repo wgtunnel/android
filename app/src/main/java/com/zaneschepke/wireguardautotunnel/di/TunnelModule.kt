@@ -55,7 +55,7 @@ val tunnelBackendProviderModule = module {
             notificationService = get(),
             tunnelNotificationService = get(),
             tunnelRepository = get(),
-            settingsRepository = get(),
+            notificationRepository = get(),
             tunnelOriginHolder = get(),
         )
     } bind ApplicationProvider::class
@@ -132,6 +132,7 @@ val tunnelBackendProviderModule = module {
     single<TunnelProvider> {
         TunnelBackendProvider(
             get<Backend>(),
+            get(),
             get(named(Scope.APPLICATION)),
             get(named(Dispatcher.IO)),
         )

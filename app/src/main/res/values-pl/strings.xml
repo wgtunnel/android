@@ -533,9 +533,6 @@
     <string name="tunnel_recovery">Odzyskanie tunelu</string>
     <string name="recovery_bounce_delay">Opóźnienie odzyskania bezproblemowego</string>
     <string name="recovery_bounce_delay_desc">Próg niepowodzenia uzgadniania przed wyzwalaniem odzyskania bezproblemowego</string>
-    <string name="recovery_details">Szczegóły odzyskania</string>
-    <string name="recovery_events">Odzyskania: %d</string>
-    <string name="recovery_last_event">Ostatnie odzyskanie: %s</string>
     <string name="now_in_template">Teraz w %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Wykryto problem z połączeniem. Przywracanie %s…</string>
     <string name="seamless_recovery_attempt_title">Odzyskanie bezproblemowe</string>

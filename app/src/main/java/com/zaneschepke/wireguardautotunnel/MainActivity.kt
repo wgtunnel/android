@@ -133,6 +133,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.settings.SettingsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.AdvancedScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.amnezia.GlobalAmneziaScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.AppearanceScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.details.TunnelDetailsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.display.DisplayScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.language.LanguageScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.notifications.NotificationsScreen
@@ -626,10 +627,15 @@ class MainActivity : AppCompatActivity() {
 
                     LaunchedEffect(
                         uiState.isScreenRecordingProtectionEnabled,
+                        uiState.display.showsSensitiveInfo,
                         currentRoute,
                         isPinVisible,
                     ) {
-                        val isSecureRoute = currentRoute is SecureRoute
+                        // The tunnel list only needs protecting while it shows server details
+                        val isSecureRoute =
+                            currentRoute is SecureRoute &&
+                                (currentRoute !is Route.Tunnels ||
+                                    uiState.display.showsSensitiveInfo)
 
                         val shouldProtect =
                             uiState.isScreenRecordingProtectionEnabled &&
@@ -834,6 +840,9 @@ class MainActivity : AppCompatActivity() {
                                                     entry<Route.Appearance> { AppearanceScreen() }
                                                     entry<Route.Language> { LanguageScreen() }
                                                     entry<Route.Display> { DisplayScreen() }
+                                                    entry<Route.TunnelDetails> {
+                                                        TunnelDetailsScreen()
+                                                    }
                                                     entry<Route.Notifications> {
                                                         NotificationsScreen()
                                                     }

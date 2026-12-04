@@ -120,8 +120,8 @@ class TunnelCoordinator(
                     LiveTunnelFeatureKey(
                         statsEnabled = snapshot.monitoring.tunnelStatisticsEnabled,
                         statsInterval = snapshot.monitoring.tunnelStatisticsPollInterval,
-                        seamlessRecovery = snapshot.general.seamlessRecoveryEnabled,
-                        bounceDelaySec = snapshot.general.seamlessRecoveryBounceDelaySec,
+                        seamlessRecovery = snapshot.monitoring.seamlessRecoveryEnabled,
+                        bounceDelaySec = snapshot.monitoring.seamlessRecoveryBounceDelaySec,
                         perTunnel =
                             tunnels.associate { tun ->
                                 tun.id to

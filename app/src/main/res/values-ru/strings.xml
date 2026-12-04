@@ -501,9 +501,6 @@
     <string name="tunnel_recovery">Восстановление туннеля</string>
     <string name="recovery_bounce_delay">Задержка восстановления</string>
     <string name="recovery_bounce_delay_desc">Время ожидания ответа перед автоматическим восстановлением</string>
-    <string name="recovery_details">Подробности восстановления</string>
-    <string name="recovery_events">Восстановлений: %d</string>
-    <string name="recovery_last_event">Последнее восстановление: %s</string>
     <string name="now_in_template">Теперь в разделе «%1$s»</string>
     <string name="snackbar_seamless_recovery_attempt">Обнаружена проблема соединения. Восстановление %s…</string>
     <string name="seamless_recovery_attempt_title">Восстановление туннеля</string>

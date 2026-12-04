@@ -1,14 +1,14 @@
 package com.zaneschepke.wireguardautotunnel.core.orchestration
 
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import kotlinx.coroutines.flow.first
 import timber.log.Timber
 
 class StartupCoordinator(
     private val tunnelCoordinator: TunnelCoordinator,
-    private val settingsRepository: GeneralSettingRepository,
+    private val integrationRepository: IntegrationSettingsRepository,
     private val autoTunnelCoordinator: AutoTunnelCoordinator,
     private val tunnelRepository: TunnelRepository,
     private val bootstrapCoordinator: AppBoostrapCoordinator,
@@ -20,7 +20,7 @@ class StartupCoordinator(
 
     suspend fun applyStartupPolicy(): Result<Unit> = runCatching {
         val shouldRestoreAutoTunnel = autoTunnelCoordinator.shouldRestoreOnBoot()
-        val settings = settingsRepository.getGeneralSettings()
+        val settings = integrationRepository.getIntegrationSettings()
         val shouldRestoreDefaultTunnel = settings.isRestoreOnBootEnabled
 
         if (!shouldRestoreAutoTunnel && !shouldRestoreDefaultTunnel) {
@@ -92,7 +92,7 @@ class StartupCoordinator(
     }
 
     suspend fun handleAlwaysOnTrigger() {
-        val settings = settingsRepository.getGeneralSettings()
+        val settings = integrationRepository.getIntegrationSettings()
         if (!settings.isAlwaysOnVpnEnabled) {
             Timber.d("Always-On trigger ignored: support is disabled")
             return

@@ -30,4 +30,13 @@ class RoomMonitoringSettingsRepository(private val monitoringSettingsDao: Monito
     override suspend fun updateStatisticsEnabled(enabled: Boolean) {
         monitoringSettingsDao.updateStatisticsEnabled(enabled)
     }
+
+    override suspend fun updateLocalLogs(enabled: Boolean) =
+        monitoringSettingsDao.updateLocalLogs(enabled)
+
+    override suspend fun updateSeamlessRecovery(enabled: Boolean) =
+        monitoringSettingsDao.updateSeamlessRecovery(enabled)
+
+    override suspend fun updateSeamlessRecoveryBounceDelay(seconds: Int) =
+        monitoringSettingsDao.updateSeamlessRecoveryBounceDelay(seconds)
 }

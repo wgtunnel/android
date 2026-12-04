@@ -4,6 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.util.Log
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
@@ -107,7 +108,7 @@ class DatabaseBackup(
             val appSchema = database.openHelper.readableDatabase.version
             when (val decoded = BackupArchive.read(bytes, displayName(uri), password, appSchema)) {
                 is DecodedBackup.Ok ->
-                    runCatching { stopVpnAndReplace(decoded.database) }
+                    runCatching { stopVpnAndStage(decoded.database) }
                         .fold(
                             onSuccess = { RestoreResult.Success },
                             onFailure = {
@@ -145,24 +146,23 @@ class DatabaseBackup(
         return snapshot
     }
 
-    private suspend fun stopVpnAndReplace(databaseBytes: ByteArray) {
-        val dbFile = context.getDatabasePath(context.getString(R.string.db_name))
-        val staged = File(dbFile.parentFile, "${dbFile.name}.restore")
-        staged.writeBytes(databaseBytes)
+    /**
+     * Stages the restored database for [applyPendingRestore] on the next start. The live database
+     * stays open until the process restarts, so nothing reads a closed database and there is never
+     * a moment without a database file.
+     */
+    private suspend fun stopVpnAndStage(databaseBytes: ByteArray) {
+        val staged = stagedFile(context)
+        val partial = File(staged.path + ".tmp")
+        // Written under a temporary name so a partial write is never applied
+        partial.writeBytes(databaseBytes)
         try {
             autoTunnelCoordinator.disable()
             tunnelProvider.disableLockDown().getOrThrow()
             tunnelCoordinator.stopActiveTunnels()
-            database.close()
-            if (!dbFile.delete() || !staged.renameTo(dbFile)) {
-                staged.copyTo(dbFile, overwrite = true)
-                staged.delete()
-            }
-            listOf("-wal", "-shm", "-journal").forEach { suffix ->
-                File(dbFile.path + suffix).delete()
-            }
+            if (!partial.renameTo(staged)) error("Could not stage restored database")
         } catch (error: Throwable) {
-            if (!dbFile.exists() && staged.exists()) staged.copyTo(dbFile, overwrite = true)
+            partial.delete()
             staged.delete()
             throw error
         }
@@ -223,7 +223,29 @@ class DatabaseBackup(
         if (source.exists()) source.copyTo(File(snapshot.path + suffix), overwrite = true)
     }
 
-    private companion object {
-        const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
+    companion object {
+        private const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
+
+        private fun stagedFile(context: Context): File {
+            val dbFile = context.getDatabasePath(context.getString(R.string.db_name))
+            return File(dbFile.parentFile, "${dbFile.name}.restore")
+        }
+
+        /** Moves a staged restore into place. Must run before the database is first opened. */
+        fun applyPendingRestore(context: Context) {
+            val staged = stagedFile(context)
+            if (!staged.exists()) return
+            val dbFile = context.getDatabasePath(context.getString(R.string.db_name))
+            runCatching {
+                // The old database's WAL must go first, or SQLite would replay it onto the
+                // restored file
+                listOf("-wal", "-shm", "-journal").forEach { File(dbFile.path + it).delete() }
+                if (!staged.renameTo(dbFile)) {
+                    staged.copyTo(dbFile, overwrite = true)
+                    staged.delete()
+                }
+            }
+                .onFailure { Log.e("DatabaseBackup", "Failed to apply restored database", it) }
+        }
     }
 }

@@ -89,11 +89,11 @@ data class TunnelConfig(
                 }
                 add(
                     Tunnel.Feature.Recovery(
-                        seamlessRecovery = generalSettings.seamlessRecoveryEnabled,
+                        seamlessRecovery = monitoringSettings.seamlessRecoveryEnabled,
                         dynamicDnsRecovery = config.isDDNSTunnel,
                         ipv4Fallback = config.isIpv6Preferred,
                         ipv6Recovery = config.ipv6RestoreEnabled,
-                        bounceDelaySeconds = generalSettings.seamlessRecoveryBounceDelaySec,
+                        bounceDelaySeconds = monitoringSettings.seamlessRecoveryBounceDelaySec,
                     ),
                 )
             }

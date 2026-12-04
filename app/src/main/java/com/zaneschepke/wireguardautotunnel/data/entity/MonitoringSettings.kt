@@ -13,4 +13,8 @@ data class MonitoringSettings(
     val tunnelStatisticsEnabled: Boolean = true,
     @ColumnInfo(name = "tunnel_statistics_poll_interval", defaultValue = "3")
     val tunnelStatisticsPollInterval: Int = 3,
+    @ColumnInfo(name = "seamless_recovery", defaultValue = "1")
+    val seamlessRecoveryEnabled: Boolean = true,
+    @ColumnInfo(name = "seamless_recovery_bounce_delay_sec", defaultValue = "30")
+    val seamlessRecoveryBounceDelaySec: Int = 30,
 )

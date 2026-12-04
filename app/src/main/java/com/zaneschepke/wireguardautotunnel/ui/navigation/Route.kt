@@ -42,6 +42,8 @@ sealed class Route : NavKey {
 
     @Keep @Serializable data object Display : Route()
 
+    @Keep @Serializable data object TunnelDetails : Route()
+
     @Keep @Serializable data object Notifications : Route()
 
     @Keep
@@ -226,6 +228,7 @@ enum class Tab(
                 Route.Appearance,
                 Route.Language,
                 Route.Display,
+                Route.TunnelDetails,
                 Route.Notifications,
                 is Route.ConfigGlobal,
                 Route.TunnelGlobals,

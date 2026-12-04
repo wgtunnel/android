@@ -467,9 +467,6 @@
     <string name="tunnel_recovery">Récupération du tunnel</string>
     <string name="recovery_bounce_delay">Délai de récupération transparente</string>
     <string name="recovery_bounce_delay_desc">Seuil d\'échecs de négociation avant le déclenchement de la récupération transparente</string>
-    <string name="recovery_details">Détails de la récupération</string>
-    <string name="recovery_events">Récupérations : %d</string>
-    <string name="recovery_last_event">Dernière récupération : %s</string>
     <string name="now_in_template">Maintenant dans %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problème de connexion détecté. Récupération de %s…</string>
     <string name="seamless_recovery_attempt_title">Récupération transparente</string>

@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +19,7 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
+import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 
 @Composable
@@ -43,6 +45,12 @@ fun AppearanceScreen() {
                 leading = { Icon(Icons.Outlined.Contrast, contentDescription = null) },
                 title = stringResource(R.string.display_theme),
                 onClick = { navController.push(Route.Display) },
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.ViewAgenda, contentDescription = null) },
+                title = stringResource(R.string.tunnel_details),
+                description = { DescriptionText(stringResource(R.string.tunnel_details_desc)) },
+                onClick = { navController.push(Route.TunnelDetails) },
             )
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.Notifications, contentDescription = null) },

@@ -539,9 +539,6 @@
     <string name="tunnel_recovery">Recuperación del túnel</string>
     <string name="recovery_bounce_delay">Retardo de la recuperación sin cortes</string>
     <string name="recovery_bounce_delay_desc">Umbral de fallos de handshake antes de activar la recuperación sin cortes</string>
-    <string name="recovery_details">Detalles de la recuperación</string>
-    <string name="recovery_events">Recuperaciones: %d</string>
-    <string name="recovery_last_event">Última recuperación: %s</string>
     <string name="protocol_desc">El transporte usado para las peticiones DNS a través del túnel</string>
     <string name="tunnel_dns_mode_desc">Cómo se resuelve el DNS mientras el túnel está activo</string>
     <string name="split_suffix_target_sheet_desc">Qué resolvedor gestiona los sufijos de dominio anteriores</string>
