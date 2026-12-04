@@ -1,0 +1,5 @@
+What's new:
+- Faster encrypted tunnel DNS DoT lookups
+- Bugfix for encrypted tunnel DNS failing with split tunneling
+- Bugfix for in-app updates hanging on some Android TV devices
+- Removed unused permissions
