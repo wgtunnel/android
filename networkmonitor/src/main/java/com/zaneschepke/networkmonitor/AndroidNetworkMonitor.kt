@@ -78,11 +78,10 @@ class AndroidNetworkMonitor(
         const val WIFI_INFO_SHELL_COMMAND = "cmd wifi status"
         const val SHELL_COMMAND_TIMEOUT_MS = 2_000L
 
-        // Addresses the kernel will not use as a source
+        // Wi-Fi addresses start tentative, and Android sends no update when only
+        // the flags change, so the address would look tentative for the whole connection
         private val UNUSABLE_ADDRESS_FLAGS =
-            OsConstants.IFA_F_DEPRECATED or
-                OsConstants.IFA_F_TENTATIVE or
-                OsConstants.IFA_F_DADFAILED
+            OsConstants.IFA_F_DEPRECATED or OsConstants.IFA_F_DADFAILED
     }
 
     enum class WifiDetectionMethod(val value: Int) {
@@ -309,7 +308,33 @@ class AndroidNetworkMonitor(
             }
 
         // NAT64 networks always have both, the prefix alone adds nothing
-        return hasGlobalIpv6 && hasIpv6DefaultRoute
+        val hasIpv6 = hasGlobalIpv6 && hasIpv6DefaultRoute
+        logIpv6Reading(lp, hasIpv6, hasIpv6DefaultRoute)
+        return hasIpv6
+    }
+
+    @Volatile private var lastIpv6Reading: String? = null
+
+    // Kinds and flags only, users share these logs
+    private fun logIpv6Reading(lp: LinkProperties, hasIpv6: Boolean, hasDefaultRoute: Boolean) {
+        val addresses =
+            lp.linkAddresses
+                .filter { it.address is Inet6Address }
+                .joinToString { la ->
+                    val addr = la.address as Inet6Address
+                    val kind =
+                        when {
+                            addr.isLinkLocalAddress -> "link-local"
+                            addr.isUniqueLocal() || addr.isSiteLocalAddress -> "local"
+                            else -> "global"
+                        }
+                    "$kind flags=0x${la.flags.toString(16)}"
+                }
+        val reading =
+            "${lp.interfaceName}: ipv6=$hasIpv6 defaultRoute=$hasDefaultRoute addresses=[$addresses]"
+        if (reading == lastIpv6Reading) return
+        lastIpv6Reading = reading
+        Timber.d("IPv6 reading %s", reading)
     }
 
     private fun Inet6Address.isUniqueLocal(): Boolean = (address[0].toInt() and 0xfe) == 0xfc
