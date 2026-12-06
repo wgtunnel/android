@@ -81,7 +81,7 @@ data class EditableInterface(
 
     fun applyAmneziaDefaults(): EditableInterface {
         return copy(
-            junkPacketCount = "4",
+            junkPacketCount = "6",
             junkPacketMinSize = "40",
             junkPacketMaxSize = "70",
             initPacketJunkSize = "0",
@@ -165,7 +165,7 @@ data class EditableInterface(
 
     fun ensureAmneziaBaseParameters(): EditableInterface {
         return copy(
-            junkPacketCount = junkPacketCount.ifBlank { "4" },
+            junkPacketCount = junkPacketCount.ifBlank { "6" },
             junkPacketMinSize = junkPacketMinSize.ifBlank { "40" },
             junkPacketMaxSize = junkPacketMaxSize.ifBlank { "70" },
             initPacketJunkSize = initPacketJunkSize.ifBlank { "0" },
