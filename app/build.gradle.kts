@@ -252,6 +252,7 @@ dependencies {
 
     // UI utilities
     implementation(libs.bundles.ui.utilities)
+    implementation(libs.bundles.glance)
     implementation(libs.lottie.compose)
     implementation(libs.sonner)
     implementation(libs.aboutlibraries.compose)

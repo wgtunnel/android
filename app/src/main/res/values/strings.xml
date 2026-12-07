@@ -499,6 +499,7 @@
     <string name="tunnel_state_resolving_dns">Resolving DNS</string>
     <string name="tunnel_state_handshake_failure">Handshake failure</string>
     <string name="tunnel_state_disconnected">Disconnected</string>
+    <string name="tunnel_state_disconnecting">Disconnecting</string>
     <string name="tunnel_state_starting">Starting</string>
 
     <string name="status_template">status: %1$s</string>
@@ -811,4 +812,7 @@
     </plurals>
     <string name="socks5" translatable="false">SOCKS5</string>
     <string name="http" translatable="false">HTTP</string>
+    <string name="widget_connect">Connect</string>
+    <string name="widget_disconnect">Disconnect</string>
+    <string name="widget_description">Connect and disconnect tunnels from your home screen</string>
 </resources>

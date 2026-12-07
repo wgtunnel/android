@@ -1,9 +1,11 @@
 package com.zaneschepke.wireguardautotunnel.ui.theme
 
 import android.app.Activity
+import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
@@ -56,64 +58,49 @@ enum class Theme {
     AMOLED_DYNAMIC,
 }
 
+/**
+ * The scheme for [theme] and whether it is dark, shared with surfaces outside the app like widgets
+ */
+fun colorSchemeFor(
+    theme: Theme,
+    context: Context,
+    systemDark: Boolean,
+): Pair<ColorScheme, Boolean> {
+    val dynamic = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val amoled =
+        DarkColorScheme.copy(
+            surface = Color.Black,
+            background = Color.Black,
+            primary = ElectricTeal,
+        )
+    return when (theme) {
+        Theme.AUTOMATIC -> (if (systemDark) DarkColorScheme else LightColorScheme) to systemDark
+        Theme.DARK -> DarkColorScheme to true
+        Theme.DARKER -> DarkColorScheme.copy(surface = BalticSea, background = BalticSea) to true
+        Theme.AMOLED -> amoled to true
+        Theme.LIGHT -> LightColorScheme to false
+        Theme.DYNAMIC ->
+            when {
+                !dynamic -> if (systemDark) DarkColorScheme else LightColorScheme
+                systemDark -> dynamicDarkColorScheme(context)
+                else -> dynamicLightColorScheme(context)
+            } to systemDark
+        Theme.AMOLED_DYNAMIC ->
+            if (dynamic) {
+                dynamicDarkColorScheme(context)
+                    .copy(surface = Color.Black, background = Color.Black) to true
+            } else {
+                amoled to true
+            }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WireguardAutoTunnelTheme(theme: Theme = Theme.AUTOMATIC, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val isTv = LocalIsAndroidTV.current
-    var isDark = isSystemInDarkTheme()
-    val autoTheme = if (isDark) DarkColorScheme else LightColorScheme
-    val colorScheme =
-        when (theme) {
-            Theme.AUTOMATIC -> autoTheme
-            Theme.DARK -> {
-                isDark = true
-                DarkColorScheme
-            }
-            Theme.DARKER -> {
-                isDark = true
-                DarkColorScheme.copy(surface = BalticSea, background = BalticSea)
-            }
-            Theme.AMOLED -> {
-                isDark = true
-                DarkColorScheme.copy(
-                    surface = Color.Black,
-                    background = Color.Black,
-                    primary = ElectricTeal,
-                )
-            }
-            Theme.LIGHT -> {
-                isDark = false
-                LightColorScheme
-            }
-            Theme.DYNAMIC -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    if (isDark) {
-                        dynamicDarkColorScheme(context)
-                    } else {
-                        dynamicLightColorScheme(context)
-                    }
-                } else {
-                    autoTheme
-                }
-            }
-            Theme.AMOLED_DYNAMIC -> {
-                isDark = true
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    dynamicDarkColorScheme(context)
-                        .copy(
-                            surface = Color.Black,
-                            background = Color.Black,
-                        )
-                } else {
-                    DarkColorScheme.copy(
-                        surface = Color.Black,
-                        background = Color.Black,
-                        primary = ElectricTeal,
-                    )
-                }
-            }
-        }
+    val (colorScheme, isDark) = colorSchemeFor(theme, context, isSystemInDarkTheme())
 
     val view = LocalView.current
     if (!view.isInEditMode) {

@@ -454,6 +454,8 @@ class TunnelCoordinator(
     // for quick settings tile
     suspend fun toggleActiveTunnels(source: TunnelActionSource = TunnelActionSource.USER) =
         tunnelMutex.withLock {
+            // A cold start from the tile has no status yet and would start instead of stop
+            bootstrapCoordinator.isReady.first { it }
             if (source == TunnelActionSource.USER) {
                 markUserOverride()
             }

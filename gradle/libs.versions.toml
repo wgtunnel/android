@@ -44,6 +44,7 @@ icons = "1.7.8"
 workRuntimeKtxVersion = "2.12.0"
 quickieFoss = "1.19.0"
 coreSplashscreen = "1.2.0"
+glance = "1.2.0"
 gradlePlugins-grgit = "5.3.3"
 reorderable = "3.1.0"
 material = "1.14.0"
@@ -98,6 +99,7 @@ orbit-mvi = ["orbit-compose", "orbit-viewmodel", "orbit-core"]
 shizuku = ["shizuku-api", "shizuku-provider"]
 
 # UI utilities
+glance = ["androidx-glance-appwidget", "androidx-glance-material3"]
 ui-utilities = ["pin-lock-compose", "qrose", "reorderable", "quickie-foss", "androidx-core-splashscreen"]
 
 # Misc utilities
@@ -145,6 +147,8 @@ androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", vers
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-junit" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
+androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+androidx-glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 sonner = { module = "io.github.dokar3:sonner", version.ref = "sonner" }
