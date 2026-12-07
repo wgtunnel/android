@@ -51,13 +51,20 @@ data class TunnelConfig(
         monitoringSettings: MonitoringSettings,
         scriptsEnabled: Boolean,
         generalSettings: GeneralSettings,
-    ): Tunnel = BackendTunnel(this, generalSettings, monitoringSettings, scriptsEnabled)
+        entry: TunnelConfig? = null,
+    ): Tunnel = BackendTunnel(this, generalSettings, monitoringSettings, scriptsEnabled, entry)
+
+    fun backendIpStrategy(): Tunnel.IpStrategy =
+        if (isIpv6Preferred) Tunnel.IpStrategy.PreferIpv6(recoveryEnabled = ipv6RestoreEnabled)
+        else Tunnel.IpStrategy.Ipv4Only
 
     private class BackendTunnel(
         private val config: TunnelConfig,
         private val generalSettings: GeneralSettings,
         private val monitoringSettings: MonitoringSettings,
         override val scriptsEnabled: Boolean,
+        // The multihop entry tunnel, whose own setting picks its endpoint family
+        private val entry: TunnelConfig?,
     ) : Tunnel {
 
         override val id: Int
@@ -73,10 +80,13 @@ data class TunnelConfig(
             get() = generalSettings.strictSplitTunnelEnabled
 
         override val ipStrategy: Tunnel.IpStrategy
-            get() =
-                if (config.isIpv6Preferred)
-                    Tunnel.IpStrategy.PreferIpv6(recoveryEnabled = config.ipv6RestoreEnabled)
-                else Tunnel.IpStrategy.Ipv4Only
+            get() = config.backendIpStrategy()
+
+        override val entryIpStrategy: Tunnel.IpStrategy
+            get() = entry?.backendIpStrategy() ?: ipStrategy
+
+        override val entryDynamicDnsRecovery: Boolean
+            get() = entry?.isDDNSTunnel == true
 
         override val features: Set<Tunnel.Feature>
             get() = buildSet {

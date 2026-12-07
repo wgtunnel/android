@@ -148,6 +148,7 @@ class TunnelCoordinator(
                                     payload.monitoring,
                                     payload.general.tunnelScriptingEnabled,
                                     payload.general,
+                                    entry = entryTunnelOf(config),
                                 ),
                             )
                             .onFailure {
@@ -347,6 +348,7 @@ class TunnelCoordinator(
                         monitoringSettings,
                         settings.tunnelScriptingEnabled,
                         settings,
+                        entry = outerConfig?.let { entryTunnelOf(tunnelConfig) },
                     ),
                 mode = backendMode,
                 tunnelDnsConfig = tunnelDnsConfig,
@@ -365,6 +367,9 @@ class TunnelCoordinator(
                 _errors.emit(TunnelErrorEvent.from(it, tunnelConfig.id))
             }
     }
+
+    private suspend fun entryTunnelOf(exit: TunnelConfig): TunnelConfig? =
+        exit.entryTunnelId?.takeIf { it != exit.id }?.let { tunnelRepository.getById(it) }
 
     private suspend fun resolveOuterConfig(
         exit: TunnelConfig,

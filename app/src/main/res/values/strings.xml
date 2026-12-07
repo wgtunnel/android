@@ -120,6 +120,7 @@
     <string name="add_wifi_name">Add Wi-Fi name</string>
     <string name="primary_tunnel">Default tunnel</string>
     <string name="entry_tunnel">Entry tunnel</string>
+    <string name="exit_tunnel">Exit tunnel</string>
     <string name="entry_tunnel_desc">Send this tunnel through another tunnel.</string>
     <string name="entry_tunnel_none">None</string>
     <string name="entry_tunnel_none_desc">Use this tunnel on its own.</string>
