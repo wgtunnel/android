@@ -32,6 +32,7 @@ import com.zaneschepke.networkmonitor.util.getWifiSsidAndBssid
 import com.zaneschepke.networkmonitor.util.hasRequiredLocationPermissions
 import com.zaneschepke.networkmonitor.util.isAirplaneModeOn
 import com.zaneschepke.networkmonitor.util.isLocationServicesEnabled
+import com.zaneschepke.networkmonitor.util.looksLikeServedOrLocalEthernet
 import com.zaneschepke.networkmonitor.util.looksLikeServedOrLocalWifi
 import java.net.Inet6Address
 import kotlin.time.Duration.Companion.milliseconds
@@ -617,23 +618,44 @@ class AndroidNetworkMonitor(
         .onStart { emit(TransportEvent.Unknown) }
 
     private val ethernetFlow: Flow<TransportEvent> = callbackFlow {
+        // Ethernet with internet that was published, so local-only networks never replace it
+        val reportedEthernet = mutableMapOf<Network, NetworkCapabilities>()
+
         val onAvailable: (Network) -> Unit = { network ->
             Timber.d("Ethernet onAvailable: $network")
         }
         val onLost: (Network) -> Unit = { network ->
-            Timber.d("Ethernet onLost: $network")
-            trySend(TransportEvent.Lost(network))
+            val wasReported = synchronized(reportedEthernet) { reportedEthernet.remove(network) }
+            if (wasReported == null) {
+                Timber.d("Ignoring lost served/local Ethernet %s", network)
+            } else {
+                Timber.d("Ethernet onLost: $network")
+                trySend(TransportEvent.Lost(network))
+            }
         }
         val onCapabilitiesChanged: (Network, NetworkCapabilities) -> Unit = { network, caps ->
-            Timber.d("Ethernet onCapabilitiesChanged: $network")
-            trySend(TransportEvent.CapabilitiesChanged(network, caps))
+            if (isServedOrLocalEthernet(network, caps)) {
+                val wasReported =
+                    synchronized(reportedEthernet) { reportedEthernet.remove(network) }
+                Timber.i(
+                    "Ignoring served/local Ethernet %s internet=%s wasReported=%s caps=%s",
+                    network,
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
+                    wasReported != null,
+                    caps,
+                )
+                if (wasReported != null) trySend(TransportEvent.Lost(network))
+            } else {
+                Timber.d("Ethernet onCapabilitiesChanged: $network")
+                val snapshot = NetworkCapabilities(caps)
+                synchronized(reportedEthernet) { reportedEthernet[network] = snapshot }
+                trySend(TransportEvent.CapabilitiesChanged(network, snapshot))
+            }
         }
 
         // Refresh link properties (IPv6 address and route) without a capabilities change
         val onLinkPropertiesChanged: (Network) -> Unit = { network ->
-            connectivityManager
-                ?.getNetworkCapabilities(network)
-                ?.takeIf { it.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) }
+            synchronized(reportedEthernet) { reportedEthernet[network] }
                 ?.let { caps -> trySend(TransportEvent.CapabilitiesChanged(network, caps)) }
         }
 
@@ -816,6 +838,17 @@ class AndroidNetworkMonitor(
             hasHeadUnit = hasHeadUnit,
             hasWifiP2p = hasWifiP2p,
             hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
+            tetheredIfaces = tetheredInterfaceNames(),
+        )
+    }
+
+    private fun isServedOrLocalEthernet(network: Network, caps: NetworkCapabilities): Boolean {
+        if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) return false
+        return looksLikeServedOrLocalEthernet(
+            interfaceName = connectivityManager?.getLinkProperties(network)?.interfaceName,
+            hasLocalNetwork =
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM &&
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_LOCAL_NETWORK),
             tetheredIfaces = tetheredInterfaceNames(),
         )
     }
@@ -1026,7 +1059,8 @@ class AndroidNetworkMonitor(
                         !isVpnActive &&
                             defaultCaps != null &&
                             defaultNetwork != null &&
-                            defaultCaps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> {
+                            defaultCaps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) &&
+                            !isServedOrLocalEthernet(defaultNetwork, defaultCaps) -> {
                             ActiveNetwork.Ethernet(defaultNetwork, defaultCaps)
                         }
 
