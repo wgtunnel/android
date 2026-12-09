@@ -1,38 +1,20 @@
 package com.zaneschepke.logcatter
 
-import co.touchlab.kermit.Logger
 import com.zaneschepke.logcatter.model.LogMessage
-import java.io.BufferedReader
-import java.io.IOException
-import java.io.InputStreamReader
-import java.io.InterruptedIOException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
-private val log = Logger.withTag("LogcatStreamReader")
+class LogcatStreamReader(private val pid: Int, private val fileManager: LogFileManager) {
+    @Volatile private var process: Process? = null
 
-class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
-    private val bufferSize = 1024
-    private var process: Process? = null
-    private var reader: BufferedReader? = null
-    private val command = buildString {
-        append("logcat")
-        append(" -v epoch")
-        append(" --pid=$pid")
-        append(" -b main -b crash")
-        append(" -T 300")
-    }
+    // epoch time of the last line read, so a restarted logcat resumes where the last one stopped
+    private var lastTime: String? = null
+    private val linesAtLastTime = HashSet<String>()
 
-    private val clearCommand = "logcat -c"
-
-    private val ioDispatcher = Dispatchers.IO
-
-    private val noisyTags =
-        setOf(
+    private val noisy =
+        listOf(
             "SamsungIME",
-            "SPen",
             "SmartManager",
             "InputMethod",
             "SurfaceFlinger",
@@ -42,7 +24,9 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
             "PackageManager",
             "Choreographer",
             "HWUI",
+            "OpenGL",
             "RenderThread",
+            "setRequestedFrameRate",
             "InsetsController",
             "InsetsSourceConsumer",
             "ImeTracker",
@@ -55,89 +39,84 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
             "BBA2",
             "LOTTIE",
             "ProfileInstaller",
-            "WM-SystemJobService",
-            "WM-Processor",
-            "WM-WorkerWrapper",
-            "WM-GreedyScheduler",
-            "WM-SystemJobScheduler",
+            "WM-",
+            "WorkManager",
         )
 
-    private val noisyPatterns =
+    private val noisyIgnoreCase =
         listOf(
-            Regex(".*(Samsung|SPen|SmartView| Knox|MDM).*", RegexOption.IGNORE_CASE),
-            Regex(".*(Choreographer|HWUI|OpenGL|RenderThread|setRequestedFrameRate).*"),
-            Regex(
-                ".*(qdgralloc|AdrenoVK|BLASTBufferQueue|SurfaceComposerClient|BufferQueueProducer|VRI\\[).*",
-                RegexOption.IGNORE_CASE,
-            ),
-            Regex(".*(InsetsController|InsetsSourceConsumer).*"),
-            Regex(".*(ImeTracker).*"),
-            Regex(".*(NativeCustomFrequencyManager|BpCustomFrequencyManager).*"),
-            Regex(".*(WindowOnBackDispatcher).*"),
-            Regex(".*(InputTransport).*"),
-            Regex(".*(DecorView|ViewRootImpl).*"),
-            Regex(".*(BBA2).*"),
-            Regex(".*(LOTTIE|ProfileInstaller).*"),
-            Regex(".*(WM-|WorkManager).*"),
+            "Samsung",
+            "SPen",
+            "SmartView",
+            " Knox",
+            "MDM",
+            "qdgralloc",
+            "AdrenoVK",
+            "BLASTBufferQueue",
+            "SurfaceComposerClient",
+            "BufferQueueProducer",
+            "VRI[",
         )
 
-    fun shouldLog(line: String): Boolean {
-        if (noisyTags.any { line.contains(it) }) return false
-        if (noisyPatterns.any { it.containsMatchIn(line) }) return false
-        return true
+    fun shouldLog(line: String): Boolean =
+        noisy.none { line.contains(it) } && noisyIgnoreCase.none { line.contains(it, true) }
+
+    // skips everything logged before now on the next read
+    fun resumeFromNow() {
+        val now = System.currentTimeMillis()
+        lastTime = "${now / 1000}.${(now % 1000).toString().padStart(3, '0')}"
+        linesAtLastTime.clear()
     }
 
-    fun readLogs(): Flow<LogMessage> = flow {
-        try {
-            process = Runtime.getRuntime().exec(command)
-            reader = BufferedReader(InputStreamReader(process!!.inputStream), bufferSize)
-
-            reader!!.lineSequence().forEach { line ->
-                if (line.isNotEmpty() && shouldLog(line)) {
-                    fileManager.writeLog(line)
-                    emit(LogMessage.from(line))
-                }
-            }
-        } catch (_: InterruptedIOException) {
-            log.d { "Logcat reader has been shut down" }
-        } catch (e: IOException) {
-            log.w(e) { "Logcat read failed (process may have been killed or permission issue)" }
-        } catch (e: Exception) {
-            log.e(e) { "Unexpected error in logcat reader" }
-        } finally {
-            stop()
-        }
-    }
-        .flowOn(ioDispatcher)
-
-    fun start() {
-        if (process == null) {
+    // reads until logcat exits or stop is called and returns logcat's exit code
+    suspend fun read(onMessage: suspend (LogMessage) -> Unit): Int =
+        withContext(Dispatchers.IO) {
+            val resumeTime = lastTime
+            val process =
+                ProcessBuilder(
+                        "logcat",
+                        "-v",
+                        "epoch",
+                        "--pid=$pid",
+                        "-b",
+                        "main",
+                        "-b",
+                        "crash",
+                        "-T",
+                        resumeTime ?: "300",
+                    )
+                    .redirectErrorStream(true)
+                    .start()
+            this@LogcatStreamReader.process = process
             try {
-                process = Runtime.getRuntime().exec(command)
-                reader = BufferedReader(InputStreamReader(process!!.inputStream), bufferSize)
-            } catch (e: IOException) {
-                log.w(e) { "Failed to start logcat reader" }
+                ensureActive()
+                val reader = process.inputStream.bufferedReader()
+                while (true) {
+                    val line = reader.readLine() ?: break
+                    if (line.isBlank() || !shouldLog(line)) continue
+                    val time = line.trimStart().substringBefore(' ')
+                    if (time.firstOrNull()?.isDigit() == true && '.' in time) {
+                        if (time == resumeTime && line in linesAtLastTime) continue
+                        if (time != lastTime) {
+                            lastTime = time
+                            linesAtLastTime.clear()
+                        }
+                        linesAtLastTime.add(line)
+                    } else if (resumeTime != null && line.startsWith("---------")) {
+                        continue
+                    }
+                    fileManager.writeLog(line, flush = !reader.ready())
+                    onMessage(LogMessage.from(line))
+                }
+            } finally {
+                process.destroy()
+                this@LogcatStreamReader.process = null
+                fileManager.flush()
             }
+            process.waitFor()
         }
-    }
 
     fun stop() {
-        try {
-            process?.destroy()
-            reader?.close()
-        } catch (e: Exception) {
-            log.w(e) { "Error while stopping logcat process" }
-        } finally {
-            process = null
-            reader = null
-        }
-    }
-
-    fun clearLogs() {
-        try {
-            Runtime.getRuntime().exec(clearCommand).waitFor()
-        } catch (e: Exception) {
-            log.w(e) { "Failed to clear logcat buffers" }
-        }
+        process?.destroy()
     }
 }

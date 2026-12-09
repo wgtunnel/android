@@ -1,7 +1,7 @@
 package com.zaneschepke.logcatter
 
 import com.zaneschepke.logcatter.model.LogMessage
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharedFlow
 
 interface LogReader {
     suspend fun start()
@@ -15,5 +15,5 @@ interface LogReader {
     // clears the in-memory replay cache only, log files on disk are untouched
     suspend fun clearBufferedLogs()
 
-    val bufferedLogs: Flow<LogMessage>
+    val bufferedLogs: SharedFlow<LogMessage>
 }

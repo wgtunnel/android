@@ -41,5 +41,6 @@ include(":app")
 
 include(":logcatter")
 
-include(":networkmonitor")
-
+include(
+    ":networkmonitor",
+)
