@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.domain.model
 
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
+import com.zaneschepke.wireguardautotunnel.domain.enums.WifiStopDelay
 
 data class AutoTunnelSettings(
     val id: Int = 0,
@@ -18,4 +19,5 @@ data class AutoTunnelSettings(
     val trustedNetworkBSSIDs: List<String> = emptyList(),
     val isWifiWithoutInternetAsMobileEnabled: Boolean = true,
     val isAndroidAutoSettleEnabled: Boolean = true,
+    val wifiStopDelaySec: Int = WifiStopDelay.DEFAULT.seconds,
 )

@@ -707,10 +707,12 @@
     <string name="trusted_bssid_desc">Access points that disable the tunnel</string>
     <string name="wildcard_bssid_desc">Supports * and ! for blacklisting</string>ter network changes before
     <string name="captive_portal_desc">Keeps tunnels disabled until captive portal is completed</string>
-    <string name="wifi_without_internet_as_mobile">Treat Wi-Fi without internet as mobile data</string>
+    <string name="wifi_without_internet_as_mobile">Treat unusable Wi-Fi as mobile data</string>
     <string name="android_auto_settle">Delay switching on Android Auto</string>
     <string name="android_auto_settle_desc">Apply a 30-second delay while Android Auto is connected, as some cars flap their Wi-Fi repeatedly</string>
-    <string name="wifi_without_internet_as_mobile_desc">Use mobile data rules when Android marks Wi-Fi as having no internet</string>
+    <string name="wifi_without_internet_as_mobile_desc">Use mobile data rules when Android switches to mobile data because Wi-Fi has no internet or a weak connection</string>
+    <string name="wifi_stop_delay">Wi-Fi stop delay</string>
+    <string name="wifi_stop_delay_desc">Stop tunnels only after Wi-Fi has stayed connected this long, ignoring Wi-Fi that keeps dropping</string>
     <string name="add_bssid">Add BSSID</string>
     <string name="mapped_rules_count">Mapped rules: %d</string>
     <string name="bssid_in_use">This BSSID or pattern is already in use</string>

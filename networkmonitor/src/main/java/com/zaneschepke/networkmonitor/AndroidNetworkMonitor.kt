@@ -14,6 +14,8 @@ import android.net.NetworkRequest
 import android.net.wifi.SupplicantState
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.provider.Settings
 import android.system.OsConstants
@@ -51,6 +53,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -751,21 +754,26 @@ class AndroidNetworkMonitor(
 
     /**
      * Whether Android sends traffic over mobile data while this Wi-Fi stays associated, as when the
-     * Wi-Fi lost its internet validation. Without a VPN the default network shows it directly. With
-     * one the default is the VPN, so a Wi-Fi without validated internet next to a validated mobile
-     * network stands in. Captive portals keep their own handling.
+     * Wi-Fi lost its internet validation or Android rates it low quality. Without a VPN the default
+     * network shows it directly. With one the default is the VPN, so the network Android would pick
+     * without it is used. Before Android 12, a Wi-Fi without validated internet next to a validated
+     * mobile network stands in. Captive portals keep their own handling.
      */
     private fun isWifiBypassedForCellular(
         network: Network,
         caps: NetworkCapabilities,
         defaultNetwork: Network?,
         defaultCaps: NetworkCapabilities?,
+        physicalDefault: PhysicalDefault?,
         isVpnActive: Boolean,
     ): Boolean {
         if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL)) return false
         if (!isVpnActive && defaultNetwork != null && defaultCaps != null) {
             return defaultNetwork != network &&
                 defaultCaps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+        }
+        if (physicalDefault != null) {
+            return physicalDefault.network != network && physicalDefault.isCellular
         }
         return !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) &&
             activeCellularNetworks.value.values.any { hasValidatedInternet(it) }
@@ -873,16 +881,67 @@ class AndroidNetworkMonitor(
         val wifiNetworkEvent: TransportEvent,
         val cellularEvent: TransportEvent,
         val ethernetEvent: TransportEvent,
+        val physicalDefault: PhysicalDefault?,
     )
+
+    private data class PhysicalDefault(val network: Network, val isCellular: Boolean)
+
+    /**
+     * The network Android would make the default if no VPN were up. While our VPN is the default,
+     * this is the only way to see that Android moved off a Wi-Fi it still validates, as it does for
+     * a Wi-Fi it rates low quality. Null below Android 12 or when nothing matches.
+     */
+    private val physicalDefaultFlow: Flow<PhysicalDefault?> =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || connectivityManager == null) {
+            flowOf(null)
+        } else {
+            callbackFlow {
+                val callback =
+                    object : ConnectivityManager.NetworkCallback() {
+                        override fun onCapabilitiesChanged(
+                            network: Network,
+                            caps: NetworkCapabilities,
+                        ) {
+                            trySend(
+                                PhysicalDefault(
+                                    network,
+                                    caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
+                                ),
+                            )
+                        }
+
+                        override fun onLost(network: Network) {
+                            trySend(null)
+                        }
+                    }
+                val request =
+                    NetworkRequest.Builder()
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                        .addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                        .build()
+                connectivityManager.registerBestMatchingNetworkCallback(
+                    request,
+                    callback,
+                    Handler(Looper.getMainLooper()),
+                )
+                awaitClose {
+                    runCatching { connectivityManager.unregisterNetworkCallback(callback) }
+                        .onFailure { log.e(it) { "Error unregistering best network callback" } }
+                }
+            }
+                .onStart { emit(null) }
+                .distinctUntilChanged()
+        }
 
     // combine our network flows to keep sync
     private val networkFlows: Flow<NetworkData> =
-        combine(defaultNetworkFlow, wifiFlow, cellularFlow, ethernetFlow) {
+        combine(defaultNetworkFlow, wifiFlow, cellularFlow, ethernetFlow, physicalDefaultFlow) {
             defaultEvent,
             wifiEvent,
             cellularEvent,
-            ethernetEvent ->
-            NetworkData(defaultEvent, wifiEvent, cellularEvent, ethernetEvent)
+            ethernetEvent,
+            physicalDefault ->
+            NetworkData(defaultEvent, wifiEvent, cellularEvent, ethernetEvent, physicalDefault)
         }
 
     private fun hasNotSuspended(caps: NetworkCapabilities?): Boolean {
@@ -996,6 +1055,7 @@ class AndroidNetworkMonitor(
                             caps,
                             defaultNetwork,
                             defaultCaps,
+                            networkData.physicalDefault,
                             isVpnActive,
                         )
 

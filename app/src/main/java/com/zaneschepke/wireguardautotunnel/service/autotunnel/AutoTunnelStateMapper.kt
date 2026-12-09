@@ -8,6 +8,7 @@ import com.wgtunnel.backend.autotunnel.AutoTunnelTunnel
 import com.zaneschepke.networkmonitor.ActiveNetwork
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.state.AutoTunnelState
+import kotlin.time.Duration.Companion.seconds
 
 fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
     val wifi = networkState.activeNetwork as? ActiveNetwork.Wifi
@@ -38,6 +39,7 @@ fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
                 disableTunnelOnCaptivePortal = settings.disableTunnelOnCaptivePortal,
                 trustedNetworkSsids = settings.trustedNetworkSSIDs,
                 trustedNetworkBssids = settings.trustedNetworkBSSIDs,
+                wifiStopDelay = settings.wifiStopDelaySec.seconds,
             ),
         tunnels = tunnels.map { it.toCore() },
     )

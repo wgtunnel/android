@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.Filter1
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.SignalWifiStatusbarConnectedNoInternet4
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.WifiFind
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,9 +32,11 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.domain.enums.WifiStopDelay
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
+import com.zaneschepke.wireguardautotunnel.ui.common.dropdown.LabeledDropdown
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberRotatingHint
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
@@ -189,6 +192,22 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
                     )
                 },
                 description = { DescriptionText(stringResource(R.string.captive_portal_desc)) },
+            )
+            LabeledDropdown(
+                title = stringResource(R.string.wifi_stop_delay),
+                description = { DescriptionText(stringResource(R.string.wifi_stop_delay_desc)) },
+                leading = { Icon(Icons.Outlined.Timer, contentDescription = null) },
+                currentValue =
+                    WifiStopDelay.fromSeconds(uiState.autoTunnelSettings.wifiStopDelaySec),
+                onSelected = { selected ->
+                    selected?.let { viewModel.setWifiStopDelay(it.seconds) }
+                },
+                options = WifiStopDelay.entries,
+                optionToString = { delay ->
+                    if (delay == null || delay == WifiStopDelay.NONE) {
+                        stringResource(R.string.none)
+                    } else delay.asString()
+                },
             )
             SurfaceRow(
                 leading = {

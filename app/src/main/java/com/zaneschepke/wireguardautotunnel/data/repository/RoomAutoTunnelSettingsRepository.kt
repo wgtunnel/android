@@ -38,4 +38,8 @@ class RoomAutoTunnelSettingsRepository(private val autoTunnelSettingsDao: AutoTu
     override suspend fun updateAndroidAutoSettle(enabled: Boolean) {
         autoTunnelSettingsDao.updateAndroidAutoSettle(enabled)
     }
+
+    override suspend fun updateWifiStopDelay(seconds: Int) {
+        autoTunnelSettingsDao.updateWifiStopDelay(seconds)
+    }
 }
