@@ -12,8 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
 
@@ -24,7 +24,7 @@ fun InterfaceDropdown(
     onToggleScripts: () -> Unit,
     onToggleAmneziaValues: () -> Unit,
     onToggleAmneziaCompatibility: () -> Unit,
-    onMimic: (MimicMode) -> Unit,
+    onMimic: (Mimic) -> Unit,
 ) {
     Column {
         IconButton(onClick = { onToggleDropdown(true) }) {

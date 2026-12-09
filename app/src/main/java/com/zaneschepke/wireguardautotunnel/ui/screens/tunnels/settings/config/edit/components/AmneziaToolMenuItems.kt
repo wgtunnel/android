@@ -4,14 +4,14 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 
 @Composable
 fun AmneziaToolMenuItems(
     compatibilitySet: Boolean,
     onToggleCompatibility: () -> Unit,
-    onMimic: (MimicMode) -> Unit,
+    onMimic: (Mimic) -> Unit,
 ) {
     DropdownMenuItem(
         text = {
@@ -22,16 +22,18 @@ fun AmneziaToolMenuItems(
         },
         onClick = onToggleCompatibility,
     )
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.mimic_quic)) },
-        onClick = { onMimic(MimicMode.QUIC) },
-    )
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.mimic_dns)) },
-        onClick = { onMimic(MimicMode.DNS) },
-    )
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.mimic_sip)) },
-        onClick = { onMimic(MimicMode.SIP) },
-    )
+    Mimic.entries.forEach { mimic ->
+        DropdownMenuItem(text = { Text(mimic.label()) }, onClick = { onMimic(mimic) })
+    }
 }
+
+@Composable
+private fun Mimic.label(): String =
+    stringResource(
+        when (this) {
+            Mimic.QUIC -> R.string.mimic_quic
+            Mimic.DNS -> R.string.mimic_dns
+            Mimic.SIP -> R.string.mimic_sip
+            Mimic.STUN -> R.string.mimic_stun
+        },
+    )

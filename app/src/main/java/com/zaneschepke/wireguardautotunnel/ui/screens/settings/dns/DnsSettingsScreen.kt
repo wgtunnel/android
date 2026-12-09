@@ -41,6 +41,7 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.constants.TunnelDns
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
+import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -420,8 +421,24 @@ fun DnsSettingsScreen(
                                     },
                                     title = stringResource(R.string.split_suffix_target),
                                     description = {
+                                        val dns = uiState.dnsSettings
+                                        val target = dns.splitSuffixTarget.asString(context)
                                         DescriptionText(
-                                            uiState.dnsSettings.splitSuffixTarget.asString(context),
+                                            if (
+                                                dns.splitSuffixTarget ==
+                                                    SplitDnsSuffixTarget.Tunnel &&
+                                                    dns.tunnelDnsProtocol ==
+                                                        TunnelDnsProtocol.Plain &&
+                                                    dns.useTunnelDnsServersInSplit
+                                            ) {
+                                                stringResource(
+                                                    R.string
+                                                        .split_suffix_target_with_search_domains,
+                                                    target,
+                                                )
+                                            } else {
+                                                target
+                                            },
                                         )
                                     },
                                     onClick = { showSplitSuffixTargetSheet = true },

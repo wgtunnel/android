@@ -53,7 +53,7 @@ ktfmt = "0.29.0"
 licensee = "1.14.1"
 lifecycleViewmodelNavigation3 = "2.11.1"
 sonner = "0.5.0"
-core = "1.14.1"
+core = "1.14.3"
 aboutlibraries = "15.3.0"
 
 [bundles]

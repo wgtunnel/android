@@ -306,6 +306,7 @@
     <string name="mimic_quic">Mimic QUIC</string>
     <string name="mimic_dns">Mimic DNS</string>
     <string name="mimic_sip">Mimic SIP</string>
+    <string name="mimic_stun">Mimic STUN</string>
     <string name="active_tunnel_update_failed">Active tunnel update failed</string>
     <string name="ddns_auto_update">Dynamic DNS (DDNS)</string>
     <string name="ddns_auto_update_description">
@@ -746,6 +747,7 @@
     <string name="split_suffix_target_tunnel">Tunnel DNS</string>
     <string name="split_suffix_target_desc_system">Domain suffixes routed to system DNS. All other queries use tunnel DNS.</string>
     <string name="split_suffix_target_desc_tunnel">Domain suffixes routed to tunnel DNS. All other queries use system DNS.</string>
+    <string name="split_suffix_target_with_search_domains">%1$s, plus the tunnel\'s search domains</string>
     <string name="private_dns_enabled_warning">Private DNS is enabled. Disable it for tunnel DNS to work properly</string>
     <string name="transit_dns_policy">Transit DNS requests</string>
     <string name="transit_dns_policy_desc">How to handle plain DNS request sent to a server different from the tunnel DNS servers</string>

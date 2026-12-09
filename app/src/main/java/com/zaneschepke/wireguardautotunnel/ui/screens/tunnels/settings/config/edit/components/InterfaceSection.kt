@@ -19,9 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.wgtunnel.parser.crypto.Key
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
@@ -34,7 +34,7 @@ fun InterfaceSection(
     uiState: ConfigUiState,
     onInterfaceChange: (EditableInterface) -> Unit,
     onTunnelNameChange: (String) -> Unit,
-    onMimic: (MimicMode) -> Unit,
+    onMimic: (Mimic) -> Unit,
     onToggleScripts: () -> Unit,
     onToggleAmneziaValues: () -> Unit,
     onToggleAmneziaCompat: () -> Unit,
