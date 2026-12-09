@@ -441,8 +441,6 @@
     <string name="restore_ipv6">Восстановить IPv6</string>
     <string name="restore_ipv6_desc">Пытаться восстановить подключение по IPv6, если туннель исправен и подключён к сети с поддержкой IPv6</string>
     <string name="no_tunnels_yet">Здесь пока ничего нет…</string>
-    <string name="getting_started_guidance">Используйте кнопку +, чтобы импортировать туннель, или просмотрите руководство по началу работы.</string>
-    <string name="getting_started_guide_link">посмотреть руководство по началу работы</string>
     <string name="metered_tunnel_desc">Отметить туннель как тарифицируемый, чтобы приложения работали с ним как в сотовой сети</string>
     <string name="local_proxy">Локальный прокси</string>
     <string name="local_proxy_desc">Открыть туннель как локальный прокси-сервер SOCKS5/HTTP</string>

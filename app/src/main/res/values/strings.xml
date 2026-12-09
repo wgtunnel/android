@@ -646,8 +646,9 @@
     <string name="restore_ipv6">Restore IPv6</string>
     <string name="restore_ipv6_desc">Attempt to restore IPv6 endpoints when the tunnel is healthy on an IPv6 supported network</string>
     <string name="no_tunnels_yet">Nothing here… yet.</string>
-    <string name="getting_started_guidance">Use the + button to import a tunnel, or view the getting started guide.</string>
-    <string name="getting_started_guide_link">view the getting started guide</string>
+    <string name="no_tunnels_title">No tunnels yet</string>
+    <string name="getting_started_client_hint">WG Tunnel doesn\'t provide VPN servers. Add a WireGuard config from your VPN provider or your own server.</string>
+    <string name="getting_started_guide">Getting started guide</string>
     <string name="metered_tunnel_desc">Mark this tunnel as metered so apps treat it like mobile data</string>
     <string name="local_proxy">Local proxy</string>
     <string name="local_proxy_desc">Expose the tunnel as a local SOCKS5/HTTP proxy</string>

@@ -400,8 +400,6 @@
     <string name="restore_ipv6">IPv6 복원</string>
     <string name="restore_ipv6_desc">IPv6 지원 네트워크에서 터널 상태가 정상일 때 IPv6 엔드포인트 복원 시도</string>
     <string name="no_tunnels_yet">아직 아무것도 없습니다…</string>
-    <string name="getting_started_guidance">+ 버튼을 이용해 터널을 가져오거나, 시작 도움말을 확인하세요.</string>
-    <string name="getting_started_guide_link">시작 도움말 확인하기</string>
     <string name="metered_tunnel_desc">이 터널을 과금 터널로 표시해, 앱이 네트워크를 모바일 데이터로 취급하도록 유도</string>
     <string name="local_proxy">로컬 프록시</string>
     <string name="local_proxy_desc">터널을 로컬 SOCKS5/HTTP 프록시로 노출</string>

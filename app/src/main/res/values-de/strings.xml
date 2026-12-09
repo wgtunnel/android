@@ -375,8 +375,6 @@
     <string name="prefer_ipv6">IPv6 bevorzugen</string>
     <string name="restore_ipv6">IPv6 wiederherstellen</string>
     <string name="no_tunnels_yet">Hier gibt es noch nichts.</string>
-    <string name="getting_started_guidance">Benutze die + Taste, um einen Tunnel zu importieren, oder sieh dir die Schnellstartanleitung  an.</string>
-    <string name="getting_started_guide_link">Schnellstartanleitung ansehen</string>
     <string name="metered_tunnel_desc">Diesen Tunnel als getaktet markieren, sodass Apps ihn wie mobile Daten behandeln</string>
     <string name="local_proxy">Lokaler Proxy</string>
     <string name="local_proxy_desc">Den Tunnel als lokalen SOCKS5/HTTP-Proxy freigeben</string>

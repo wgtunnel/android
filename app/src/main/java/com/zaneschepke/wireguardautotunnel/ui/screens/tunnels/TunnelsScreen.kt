@@ -93,7 +93,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             LocalSideEffect.Sheet.SelectionActions -> showSelectionActions = true
             LocalSideEffect.Sheet.ReorderActions -> showReorderActions = true
             LocalSideEffect.LaunchExportPicker -> {
-                val (fileName, mimeType) = uiState.tunnelsForExport.asFileExportName()
+                val [fileName, mimeType] = uiState.tunnelsForExport.asFileExportName()
                 // Fallback, especially for TV, for downloads export
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportSelectedTunnels(uri = null)
@@ -257,7 +257,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             onSelectAll = sharedViewModel::toggleSelectAllTunnels,
             onUngroup = sharedViewModel::ungroupSelected,
             onExport = {
-                val (fileName, mimeType) = uiState.tunnelsForExport.asFileExportName()
+                val [fileName, mimeType] = uiState.tunnelsForExport.asFileExportName()
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportSelectedTunnels(uri = null)
                 } else {
@@ -269,7 +269,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             onRenameGroup = { renameGroup = it },
             onExportGroup = { group ->
                 exportGroup = group
-                val (fileName, mimeType) = group.asExportFileName()
+                val [fileName, mimeType] = group.asExportFileName()
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportGroup(group, uri = null)
                     exportGroup = null
@@ -343,5 +343,10 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
         )
     }
 
-    TunnelList(uiState, Modifier.fillMaxSize(), sharedViewModel)
+    TunnelList(
+        uiState,
+        Modifier.fillMaxSize(),
+        sharedViewModel,
+        onAddTunnel = { showImportSheet = true },
+    )
 }

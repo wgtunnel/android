@@ -386,8 +386,6 @@
     <string name="restore_ipv6">Obnovit IPv6</string>
     <string name="restore_ipv6_desc">Pokus o obnovení koncových bodů IPv6, pokud je tunel funkční v síti podporující IPv6</string>
     <string name="no_tunnels_yet">Tady nic není… zatím. </string>
-    <string name="getting_started_guidance">Pomocí tlačítka + můžete importovat tunel nebo si prohlédnout návod. </string>
-    <string name="getting_started_guide_link">Zobrazit návod </string>
     <string name="metered_tunnel_desc">Označit tento tunel jako zpoplatněný, aby ho aplikace považovaly za mobilní data</string>
     <string name="local_proxy">Místní proxy</string>
     <string name="local_proxy_desc">Nastavit tunel jako lokální SOCKS5/HTTP proxy</string>

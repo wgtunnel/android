@@ -407,8 +407,6 @@
     <string name="restore_ipv6">Restaurer IPv6</string>
     <string name="restore_ipv6_desc">Tenter de rétablir les points de terminaison IPv6 lorsque le tunnel fonctionne correctement sur un réseau compatible IPv6</string>
     <string name="no_tunnels_yet">Rien ici… pour l\'instant.</string>
-    <string name="getting_started_guidance">Utilisez le bouton + pour importer un tunnel, ou consultez le guide de démarrage.</string>
-    <string name="getting_started_guide_link">consulter le guide de démarrage</string>
     <string name="metered_tunnel_desc">Marquer ce tunnel comme facturé pour que les applications le traitent comme des données mobiles</string>
     <string name="local_proxy">Proxy local</string>
     <string name="local_proxy_desc">Exposer le tunnel en tant que proxy SOCKS5/HTTP local</string>

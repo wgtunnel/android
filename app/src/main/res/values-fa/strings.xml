@@ -274,7 +274,6 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="getting_started_guidance">برای وارد کردن یک تونل یا مشاهده راهنمای شروع به کار، از دکمه + استفاده کنید.</string>
     <string name="restore_failed_invalid_file">بازیابی ناموفق بود. یک فایل پشتیبان معتبر انتخاب کنید (.sqlite3 یا sqlite3.aes)</string>
     <string name="wildcard_wifi_desc">پشتیبانی از *، ؟ و ! برای قرار دادن در لیست سیاه</string>
     <string name="network_name_in_use">این نام یا الگوی شبکه قبلاً استفاده شده است</string>

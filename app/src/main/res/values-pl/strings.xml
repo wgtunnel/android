@@ -470,8 +470,6 @@
     <string name="restore_ipv6">Przywróć IPv6</string>
     <string name="restore_ipv6_desc">Powrót do IPv6, jeżeli tunel na to pozwoli</string>
     <string name="no_tunnels_yet">Nic tu jeszcze nie ma</string>
-    <string name="getting_started_guidance">Zaimportuj + konfigurację tunelu z pliku lub zapoznaj się z poradnikiem</string>
-    <string name="getting_started_guide_link">Zapoznaj się z przewodnikiem</string>
     <string name="metered_tunnel_desc">Oznacz tunel jako taryfikowany, aby aplikacje traktowały go, że używa danych sieci GSM.</string>
     <string name="local_proxy">Lokalne proxy</string>
     <string name="local_proxy_desc">Udostępnij tunel jako lokalny serwer proxy SOCKS5/HTTP</string>

@@ -466,8 +466,6 @@
     <string name="restore_ipv6">Ripristina IPv6</string>
     <string name="restore_ipv6_desc">Prova a ripristinare gli endpoint IPv6 quando il tunnel funziona bene su una rete che supporta IPv6</string>
     <string name="no_tunnels_yet">Qui non c\'è niente… per ora.</string>
-    <string name="getting_started_guidance">Usa il pulsante + per importare un tunnel, oppure consulta la guida introduttiva.</string>
-    <string name="getting_started_guide_link">consulta la guida introduttiva</string>
     <string name="metered_tunnel_desc">Segna questo tunnel come a consumo, così le app lo trattano come i dati mobili</string>
     <string name="local_proxy">Proxy locale</string>
     <string name="local_proxy_desc">Esponi il tunnel come proxy SOCKS5/HTTP locale</string>

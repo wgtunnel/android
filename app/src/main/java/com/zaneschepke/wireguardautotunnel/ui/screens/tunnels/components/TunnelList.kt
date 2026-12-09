@@ -1,6 +1,5 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableDefaults
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -76,12 +75,12 @@ import sh.calvin.reorderable.DragGestureDetector
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TunnelList(
     uiState: TunnelsUiState,
     modifier: Modifier = Modifier,
     viewModel: SharedAppViewModel,
+    onAddTunnel: () -> Unit,
 ) {
     val navController = LocalNavController.current
     val context = LocalContext.current
@@ -102,7 +101,7 @@ fun TunnelList(
     val lazyListState = rememberLazyListState()
 
     fun persistRows(rows: List<TunnelListRow>) {
-        val (groups, tunnels) =
+        val [groups, tunnels] =
             applyDisplayedOrder(
                 rows,
                 uiState.groups,
@@ -173,8 +172,9 @@ fun TunnelList(
         if (uiState.tunnels.isEmpty() && uiState.groups.isEmpty()) {
             item {
                 GettingStartedSection(
-                    onClick = { context.openWebUrl(it) },
-                    modifier = Modifier.animateItem(),
+                    onAddTunnel = onAddTunnel,
+                    onOpenGuide = { context.openWebUrl(it) },
+                    modifier = Modifier.animateItem().fillParentMaxSize(),
                 )
             }
             return@LazyColumn
