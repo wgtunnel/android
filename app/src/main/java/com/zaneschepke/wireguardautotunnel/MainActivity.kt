@@ -65,10 +65,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -679,7 +679,7 @@ class MainActivity : AppCompatActivity() {
                                 if (uiState.tunnelMode == TunnelMode.LOCK_DOWN) {
                                     AppAlertBanner(
                                         stringResource(R.string.locked_down)
-                                            .uppercase(Locale.current.platformLocale),
+                                            .uppercase(LocalLocale.current.platformLocale),
                                         OffWhite,
                                         AlertRed,
                                         modifier = Modifier.fillMaxWidth().zIndex(2f),

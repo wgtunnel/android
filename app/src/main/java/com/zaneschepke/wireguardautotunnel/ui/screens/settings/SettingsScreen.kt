@@ -35,9 +35,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.MainActivity
@@ -77,7 +77,7 @@ fun SettingsScreen(
     val navController = LocalNavController.current
     val isTv = LocalIsAndroidTV.current
 
-    val locale = Locale.current.platformLocale
+    val locale = LocalLocale.current.platformLocale
 
     val uiState by viewModel.collectAsState()
 

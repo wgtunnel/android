@@ -13,12 +13,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.wgtunnel.parser.crypto.Key
 import com.zaneschepke.wireguardautotunnel.R
@@ -35,7 +35,7 @@ fun BasicInterfaceFields(
     keyboardOptions: KeyboardOptions,
     keyboardActions: KeyboardActions,
 ) {
-    val locale = Locale.current.platformLocale
+    val locale = LocalLocale.current.platformLocale
     val clipboardManager = rememberClipboardHelper()
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

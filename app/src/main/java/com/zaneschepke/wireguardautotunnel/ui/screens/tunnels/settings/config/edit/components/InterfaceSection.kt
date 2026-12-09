@@ -16,8 +16,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.wgtunnel.parser.crypto.Key
@@ -110,7 +110,7 @@ fun InterfaceSection(
                                 R.string.hint_template,
                                 stringResource(R.string.tunnel_name),
                             )
-                            .lowercase(locale = Locale.current.platformLocale),
+                            .lowercase(locale = LocalLocale.current.platformLocale),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 InterfaceFields(uiState = uiState, onInterfaceChange = onInterfaceChange)

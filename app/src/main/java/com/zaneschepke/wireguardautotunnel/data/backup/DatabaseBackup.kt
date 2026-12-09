@@ -134,7 +134,7 @@ class DatabaseBackup(
         val dbFile = context.getDatabasePath(context.getString(R.string.db_name))
         val sqlite = database.openHelper.writableDatabase
         val snapshot = File.createTempFile("wgtunnel-backup-", ".sqlite3", context.cacheDir)
-        runCatching { sqlite.query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() } }
+        val _ = runCatching { sqlite.query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() } }
         sqlite.beginTransaction()
         try {
             dbFile.copyTo(snapshot, overwrite = true)

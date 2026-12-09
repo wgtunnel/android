@@ -42,7 +42,7 @@ class FileExportCoordinator(
                 "Exporting ${export.fileName} ${if (export.uri == null) "via Downloads" else "via SAF"}"
             }
             export.prepareFile(shareFile)
-            fileUtils.exportFile(shareFile, export.uri, export.mimeType).getOrElse {
+            fileUtils.exportFile(shareFile, export.uri, export.mimeType).exceptionOrNull()?.let {
                 postFailure(it)
                 return
             }

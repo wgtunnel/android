@@ -414,9 +414,9 @@ val MIGRATION_25_26 =
 
 val MIGRATION_28_29 =
     object : Migration(28, 29) {
-        override fun migrate(database: SupportSQLiteDatabase) {
+        override fun migrate(db: SupportSQLiteDatabase) {
             // Migrate tunnel_config table
-            database.execSQL(
+            db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS `tunnel_config_new` (
                     `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -439,7 +439,7 @@ val MIGRATION_28_29 =
                     .trimIndent(),
             )
 
-            database.execSQL(
+            db.execSQL(
                 """
                 INSERT INTO `tunnel_config_new` (
                     `id`, `name`, `wg_quick`, `tunnel_networks`, `is_mobile_data_tunnel`,
@@ -457,9 +457,9 @@ val MIGRATION_28_29 =
                     .trimIndent(),
             )
 
-            database.execSQL("DROP TABLE `tunnel_config`")
-            database.execSQL("ALTER TABLE `tunnel_config_new` RENAME TO `tunnel_config`")
-            database.execSQL(
+            db.execSQL("DROP TABLE `tunnel_config`")
+            db.execSQL("ALTER TABLE `tunnel_config_new` RENAME TO `tunnel_config`")
+            db.execSQL(
                 "CREATE UNIQUE INDEX IF NOT EXISTS `index_tunnel_config_name` ON `tunnel_config` (`name`)",
             )
         }

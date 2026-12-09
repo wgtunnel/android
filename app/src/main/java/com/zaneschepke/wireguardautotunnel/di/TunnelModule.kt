@@ -82,7 +82,7 @@ val tunnelBackendProviderModule = module {
                             }
                         }
                     } catch (e: ShellException) {
-                        log.e(e) { e.message ?: "Error" }
+                        log.e(e) { e.message }
                         null
                     }
                 }

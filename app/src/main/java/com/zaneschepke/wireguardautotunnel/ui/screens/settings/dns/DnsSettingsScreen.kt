@@ -32,9 +32,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.networkmonitor.PrivateDnsMode
 import com.zaneschepke.wireguardautotunnel.R
@@ -313,7 +313,7 @@ fun DnsSettingsScreen(
                                         R.string.hint_template,
                                         stringResource(R.string.comma_separated),
                                     )
-                                    .lowercase(Locale.current.platformLocale),
+                                    .lowercase(LocalLocale.current.platformLocale),
                             label = stringResource(R.string.dns_servers),
                             value = uiState.globalDnsServers,
                             onValueChange = viewModel::setGlobalDnsServers,

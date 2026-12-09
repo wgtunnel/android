@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.AltRoute
 import androidx.compose.material.icons.automirrored.outlined.Launch
-import androidx.compose.material.icons.outlined.AltRoute
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.Settings
@@ -65,7 +65,9 @@ fun NotificationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     onClick = { viewModel.setLiveUpdatesEnabled(!settings.isLiveUpdatesEnabled) },
                 )
                 SurfaceRow(
-                    leading = { Icon(Icons.Outlined.AltRoute, contentDescription = null) },
+                    leading = {
+                        Icon(Icons.AutoMirrored.Outlined.AltRoute, contentDescription = null)
+                    },
                     title = stringResource(R.string.notification_show_origin),
                     trailing = {
                         ThemedSwitch(

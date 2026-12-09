@@ -10,7 +10,6 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.ktfmt)
     alias(libs.plugins.licensee) apply false
-    alias(libs.plugins.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.aboutlibraries) apply false
 }
 
@@ -36,12 +35,6 @@ subprojects {
     apply { plugin(rootProject.libs.plugins.ktfmt.get().pluginId) }
 
     plugins.withId("org.jetbrains.kotlin.android") {
-        extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension> {
-            jvmToolchain(rootProject.libs.versions.jdk.get().toInt())
-        }
-    }
-
-    plugins.withId("org.jetbrains.kotlin.jvm") {
         extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinProjectExtension> {
             jvmToolchain(rootProject.libs.versions.jdk.get().toInt())
         }

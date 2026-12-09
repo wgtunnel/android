@@ -109,7 +109,8 @@ fun CustomTextField(
             value = value,
             innerTextField = it,
             placeholder = placeholder,
-            contentPadding = OutlinedTextFieldDefaults.contentPadding(top = 14.dp, bottom = 14.dp),
+            contentPadding =
+                OutlinedTextFieldDefaults.contentPaddingWithoutLabel(top = 14.dp, bottom = 14.dp),
             leadingIcon = leading,
             trailingIcon =
                 if (trailing != null) {

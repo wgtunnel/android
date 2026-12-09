@@ -216,7 +216,6 @@ dependencies {
     implementation(libs.bundles.androidx.core.full)
     implementation(libs.bundles.androidx.lifecycle.core)
     implementation(libs.bundles.androidx.appcompat)
-    implementation(libs.bundles.androidx.storage)
 
     // Compose setup
     implementation(platform(libs.androidx.compose.bom))
@@ -228,8 +227,7 @@ dependencies {
     implementation(libs.bundles.androidx.navigation3)
     implementation(libs.bundles.navigation.lifecycle)
 
-    // Material and icons
-    implementation(libs.bundles.google.material)
+    // Icons
     implementation(libs.bundles.material.icons)
 
     // Database
@@ -242,7 +240,6 @@ dependencies {
     // Networking and serialization
     implementation(libs.bundles.ktor.client)
     implementation(libs.bundles.kotlinx.serialization)
-    implementation(libs.ipaddress)
 
     // State management
     implementation(libs.bundles.orbit.mvi)
@@ -286,8 +283,6 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.compose.viewmodel)
     implementation(libs.koin.androidx.compose)
-    implementation(libs.koin.androidx.navigation)
-    implementation(libs.koin.lazy)
     implementation(libs.koin.worker)
 }
 

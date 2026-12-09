@@ -214,7 +214,9 @@ class DownloadManagerUpdateDownloader(
                 fallbackJob = null
                 fallbackUpdate = null
                 val id = prefs.getLong(KEY_ID, NONE)
-                if (id != NONE) runCatching { downloadManager?.remove(id) }
+                if (id != NONE) {
+                    val _ = runCatching { downloadManager?.remove(id) }
+                }
                 prefs.edit { clear() }
                 _state.value = UpdateDownloadState.Idle
             }
@@ -285,7 +287,7 @@ class DownloadManagerUpdateDownloader(
             is UpdateDownloadState.Completed ->
                 if (prefs.getString(KEY_VERSION, null) == BuildConfig.VERSION_NAME) {
                     // Installed since, the process restarts with the new version
-                    runCatching { downloadManager?.remove(id) }
+                    val _ = runCatching { downloadManager?.remove(id) }
                     prefs.edit { clear() }
                     apkFiles().forEach { it.delete() }
                 } else {
@@ -432,7 +434,9 @@ class DownloadManagerUpdateDownloader(
     // Only for a download that is finished with, so the next one starts clean
     private fun discardPrevious() {
         val old = prefs.getLong(KEY_ID, NONE)
-        if (old != NONE) runCatching { downloadManager?.remove(old) }
+        if (old != NONE) {
+            val _ = runCatching { downloadManager?.remove(old) }
+        }
         prefs.edit { clear() }
         fallbackJob?.cancel()
         fallbackJob = null
@@ -441,7 +445,7 @@ class DownloadManagerUpdateDownloader(
     }
 
     private fun discardFailed(id: Long) {
-        runCatching { downloadManager?.remove(id) }
+        val _ = runCatching { downloadManager?.remove(id) }
         prefs.edit { clear() }
     }
 

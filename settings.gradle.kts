@@ -43,4 +43,3 @@ include(":logcatter")
 
 include(":networkmonitor")
 
-include(":pinger")

@@ -285,7 +285,7 @@ class AndroidNetworkMonitor(
     private fun getDnsServers(network: Network?): List<String> {
         if (network == null) return emptyList()
         val linkProperties = connectivityManager?.getLinkProperties(network) ?: return emptyList()
-        return linkProperties.dnsServers.map { it.hostAddress }
+        return linkProperties.dnsServers.mapNotNull { it.hostAddress }
     }
 
     // Null when there is nothing to read, which is not the same as a network without IPv6

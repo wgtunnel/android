@@ -9,8 +9,8 @@ import shark.IgnoredReferenceMatcher
 import shark.ReferencePattern.InstanceFieldPattern
 
 /**
- * Ignores framework binder stubs that keep their service alive after onDestroy.
- * LeakCanary reports every stopped tile and VPN service as leaked.
+ * Ignores framework binder stubs that keep their service alive after onDestroy. LeakCanary reports
+ * every stopped tile and VPN service as leaked.
  */
 class LeakCanaryConfigProvider : ContentProvider() {
 

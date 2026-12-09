@@ -11,9 +11,7 @@ accompanist = "0.37.3"
 activityCompose = "1.13.0"
 androidx-junit = "1.3.0"
 icmp4a = "1.0.0"
-ipaddress = "5.6.2"
 koinBom = "4.2.2"
-kotlinxCoroutinesAndroid = "1.11.0"
 leakcanaryAndroid = "3.0-alpha-9"
 lottieCompose = "6.7.1"
 orbitCompose = "12.0.1"
@@ -33,7 +31,6 @@ pinLockCompose = "1.1.0"
 qrose = "1.3.1"
 roomVersion = "2.8.5"
 semver4j = "3.1.0"
-slf4jAndroid = "1.7.36"
 kermit = "2.2.1"
 androidGradlePlugin = "9.5.3"
 kotlin = "2.5.0"
@@ -47,8 +44,6 @@ coreSplashscreen = "1.2.0"
 glance = "1.2.0"
 gradlePlugins-grgit = "5.3.3"
 reorderable = "3.1.0"
-material = "1.14.0"
-storage = "1.6.0"
 ktfmt = "0.29.0"
 licensee = "1.14.1"
 lifecycleViewmodelNavigation3 = "2.11.1"
@@ -58,7 +53,7 @@ aboutlibraries = "15.3.0"
 
 [bundles]
 # Core AndroidX foundations
-androidx-core-full = ["androidx-core", "androidx-core-ktx"]
+androidx-core-full = ["androidx-core-ktx"]
 
 wgtunnel-core = ["wgtunnel-backend", "wgtunnel-parser", "wgtunnel-hevtunnel", "wgtunnel-backend-android-jni"]
 
@@ -67,10 +62,9 @@ androidx-lifecycle-core = ["androidx-lifecycle-runtime-ktx", "androidx-lifecycle
 
 # Compose UI essentials
 androidx-compose-ui = ["androidx-compose-ui", "androidx-compose-ui-graphics", "androidx-compose-ui-tooling-preview"]
-androidx-compose-material = ["androidx-material3", "androidx-compose-animation-graphics"]
+androidx-compose-material = ["androidx-material3"]
 
 # Material and icons
-google-material = ["material"]
 material-icons = ["material-icons-core", "material-icons-extended"]
 
 # Navigation and related
@@ -81,13 +75,13 @@ navigation-lifecycle = ["androidx-lifecycle-viewmodel-navigation3"]
 accompanist = ["accompanist-permissions", "accompanist-drawablepainter"]
 
 # Room and database
-androidx-room = ["androidx-room-runtime", "androidx-room-ktx"]
+androidx-room = ["androidx-room-runtime"]
 androidx-datastore = ["androidx-datastore-preferences"]
 
 androidx-work = ["androidx-work-runtime"]
 
 # Ktor networking
-ktor-client = ["ktor-client-core", "ktor-client-okhttp", "ktor-client-cio", "ktor-client-content-negotiation", "ktor-serialization-kotlinx-json"]
+ktor-client = ["ktor-client-core", "ktor-client-okhttp", "ktor-client-content-negotiation", "ktor-serialization-kotlinx-json"]
 
 # Serialization
 kotlinx-serialization = ["kotlinx-serialization-json"]
@@ -103,11 +97,10 @@ glance = ["androidx-glance-appwidget", "androidx-glance-material3"]
 ui-utilities = ["pin-lock-compose", "qrose", "reorderable", "quickie-foss", "androidx-core-splashscreen"]
 
 # Misc utilities
-misc-utilities = ["semver4j", "icmp4a", "slf4j-android", "kermit"]
+misc-utilities = ["semver4j", "icmp4a", "kermit"]
 
 # Appcompat and storage
 androidx-appcompat = ["androidx-appcompat"]
-androidx-storage = ["androidx-storage"]
 
 [libraries]
 # accompanist
@@ -115,16 +108,13 @@ accompanist-drawablepainter = { module = "com.google.accompanist:accompanist-dra
 accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
 
 # core
-androidx-core = { module = "androidx.core:core", version.ref = "coreKtx" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 
 # db
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomVersion" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomVersion" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomVersion" }
 androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "roomVersion" }
-androidx-storage = { group = "androidx.test.services", name = "storage", version.ref = "storage" }
 
 # ui
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
@@ -134,13 +124,9 @@ androidx-compose-manifest = { module = "androidx.compose.ui:ui-test-manifest", v
 androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref = "compose" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
-androidx-compose-animation-graphics = { module = "androidx.compose.animation:animation-graphics", version.ref = "compose" }
 icmp4a = { module = "com.marsounjan:icmp4a", version.ref = "icmp4a" }
-ipaddress = { module = "com.github.seancfoley:ipaddress", version.ref = "ipaddress" }
-kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutinesAndroid" }
 leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanaryAndroid" }
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
@@ -163,11 +149,9 @@ androidx-lifecycle-viewmodel-navigation3 = { group = "androidx.lifecycle", name 
 # di
 koin-android = { module = "io.insert-koin:koin-android" }
 koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose" }
-koin-androidx-navigation = { module = "io.insert-koin:koin-androidx-navigation" }
 koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koinBom" }
 koin-core = { module = "io.insert-koin:koin-core" }
-koin-lazy = { module = "io.insert-koin:koin-core-coroutines" }
 koin-worker = { module = "io.insert-koin:koin-androidx-workmanager" }
 androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtxVersion" }
 
@@ -176,7 +160,6 @@ junit = { module = "junit:junit", version.ref = "junit" }
 
 # serialization
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
-ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktorClientCore" }
 ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktorClientCore" }
 ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktorClientCore" }
 ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktorClientCore" }
@@ -195,7 +178,6 @@ orbit-viewmodel = { module = "org.orbit-mvi:orbit-viewmodel", version.ref = "orb
 pin-lock-compose = { module = "com.zaneschepke:pin_lock_compose", version.ref = "pinLockCompose" }
 qrose = { module = "io.github.alexzhirkevich:qrose", version.ref = "qrose" }
 semver4j = { module = "com.vdurmont:semver4j", version.ref = "semver4j" }
-slf4j-android = { module = "org.slf4j:slf4j-android", version.ref = "slf4jAndroid" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickieFoss" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
@@ -222,5 +204,4 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 grgit = { id = "org.ajoberstar.grgit.service", version.ref = "gradlePlugins-grgit" }
 ktfmt = { id = "com.ncorti.ktfmt.gradle", version.ref = "ktfmt" }
 licensee = { id = "app.cash.licensee", version.ref = "licensee" }
-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries" }
