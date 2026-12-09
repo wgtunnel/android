@@ -3,6 +3,7 @@ package com.zaneschepke.wireguardautotunnel.core.broadcast
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import co.touchlab.kermit.Logger
 import com.zaneschepke.logcatter.LogReader
 import com.zaneschepke.wireguardautotunnel.core.orchestration.StartupCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Scope
@@ -13,7 +14,8 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
-import timber.log.Timber
+
+private val log = Logger.withTag("RestartReceiver")
 
 class RestartReceiver : BroadcastReceiver(), KoinComponent {
 
@@ -26,7 +28,7 @@ class RestartReceiver : BroadcastReceiver(), KoinComponent {
     private val logReader: LogReader by inject()
 
     override fun onReceive(context: Context, intent: Intent) {
-        Timber.d("RestartReceiver triggered with action: ${intent.action}")
+        log.d { "RestartReceiver triggered with action: ${intent.action}" }
 
         val pendingResult = goAsync()
 
@@ -40,14 +42,14 @@ class RestartReceiver : BroadcastReceiver(), KoinComponent {
                     }
 
                     Intent.ACTION_MY_PACKAGE_REPLACED -> {
-                        Timber.i("Restoring runtime state on package upgrade")
+                        log.i { "Restoring runtime state on package upgrade" }
                         startupCoordinator.restoreAfterPackageReplace()
                         logReader.deleteAndClearLogs()
                         appStateRepository.setShouldShowDonationSnackbar(true)
                     }
 
                     else -> {
-                        Timber.w("Unhandled action in RestartReceiver: ${intent.action}")
+                        log.w { "Unhandled action in RestartReceiver: ${intent.action}" }
                     }
                 }
             } finally {

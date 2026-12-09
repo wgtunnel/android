@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.wgtunnel.parser.ConfigParseException
@@ -28,7 +29,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import timber.log.Timber
+
+private val log = Logger.withTag("ConfigEditViewModel")
 
 class ConfigEditViewModel(
     private val tunnelRepository: TunnelRepository,
@@ -180,7 +182,7 @@ class ConfigEditViewModel(
             }
         }
             .onFailure {
-                Timber.e(it)
+                log.e(it) { it.message ?: "Error" }
 
                 val message =
                     when (it) {

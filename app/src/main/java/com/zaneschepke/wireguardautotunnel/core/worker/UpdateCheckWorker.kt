@@ -8,6 +8,7 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.UpdateRepository
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
@@ -16,7 +17,8 @@ import java.time.Duration
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
-import timber.log.Timber
+
+private val log = Logger.withTag("UpdateCheckWorker")
 
 class UpdateCheckWorker(
     context: Context,
@@ -30,22 +32,22 @@ class UpdateCheckWorker(
             return Result.success()
         }
 
-        Timber.i("UpdateCheckWorker: checking for updates (version=${BuildConfig.VERSION_NAME})")
+        log.i { "UpdateCheckWorker: checking for updates (version=${BuildConfig.VERSION_NAME})" }
 
         return updateRepository
             .checkForUpdate(BuildConfig.VERSION_NAME)
             .fold(
                 onSuccess = { update ->
                     if (update != null) {
-                        Timber.i("UpdateCheckWorker: update available ${update.version}")
+                        log.i { "UpdateCheckWorker: update available ${update.version}" }
                         notificationService.showUpdateAvailable(update.version)
                     } else {
-                        Timber.i("UpdateCheckWorker: already up to date")
+                        log.i { "UpdateCheckWorker: already up to date" }
                     }
                     Result.success()
                 },
                 onFailure = { error ->
-                    Timber.w(error, "UpdateCheckWorker: check failed")
+                    log.w(error) { "UpdateCheckWorker: check failed" }
                     Result.retry()
                 },
             )
@@ -79,9 +81,9 @@ class UpdateCheckWorker(
                     ExistingPeriodicWorkPolicy.UPDATE,
                     request,
                 )
-            Timber.i(
-                "UpdateCheckWorker scheduled; initial delay=${millisUntilNextTargetUtc()}ms to next ${TARGET_HOUR_UTC}:${TARGET_MINUTE_UTC.toString().padStart(2, '0')} UTC",
-            )
+            log.i {
+                "UpdateCheckWorker scheduled; initial delay=${millisUntilNextTargetUtc()}ms to next ${TARGET_HOUR_UTC}:${TARGET_MINUTE_UTC.toString().padStart(2, '0')} UTC"
+            }
         }
 
         fun stop(context: Context) {

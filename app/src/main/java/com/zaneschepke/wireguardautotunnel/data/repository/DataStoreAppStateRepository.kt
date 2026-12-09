@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.data.repository
 
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.data.DataStoreManager
 import com.zaneschepke.wireguardautotunnel.data.entity.AppState as Entity
 import com.zaneschepke.wireguardautotunnel.data.mapper.toDomain
@@ -13,7 +14,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.plus
-import timber.log.Timber
+
+private val log = Logger.withTag("DataStoreAppStateRepository")
 
 class DataStoreAppStateRepository(
     private val dataStoreManager: DataStoreManager,
@@ -138,7 +140,7 @@ class DataStoreAppStateRepository(
                                 pref[DataStoreManager.desktopPromptShown] ?: false,
                         )
                     } catch (e: IllegalArgumentException) {
-                        Timber.e(e)
+                        log.e(e) { e.message ?: "Error" }
                         Entity()
                     }
                 } ?: Entity()

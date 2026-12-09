@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
 import android.system.OsConstants
+import co.touchlab.kermit.Logger
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.DEFAULT
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.LEGACY
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.ROOT
@@ -55,7 +56,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import timber.log.Timber
+
+private val log = Logger.withTag("AndroidNetworkMonitor")
 
 class AndroidNetworkMonitor(
     private val appContext: Context,
@@ -149,14 +151,14 @@ class AndroidNetworkMonitor(
                 override fun onReceive(context: Context, intent: Intent) {
                     if (intent.action == LOCATION_SERVICES_FILTER) {
                         val enabled = locationManager?.isLocationServicesEnabled() ?: false
-                        Timber.d("Location services changed: $enabled")
+                        log.d { "Location services changed: $enabled" }
 
                         if (
                             connectivityStateFlow.replayCache
                                 .firstOrNull()
                                 ?.locationServicesEnabled != enabled
                         ) {
-                            Timber.d("Location services changed, restarting flows")
+                            log.d { "Location services changed, restarting flows" }
                             permissionsChangedFlow.update { !permissionsChangedFlow.value }
                         }
                     }
@@ -184,7 +186,7 @@ class AndroidNetworkMonitor(
                 override fun onReceive(context: Context, intent: Intent) {
                     if (intent.action == Intent.ACTION_AIRPLANE_MODE_CHANGED) {
                         val isOn = intent.getBooleanExtra("state", false)
-                        Timber.d("Airplane mode changed: $isOn")
+                        log.d { "Airplane mode changed: $isOn" }
                         if (isOn) {
                             activeCellularNetworks.value = emptyMap()
                             invalidateRadiosExceptEthernet()
@@ -344,7 +346,7 @@ class AndroidNetworkMonitor(
         if (reading == lastIpv6Reading && now - lastIpv6LogAt < IPV6_RELOG_MS) return
         lastIpv6Reading = reading
         lastIpv6LogAt = now
-        Timber.i("IPv6 reading %s", reading)
+        log.i { "IPv6 reading ${reading}" }
     }
 
     private fun Inet6Address.isUniqueLocal(): Boolean = (address[0].toInt() and 0xfe) == 0xfc
@@ -366,7 +368,7 @@ class AndroidNetworkMonitor(
                             object :
                                 ConnectivityManager.NetworkCallback(FLAG_INCLUDE_LOCATION_INFO) {
                                 override fun onAvailable(network: Network) {
-                                    Timber.d("Default onAvailable: $network")
+                                    log.d { "Default onAvailable: $network" }
                                 }
 
                                 override fun onLost(network: Network) {
@@ -383,7 +385,7 @@ class AndroidNetworkMonitor(
                         } else {
                             object : ConnectivityManager.NetworkCallback() {
                                 override fun onAvailable(network: Network) {
-                                    Timber.d("Default onAvailable: $network")
+                                    log.d { "Default onAvailable: $network" }
                                 }
 
                                 override fun onLost(network: Network) {
@@ -442,14 +444,14 @@ class AndroidNetworkMonitor(
         val onAvailable: (Network) -> Unit = { network ->
             // ignore onAvailable has it doesn't contain detailed network information in
             // capabilities
-            Timber.d("WiFi onAvailable: $network")
+            log.d { "WiFi onAvailable: $network" }
         }
         val onLost: (Network) -> Unit = { network ->
             val wasClient = synchronized(reportedClientWifi) { reportedClientWifi.remove(network) }
             if (wasClient == null) {
-                Timber.d("Ignoring lost served/local Wi-Fi %s", network)
+                log.d { "Ignoring lost served/local Wi-Fi ${network}" }
             } else {
-                Timber.d("WiFi onLost: $network")
+                log.d { "WiFi onLost: $network" }
                 if (airplaneModeState.value) invalidateRadiosExceptEthernet()
                 trySend(TransportEvent.Lost(network))
             }
@@ -459,13 +461,9 @@ class AndroidNetworkMonitor(
                 if (isServedOrLocalWifi(network, caps)) {
                     val wasClient =
                         synchronized(reportedClientWifi) { reportedClientWifi.remove(network) }
-                    Timber.i(
-                        "Ignoring served/local Wi-Fi %s internet=%s wasClient=%s caps=%s",
-                        network,
-                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
-                        wasClient != null,
-                        caps,
-                    )
+                    log.i {
+                        "Ignoring served/local Wi-Fi ${network} internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasClient=${wasClient != null} caps=${caps}"
+                    }
                     if (wasClient != null) trySend(TransportEvent.Lost(network))
                 } else {
                     val snapshot = NetworkCapabilities(caps)
@@ -551,13 +549,13 @@ class AndroidNetworkMonitor(
 
         awaitClose {
             runCatching { connectivityManager?.unregisterNetworkCallback(wifiCallback) }
-                .onFailure { Timber.e(it, "Error unregistering WiFi network callback") }
+                .onFailure { log.e(it) { "Error unregistering WiFi network callback" } }
         }
     }
 
     private val cellularFlow: Flow<TransportEvent> = callbackFlow {
         val onAvailable: (Network) -> Unit = { network ->
-            Timber.d("Cellular onAvailable: $network")
+            log.d { "Cellular onAvailable: $network" }
             val caps = connectivityManager?.getNetworkCapabilities(network)
             if (caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
                 activeCellularNetworks.update { it + (network to caps) }
@@ -566,7 +564,7 @@ class AndroidNetworkMonitor(
         }
 
         val onLost: (Network) -> Unit = { network ->
-            Timber.d("Cellular onLost: $network")
+            log.d { "Cellular onLost: $network" }
             activeCellularNetworks.update { it - network }
             trySend(TransportEvent.Lost(network))
         }
@@ -612,7 +610,7 @@ class AndroidNetworkMonitor(
 
         awaitClose {
             runCatching { connectivityManager?.unregisterNetworkCallback(cellularCallback) }
-                .onFailure { Timber.e(it, "Error unregistering cellular network callback") }
+                .onFailure { log.e(it) { "Error unregistering cellular network callback" } }
         }
     }
         .onStart { emit(TransportEvent.Unknown) }
@@ -622,14 +620,14 @@ class AndroidNetworkMonitor(
         val reportedEthernet = mutableMapOf<Network, NetworkCapabilities>()
 
         val onAvailable: (Network) -> Unit = { network ->
-            Timber.d("Ethernet onAvailable: $network")
+            log.d { "Ethernet onAvailable: $network" }
         }
         val onLost: (Network) -> Unit = { network ->
             val wasReported = synchronized(reportedEthernet) { reportedEthernet.remove(network) }
             if (wasReported == null) {
-                Timber.d("Ignoring lost served/local Ethernet %s", network)
+                log.d { "Ignoring lost served/local Ethernet ${network}" }
             } else {
-                Timber.d("Ethernet onLost: $network")
+                log.d { "Ethernet onLost: $network" }
                 trySend(TransportEvent.Lost(network))
             }
         }
@@ -637,16 +635,12 @@ class AndroidNetworkMonitor(
             if (isServedOrLocalEthernet(network, caps)) {
                 val wasReported =
                     synchronized(reportedEthernet) { reportedEthernet.remove(network) }
-                Timber.i(
-                    "Ignoring served/local Ethernet %s internet=%s wasReported=%s caps=%s",
-                    network,
-                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
-                    wasReported != null,
-                    caps,
-                )
+                log.i {
+                    "Ignoring served/local Ethernet ${network} internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasReported=${wasReported != null} caps=${caps}"
+                }
                 if (wasReported != null) trySend(TransportEvent.Lost(network))
             } else {
-                Timber.d("Ethernet onCapabilitiesChanged: $network")
+                log.d { "Ethernet onCapabilitiesChanged: $network" }
                 val snapshot = NetworkCapabilities(caps)
                 synchronized(reportedEthernet) { reportedEthernet[network] = snapshot }
                 trySend(TransportEvent.CapabilitiesChanged(network, snapshot))
@@ -685,7 +679,7 @@ class AndroidNetworkMonitor(
 
         awaitClose {
             runCatching { connectivityManager?.unregisterNetworkCallback(ethernetCallback) }
-                .onFailure { Timber.e(it, "Error unregistering ethernet network callback") }
+                .onFailure { log.e(it) { "Error unregistering ethernet network callback" } }
         }
     }
         .onStart { emit(TransportEvent.Unknown) }
@@ -722,7 +716,7 @@ class AndroidNetworkMonitor(
                     LEGACY -> {
                         // LEGACY mode intentionally does a fresh location-based query because cache
                         // is now handled in buildWifiNetwork
-                        Timber.d("Triggering new location ping for SSID and BSSID (LEGACY mode)")
+                        log.d { "Triggering new location ping for SSID and BSSID (LEGACY mode)" }
                         val (ssid, bssid) =
                             wifiManager?.getWifiSsidAndBssid()
                                 ?: (ANDROID_UNKNOWN_SSID to ANDROID_UNKNOWN_BSSID)
@@ -745,13 +739,13 @@ class AndroidNetworkMonitor(
                     }
                 }
             } catch (e: Exception) {
-                Timber.e(e, "Failed to get WiFi details with method: ${method.name}")
+                log.e(e) { "Failed to get WiFi details with method: ${method.name}" }
                 WifiDetails(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID)
             }
             .also {
-                Timber.d(
-                    "Current WiFi details via ${method.name}: ssid=${it.ssid}, bssid=${it.bssid}",
-                )
+                log.d {
+                    "Current WiFi details via ${method.name}: ssid=${it.ssid}, bssid=${it.bssid}"
+                }
             }
     }
 
@@ -1200,10 +1194,10 @@ class AndroidNetworkMonitor(
                 lastActive.ssid != ANDROID_UNKNOWN_SSID &&
                 lastActive.bssid != ANDROID_UNKNOWN_BSSID
         ) {
-            Timber.d(
+            log.d {
                 "Reusing cached WiFi details (ssid=${lastActive.ssid}) " +
-                    "for same networkId during VPN transition",
-            )
+                    "for same networkId during VPN transition"
+            }
             val linkPropsSnapshot =
                 LinkPropertiesSnapshot.from(connectivityManager?.getLinkProperties(network))
             return ActiveNetwork.Wifi(
@@ -1248,7 +1242,7 @@ class AndroidNetworkMonitor(
         if (
             connectivityStateFlow.replayCache.firstOrNull()?.locationPermissionsGranted != isGranted
         ) {
-            Timber.d("Location permissions changed, restarting flows")
+            log.d { "Location permissions changed, restarting flows" }
             permissionsChangedFlow.update { !permissionsChangedFlow.value }
         }
     }

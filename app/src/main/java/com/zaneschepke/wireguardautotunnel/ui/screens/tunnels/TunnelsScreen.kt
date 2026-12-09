@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
@@ -47,7 +48,8 @@ import io.github.g00fy2.quickie.QRResult
 import io.github.g00fy2.quickie.ScanQRCode
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectSideEffect
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelsScreen")
 
 @Composable
 fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel()) {
@@ -148,7 +150,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
         rememberLauncherForActivityResult(ScanQRCode()) { result ->
             when (result) {
                 is QRResult.QRError -> {
-                    Timber.e(result.exception, "QR Code")
+                    log.e(result.exception) { "QR Code" }
                 }
                 QRResult.QRMissingPermission -> {
                     sharedViewModel.showSnackMessage(

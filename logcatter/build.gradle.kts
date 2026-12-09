@@ -39,5 +39,5 @@ dependencies {
 
     implementation(libs.androidx.lifecycle.process)
     // logging
-    implementation(libs.timber)
+    implementation(libs.kermit)
 }

@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Log
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
@@ -19,7 +20,8 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("DatabaseBackup")
 
 sealed interface BackupWriteResult {
     data object Success : BackupWriteResult
@@ -61,7 +63,7 @@ class DatabaseBackup(
                 snapshotDatabase()
             }
                 .getOrElse {
-                    Timber.e(it, "Backup snapshot failed")
+                    log.e(it) { "Backup snapshot failed" }
                     return@withContext BackupWriteResult.Failed
                 }
             try {
@@ -93,7 +95,7 @@ class DatabaseBackup(
                     else BackupWriteResult.Failed
                 }
             } catch (error: Exception) {
-                Timber.e(error, "Backup write failed")
+                log.e(error) { "Backup write failed" }
                 BackupWriteResult.Failed
             } finally {
                 snapshot.delete()
@@ -112,7 +114,7 @@ class DatabaseBackup(
                         .fold(
                             onSuccess = { RestoreResult.Success },
                             onFailure = {
-                                Timber.e(it, "Restore failed")
+                                log.e(it) { "Restore failed" }
                                 RestoreResult.Failed
                             },
                         )

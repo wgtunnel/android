@@ -2,12 +2,14 @@ package com.zaneschepke.wireguardautotunnel.data
 
 import androidx.room.RoomDatabase
 import androidx.sqlite.db.SupportSQLiteDatabase
-import timber.log.Timber
+import co.touchlab.kermit.Logger
+
+private val log = Logger.withTag("DatabaseCallback")
 
 class DatabaseCallback(private val databaseProvider: Lazy<AppDatabase>) : RoomDatabase.Callback() {
     override fun onCreate(db: SupportSQLiteDatabase) {
         super.onCreate(db)
-        Timber.d("Database created, inserting default rows")
+        log.d { "Database created, inserting default rows" }
         db.execSQL("INSERT INTO proxy_settings DEFAULT VALUES")
         db.execSQL("INSERT INTO general_settings DEFAULT VALUES")
         db.execSQL("INSERT INTO display_settings DEFAULT VALUES")

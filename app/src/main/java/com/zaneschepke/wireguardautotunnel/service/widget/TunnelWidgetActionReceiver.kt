@@ -3,6 +3,7 @@ package com.zaneschepke.wireguardautotunnel.service.widget
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Scope
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
@@ -12,7 +13,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelWidgetActionReceiver")
 
 class TunnelWidgetActionReceiver : BroadcastReceiver(), KoinComponent {
 
@@ -91,6 +93,6 @@ object WidgetActions : KoinComponent {
                 action.tunnelId?.let { tunnelCoordinator.stopTunnel(it) }
                     ?: tunnelCoordinator.stopActiveTunnels()
         }
-        Timber.d("Widget action %s done", action)
+        log.d { "Widget action ${action} done" }
     }
 }

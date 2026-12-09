@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.util.network
 
+import co.touchlab.kermit.Logger
 import com.marsounjan.icmp4a.Icmp
 import com.marsounjan.icmp4a.Icmp4a
 import com.zaneschepke.wireguardautotunnel.util.extensions.round
@@ -15,7 +16,8 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import timber.log.Timber
+
+private val log = Logger.withTag("NetworkUtils")
 
 class NetworkUtils(private val ioDispatcher: CoroutineDispatcher) {
 
@@ -55,13 +57,13 @@ class NetworkUtils(private val ioDispatcher: CoroutineDispatcher) {
                                 lastSuccessTime = Instant.now().toEpochMilli()
                             }
                             is Icmp.PingResult.Failed -> {
-                                Timber.w("Ping failed with result: ${result.message}")
+                                log.w { "Ping failed with result: ${result.message}" }
                             }
                         }
                     }
                     .catch {
                         when (it) {
-                            is CancellationException -> Timber.d("Ping completed")
+                            is CancellationException -> log.d { "Ping completed" }
                             else -> throw it
                         }
                     }

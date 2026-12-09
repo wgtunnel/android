@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.domain.model.InstalledPackage
 import com.zaneschepke.wireguardautotunnel.domain.repository.InstalledPackageRepository
 import com.zaneschepke.wireguardautotunnel.util.extensions.getFriendlyAppName
@@ -27,7 +28,8 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("InstalledAndroidPackageRepository")
 
 @OptIn(FlowPreview::class)
 class InstalledAndroidPackageRepository(
@@ -74,7 +76,7 @@ class InstalledAndroidPackageRepository(
             }
             .debounce(400.milliseconds)
             .onEach {
-                Timber.d("Refreshing installed packages due to package change")
+                log.d { "Refreshing installed packages due to package change" }
                 refreshInstalledPackages()
             }
             .flowOn(ioDispatcher)
@@ -122,7 +124,7 @@ class InstalledAndroidPackageRepository(
                                 isSystem = packageInfo.packageName !in launchable,
                             )
                         } catch (e: PackageManager.NameNotFoundException) {
-                            Timber.e(e)
+                            log.e(e) { e.message ?: "Error" }
                             null
                         }
                     }

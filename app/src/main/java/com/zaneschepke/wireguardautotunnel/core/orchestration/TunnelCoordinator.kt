@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.core.orchestration
 
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.parser.AmneziaConfigNormalizer
@@ -46,7 +47,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelCoordinator")
 
 class TunnelCoordinator(
     private val tunnelProvider: TunnelProvider,
@@ -152,10 +154,9 @@ class TunnelCoordinator(
                                 ),
                             )
                             .onFailure {
-                                Timber.e(
-                                    it,
-                                    "Failed to apply live tunnel features to tunnel ${config.id}",
-                                )
+                                log.e(it) {
+                                    "Failed to apply live tunnel features to tunnel ${config.id}"
+                                }
                             }
                             .onSuccess {
                                 globalEffectRepository.post(
@@ -221,7 +222,7 @@ class TunnelCoordinator(
         bootstrapCoordinator.isReady.first { it }
 
         if (backendStatus.value.activeTunnels.isNotEmpty()) {
-            Timber.d("Tunnel already active, skipping start of ${config.name}")
+            log.d { "Tunnel already active, skipping start of ${config.name}" }
             return@withLock
         }
 
@@ -363,7 +364,7 @@ class TunnelCoordinator(
                 )
             }
             .onFailure {
-                Timber.e(it)
+                log.e(it) { it.message ?: "Error" }
                 _errors.emit(TunnelErrorEvent.from(it, tunnelConfig.id))
             }
     }
@@ -378,12 +379,12 @@ class TunnelCoordinator(
     ): Config? {
         val entryId = exit.entryTunnelId ?: return null
         if (entryId == exit.id) {
-            Timber.w("Ignoring self-referential entry tunnel on ${exit.name}")
+            log.w { "Ignoring self-referential entry tunnel on ${exit.name}" }
             return null
         }
         val entry = tunnelRepository.getById(entryId)
         if (entry == null) {
-            Timber.w("Entry tunnel id=$entryId missing for ${exit.name}; starting one-hop")
+            log.w { "Entry tunnel id=$entryId missing for ${exit.name}; starting one-hop" }
             return null
         }
         return runCatching {
@@ -403,7 +404,7 @@ class TunnelCoordinator(
             outer
         }
             .onFailure {
-                Timber.e(it, "Failed to load entry tunnel ${entry.name} for ${exit.name}")
+                log.e(it) { "Failed to load entry tunnel ${entry.name} for ${exit.name}" }
             }
             .getOrNull()
     }
@@ -429,7 +430,7 @@ class TunnelCoordinator(
         withContext(NonCancellable) {
             tunnelMutex.withLock {
                 tunnelProvider.setLockDown(settings).onFailure {
-                    Timber.e(it, "Failed to apply lockdown/kill-switch settings")
+                    log.e(it) { "Failed to apply lockdown/kill-switch settings" }
                 }
             }
         }

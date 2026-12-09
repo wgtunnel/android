@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import co.touchlab.kermit.Logger
 import com.wgtunnel.backend.Backend
 import com.wgtunnel.backend.autotunnel.AutoTunnelReconciler
 import com.zaneschepke.networkmonitor.ActiveNetwork
@@ -45,7 +46,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import org.koin.android.ext.android.inject
 import org.koin.core.qualifier.named
-import timber.log.Timber
+
+private val log = Logger.withTag("AutoTunnelService")
 
 class AutoTunnelService : LifecycleService() {
 
@@ -81,7 +83,7 @@ class AutoTunnelService : LifecycleService() {
 
     private val androidAutoProjecting: Flow<Boolean> by lazy {
         AndroidAutoConnection.projecting(this)
-            .onEach { Timber.i("Android Auto projecting: $it") }
+            .onEach { log.i { "Android Auto projecting: $it" } }
             .shareIn(lifecycleScope, SharingStarted.WhileSubscribed(), replay = 1)
     }
 
@@ -156,7 +158,7 @@ class AutoTunnelService : LifecycleService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
-        Timber.d("onStartCommand executed with startId: $startId")
+        log.d { "onStartCommand executed with startId: $startId" }
         start()
         return START_STICKY
     }

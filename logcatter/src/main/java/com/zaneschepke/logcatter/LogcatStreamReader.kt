@@ -1,5 +1,6 @@
 package com.zaneschepke.logcatter
 
+import co.touchlab.kermit.Logger
 import com.zaneschepke.logcatter.model.LogMessage
 import java.io.BufferedReader
 import java.io.IOException
@@ -9,7 +10,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import timber.log.Timber
+
+private val log = Logger.withTag("LogcatStreamReader")
 
 class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
     private val bufferSize = 1024
@@ -97,14 +99,11 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
                 }
             }
         } catch (_: InterruptedIOException) {
-            Timber.d("Logcat reader has been shut down")
+            log.d { "Logcat reader has been shut down" }
         } catch (e: IOException) {
-            Timber.w(
-                e,
-                "Logcat read failed (process may have been killed or permission issue)",
-            )
+            log.w(e) { "Logcat read failed (process may have been killed or permission issue)" }
         } catch (e: Exception) {
-            Timber.e(e, "Unexpected error in logcat reader")
+            log.e(e) { "Unexpected error in logcat reader" }
         } finally {
             stop()
         }
@@ -117,7 +116,7 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
                 process = Runtime.getRuntime().exec(command)
                 reader = BufferedReader(InputStreamReader(process!!.inputStream), bufferSize)
             } catch (e: IOException) {
-                Timber.w(e, "Failed to start logcat reader")
+                log.w(e) { "Failed to start logcat reader" }
             }
         }
     }
@@ -127,7 +126,7 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
             process?.destroy()
             reader?.close()
         } catch (e: Exception) {
-            Timber.w(e, "Error while stopping logcat process")
+            log.w(e) { "Error while stopping logcat process" }
         } finally {
             process = null
             reader = null
@@ -138,7 +137,7 @@ class LogcatStreamReader(pid: Int, private val fileManager: LogFileManager) {
         try {
             Runtime.getRuntime().exec(clearCommand).waitFor()
         } catch (e: Exception) {
-            Timber.w(e, "Failed to clear logcat buffers")
+            log.w(e) { "Failed to clear logcat buffers" }
         }
     }
 }

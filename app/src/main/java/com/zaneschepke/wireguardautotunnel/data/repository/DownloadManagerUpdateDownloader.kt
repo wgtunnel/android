@@ -6,6 +6,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.data.network.StreamingFileDownloader
@@ -36,7 +37,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("DownloadManagerUpdateDownloader")
 
 /**
  * The system DownloadManager owns the transfer, so it survives the UI and the process. The active
@@ -89,15 +91,14 @@ class DownloadManagerUpdateDownloader(
                     if (viaManager.isSuccess) return@withLock viaManager
 
                     // Also when the provider is missing, enqueue then throws instead of returning
-                    Timber.w(
-                        viaManager.exceptionOrNull(),
-                        "DownloadManager unusable, downloading in app",
-                    )
+                    log.w(viaManager.exceptionOrNull()) {
+                        "DownloadManager unusable, downloading in app"
+                    }
                     prefs.edit { clear() }
                 }
                 runCatching { startFallback(update, url, fileName) }
                     .onFailure {
-                        Timber.e(it, "Failed to start update download")
+                        log.e(it) { "Failed to start update download" }
                         _state.value = UpdateDownloadState.Failed
                     }
             }
@@ -106,10 +107,10 @@ class DownloadManagerUpdateDownloader(
     // Called with mutex held, for a DownloadManager download that stopped making progress
     private fun switchToFallback(id: Long) {
         val update = storedUpdate()
-        Timber.w(
+        log.w {
             "DownloadManager made no progress for ${STALL_MS / 1000}s (${statusOf(id)}), " +
-                "downloading in app",
-        )
+                "downloading in app"
+        }
         discardFailed(id)
         val url = update?.apkUrl
         val fileName = update?.apkFileName
@@ -119,7 +120,7 @@ class DownloadManagerUpdateDownloader(
         }
         runCatching { startFallback(update, url, fileName) }
             .onFailure {
-                Timber.e(it, "Failed to start update download")
+                log.e(it) { "Failed to start update download" }
                 _state.value = UpdateDownloadState.Failed
             }
     }
@@ -167,7 +168,7 @@ class DownloadManagerUpdateDownloader(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (t: Throwable) {
-                    Timber.e(t, "In app update download failed")
+                    log.e(t) { "In app update download failed" }
                     if (publishFallback(self, UpdateDownloadState.Failed) && !isUiListening()) {
                         notificationService.showUpdateDownloadFailed()
                     }
@@ -376,7 +377,7 @@ class DownloadManagerUpdateDownloader(
                     )
                 DownloadManager.STATUS_FAILED -> {
                     val reason = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
-                    Timber.w("Update download failed, DownloadManager reason=$reason")
+                    log.w { "Update download failed, DownloadManager reason=$reason" }
                     UpdateDownloadState.Failed
                 }
                 DownloadManager.STATUS_PAUSED -> {
@@ -404,7 +405,7 @@ class DownloadManagerUpdateDownloader(
                     ?.takeIf { it.exists() }
         if (file == null || file.length() <= 0L) return UpdateDownloadState.Failed
         if (expectedSize > 0 && file.length() != expectedSize) {
-            Timber.w("Downloaded APK is ${file.length()} bytes, expected $expectedSize")
+            log.w { "Downloaded APK is ${file.length()} bytes, expected $expectedSize" }
             file.delete()
             return UpdateDownloadState.Failed
         }

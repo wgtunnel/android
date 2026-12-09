@@ -15,10 +15,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.FileManagerChooserSheet
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
-import timber.log.Timber
+
+private val log = Logger.withTag("Functions")
 
 @Composable
 fun rememberFileImportLauncherForResult(
@@ -108,7 +110,7 @@ fun rememberFileExportLauncherForResult(
                     }
 
                     if (isStubOnly) {
-                        Timber.w("Detected Android TV stub file picker — export not supported")
+                        log.w { "Detected Android TV stub file picker — export not supported" }
                         onUnsupported()
                     }
 

@@ -6,13 +6,15 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.content.ContextCompat
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.StringValue
-import timber.log.Timber
+
+private val log = Logger.withTag("FileExportCoordinator")
 
 class FileExportCoordinator(
     private val context: Context,
@@ -36,9 +38,9 @@ class FileExportCoordinator(
             }
 
         try {
-            Timber.d(
-                "Exporting ${export.fileName} ${if (export.uri == null) "via Downloads" else "via SAF"}",
-            )
+            log.d {
+                "Exporting ${export.fileName} ${if (export.uri == null) "via Downloads" else "via SAF"}"
+            }
             export.prepareFile(shareFile)
             fileUtils.exportFile(shareFile, export.uri, export.mimeType).getOrElse {
                 postFailure(it)
@@ -62,7 +64,7 @@ class FileExportCoordinator(
     }
 
     private suspend fun postFailure(error: Throwable) {
-        Timber.e(error, "Failed to export file")
+        log.e(error) { "Failed to export file" }
         globalEffectRepository.post(
             GlobalSideEffect.Snackbar(
                 StringValue.StringResource(

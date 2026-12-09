@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import androidx.core.net.toUri
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +14,8 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
-import timber.log.Timber
+
+private val log = Logger.withTag("AndroidAutoConnection")
 
 /**
  * Whether Android Auto is projecting to a head unit, wired or wireless. Reads the same state as
@@ -55,6 +57,6 @@ object AndroidAutoConnection {
             index >= 0 && cursor.getInt(index) == TYPE_PROJECTION
         } ?: false
     }
-        .onFailure { Timber.w(it, "Failed to read Android Auto connection state") }
+        .onFailure { log.w(it) { "Failed to read Android Auto connection state" } }
         .getOrDefault(false)
 }

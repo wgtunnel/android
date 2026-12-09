@@ -41,5 +41,5 @@ dependencies {
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
 
-    implementation(libs.timber)
+    implementation(libs.kermit)
 }

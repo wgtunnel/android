@@ -3,7 +3,9 @@ package com.zaneschepke.wireguardautotunnel.service.tile
 import android.content.ComponentName
 import android.content.Context
 import android.service.quicksettings.TileService
-import timber.log.Timber
+import co.touchlab.kermit.Logger
+
+private val log = Logger.withTag("TunnelTileRefresher")
 
 object TunnelTileRefresher : TileRefresher {
     override fun refresh(context: Context) {
@@ -16,6 +18,6 @@ object TunnelTileRefresher : TileRefresher {
                 ComponentName(context, TunnelControlTile::class.java),
             )
         }
-            .onFailure { Timber.w(it, "Tunnel tile refresh failed") }
+            .onFailure { log.w(it) { "Tunnel tile refresh failed" } }
     }
 }

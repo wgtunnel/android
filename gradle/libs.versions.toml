@@ -34,7 +34,7 @@ qrose = "1.3.1"
 roomVersion = "2.8.5"
 semver4j = "3.1.0"
 slf4jAndroid = "1.7.36"
-timber = "5.0.1"
+kermit = "2.2.1"
 androidGradlePlugin = "9.5.3"
 kotlin = "2.5.0"
 ksp = "2.3.14"
@@ -103,7 +103,7 @@ glance = ["androidx-glance-appwidget", "androidx-glance-material3"]
 ui-utilities = ["pin-lock-compose", "qrose", "reorderable", "quickie-foss", "androidx-core-splashscreen"]
 
 # Misc utilities
-misc-utilities = ["semver4j", "icmp4a", "slf4j-android", "timber"]
+misc-utilities = ["semver4j", "icmp4a", "slf4j-android", "kermit"]
 
 # Appcompat and storage
 androidx-appcompat = ["androidx-appcompat"]
@@ -196,7 +196,7 @@ pin-lock-compose = { module = "com.zaneschepke:pin_lock_compose", version.ref = 
 qrose = { module = "io.github.alexzhirkevich:qrose", version.ref = "qrose" }
 semver4j = { module = "com.vdurmont:semver4j", version.ref = "semver4j" }
 slf4j-android = { module = "org.slf4j:slf4j-android", version.ref = "slf4jAndroid" }
-timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 quickie-foss = { module = "com.github.T8RIN.QuickieExtended:quickie-foss", version.ref = "quickieFoss" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }

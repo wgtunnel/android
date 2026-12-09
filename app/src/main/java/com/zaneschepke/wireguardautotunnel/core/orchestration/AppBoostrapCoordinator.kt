@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.core.orchestration
 
 import android.content.Context
+import co.touchlab.kermit.Logger
 import com.zaneschepke.logcatter.LogReader
 import com.zaneschepke.wireguardautotunnel.core.tunnel.TunnelProvider
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -20,7 +21,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.launch
-import timber.log.Timber
+
+private val log = Logger.withTag("AppBoostrapCoordinator")
 
 class AppBoostrapCoordinator(
     private val monitoringRepository: MonitoringSettingsRepository,
@@ -49,9 +51,9 @@ class AppBoostrapCoordinator(
         try {
             criticalTasks.awaitAll()
             _isReady.value = true
-            Timber.d("App bootstrap completed successfully")
+            log.d { "App bootstrap completed successfully" }
         } catch (e: Exception) {
-            Timber.e(e, "One or more critical bootstrap tasks failed")
+            log.e(e) { "One or more critical bootstrap tasks failed" }
             _isReady.value = true
         } finally {
             TunnelTileRefresher.refresh(context)
@@ -88,7 +90,7 @@ class AppBoostrapCoordinator(
             TunnelMode.LOCK_DOWN -> {
                 val lockdownSettings = lockdownRepository.getLockdownSettings()
                 tunnelProvider.setLockDown(lockdownSettings).onFailure {
-                    Timber.w(it, "Failed to restore lockdown/kill-switch on startup")
+                    log.w(it) { "Failed to restore lockdown/kill-switch on startup" }
                 }
             }
             else -> Unit

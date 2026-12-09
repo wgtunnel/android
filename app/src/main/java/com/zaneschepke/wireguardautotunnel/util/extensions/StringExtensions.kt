@@ -1,7 +1,9 @@
 package com.zaneschepke.wireguardautotunnel.util.extensions
 
+import co.touchlab.kermit.Logger
 import java.util.Locale
-import timber.log.Timber
+
+private val log = Logger.withTag("StringExtensions")
 
 fun String.abbreviateKey(prefixLength: Int = 6): String {
     val full = this
@@ -19,13 +21,13 @@ fun String.capitalize(locale: Locale): String {
 fun List<String>.isMatchingToWildcardList(value: String): Boolean {
     val excludeValues =
         this.filter { it.startsWith("!") }.map { it.removePrefix("!").transformWildcardsToRegex() }
-    Timber.d("Excluded values: $excludeValues")
+    log.d { "Excluded values: $excludeValues" }
     val includedValues = this.filter { !it.startsWith("!") }.map { it.transformWildcardsToRegex() }
-    Timber.d("Included values: $includedValues")
+    log.d { "Included values: $includedValues" }
     val matches = includedValues.filter { it.matches(value) }
     val excludedMatches = excludeValues.filter { it.matches(value) }
-    Timber.d("Excluded matches: $excludedMatches")
-    Timber.d("Matches: $matches")
+    log.d { "Excluded matches: $excludedMatches" }
+    log.d { "Matches: $matches" }
     return matches.isNotEmpty() && excludedMatches.isEmpty()
 }
 

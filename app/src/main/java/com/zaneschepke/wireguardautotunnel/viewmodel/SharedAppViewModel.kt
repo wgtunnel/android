@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigParseException
@@ -79,8 +80,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import timber.log.Timber
 import xyz.teamgravity.pin_lock_compose.PinManager
+
+private val log = Logger.withTag("SharedAppViewModel")
 
 class SharedAppViewModel(
     private val appStateRepository: AppStateRepository,
@@ -346,7 +348,7 @@ class SharedAppViewModel(
         }
 
         tunnelBackendCoordinator.changeMode(mode).onFailure {
-            Timber.e(it, "Failed to change app mode to $mode")
+            log.e(it) { "Failed to change app mode to $mode" }
             postSideEffect(
                 GlobalSideEffect.Snackbar(
                     StringValue.StringResource(R.string.mode_change_failed),
@@ -749,7 +751,7 @@ class SharedAppViewModel(
                 importFromClipboard(body)
             }
         } catch (e: Exception) {
-            Timber.e(e)
+            log.e(e) { e.message ?: "Error" }
             postSideEffect(
                 GlobalSideEffect.Snackbar(
                     StringValue.StringResource(R.string.error_download_failed),

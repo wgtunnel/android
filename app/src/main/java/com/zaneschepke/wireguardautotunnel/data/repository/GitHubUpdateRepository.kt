@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.data.repository
 
 import android.os.Build
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.data.mapper.GitHubReleaseMapper
 import com.zaneschepke.wireguardautotunnel.data.network.GitHubApi
@@ -10,7 +11,8 @@ import com.zaneschepke.wireguardautotunnel.util.Constants
 import com.zaneschepke.wireguardautotunnel.util.NumberUtils
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("GitHubUpdateRepository")
 
 class GitHubUpdateRepository(
     private val gitHubApi: GitHubApi,
@@ -21,13 +23,17 @@ class GitHubUpdateRepository(
 
     override suspend fun checkForUpdate(currentVersion: String): Result<AppUpdate?> =
         withContext(ioDispatcher) {
-            Timber.i("Checking for update (current=$currentVersion)")
+            log.i { "Checking for update (current=$currentVersion)" }
             val isNightly = BuildConfig.VERSION_NAME.contains("nightly", ignoreCase = true)
             val release =
                 if (isNightly) {
-                    gitHubApi.getNightlyRelease(githubOwner, githubRepo).onFailure(Timber::e)
+                    gitHubApi.getNightlyRelease(githubOwner, githubRepo).onFailure {
+                        log.e(it) { "Failed to fetch release" }
+                    }
                 } else {
-                    gitHubApi.getLatestRelease(githubOwner, githubRepo).onFailure(Timber::e)
+                    gitHubApi.getLatestRelease(githubOwner, githubRepo).onFailure {
+                        log.e(it) { "Failed to fetch release" }
+                    }
                 }
             release.map { release ->
                 val choice =
@@ -38,9 +44,9 @@ class GitHubUpdateRepository(
                     ) ?: return@map null
                 val newVersion = choice.version
 
-                Timber.i(
-                    "Latest version: $newVersion (${choice.asset.name}), current version: $currentVersion",
-                )
+                log.i {
+                    "Latest version: $newVersion (${choice.asset.name}), current version: $currentVersion"
+                }
                 val updateAvailable =
                     if (isNightly) {
                         newVersion != currentVersion

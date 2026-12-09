@@ -3,6 +3,7 @@ package com.zaneschepke.wireguardautotunnel.service.widget
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.updateAll
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.di.Scope
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
@@ -13,7 +14,8 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelWidgetRefresher")
 
 object TunnelWidgetRefresher : KoinComponent {
     private val applicationScope: CoroutineScope by inject(named(Scope.APPLICATION))
@@ -30,7 +32,7 @@ object TunnelWidgetRefresher : KoinComponent {
                             .isNotEmpty()
                     if (placed) TunnelWidget().updateAll(context)
                 }
-                    .onFailure { Timber.w(it, "Tunnel widget refresh failed") }
+                    .onFailure { log.w(it) { "Tunnel widget refresh failed" } }
             }
         }
     }
