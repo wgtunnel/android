@@ -7,10 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -20,7 +16,6 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.wgtunnel.parser.AmneziaPresets.Mimic
-import com.wgtunnel.parser.crypto.Key
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
@@ -57,23 +52,12 @@ fun InterfaceSection(
                 }
                 Row {
                     if (isTv) {
-                        IconButton(
-                            enabled = true,
-                            onClick = {
-                                val privateKey = Key.generatePrivateKey()
-                                val publicKey = Key.generatePublicKey(privateKey)
-                                onInterfaceChange(
-                                    uiState.draft.config.`interface`.copy(
-                                        privateKey = privateKey.toBase64(),
-                                        publicKey = publicKey.toBase64(),
-                                    ),
-                                )
-                            },
-                        ) {
-                            Icon(
-                                Icons.Rounded.Refresh,
-                                stringResource(R.string.rotate_keys),
-                                tint = MaterialTheme.colorScheme.onSurface,
+                        RotateKeysButton { privateKey, publicKey ->
+                            onInterfaceChange(
+                                uiState.draft.config.`interface`.copy(
+                                    privateKey = privateKey,
+                                    publicKey = publicKey,
+                                ),
                             )
                         }
                     }

@@ -7,10 +7,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLocale
@@ -20,7 +18,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.wgtunnel.parser.crypto.Key
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberClipboardHelper
@@ -51,22 +48,9 @@ fun BasicInterfaceFields(
             trailing =
                 if (!LocalIsAndroidTV.current) {
                     {
-                        IconButton(
-                            onClick = {
-                                val privateKey = Key.generatePrivateKey()
-                                val publicKey = Key.generatePublicKey(privateKey)
-                                onInterfaceChange(
-                                    interfaceState.copy(
-                                        privateKey = privateKey.toBase64(),
-                                        publicKey = publicKey.toBase64(),
-                                    ),
-                                )
-                            },
-                        ) {
-                            Icon(
-                                Icons.Rounded.Refresh,
-                                stringResource(R.string.rotate_keys),
-                                tint = MaterialTheme.colorScheme.onSurface,
+                        RotateKeysButton { privateKey, publicKey ->
+                            onInterfaceChange(
+                                interfaceState.copy(privateKey = privateKey, publicKey = publicKey),
                             )
                         }
                     }

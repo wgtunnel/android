@@ -50,6 +50,7 @@
     <string name="add_peer">Add peer</string>
     <string name="interface_">Interface</string>
     <string name="rotate_keys">Rotate keys</string>
+    <string name="rotate_keys_confirm">Generate a new private key? The tunnel stops connecting until the server has the new public key.</string>
     <string name="private_key">Private key</string>
     <string name="copy_public_key">Copy public key</string>
     <string name="base64_key">Base64 key</string>
