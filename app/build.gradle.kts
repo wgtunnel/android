@@ -273,8 +273,8 @@ dependencies {
     androidTestImplementation(libs.androidx.room.testing)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.manifest)
-
-    debugImplementation(libs.leakcanary.android)
+// Local dev leak testing
+//    debugImplementation(libs.leakcanary.android)
 
     // DI
     implementation(platform(libs.koin.bom))

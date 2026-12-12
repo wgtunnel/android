@@ -47,7 +47,7 @@ ktfmt = "0.29.0"
 licensee = "1.14.1"
 lifecycleViewmodelNavigation3 = "2.11.1"
 sonner = "0.5.0"
-core = "1.14.4"
+core = "1.14.6"
 aboutlibraries = "15.3.0"
 
 [bundles]
@@ -124,7 +124,6 @@ androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", ver
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
 icmp4a = { module = "com.marsounjan:icmp4a", version.ref = "icmp4a" }
-leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanaryAndroid" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
