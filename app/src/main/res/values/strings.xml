@@ -514,6 +514,18 @@
 
     <string name="status_template">status: %1$s</string>
     <string name="uptime_template">uptime: %1$s</string>
+    <string name="dns_status_template">DNS: %1$s</string>
+    <string name="dns_status_doh" translatable="false">DoH</string>
+    <string name="dns_status_dot" translatable="false">DoT</string>
+    <string name="dns_status_plain">plain</string>
+    <string name="dns_status_system">system</string>
+    <string name="dns_security_authenticated">encrypted, server verified</string>
+    <string name="dns_security_opportunistic">encrypted, server not verified</string>
+    <string name="dns_security_unencrypted">not encrypted</string>
+    <string name="dns_discovery_pending">looking for an encrypted server</string>
+    <string name="dns_discovery_none">no usable encrypted server offered</string>
+    <string name="dns_discovery_unreachable">DNS servers did not answer</string>
+    <string name="dns_status_failing">DNS: queries are failing</string>
     <string name="socks5_proxy_template">socks5 proxy: %1$s</string>
     <string name="socks5_proxy_protected_template">socks5 proxy: %1$s (password protected)</string>
     <string name="http_proxy_template">http proxy: %1$s</string>
