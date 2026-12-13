@@ -483,6 +483,9 @@
     <string name="plain_dns_desc">Resolve using unencrypted DNS</string>
     <string name="auto_dns">Automatic (DDR)</string>
     <string name="auto_dns_desc">Use the encrypted server the tunnel\'s DNS servers point to</string>
+    <string name="dns_server_name_label">Expected server name (optional)</string>
+    <string name="dns_server_name_hint">dns.example.com</string>
+    <string name="dns_server_name_description">Only this server is accepted, and its certificate must be valid for the name. DNS fails if it cannot be used. Leave empty to accept the server the tunnel\'s DNS servers point to.</string>
     <string name="auto_dns_note">Asks the tunnel\'s DNS servers which encrypted server to use and switches to it. If they offer none, DNS stays unencrypted inside the tunnel.</string>
     <string name="current_system_dns">Current system DNS</string>
     <string name="dns_error_empty">Endpoint cannot be empty</string>

@@ -25,6 +25,7 @@ data class DnsSettings(
     val useTunnelDnsServersInSplit: Boolean = true,
     @ColumnInfo(name = "tunnel_dns_endpoint") val tunnelDnsEndpoint: String? = null,
     @ColumnInfo(name = "tunnel_dns_resolver") val tunnelDnsResolver: String? = null,
+    @ColumnInfo(name = "tunnel_dns_server_name") val tunnelDnsServerName: String? = null,
     @ColumnInfo(name = "local_suffixes") val localSuffixes: String? = null,
     @ColumnInfo(name = "foreign_dns_policy", defaultValue = "0")
     val foreignDnsPolicy: ForeignDnsPolicy = ForeignDnsPolicy.Redirect,

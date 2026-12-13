@@ -2,6 +2,7 @@ package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.dokar.sonner.ToastType
+import com.wgtunnel.backend.model.dns.DnsValidationError
 import com.wgtunnel.backend.model.dns.DnsValidator
 import com.wgtunnel.parser.ConfigParseException
 import com.zaneschepke.networkmonitor.NetworkMonitor
@@ -131,6 +132,26 @@ class DnsViewModel(
         val usesResolver =
             usesEncryptedEndpoint && settings.tunnelDnsProtocol != TunnelDnsProtocol.Plain
 
+        val usesServerName =
+            settings.tunnelDnsProtocol == TunnelDnsProtocol.Auto &&
+                (settings.tunnelDnsMode == TunnelDnsMode.Encrypted ||
+                    settings.tunnelDnsMode.isSplitMode())
+        val serverName =
+            settings.tunnelDnsServerName?.trim()?.trimEnd('.')?.lowercase().orEmpty().takeIf {
+                usesServerName
+            }
+        // A name only: discovery supplies the address, port and path
+        if (!serverName.isNullOrEmpty() && !HOSTNAME.matches(serverName)) {
+            reduce { state.copy(tunnelServerNameError = DnsValidationError.InvalidHost) }
+            postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(DnsValidationError.InvalidHost.labelRes()),
+                    type = ToastType.Error,
+                ),
+            )
+            return@intent
+        }
+
         if (
             settings.tunnelDnsMode == TunnelDnsMode.Encrypted ||
                 settings.tunnelDnsMode.isSplitMode()
@@ -219,6 +240,7 @@ class DnsViewModel(
                             }
                         else -> null
                     },
+                tunnelDnsServerName = serverName?.ifEmpty { null },
                 tunnelDnsResolver =
                     if (usesResolver) {
                         DnsValidator.normalizeUpstreamResolvers(settings.tunnelDnsResolver)
@@ -298,6 +320,15 @@ class DnsViewModel(
         }
     }
 
+    fun setTunnelDnsServerName(input: String) = intent {
+        reduce {
+            state.copy(
+                dnsSettings = state.dnsSettings.copy(tunnelDnsServerName = input),
+                tunnelServerNameError = null,
+            )
+        }
+    }
+
     fun setTunnelDnsResolver(input: String) = intent {
         reduce {
             state.copy(
@@ -342,5 +373,14 @@ class DnsViewModel(
             stored.copy(quickConfig = updated.withName(stored.name).asQuickString()),
         )
         return true
+    }
+
+    private companion object {
+        // Dot separated labels with a letter in the last one, which rules out IP addresses
+        val HOSTNAME =
+            Regex(
+                "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+" +
+                    "(?=[a-z0-9-]*[a-z])[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$",
+            )
     }
 }

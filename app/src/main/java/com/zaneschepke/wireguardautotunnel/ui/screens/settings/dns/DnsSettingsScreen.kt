@@ -382,6 +382,21 @@ fun DnsSettingsScreen(
                                 stringResource(R.string.auto_dns_note),
                                 modifier = Modifier.padding(horizontal = 16.dp),
                             )
+                            ConfigurationTextBox(
+                                modifier =
+                                    Modifier.padding(horizontal = 16.dp)
+                                        .padding(top = 8.dp)
+                                        .fillMaxWidth(),
+                                hint = stringResource(R.string.dns_server_name_hint),
+                                label = stringResource(R.string.dns_server_name_label),
+                                value = uiState.dnsSettings.tunnelDnsServerName ?: "",
+                                isError = uiState.tunnelServerNameError != null,
+                                onValueChange = viewModel::setTunnelDnsServerName,
+                            )
+                            DescriptionText(
+                                stringResource(R.string.dns_server_name_description),
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                            )
                         }
                         if (
                             showCustomServer &&

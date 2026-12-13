@@ -78,9 +78,12 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 )
             }
 
+    // When set, discovery accepts only this server and never falls back to plain DNS
+    fun expectedServerName(): String? = tunnelDnsServerName?.trim()?.ifEmpty { null }
+
     fun splitUpstream(): Triple<String, String?, List<String>> {
         return if (tunnelDnsProtocol == TunnelDnsProtocol.Auto) {
-            Triple("ddr", null, designatingResolvers())
+            Triple("ddr", expectedServerName(), designatingResolvers())
         } else if (tunnelDnsProtocol == TunnelDnsProtocol.Plain && useTunnelDnsServersInSplit) {
             val endpoints = config.parseDnsServersOnly().map { DnsHostUtils.ensurePort53(it) }
             if (endpoints.isEmpty()) {
@@ -100,7 +103,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 TunnelDnsProtocol.Dot -> Triple("dot", getHost(endpoint), listOf(endpoint))
                 TunnelDnsProtocol.Plain ->
                     Triple("plain", null, listOf(DnsHostUtils.ensurePort53(endpoint)))
-                TunnelDnsProtocol.Auto -> Triple("ddr", null, designatingResolvers())
+                TunnelDnsProtocol.Auto -> Triple("ddr", expectedServerName(), designatingResolvers())
             }
         }
     }
@@ -134,6 +137,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
             TunnelDnsConfig(
                 defaultTransport = "ddr",
                 upstream = designatingResolvers(),
+                serverName = expectedServerName(),
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
             )
 
