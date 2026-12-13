@@ -166,7 +166,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <br />
           <sub><b>Matthaiks</b></sub></a>
         <br />
-        <sub><b>2451 words</b></sub>
+        <sub><b>2650 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Pida88"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17799913/medium/ac2cec66927300857724bef7bd432cd3.jpg" />
@@ -175,7 +175,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <br />
           <sub><b>(Pida88)</b></sub></a>
         <br />
-        <sub><b>2211 words</b></sub>
+        <sub><b>2460 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/sosboy-san"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18007463/medium/097318a3b23c3de1eb32ef09893be3a5.png" />
@@ -262,6 +262,15 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>950 words</b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/Vladimir15426"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13545542/medium/93cab74a19ac4bb535527f31f2d1199b_default.png" />
+          <br />
+          <sub><b>Vladimir</b></sub>
+          <br />
+          <sub><b>(Vladimir15426)</b></sub></a>
+        <br />
+        <sub><b>537 words</b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/tehb29"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17950253/medium/73287160ada318e24dae684912e5f3d5.png" />
           <br />
           <sub><b>Den</b></sub>
@@ -302,6 +311,8 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <br />
         <sub><b>271 words</b></sub>
       </td>
+    </tr>
+    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/TrainsLater"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17735369/medium/fb369833f9b67141e2823873bfbacde2_default.png" />
           <br />
@@ -309,8 +320,6 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <br />
         <sub><b>265 words</b></sub>
       </td>
-    </tr>
-    <tr>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/georgybog"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14779108/medium/da357a1603284460ec743f3c8cb51ba5.png" />
           <br />
