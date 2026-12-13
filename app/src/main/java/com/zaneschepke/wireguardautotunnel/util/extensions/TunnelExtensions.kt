@@ -90,10 +90,16 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
         }
     }
 
+    // The endpoint hostname is resolved inside the tunnel: by the servers entered in settings,
+    // or else by the tunnel's own DNS servers. With neither, bootstrap DNS resolves it.
     fun upstreamResolver(): List<String> =
         when (tunnelDnsProtocol) {
             TunnelDnsProtocol.Doh,
-            TunnelDnsProtocol.Dot -> DnsValidator.parseUpstreamResolvers(tunnelDnsResolver)
+            TunnelDnsProtocol.Dot ->
+                DnsValidator.parseUpstreamResolvers(tunnelDnsResolver).ifEmpty {
+                    // DNS lines may also carry search domains, only servers are usable here
+                    config.parseDnsServersOnly().filter { DnsHostUtils.isIpAddress(it) }
+                }
             TunnelDnsProtocol.Plain -> emptyList()
         }
 
