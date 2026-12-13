@@ -2,8 +2,10 @@ package com.zaneschepke.wireguardautotunnel.util
 
 import android.content.Context
 import androidx.annotation.StringRes
+import co.touchlab.kermit.Logger
 import java.util.IllegalFormatException
-import timber.log.Timber
+
+private val log = Logger.withTag("StringValue")
 
 sealed class StringValue {
     data class DynamicString(val value: String) : StringValue()
@@ -31,10 +33,9 @@ sealed class StringValue {
                     context.getString(resId, *stringArgs)
                 } catch (e: IllegalFormatException) {
                     // Show unformatted instead of crash
-                    Timber.e(
-                        e,
-                        "Bad format arguments for ${context.resources.getResourceName(resId)}",
-                    )
+                    log.e(e) {
+                        "Bad format arguments for ${context.resources.getResourceName(resId)}"
+                    }
                     context.getString(resId)
                 }
             }

@@ -3,54 +3,32 @@ package com.zaneschepke.wireguardautotunnel.data.repository
 import com.zaneschepke.wireguardautotunnel.data.dao.GeneralSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.entity.GeneralSettings as Entity
 import com.zaneschepke.wireguardautotunnel.data.mapper.toDomain
-import com.zaneschepke.wireguardautotunnel.data.mapper.toEntity
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings as Domain
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
-import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class RoomSettingsRepository(private val settingsDao: GeneralSettingsDao) :
-    GeneralSettingRepository {
-    override suspend fun upsert(generalSettings: Domain) {
-        settingsDao.upsert(generalSettings.toEntity())
-    }
+class RoomSettingsRepository(private val dao: GeneralSettingsDao) : GeneralSettingRepository {
+    override val flow: Flow<Domain> = dao.flow().map { (it ?: Entity()).toDomain() }
 
-    override val flow = settingsDao.getGeneralSettingsFlow().map { (it ?: Entity()).toDomain() }
+    override suspend fun getGeneralSettings(): Domain = (dao.get() ?: Entity()).toDomain()
 
-    override suspend fun getGeneralSettings(): Domain {
-        return (settingsDao.getGeneralSettings() ?: Entity()).toDomain()
-    }
+    override suspend fun updateAppMode(tunnelMode: TunnelMode) = dao.updateTunnelMode(tunnelMode)
 
-    override suspend fun updateTheme(theme: Theme) {
-        settingsDao.updateTheme(theme.name)
-    }
+    override suspend fun updateMultiTunnel(enabled: Boolean) = dao.updateMultiTunnel(enabled)
 
-    override suspend fun updateLocale(locale: String) {
-        settingsDao.updateLocale(locale)
-    }
+    override suspend fun updateGlobalSplitTunnel(enabled: Boolean) =
+        dao.updateGlobalSplitTunnel(enabled)
 
-    override suspend fun updatePinLockEnabled(enabled: Boolean) {
-        settingsDao.updatePinLockEnabled(enabled)
-    }
+    override suspend fun updateGlobalAmneziaEnabled(enabled: Boolean) =
+        dao.updateGlobalAmnezia(enabled)
 
-    override suspend fun updateAppMode(tunnelMode: TunnelMode) {
-        settingsDao.updateAppMode(tunnelMode)
-    }
+    override suspend fun updateStrictSplitTunnel(enabled: Boolean) =
+        dao.updateStrictSplitTunnel(enabled)
 
-    override suspend fun updateGlobalAmneziaEnabled(enabled: Boolean) {
-        settingsDao.updateGlobalAmneziaEnabled(enabled)
-    }
+    override suspend fun updateTunnelScripting(enabled: Boolean) =
+        dao.updateTunnelScripting(enabled)
 
-    override suspend fun updateScreenRecordingSecurity(enabled: Boolean) {
-        settingsDao.updateScreenRecordingSecurity(enabled)
-    }
-
-    override suspend fun updateSeamlessRecovery(enabled: Boolean) {
-        settingsDao.updateSeamlessRecovery(enabled)
-    }
-
-    override suspend fun updateSeamlessRecoveryBounceDelay(seconds: Int) {
-        settingsDao.updateSeamlessRecoveryBounceDelay(seconds)
-    }
+    override suspend fun updatePacketTtl(ttl: Int?) = dao.updatePacketTtl(ttl)
 }

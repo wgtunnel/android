@@ -166,7 +166,7 @@ jobs:
 
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           # Must be a PAT because bot creates release
           token: ${{ secrets.PAT }}
@@ -275,7 +275,7 @@ jobs:
         run: printf '%s' "$SERVICE_ACCOUNT_JSON" > service_account.json
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.344.0
+        uses: ruby/setup-ruby@v1.345.0
         with:
           ruby-version: '3.4'
           bundler-cache: true

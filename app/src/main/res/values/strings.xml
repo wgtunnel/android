@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">WG Tunnel</string>
-    <string name="app_permission_title">Control tunnels and auto-tunnel features.</string>
-    <string name="app_permission_description">Control tunnels and auto-tunnel features.</string>
     <string name="vpn_channel_id" translatable="false">VPN Channel</string>
     <string name="proxy_channel_id" translatable="false">Proxy Channel</string>
     <string name="github_url" translatable="false">https://github.com/wgtunnel/wgtunnel/issues</string>
@@ -52,6 +50,7 @@
     <string name="add_peer">Add peer</string>
     <string name="interface_">Interface</string>
     <string name="rotate_keys">Rotate keys</string>
+    <string name="rotate_keys_confirm">Generate a new private key? The tunnel stops connecting until the server has the new public key.</string>
     <string name="private_key">Private key</string>
     <string name="copy_public_key">Copy public key</string>
     <string name="base64_key">Base64 key</string>
@@ -66,7 +65,7 @@
     <string name="mode_change_failed">Couldn\'t switch app mode, please try again</string>
     <string name="lockdown_apply_failed">Couldn\'t apply lockdown settings, please try again</string>
     <string name="tunnel_on_wifi">Tunnel on Wi-Fi</string>
-    <string name="my_email" translatable="false">support@zaneschepke.com</string>
+    <string name="my_email" translatable="false">support@wgtunnel.com</string>
     <string name="email_subject">WG Tunnel Support</string>
     <string name="email_chooser">Send an email…</string>
     <string name="docs_description">Read the docs</string>
@@ -122,6 +121,7 @@
     <string name="add_wifi_name">Add Wi-Fi name</string>
     <string name="primary_tunnel">Default tunnel</string>
     <string name="entry_tunnel">Entry tunnel</string>
+    <string name="exit_tunnel">Exit tunnel</string>
     <string name="entry_tunnel_desc">Send this tunnel through another tunnel.</string>
     <string name="entry_tunnel_none">None</string>
     <string name="entry_tunnel_none_desc">Use this tunnel on its own.</string>
@@ -307,6 +307,7 @@
     <string name="mimic_quic">Mimic QUIC</string>
     <string name="mimic_dns">Mimic DNS</string>
     <string name="mimic_sip">Mimic SIP</string>
+    <string name="mimic_stun">Mimic STUN</string>
     <string name="active_tunnel_update_failed">Active tunnel update failed</string>
     <string name="ddns_auto_update">Dynamic DNS (DDNS)</string>
     <string name="ddns_auto_update_description">
@@ -510,9 +511,24 @@
     <string name="tunnel_state_resolving_dns">Resolving DNS</string>
     <string name="tunnel_state_handshake_failure">Handshake failure</string>
     <string name="tunnel_state_disconnected">Disconnected</string>
+    <string name="tunnel_state_disconnecting">Disconnecting</string>
     <string name="tunnel_state_starting">Starting</string>
 
     <string name="status_template">status: %1$s</string>
+    <string name="tunnel_details">Tunnel details</string>
+    <string name="tunnel_details_desc">Choose what\'s shown under a running tunnel on the main screen</string>
+    <string name="detail_status">Status</string>
+    <string name="detail_status_desc">Whether the tunnel is connected, connecting or having trouble</string>
+    <string name="detail_uptime">Uptime</string>
+    <string name="detail_uptime_desc">How long the tunnel has been running</string>
+    <string name="detail_recovery_attempts">Recovery attempts</string>
+    <string name="detail_recovery_attempts_desc">How many times seamless recovery has restarted the tunnel. Shown after the first</string>
+    <string name="detail_peer">Peer details</string>
+    <string name="detail_peer_desc">Each peer\'s shortened public key, data transferred and last handshake</string>
+    <string name="detail_endpoint_desc">The server address each peer connects to</string>
+    <string name="detail_proxy">Proxy addresses</string>
+    <string name="detail_proxy_desc">The local SOCKS5 and HTTP proxy addresses, in proxy mode</string>
+    <string name="recovery_attempts_template">recovery attempts: %1$d</string>
     <string name="uptime_template">uptime: %1$s</string>
     <string name="dns_status_template">DNS: %1$s</string>
     <string name="dns_status_doh" translatable="false">DoH</string>
@@ -592,6 +608,13 @@
     <string name="advanced">Advanced</string>
     <string name="privacy_and_censorship">Privacy and censorship</string>
     <string name="strict_split_tunnel">Strict split tunneling</string>
+    <string name="packet_ttl">Packet TTL</string>
+    <string name="packet_ttl_desc">Used to hide hotspot sharing. 65 suits most carriers</string>
+    <string name="packet_ttl_hint">1–255, blank for system default</string>
+    <string name="packet_ttl_hotspot">%1$d (hotspot)</string>
+    <string name="packet_ttl_custom">Custom</string>
+    <string name="packet_ttl_custom_value">Custom (%1$d)</string>
+    <string name="system_default">System default</string>
     <string name="strict_split_tunnel_desc">Prevent excluded apps from using the tunnel and detecting your server\'s IP</string>
     <string name="strict_split_notice_title">Strict split tunneling is on</string>
     <string name="strict_split_notice_body">Apps excluded from the VPN can no longer send traffic through the tunnel to learn your VPN server\'s IP address. That address can be used to detect your VPN and block it.</string>
@@ -651,8 +674,11 @@
     <string name="restore_ipv6">Restore IPv6</string>
     <string name="restore_ipv6_desc">Attempt to restore IPv6 endpoints when the tunnel is healthy on an IPv6 supported network</string>
     <string name="no_tunnels_yet">Nothing here… yet.</string>
-    <string name="getting_started_guidance">Use the + button to import a tunnel, or view the getting started guide.</string>
-    <string name="getting_started_guide_link">view the getting started guide</string>
+    <string name="no_logs_yet">No logs yet</string>
+    <string name="logs_empty_hint">Logs appear here while local logging is on.</string>
+    <string name="no_tunnels_title">No tunnels yet</string>
+    <string name="getting_started_client_hint">WG Tunnel doesn\'t provide VPN servers. Add a WireGuard config from your VPN provider or your own server.</string>
+    <string name="getting_started_guide">Getting started guide</string>
     <string name="metered_tunnel_desc">Mark this tunnel as metered so apps treat it like mobile data</string>
     <string name="local_proxy">Local proxy</string>
     <string name="local_proxy_desc">Expose the tunnel as a local SOCKS5/HTTP proxy</string>
@@ -664,7 +690,7 @@
     <string name="tunnel_globals_desc">Global configuration overrides for all tunnels</string>
     <string name="tunnel_configuration">Tunnel configuration</string>
     <string name="amnezia_configuration">Amnezia configuration</string>
-    <string name="screen_recording_protection_desc">Block screen recording on screens with sensitive data</string>
+    <string name="screen_recording_protection_desc">Block screenshots and recording of screens with keys or server addresses. The main screen is only protected while it shows endpoints</string>
     <string name="app_lock">App lock</string>
     <string name="app_lock_desc">Require a PIN to access the app</string>
     <string name="app_shortcuts">App shortcuts</string>
@@ -712,10 +738,12 @@
     <string name="trusted_bssid_desc">Access points that disable the tunnel</string>
     <string name="wildcard_bssid_desc">Supports * and ! for blacklisting</string>ter network changes before
     <string name="captive_portal_desc">Keeps tunnels disabled until captive portal is completed</string>
-    <string name="wifi_without_internet_as_mobile">Treat Wi-Fi without internet as mobile data</string>
+    <string name="wifi_without_internet_as_mobile">Treat unusable Wi-Fi as mobile data</string>
     <string name="android_auto_settle">Delay switching on Android Auto</string>
     <string name="android_auto_settle_desc">Apply a 30-second delay while Android Auto is connected, as some cars flap their Wi-Fi repeatedly</string>
-    <string name="wifi_without_internet_as_mobile_desc">Use mobile data rules when Android marks Wi-Fi as having no internet</string>
+    <string name="wifi_without_internet_as_mobile_desc">Use mobile data rules when Android switches to mobile data because Wi-Fi has no internet or a weak connection</string>
+    <string name="wifi_stop_delay">Wi-Fi stop delay</string>
+    <string name="wifi_stop_delay_desc">Stop tunnels only after Wi-Fi has stayed connected this long, ignoring Wi-Fi that keeps dropping</string>
     <string name="add_bssid">Add BSSID</string>
     <string name="mapped_rules_count">Mapped rules: %d</string>
     <string name="bssid_in_use">This BSSID or pattern is already in use</string>
@@ -727,9 +755,6 @@
     <string name="tunnel_recovery">Tunnel recovery</string>
     <string name="recovery_bounce_delay">Seamless recovery delay</string>
     <string name="recovery_bounce_delay_desc">Handshake failure threshold before seamless recovery triggers</string>
-    <string name="recovery_details">Recovery details</string>
-    <string name="recovery_events">Recoveries: %d</string>
-    <string name="recovery_last_event">Last recovery: %s</string>
     <string name="now_in_template">Now in %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Connection issue detected. Recovering %s…</string>
     <string name="seamless_recovery_attempt_title">Seamless Recovery</string>
@@ -755,6 +780,7 @@
     <string name="split_suffix_target_tunnel">Tunnel DNS</string>
     <string name="split_suffix_target_desc_system">Domain suffixes routed to system DNS. All other queries use tunnel DNS.</string>
     <string name="split_suffix_target_desc_tunnel">Domain suffixes routed to tunnel DNS. All other queries use system DNS.</string>
+    <string name="split_suffix_target_with_search_domains">%1$s, plus the tunnel\'s search domains</string>
     <string name="private_dns_enabled_warning">Private DNS is enabled. Disable it for tunnel DNS to work properly</string>
     <string name="transit_dns_policy">Transit DNS requests</string>
     <string name="transit_dns_policy_desc">How to handle plain DNS request sent to a server different from the tunnel DNS servers</string>
@@ -821,4 +847,7 @@
     </plurals>
     <string name="socks5" translatable="false">SOCKS5</string>
     <string name="http" translatable="false">HTTP</string>
+    <string name="widget_connect">Connect</string>
+    <string name="widget_disconnect">Disconnect</string>
+    <string name="widget_description">Connect and disconnect tunnels from your home screen</string>
 </resources>

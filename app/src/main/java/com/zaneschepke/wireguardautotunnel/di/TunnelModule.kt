@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.di
 
 import android.net.NetworkCapabilities
+import co.touchlab.kermit.Logger
 import com.wgtunnel.backend.ApplicationProvider
 import com.wgtunnel.backend.Backend
 import com.wgtunnel.backend.TunnelBackend
@@ -38,7 +39,8 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.bind
 import org.koin.dsl.module
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelModule")
 
 val tunnelBackendProviderModule = module {
     single<TunnelNotificationService> { AndroidTunnelNotificationService(get()) }
@@ -55,7 +57,7 @@ val tunnelBackendProviderModule = module {
             notificationService = get(),
             tunnelNotificationService = get(),
             tunnelRepository = get(),
-            settingsRepository = get(),
+            notificationRepository = get(),
             tunnelOriginHolder = get(),
         )
     } bind ApplicationProvider::class
@@ -80,7 +82,7 @@ val tunnelBackendProviderModule = module {
                             }
                         }
                     } catch (e: ShellException) {
-                        Timber.e(e)
+                        log.e(e) { e.message }
                         null
                     }
                 }
@@ -132,6 +134,7 @@ val tunnelBackendProviderModule = module {
     single<TunnelProvider> {
         TunnelBackendProvider(
             get<Backend>(),
+            get(),
             get(named(Scope.APPLICATION)),
             get(named(Dispatcher.IO)),
         )

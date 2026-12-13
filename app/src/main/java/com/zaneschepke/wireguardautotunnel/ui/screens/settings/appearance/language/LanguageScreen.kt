@@ -13,8 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.util.LocaleUtil
@@ -25,7 +25,7 @@ import org.koin.compose.viewmodel.koinActivityViewModel
 @Composable
 fun LanguageScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel()) {
 
-    val collator = Collator.getInstance(Locale.current.platformLocale)
+    val collator = Collator.getInstance(LocalLocale.current.platformLocale)
     val locales =
         LocaleUtil.supportedLocales.map {
             val tag = it.replace("_", "-")

@@ -283,6 +283,10 @@ class AutoTunnelViewModel(
         autoTunnelRepository.updateWifiWithoutInternetAsMobile(enabled)
     }
 
+    fun setWifiStopDelay(seconds: Int) = intent {
+        autoTunnelRepository.updateWifiStopDelay(seconds)
+    }
+
     fun setAndroidAutoSettle(enabled: Boolean) = intent {
         autoTunnelRepository.updateAndroidAutoSettle(enabled)
     }

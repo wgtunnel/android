@@ -7,13 +7,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallSplit
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.HdrAuto
+import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,21 +28,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
+import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.rememberRestartToApplyChanges
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.common.text.ScreenSection
+import com.zaneschepke.wireguardautotunnel.ui.common.textbox.ConfigurationTextBox
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.components.HOTSPOT_TTL
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.components.PacketTtlBottomSheet
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.components.splitAppsLabel
 import com.zaneschepke.wireguardautotunnel.ui.state.splitAppListSummary
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
+import com.zaneschepke.wireguardautotunnel.util.Constants
 import com.zaneschepke.wireguardautotunnel.viewmodel.SettingsViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import org.koin.compose.viewmodel.koinActivityViewModel
@@ -66,6 +78,62 @@ fun AdvancedScreen(
             pendingStrict?.let { viewModel.setStrictSplitTunnel(it, restart) }
             pendingStrict = null
         }
+    val showPacketTtl = BuildConfig.FLAVOR != Constants.GOOGLE_PLAY_FLAVOR
+    var ttlSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var ttlDialogOpen by rememberSaveable { mutableStateOf(false) }
+    var ttlInput by rememberSaveable { mutableStateOf("") }
+    var pendingTtl by rememberSaveable { mutableStateOf<Int?>(null) }
+    val applyTtl =
+        rememberRestartToApplyChanges(needsRestart = uiState.tunnelActive) { restart ->
+            viewModel.setPacketTtl(pendingTtl, restart)
+        }
+    val parsedTtl = ttlInput.trim().toIntOrNull()
+    val ttlValid = ttlInput.isBlank() || parsedTtl in 1..255
+
+    if (ttlSheetOpen) {
+        PacketTtlBottomSheet(
+            ttl = uiState.settings.packetTtl,
+            onTtlChange = {
+                pendingTtl = it
+                if (it != uiState.settings.packetTtl) applyTtl()
+            },
+            onCustom = {
+                ttlInput = uiState.settings.packetTtl?.toString().orEmpty()
+                ttlDialogOpen = true
+            },
+        ) {
+            ttlSheetOpen = false
+        }
+    }
+
+    if (ttlDialogOpen) {
+        InfoDialog(
+            onAttest = {
+                ttlDialogOpen = false
+                pendingTtl = parsedTtl
+                if (pendingTtl != uiState.settings.packetTtl) applyTtl()
+            },
+            onDismiss = { ttlDialogOpen = false },
+            title = stringResource(R.string.packet_ttl),
+            body = {
+                ConfigurationTextBox(
+                    value = ttlInput,
+                    label = stringResource(R.string.packet_ttl),
+                    hint = stringResource(R.string.packet_ttl_hint),
+                    onValueChange = { ttlInput = it.filter(Char::isDigit).take(3) },
+                    isError = !ttlValid,
+                    keyboardOptions =
+                        KeyboardOptions(
+                            keyboardType = KeyboardType.Number,
+                            imeAction = ImeAction.Done,
+                        ),
+                )
+            },
+            confirmText = stringResource(R.string.save),
+            confirmEnabled = ttlValid,
+        )
+    }
+
     val applyGlobalSplit =
         rememberRestartToApplyChanges(needsRestart = vpnActive) { restart ->
             pendingGlobalSplit?.let { viewModel.setGlobalSplitTunneling(it, restart) }
@@ -147,6 +215,30 @@ fun AdvancedScreen(
                 },
                 onClick = { navController.push(Route.GlobalAmnezia) },
             )
+            if (showPacketTtl) {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.Route, contentDescription = null) },
+                    trailing = { modifier ->
+                        IconButton(onClick = { ttlSheetOpen = true }, modifier) {
+                            Icon(
+                                Icons.Outlined.ExpandMore,
+                                contentDescription = stringResource(R.string.select),
+                            )
+                        }
+                    },
+                    title = stringResource(R.string.packet_ttl),
+                    description = {
+                        DescriptionText(
+                            when (val ttl = uiState.settings.packetTtl) {
+                                null -> stringResource(R.string.system_default)
+                                HOTSPOT_TTL -> stringResource(R.string.packet_ttl_hotspot, ttl)
+                                else -> ttl.toString()
+                            },
+                        )
+                    },
+                    onClick = { ttlSheetOpen = true },
+                )
+            }
         }
         Column {
             GroupLabel(

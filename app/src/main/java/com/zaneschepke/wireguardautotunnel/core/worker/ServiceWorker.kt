@@ -6,11 +6,13 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.service.ServiceManager
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import java.util.concurrent.TimeUnit
-import timber.log.Timber
+
+private val log = Logger.withTag("ServiceWorker")
 
 class ServiceWorker(
     context: Context,
@@ -44,7 +46,7 @@ class ServiceWorker(
     }
 
     override suspend fun doWork(): Result {
-        Timber.i("AutoTunnel reconciliation worker running")
+        log.i { "AutoTunnel reconciliation worker running" }
 
         val settings = autoTunnelSettingsRepository.getAutoTunnelSettings()
 

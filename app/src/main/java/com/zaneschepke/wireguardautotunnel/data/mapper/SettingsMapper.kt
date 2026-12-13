@@ -1,61 +1,66 @@
 package com.zaneschepke.wireguardautotunnel.data.mapper
 
-import com.zaneschepke.wireguardautotunnel.data.entity.GeneralSettings as Entity
-import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings as Domain
+import com.zaneschepke.wireguardautotunnel.data.entity.DisplaySettings as DisplayEntity
+import com.zaneschepke.wireguardautotunnel.data.entity.GeneralSettings as GeneralEntity
+import com.zaneschepke.wireguardautotunnel.data.entity.IntegrationSettings as IntegrationEntity
+import com.zaneschepke.wireguardautotunnel.data.entity.NotificationSettings as NotificationEntity
+import com.zaneschepke.wireguardautotunnel.data.entity.SecuritySettings as SecurityEntity
+import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
+import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.IntegrationSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.NotificationSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.SecuritySettings
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 
-fun Entity.toDomain(): Domain =
-    Domain(
+fun GeneralEntity.toDomain(): GeneralSettings =
+    GeneralSettings(
         id = id,
-        isShortcutsEnabled = isShortcutsEnabled,
-        isRestoreOnBootEnabled = isRestoreOnBootEnabled,
+        tunnelMode = tunnelMode,
         isMultiTunnelEnabled = isMultiTunnelEnabled,
         isGlobalSplitTunnelEnabled = isGlobalSplitTunnelEnabled,
-        tunnelMode = tunnelMode,
-        theme = Theme.valueOf(theme.uppercase()),
-        locale = locale,
-        remoteKey = remoteKey,
-        isRemoteControlEnabled = isRemoteControlEnabled,
-        isPinLockEnabled = isPinLockEnabled,
-        isAlwaysOnVpnEnabled = isAlwaysOnVpnEnabled,
-        alreadyDonated = alreadyDonated,
-        screenRecordingSecurityEnabled = screenRecordingSecurityEnabled,
         isGlobalAmneziaEnabled = isGlobalAmneziaEnabled,
-        tunnelScriptingEnabled = tunnelScriptingEnabled,
-        seamlessRecoveryEnabled = seamlessRecoveryEnabled,
-        seamlessRecoveryBounceDelaySec = seamlessRecoveryBounceDelaySec,
-        isLiveUpdatesEnabled = isLiveUpdatesEnabled,
-        isNotificationOriginEnabled = isNotificationOriginEnabled,
-        isNotificationTransferEnabled = isNotificationTransferEnabled,
-        isNotificationRecoveryEnabled = isNotificationRecoveryEnabled,
-        isNotificationFailureTintEnabled = isNotificationFailureTintEnabled,
         strictSplitTunnelEnabled = strictSplitTunnelEnabled,
+        tunnelScriptingEnabled = tunnelScriptingEnabled,
+        packetTtl = packetTtl,
     )
 
-fun Domain.toEntity(): Entity =
-    Entity(
+fun DisplayEntity.toDomain(): DisplaySettings =
+    DisplaySettings(
+        id = id,
+        theme = runCatching { Theme.valueOf(theme.uppercase()) }.getOrDefault(Theme.AUTOMATIC),
+        locale = locale,
+        showStatus = showStatus,
+        showUptime = showUptime,
+        showPeerDetails = showPeerDetails,
+        showEndpoint = showEndpoint,
+        showProxy = showProxy,
+        showRestoreCount = showRestoreCount,
+        alreadyDonated = alreadyDonated,
+    )
+
+fun NotificationEntity.toDomain(): NotificationSettings =
+    NotificationSettings(
+        id = id,
+        isLiveUpdatesEnabled = isLiveUpdatesEnabled,
+        showOrigin = showOrigin,
+        showTransfer = showTransfer,
+        showRecovery = showRecovery,
+        failureTint = failureTint,
+    )
+
+fun SecurityEntity.toDomain(): SecuritySettings =
+    SecuritySettings(
+        id = id,
+        isPinLockEnabled = isPinLockEnabled,
+        screenRecordingSecurityEnabled = screenRecordingSecurityEnabled,
+    )
+
+fun IntegrationEntity.toDomain(): IntegrationSettings =
+    IntegrationSettings(
         id = id,
         isShortcutsEnabled = isShortcutsEnabled,
         isRestoreOnBootEnabled = isRestoreOnBootEnabled,
-        isMultiTunnelEnabled = isMultiTunnelEnabled,
-        isGlobalSplitTunnelEnabled = isGlobalSplitTunnelEnabled,
-        tunnelMode = tunnelMode,
-        theme = theme.name,
-        locale = locale,
-        remoteKey = remoteKey,
-        isRemoteControlEnabled = isRemoteControlEnabled,
-        isPinLockEnabled = isPinLockEnabled,
         isAlwaysOnVpnEnabled = isAlwaysOnVpnEnabled,
-        alreadyDonated = alreadyDonated,
-        screenRecordingSecurityEnabled = screenRecordingSecurityEnabled,
-        isGlobalAmneziaEnabled = isGlobalAmneziaEnabled,
-        tunnelScriptingEnabled = tunnelScriptingEnabled,
-        seamlessRecoveryEnabled = seamlessRecoveryEnabled,
-        seamlessRecoveryBounceDelaySec = seamlessRecoveryBounceDelaySec,
-        isLiveUpdatesEnabled = isLiveUpdatesEnabled,
-        isNotificationOriginEnabled = isNotificationOriginEnabled,
-        isNotificationTransferEnabled = isNotificationTransferEnabled,
-        isNotificationRecoveryEnabled = isNotificationRecoveryEnabled,
-        isNotificationFailureTintEnabled = isNotificationFailureTintEnabled,
-        strictSplitTunnelEnabled = strictSplitTunnelEnabled,
+        isRemoteControlEnabled = isRemoteControlEnabled,
+        remoteKey = remoteKey,
     )

@@ -33,41 +33,22 @@ import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.common.text.ScreenSection
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.monitoring.components.StatisticRefreshBottomSheet
-import com.zaneschepke.wireguardautotunnel.ui.screens.settings.recovery.components.RecoveryDetailsDialog
-import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.viewmodel.MonitoringViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SettingsViewModel
-import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import org.koin.androidx.compose.koinViewModel
-import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectAsState
-import org.orbitmvi.orbit.compose.collectSideEffect
 
 @Composable
 fun MonitoringScreen(
     viewModel: MonitoringViewModel = koinViewModel(),
     settingsViewModel: SettingsViewModel = koinViewModel(),
-    sharedViewModel: SharedAppViewModel = koinActivityViewModel(),
 ) {
     val context = LocalContext.current
     val uiState by viewModel.collectAsState()
     val settingsState by settingsViewModel.collectAsState()
     var showRefreshRateSheet by rememberSaveable { mutableStateOf(false) }
-    var showDetails by rememberSaveable { mutableStateOf(false) }
 
     if (uiState.isLoading || settingsState.isLoading) return
-
-    sharedViewModel.collectSideEffect { sideEffect ->
-        if (sideEffect is LocalSideEffect.Modal.RecoveryDetails) showDetails = true
-    }
-
-    if (showDetails) {
-        RecoveryDetailsDialog(
-            eventCount = settingsState.recoveryEventCount,
-            lastEventMs = settingsState.lastRecoveryEventMs,
-            onDismiss = { showDetails = false },
-        )
-    }
 
     if (showRefreshRateSheet) {
         StatisticRefreshBottomSheet(
@@ -119,7 +100,7 @@ fun MonitoringScreen(
         Column {
             val bounceDelay =
                 SeamlessRecoveryBounceDelay.fromSeconds(
-                    settingsState.settings.seamlessRecoveryBounceDelaySec,
+                    settingsState.monitoring.seamlessRecoveryBounceDelaySec,
                 )
             GroupLabel(
                 stringResource(MonitoringSection.RECOVERY.title),
@@ -130,7 +111,7 @@ fun MonitoringScreen(
                 title = stringResource(R.string.seamless_recovery),
                 trailing = { modifier ->
                     ThemedSwitch(
-                        checked = settingsState.settings.seamlessRecoveryEnabled,
+                        checked = settingsState.monitoring.seamlessRecoveryEnabled,
                         onClick = { settingsViewModel.setSeamlessRecovery(enabled = it) },
                         modifier = modifier,
                     )
@@ -138,7 +119,7 @@ fun MonitoringScreen(
                 description = { DescriptionText(stringResource(R.string.seamless_recovery_desc)) },
                 onClick = {
                     settingsViewModel.setSeamlessRecovery(
-                        !settingsState.settings.seamlessRecoveryEnabled,
+                        !settingsState.monitoring.seamlessRecoveryEnabled,
                     )
                 },
             )

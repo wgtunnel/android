@@ -1,0 +1,10 @@
+What's new:
+- Auto-tunnel: Wi-Fi stop delay, and no more start/stop loops on unusable Wi-Fi
+- New Amnezia STUN mimic
+- Tunnels without an MTU now use 1280 in proxy and lockdown, matching VPN
+- Lower battery use with the screen off
+- Confirmation before rotating a tunnel's keys
+- Bugfix for tunnels stuck starting when the DNS line has a search domain
+- Bugfix for missing log lines
+- Improved empty tunnels screen with a getting started link
+- Various fixes and dependency updates

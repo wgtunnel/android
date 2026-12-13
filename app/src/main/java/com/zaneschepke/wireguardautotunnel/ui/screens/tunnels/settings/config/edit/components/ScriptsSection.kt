@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.ConfigurationTextBox
@@ -17,7 +17,7 @@ fun ScriptsSection(
     interfaceState: EditableInterface,
     onInterfaceChange: (EditableInterface) -> Unit,
 ) {
-    val locale = Locale.current.platformLocale
+    val locale = LocalLocale.current.platformLocale
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         ConfigurationTextBox(

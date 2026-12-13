@@ -9,19 +9,27 @@ import androidx.room.TypeConverters
 import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.zaneschepke.wireguardautotunnel.data.dao.AutoTunnelSettingsDao
+import com.zaneschepke.wireguardautotunnel.data.dao.DisplaySettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.DnsSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.GeneralSettingsDao
+import com.zaneschepke.wireguardautotunnel.data.dao.IntegrationSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.LockdownSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.MonitoringSettingsDao
+import com.zaneschepke.wireguardautotunnel.data.dao.NotificationSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.ProxySettingsDao
+import com.zaneschepke.wireguardautotunnel.data.dao.SecuritySettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.TunnelConfigDao
 import com.zaneschepke.wireguardautotunnel.data.dao.TunnelGroupDao
 import com.zaneschepke.wireguardautotunnel.data.entity.AutoTunnelSettings
+import com.zaneschepke.wireguardautotunnel.data.entity.DisplaySettings
 import com.zaneschepke.wireguardautotunnel.data.entity.DnsSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.GeneralSettings
+import com.zaneschepke.wireguardautotunnel.data.entity.IntegrationSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.LockdownSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.MonitoringSettings
+import com.zaneschepke.wireguardautotunnel.data.entity.NotificationSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.ProxySettings
+import com.zaneschepke.wireguardautotunnel.data.entity.SecuritySettings
 import com.zaneschepke.wireguardautotunnel.data.entity.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
 
@@ -36,8 +44,12 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             MonitoringSettings::class,
             DnsSettings::class,
             LockdownSettings::class,
+            DisplaySettings::class,
+            NotificationSettings::class,
+            SecuritySettings::class,
+            IntegrationSettings::class,
         ],
-    version = 46,
+    version = 48,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -80,8 +92,9 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 41, to = 42),
             AutoMigration(from = 42, to = 43),
             AutoMigration(from = 43, to = 44),
-            AutoMigration(from = 44, to = 45),
             AutoMigration(from = 45, to = 46),
+            AutoMigration(from = 46, to = 47),
+            AutoMigration(from = 47, to = 48),
         ],
     exportSchema = true,
 )
@@ -102,6 +115,14 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun lockdownSettingsDao(): LockdownSettingsDao
 
     abstract fun dnsSettingsDao(): DnsSettingsDao
+
+    abstract fun displaySettingsDao(): DisplaySettingsDao
+
+    abstract fun notificationSettingsDao(): NotificationSettingsDao
+
+    abstract fun securitySettingsDao(): SecuritySettingsDao
+
+    abstract fun integrationSettingsDao(): IntegrationSettingsDao
 }
 
 @DeleteColumn(tableName = "Settings", columnName = "default_tunnel")

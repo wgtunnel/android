@@ -8,15 +8,17 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import timber.log.Timber
+
+private val log = Logger.withTag("Migrations")
 
 val MIGRATION_23_24 =
     fun(dataStore: DataStore<Preferences>): Migration {
         return object : Migration(23, 24) {
             override fun migrate(db: SupportSQLiteDatabase) {
-                Timber.d("Starting migration from 23 to 24")
+                log.d { "Starting migration from 23 to 24" }
                 db.execSQL(
                     """
             CREATE TABLE IF NOT EXISTS `general_settings` (
@@ -127,9 +129,9 @@ val MIGRATION_23_24 =
                 FROM `Settings`
                 """,
                     )
-                    Timber.d("Migrated data to general_settings")
+                    log.d { "Migrated data to general_settings" }
                 } catch (e: Exception) {
-                    Timber.e(e, "Failed to migrate data to general_settings, inserting default row")
+                    log.e(e) { "Failed to migrate data to general_settings, inserting default row" }
                     db.execSQL("INSERT INTO `general_settings` DEFAULT VALUES")
                 }
 
@@ -158,12 +160,11 @@ val MIGRATION_23_24 =
                 FROM `Settings`
                 """,
                     )
-                    Timber.d("Migrated data to auto_tunnel_settings")
+                    log.d { "Migrated data to auto_tunnel_settings" }
                 } catch (e: Exception) {
-                    Timber.e(
-                        e,
-                        "Failed to migrate data to auto_tunnel_settings, inserting default row",
-                    )
+                    log.e(e) {
+                        "Failed to migrate data to auto_tunnel_settings, inserting default row"
+                    }
                     db.execSQL("INSERT INTO `auto_tunnel_settings` DEFAULT VALUES")
                 }
 
@@ -184,12 +185,11 @@ val MIGRATION_23_24 =
                 FROM `Settings`
                 """,
                     )
-                    Timber.d("Migrated data to monitoring_settings")
+                    log.d { "Migrated data to monitoring_settings" }
                 } catch (e: Exception) {
-                    Timber.e(
-                        e,
-                        "Failed to migrate data to monitoring_settings, inserting default row",
-                    )
+                    log.e(e) {
+                        "Failed to migrate data to monitoring_settings, inserting default row"
+                    }
                     db.execSQL("INSERT INTO `monitoring_settings` DEFAULT VALUES")
                 }
 
@@ -206,9 +206,9 @@ val MIGRATION_23_24 =
                 FROM `Settings`
                 """,
                     )
-                    Timber.d("Migrated data to dns_settings")
+                    log.d { "Migrated data to dns_settings" }
                 } catch (e: Exception) {
-                    Timber.e(e, "Failed to migrate data to dns_settings, inserting default row")
+                    log.e(e) { "Failed to migrate data to dns_settings, inserting default row" }
                     db.execSQL("INSERT INTO `dns_settings` DEFAULT VALUES")
                 }
 
@@ -230,7 +230,7 @@ val MIGRATION_23_24 =
                 """,
                     )
                 } catch (e: Exception) {
-                    Timber.e(e, "Failed to migrate data to tunnel_config")
+                    log.e(e) { "Failed to migrate data to tunnel_config" }
                 }
 
                 try {
@@ -280,7 +280,7 @@ val MIGRATION_23_24 =
                                 generalValues,
                             )
                         }
-                        Timber.d("Updated or inserted DataStore values in general_settings")
+                        log.d { "Updated or inserted DataStore values in general_settings" }
 
                         val monitoringValues =
                             ContentValues().apply {
@@ -303,16 +303,16 @@ val MIGRATION_23_24 =
                                 monitoringValues,
                             )
                         }
-                        Timber.d("Updated or inserted DataStore values in monitoring_settings")
+                        log.d { "Updated or inserted DataStore values in monitoring_settings" }
                     }
                 } catch (e: Exception) {
-                    Timber.e(e, "Failed to migrate datastore data")
+                    log.e(e) { "Failed to migrate datastore data" }
                 }
 
                 db.execSQL("DROP TABLE IF EXISTS `Settings`")
                 db.execSQL("DROP TABLE IF EXISTS `TunnelConfig`")
 
-                Timber.d("Migration 23 to 24 completed")
+                log.d { "Migration 23 to 24 completed" }
             }
         }
     }
@@ -414,9 +414,9 @@ val MIGRATION_25_26 =
 
 val MIGRATION_28_29 =
     object : Migration(28, 29) {
-        override fun migrate(database: SupportSQLiteDatabase) {
+        override fun migrate(db: SupportSQLiteDatabase) {
             // Migrate tunnel_config table
-            database.execSQL(
+            db.execSQL(
                 """
                 CREATE TABLE IF NOT EXISTS `tunnel_config_new` (
                     `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -439,7 +439,7 @@ val MIGRATION_28_29 =
                     .trimIndent(),
             )
 
-            database.execSQL(
+            db.execSQL(
                 """
                 INSERT INTO `tunnel_config_new` (
                     `id`, `name`, `wg_quick`, `tunnel_networks`, `is_mobile_data_tunnel`,
@@ -457,10 +457,156 @@ val MIGRATION_28_29 =
                     .trimIndent(),
             )
 
-            database.execSQL("DROP TABLE `tunnel_config`")
-            database.execSQL("ALTER TABLE `tunnel_config_new` RENAME TO `tunnel_config`")
-            database.execSQL(
+            db.execSQL("DROP TABLE `tunnel_config`")
+            db.execSQL("ALTER TABLE `tunnel_config_new` RENAME TO `tunnel_config`")
+            db.execSQL(
                 "CREATE UNIQUE INDEX IF NOT EXISTS `index_tunnel_config_name` ON `tunnel_config` (`name`)",
+            )
+        }
+    }
+
+/**
+ * Splits general_settings into tables per area, moves seamless recovery into monitoring_settings
+ * and fixes the misspelled bootstrap DNS columns. Tables that drop or rename columns are rebuilt,
+ * since SQLite on API 26 has no DROP or RENAME COLUMN.
+ *
+ * Settings were read with LIMIT 1, so the lowest id is the row the app used. Any other row was
+ * never read, so only that row is kept.
+ */
+val MIGRATION_44_45 =
+    object : Migration(44, 45) {
+        private val general = "(SELECT * FROM general_settings ORDER BY id LIMIT 1)"
+
+        override fun migrate(db: SupportSQLiteDatabase) {
+            log.d { "Starting migration from 44 to 45" }
+
+            listOf(
+                    "monitoring_settings",
+                    "proxy_settings",
+                    "auto_tunnel_settings",
+                    "lockdown_settings",
+                )
+                .forEach { keepActiveRow(db, it) }
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `display_settings` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `theme` TEXT NOT NULL DEFAULT 'AUTOMATIC', `locale` TEXT, `show_status` INTEGER NOT NULL DEFAULT 1, `show_uptime` INTEGER NOT NULL DEFAULT 1, `show_peer_details` INTEGER NOT NULL DEFAULT 1, `show_endpoint` INTEGER NOT NULL DEFAULT 1, `show_proxy` INTEGER NOT NULL DEFAULT 1, `show_restore_count` INTEGER NOT NULL DEFAULT 0, `already_donated` INTEGER NOT NULL DEFAULT 0)",
+            )
+            db.execSQL(
+                "INSERT INTO display_settings (theme, locale, already_donated) SELECT theme, locale, already_donated FROM $general",
+            )
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `notification_settings` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `live_updates_enabled` INTEGER NOT NULL DEFAULT 0, `show_origin` INTEGER NOT NULL DEFAULT 0, `show_transfer` INTEGER NOT NULL DEFAULT 0, `show_recovery` INTEGER NOT NULL DEFAULT 0, `failure_tint` INTEGER NOT NULL DEFAULT 0)",
+            )
+            db.execSQL(
+                """
+                INSERT INTO notification_settings
+                    (live_updates_enabled, show_origin, show_transfer, show_recovery, failure_tint)
+                SELECT live_updates_enabled, notification_show_origin, notification_show_transfer,
+                    notification_show_recovery, notification_failure_tint
+                FROM $general
+                """,
+            )
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `security_settings` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_pin_lock_enabled` INTEGER NOT NULL DEFAULT 0, `screen_recording_security` INTEGER NOT NULL DEFAULT 1)",
+            )
+            db.execSQL(
+                """
+                INSERT INTO security_settings (is_pin_lock_enabled, screen_recording_security)
+                SELECT is_pin_lock_enabled, screen_recording_security FROM $general
+                """,
+            )
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `integration_settings` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_shortcuts_enabled` INTEGER NOT NULL DEFAULT 0, `is_restore_on_boot_enabled` INTEGER NOT NULL DEFAULT 0, `is_always_on_vpn_enabled` INTEGER NOT NULL DEFAULT 0, `is_remote_control_enabled` INTEGER NOT NULL DEFAULT 0, `remote_key` TEXT)",
+            )
+            db.execSQL(
+                """
+                INSERT INTO integration_settings (is_shortcuts_enabled, is_restore_on_boot_enabled,
+                    is_always_on_vpn_enabled, is_remote_control_enabled, remote_key)
+                SELECT is_shortcuts_enabled, is_restore_on_boot_enabled, is_always_on_vpn_enabled,
+                    is_remote_control_enabled, remote_key
+                FROM $general
+                """,
+            )
+
+            db.execSQL(
+                "ALTER TABLE monitoring_settings ADD COLUMN `seamless_recovery` INTEGER NOT NULL DEFAULT 1",
+            )
+            db.execSQL(
+                "ALTER TABLE monitoring_settings ADD COLUMN `seamless_recovery_bounce_delay_sec` INTEGER NOT NULL DEFAULT 30",
+            )
+            ensureRow(db, "monitoring_settings")
+            db.execSQL(
+                """
+                UPDATE monitoring_settings SET
+                    seamless_recovery =
+                        COALESCE((SELECT seamless_recovery FROM $general), seamless_recovery),
+                    seamless_recovery_bounce_delay_sec =
+                        COALESCE((SELECT seamless_recovery_bounce_delay_sec FROM $general),
+                            seamless_recovery_bounce_delay_sec)
+                """,
+            )
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `general_settings_new` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `app_mode` INTEGER NOT NULL DEFAULT 0, `is_multi_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `global_split_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `global_amnezia_enabled` INTEGER NOT NULL DEFAULT 0, `strict_split_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `tunnel_scripting_enabled` INTEGER NOT NULL DEFAULT 0, `packet_ttl` INTEGER)",
+            )
+            db.execSQL(
+                """
+                INSERT INTO general_settings_new (id, app_mode, is_multi_tunnel_enabled,
+                    global_split_tunnel_enabled, global_amnezia_enabled,
+                    strict_split_tunnel_enabled, tunnel_scripting_enabled)
+                SELECT id, app_mode, is_multi_tunnel_enabled, global_split_tunnel_enabled,
+                    global_amnezia_enabled, strict_split_tunnel_enabled, tunnel_scripting_enabled
+                FROM $general
+                """,
+            )
+            db.execSQL("DROP TABLE general_settings")
+            db.execSQL("ALTER TABLE general_settings_new RENAME TO general_settings")
+
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `dns_settings_new` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `dns_bootstrap_protocol` INTEGER NOT NULL DEFAULT 0, `dns_bootstrap_endpoint` TEXT, `global_tunnel_config_dns_enabled` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_mode` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_protocol` INTEGER NOT NULL DEFAULT doh, `use_tunnel_dns_split` INTEGER NOT NULL DEFAULT 1, `tunnel_dns_endpoint` TEXT, `local_suffixes` TEXT, `foreign_dns_policy` INTEGER NOT NULL DEFAULT 0, `split_suffix_target` INTEGER NOT NULL DEFAULT 0)",
+            )
+            db.execSQL(
+                """
+                INSERT INTO dns_settings_new (id, dns_bootstrap_protocol, dns_bootstrap_endpoint,
+                    global_tunnel_config_dns_enabled, tunnel_dns_mode, tunnel_dns_protocol,
+                    use_tunnel_dns_split, tunnel_dns_endpoint, local_suffixes, foreign_dns_policy,
+                    split_suffix_target)
+                SELECT id, dns_boostrap_bootstrap_protocol, dns_boostrap_endpoint,
+                    global_tunnel_config_dns_enabled, tunnel_dns_mode, tunnel_dns_protocol,
+                    use_tunnel_dns_split, tunnel_dns_endpoint, local_suffixes, foreign_dns_policy,
+                    split_suffix_target
+                FROM (SELECT * FROM dns_settings ORDER BY id LIMIT 1)
+                """,
+            )
+            db.execSQL("DROP TABLE dns_settings")
+            db.execSQL("ALTER TABLE dns_settings_new RENAME TO dns_settings")
+
+            listOf(
+                    "general_settings",
+                    "display_settings",
+                    "notification_settings",
+                    "security_settings",
+                    "integration_settings",
+                    "dns_settings",
+                    "proxy_settings",
+                    "auto_tunnel_settings",
+                    "lockdown_settings",
+                )
+                .forEach { ensureRow(db, it) }
+            log.d { "Migration from 44 to 45 complete" }
+        }
+
+        private fun keepActiveRow(db: SupportSQLiteDatabase, table: String) {
+            db.execSQL("DELETE FROM $table WHERE id <> (SELECT MIN(id) FROM $table)")
+        }
+
+        // Settings are single-row tables that are updated in place, so each needs its row
+        private fun ensureRow(db: SupportSQLiteDatabase, table: String) {
+            db.execSQL(
+                "INSERT INTO $table (id) SELECT NULL WHERE NOT EXISTS (SELECT 1 FROM $table)",
             )
         }
     }

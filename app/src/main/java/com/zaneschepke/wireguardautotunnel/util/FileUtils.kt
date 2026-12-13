@@ -10,6 +10,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.annotation.RequiresApi
+import co.touchlab.kermit.Logger
 import com.wgtunnel.parser.archive.ConfigArchive
 import com.zaneschepke.wireguardautotunnel.util.extensions.QuickConfig
 import com.zaneschepke.wireguardautotunnel.util.extensions.TunnelName
@@ -22,7 +23,8 @@ import java.io.FileOutputStream
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("FileUtils")
 
 class FileUtils(private val context: Context, private val ioDispatcher: CoroutineDispatcher) {
 
@@ -40,12 +42,12 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
                 BufferedOutputStream(FileOutputStream(zipFile)).use { out ->
                     ConfigArchive.write(out, entries)
                 }
-                Timber.d(
-                    "Wrote ${entries.size} configs to ${zipFile.path}, size: ${zipFile.length()} bytes",
-                )
+                log.d {
+                    "Wrote ${entries.size} configs to ${zipFile.path}, size: ${zipFile.length()} bytes"
+                }
             }
                 .onFailure { error ->
-                    Timber.e(error, "Error zipping configs into ${zipFile.path}")
+                    log.e(error) { "Error zipping configs into ${zipFile.path}" }
                     if (zipFile.exists()) zipFile.delete()
                 }
         }
@@ -65,10 +67,10 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
                 if (!file.createNewFile()) {
                     throw IOException("Failed to create new file: ${file.path}")
                 }
-                Timber.d("Created share file: ${file.path}")
+                log.d { "Created share file: ${file.path}" }
                 file
             }
-                .onFailure { error -> Timber.e(error, "Error creating share file") }
+                .onFailure { error -> log.e(error) { "Error creating share file" } }
         }
 
     suspend fun exportFile(file: File, uri: Uri?, mimeType: String): Result<Uri> {
@@ -117,19 +119,19 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
         withContext(ioDispatcher) {
             try {
                 if (!sourceFile.exists()) {
-                    Timber.e("Source file does not exist: ${sourceFile.path}")
+                    log.e { "Source file does not exist: ${sourceFile.path}" }
                     return@withContext Result.failure(IOException("Source file does not exist"))
                 }
                 if (!sourceFile.canRead()) {
-                    Timber.e("Source file is not readable: ${sourceFile.path}")
+                    log.e { "Source file is not readable: ${sourceFile.path}" }
                     return@withContext Result.failure(IOException("Source file is not readable"))
                 }
                 if (sourceFile.length() == 0L) {
-                    Timber.e("Source file is empty: ${sourceFile.path}")
+                    log.e { "Source file is empty: ${sourceFile.path}" }
                     return@withContext Result.failure(IOException("Source file is empty"))
                 }
 
-                Timber.d("Copying file: ${sourceFile.path}, size: ${sourceFile.length()} bytes")
+                log.d { "Copying file: ${sourceFile.path}, size: ${sourceFile.length()} bytes" }
                 var bytesCopied = 0L
                 FileInputStream(sourceFile).use { inputStream ->
                     context.contentResolver.openOutputStream(destinationUri)?.use { outputStream ->
@@ -138,19 +140,19 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
                         while (inputStream.read(buffer).also { bytesRead = it } != -1) {
                             outputStream.write(buffer, 0, bytesRead)
                             bytesCopied += bytesRead
-                            Timber.d("Copied $bytesCopied bytes so far")
+                            log.d { "Copied $bytesCopied bytes so far" }
                         }
                         outputStream.flush()
-                        Timber.d("Total bytes copied: $bytesCopied")
+                        log.d { "Total bytes copied: $bytesCopied" }
                         Result.success(Unit)
                     }
                         ?: run {
-                            Timber.e("Failed to open OutputStream for Uri: $destinationUri")
+                            log.e { "Failed to open OutputStream for Uri: $destinationUri" }
                             Result.failure(IOException("Failed to open OutputStream for Uri"))
                         }
                 }
             } catch (e: IOException) {
-                Timber.e(e, "Error copying file to Uri: ${e.message}")
+                log.e(e) { "Error copying file to Uri: ${e.message}" }
                 Result.failure(e)
             }
         }
@@ -232,7 +234,7 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
                     else -> throw FileNotFoundException("Unsupported file extension: $extension")
                 }
             }
-                .onFailure { error -> Timber.e(error, "Error reading configs from URI: $uri") }
+                .onFailure { error -> log.e(error) { "Error reading configs from URI: $uri" } }
         }
 
     @RequiresApi(Build.VERSION_CODES.Q)

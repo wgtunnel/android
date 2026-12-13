@@ -1,0 +1,7 @@
+What's new:
+- Choose what shows under tunnels on the main screen with new Tunnel details customization
+- Packet TTL setting under Advanced, to help hide hotspot sharing
+- Faster, more reliable encrypted tunnel DNS (DoT and DoH)
+- Proxy settings validation
+- More reliable backup and restore
+- Various fixes and dependency updates

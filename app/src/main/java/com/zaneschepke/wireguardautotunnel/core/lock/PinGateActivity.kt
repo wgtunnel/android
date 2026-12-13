@@ -25,7 +25,9 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.NotificationAction
 import com.zaneschepke.wireguardautotunnel.core.orchestration.ShortcutCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Scope
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.service.widget.WidgetAction
+import com.zaneschepke.wireguardautotunnel.service.widget.WidgetActions
 import com.zaneschepke.wireguardautotunnel.ui.theme.WireguardAutoTunnelTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -42,10 +44,11 @@ class PinGateActivity : ComponentActivity() {
         TOGGLE_AUTO_TUNNEL,
         SHORTCUT,
         NOTIFICATION,
+        WIDGET,
     }
 
     private val appLockManager: AppLockManager by inject()
-    private val settingsRepository: GeneralSettingRepository by inject()
+    private val displayRepository: DisplaySettingsRepository by inject()
     private val tunnelCoordinator: TunnelCoordinator by inject()
     private val autoTunnelCoordinator: AutoTunnelCoordinator by inject()
     private val shortcutCoordinator: ShortcutCoordinator by inject()
@@ -68,7 +71,7 @@ class PinGateActivity : ComponentActivity() {
                 runAndFinish(action)
                 return@launch
             }
-            val theme = settingsRepository.getGeneralSettings().theme
+            val theme = displayRepository.getDisplaySettings().theme
             // The PIN pad must never show up in screenshots or recordings
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             enableEdgeToEdge()
@@ -117,6 +120,7 @@ class PinGateActivity : ComponentActivity() {
                 Action.TOGGLE_AUTO_TUNNEL -> autoTunnelCoordinator.toggle()
                 Action.SHORTCUT -> forwarded?.let { shortcutCoordinator.handle(it) }
                 Action.NOTIFICATION -> forwarded?.let { notificationActionCoordinator.handle(it) }
+                Action.WIDGET -> forwarded?.let(WidgetAction::from)?.let { WidgetActions.run(it) }
             }
         }
         finish()

@@ -12,8 +12,8 @@ import com.wgtunnel.backend.state.ActiveTunnel
 import com.wgtunnel.backend.state.BackendStatus
 import com.zaneschepke.wireguardautotunnel.MainActivity
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.model.NotificationSettings
+import com.zaneschepke.wireguardautotunnel.domain.repository.NotificationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.notification.AndroidNotificationService
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
@@ -21,6 +21,7 @@ import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationLine
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationOptions
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationService
 import com.zaneschepke.wireguardautotunnel.service.tile.TunnelTileRefresher
+import com.zaneschepke.wireguardautotunnel.service.widget.TunnelWidgetRefresher
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -35,7 +36,7 @@ class AppProvider(
     private val notificationService: NotificationService,
     private val tunnelNotificationService: TunnelNotificationService,
     private val tunnelRepository: TunnelRepository,
-    private val settingsRepository: GeneralSettingRepository,
+    private val notificationRepository: NotificationSettingsRepository,
     private val tunnelOriginHolder: TunnelOriginHolder,
 ) : AndroidApplicationProvider {
 
@@ -49,6 +50,7 @@ class AppProvider(
 
     override fun refreshStatusUi() {
         TunnelTileRefresher.refresh(context)
+        TunnelWidgetRefresher.refresh(context)
     }
 
     override fun createVpnConfigurePendingIntent(context: Context): PendingIntent {
@@ -140,7 +142,7 @@ class AppProvider(
     fun bind(scope: CoroutineScope) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA) return
         scope.launch {
-            settingsRepository.flow
+            notificationRepository.flow
                 .map { notificationPrefs(it) }
                 .distinctUntilChanged()
                 .collect {
@@ -152,16 +154,16 @@ class AppProvider(
 
     private suspend fun notificationOptions(): TunnelNotificationOptions {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA) return TunnelNotificationOptions()
-        return notificationPrefs(settingsRepository.getGeneralSettings())
+        return notificationPrefs(notificationRepository.getNotificationSettings())
     }
 
-    private fun notificationPrefs(settings: GeneralSettings): TunnelNotificationOptions =
+    private fun notificationPrefs(settings: NotificationSettings): TunnelNotificationOptions =
         TunnelNotificationOptions(
             liveUpdatesEnabled = settings.isLiveUpdatesEnabled,
-            showOrigin = settings.isNotificationOriginEnabled,
-            showTransfer = settings.isNotificationTransferEnabled,
-            showRecovery = settings.isNotificationRecoveryEnabled,
-            showFailureTint = settings.isNotificationFailureTintEnabled,
+            showOrigin = settings.showOrigin,
+            showTransfer = settings.showTransfer,
+            showRecovery = settings.showRecovery,
+            showFailureTint = settings.failureTint,
         )
 
     private suspend fun computeVpnNotificationLines(

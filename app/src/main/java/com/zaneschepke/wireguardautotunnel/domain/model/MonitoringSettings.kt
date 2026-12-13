@@ -5,4 +5,6 @@ data class MonitoringSettings(
     val isLocalLogsEnabled: Boolean = false,
     val tunnelStatisticsEnabled: Boolean = true,
     val tunnelStatisticsPollInterval: Int = 3,
+    val seamlessRecoveryEnabled: Boolean = true,
+    val seamlessRecoveryBounceDelaySec: Int = 30,
 )

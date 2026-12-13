@@ -59,7 +59,7 @@ fun AndroidIntegrationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
 
     val clipboard = rememberClipboardHelper()
 
-    val isAlwaysOnEnabled = settingsState.settings.isAlwaysOnVpnEnabled
+    val isAlwaysOnEnabled = settingsState.integrations.isAlwaysOnVpnEnabled
 
     Column(
         horizontalAlignment = Alignment.Start,
@@ -100,14 +100,14 @@ fun AndroidIntegrationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                 leading = { Icon(Icons.Outlined.Restore, contentDescription = null) },
                 trailing = {
                     ThemedSwitch(
-                        checked = settingsState.settings.isRestoreOnBootEnabled,
+                        checked = settingsState.integrations.isRestoreOnBootEnabled,
                         onClick = { viewModel.setRestoreOnBootEnabled(it) },
                     )
                 },
                 title = stringResource(R.string.restart_at_boot),
                 onClick = {
                     viewModel.setRestoreOnBootEnabled(
-                        !settingsState.settings.isRestoreOnBootEnabled,
+                        !settingsState.integrations.isRestoreOnBootEnabled,
                     )
                 },
                 description = {
@@ -124,14 +124,14 @@ fun AndroidIntegrationsScreen(viewModel: SettingsViewModel = koinViewModel()) {
                 leading = { Icon(Icons.Filled.AppShortcut, contentDescription = null) },
                 trailing = {
                     ThemedSwitch(
-                        checked = settingsState.settings.isShortcutsEnabled,
+                        checked = settingsState.integrations.isShortcutsEnabled,
                         onClick = { viewModel.setShortcutsEnabled(it) },
                     )
                 },
                 title = stringResource(R.string.app_shortcuts),
                 description = { DescriptionText(stringResource(R.string.app_shortcuts_desc)) },
                 onClick = {
-                    viewModel.setShortcutsEnabled(!settingsState.settings.isShortcutsEnabled)
+                    viewModel.setShortcutsEnabled(!settingsState.integrations.isShortcutsEnabled)
                 },
             )
             SurfaceRow(

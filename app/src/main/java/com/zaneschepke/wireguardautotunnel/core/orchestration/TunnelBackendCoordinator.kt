@@ -32,7 +32,7 @@ class TunnelBackendCoordinator(
                     exitMode(oldMode)
                     enterMode(newMode)
 
-                    settingsRepository.upsert(settings.copy(tunnelMode = newMode))
+                    settingsRepository.updateAppMode(newMode)
                 }
             }
         }

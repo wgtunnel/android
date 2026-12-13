@@ -7,7 +7,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,12 +21,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.ui.common.EmptyStateHeader
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.logs.components.LogList
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.logs.components.LogsBottomSheet
-import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.components.EmptyStateLottie
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.viewmodel.LoggerViewModel
@@ -111,8 +118,20 @@ fun LogsScreen(
         label = "LogsContentTransition",
     ) { isEmpty ->
         if (isEmpty) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                EmptyStateLottie(message = stringResource(R.string.no_tunnels_yet))
+            // offset from the top by a share of the window height, so it lines up with the tunnels
+            // empty state and doesn't move when the bottom bar returns during back navigation
+            val windowHeight =
+                with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+            Box(
+                modifier = Modifier.fillMaxSize().padding(top = windowHeight * 0.2f),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                EmptyStateHeader(
+                    icon = rememberVectorPainter(Icons.AutoMirrored.Outlined.Article),
+                    title = stringResource(R.string.no_logs_yet),
+                    message = stringResource(R.string.logs_empty_hint),
+                    modifier = Modifier.padding(horizontal = 40.dp),
+                )
             }
         } else {
             LogList(

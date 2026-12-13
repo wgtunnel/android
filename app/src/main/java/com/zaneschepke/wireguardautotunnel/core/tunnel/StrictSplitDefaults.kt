@@ -39,7 +39,7 @@ class StrictSplitDefaults(
             RussiaHint.TELEPHONY -> {
                 appStateRepository.setStrictSplitDecided(true)
                 val enabled = settings.copy(strictSplitTunnelEnabled = true)
-                settingsRepository.upsert(enabled)
+                settingsRepository.updateStrictSplitTunnel(true)
                 appStateRepository.setStrictSplitNotice(StrictSplitNotice.ENABLED)
                 enabled
             }
@@ -59,8 +59,7 @@ class StrictSplitDefaults(
         appStateRepository.setStrictSplitDecided(true)
         appStateRepository.setStrictSplitNotice(null)
         if (enable) {
-            val settings = settingsRepository.flow.first()
-            settingsRepository.upsert(settings.copy(strictSplitTunnelEnabled = true))
+            settingsRepository.updateStrictSplitTunnel(true)
             settingsRepository.flow.first { it.strictSplitTunnelEnabled }
         }
     }

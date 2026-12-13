@@ -1,0 +1,7 @@
+What's new:
+- Home screen widget to toggle tunnels
+- Multihop: the entry tunnel's live config is now shown, and it recovers with its own settings
+- Encrypted tunnel DNS now works on slow, high-latency links like satellite
+- Bugfix for tunnels stuck resolving DNS while the Linux terminal is running
+- Bugfix for IPv6 sometimes not being used on Wi-Fi
+- Various fixes and dependency updates

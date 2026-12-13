@@ -19,8 +19,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.InstalledPackage
@@ -49,7 +49,7 @@ fun SplitTunnelContent(
     LaunchedEffect(Unit) { if (isTv) focusRequester.requestFocus() }
 
     var query by rememberSaveable { mutableStateOf("") }
-    val locale = Locale.current
+    val locale = LocalLocale.current
     // Pin the selection from the first time this mode is shown.
     val showApps = activeBehavior != SplitBehavior.ALL
     val pinnedByBehavior = remember { mutableMapOf<SplitBehavior, Set<String>>() }

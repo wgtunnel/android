@@ -1,6 +1,7 @@
 package com.zaneschepke.networkmonitor.shizuku
 
 import android.os.ParcelFileDescriptor
+import co.touchlab.kermit.Logger
 import java.io.BufferedReader
 import java.io.FileInputStream
 import java.io.InputStreamReader
@@ -12,7 +13,8 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import moe.shizuku.server.IRemoteProcess
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
-import timber.log.Timber
+
+private val log = Logger.withTag("ShizukuShell")
 
 class ShizukuShell(private val applicationScope: CoroutineScope) {
     interface CommandResultListener {
@@ -96,7 +98,7 @@ class ShizukuShell(private val applicationScope: CoroutineScope) {
                     }
                 }
             } catch (e: Exception) {
-                Timber.e(e, "ShizukuShell command failed for command: $command")
+                log.e(e) { "ShizukuShell command failed for command: $command" }
                 listener.onCommandError(e.message ?: "Unknown Shizuku command error")
             } finally {
                 inputStreamPfd?.close()

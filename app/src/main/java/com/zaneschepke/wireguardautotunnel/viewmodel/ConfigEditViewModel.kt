@@ -1,11 +1,12 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.wgtunnel.parser.ConfigParseException
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.DnsSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
@@ -28,7 +29,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import timber.log.Timber
+
+private val log = Logger.withTag("ConfigEditViewModel")
 
 class ConfigEditViewModel(
     private val tunnelRepository: TunnelRepository,
@@ -180,7 +182,7 @@ class ConfigEditViewModel(
             }
         }
             .onFailure {
-                Timber.e(it)
+                log.e(it) { it.message ?: "Error" }
 
                 val message =
                     when (it) {
@@ -286,15 +288,10 @@ class ConfigEditViewModel(
         reduce { state.copy(ui = state.ui.copy(selectedCopySourceTunnelId = tunnelId)) }
     }
 
-    fun onMimicChange(mimic: MimicMode) = intent {
+    fun onMimicChange(mimic: Mimic) = intent {
         val current = state.draft.config.`interface`
 
-        val updated =
-            when (mimic) {
-                MimicMode.QUIC -> current.setQuicMimic()
-                MimicMode.DNS -> current.setDnsMimic()
-                MimicMode.SIP -> current.setSipMimic()
-            }
+        val updated = current.setMimic(mimic)
 
         onInterfaceChange(updated)
         reduce { state.copy(ui = state.ui.copy(showAmneziaValues = true)) }

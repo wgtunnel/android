@@ -10,11 +10,13 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import co.touchlab.kermit.Logger
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.Companion.ANDROID_UNKNOWN_BSSID
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.Companion.ANDROID_UNKNOWN_SSID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import timber.log.Timber
+
+private val log = Logger.withTag("Extensions")
 
 @Suppress("DEPRECATION")
 fun WifiManager.getLegacySecurityType(): WifiSecurityType? {
@@ -45,7 +47,7 @@ suspend fun WifiManager?.getWifiSsid(): String {
             this@getWifiSsid?.connectionInfo?.ssid?.trim('"')?.takeIf { it.isNotEmpty() }
                 ?: ANDROID_UNKNOWN_SSID
         } catch (e: Exception) {
-            Timber.e(e)
+            log.e(e) { e.message ?: "Error" }
             ANDROID_UNKNOWN_SSID
         }
     }
@@ -60,7 +62,7 @@ suspend fun WifiManager?.getWifiSsidAndBssid(): Pair<String, String> {
             val bssid = info?.bssid?.takeIf { it.isNotEmpty() } ?: ANDROID_UNKNOWN_BSSID
             ssid to bssid
         } catch (e: Exception) {
-            Timber.e(e)
+            log.e(e) { e.message ?: "Error" }
             ANDROID_UNKNOWN_SSID to ANDROID_UNKNOWN_BSSID
         }
     }
@@ -86,7 +88,7 @@ suspend fun WifiManager?.getWifiBssid(): String {
             this@getWifiBssid?.connectionInfo?.bssid?.takeIf { it.isNotEmpty() }
                 ?: ANDROID_UNKNOWN_BSSID
         } catch (e: Exception) {
-            Timber.e(e)
+            log.e(e) { e.message ?: "Error" }
             ANDROID_UNKNOWN_BSSID
         }
     }
@@ -125,7 +127,7 @@ fun LocationManager.isLocationServicesEnabled(): Boolean {
         val isNetworkEnabled = isProviderEnabled(LocationManager.NETWORK_PROVIDER)
         isGpsEnabled || isNetworkEnabled
     } catch (e: Exception) {
-        Timber.e(e, "Error checking location services")
+        log.e(e) { "Error checking location services" }
         false
     }
 }

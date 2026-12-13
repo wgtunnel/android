@@ -30,7 +30,7 @@ fun LogList(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         itemsIndexed(items = logs, key = { _, item -> item.id }) { _, item ->
-            LogItem(log = item.message)
+            LogItem(log = item.message, displayTime = item.displayTime)
         }
     }
 }
