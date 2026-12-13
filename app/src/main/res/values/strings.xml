@@ -481,6 +481,9 @@
     <string name="dot_desc">Resolve using DNS-over-TLS</string>
     <string name="plain_dns">Plain DNS (port 53)</string>
     <string name="plain_dns_desc">Resolve using unencrypted DNS</string>
+    <string name="auto_dns">Automatic (DDR)</string>
+    <string name="auto_dns_desc">Use the encrypted server the tunnel\'s DNS servers point to</string>
+    <string name="auto_dns_note">Asks the tunnel\'s DNS servers which encrypted server to use and switches to it. If they offer none, DNS stays unencrypted inside the tunnel.</string>
     <string name="current_system_dns">Current system DNS</string>
     <string name="dns_error_empty">Endpoint cannot be empty</string>
     <string name="dns_error_invalid_url">Invalid URL format</string>

@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallSplit
 import androidx.compose.material.icons.automirrored.outlined.Forward
+import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.BatterySaver
 import androidx.compose.material.icons.outlined.Block
@@ -122,6 +123,7 @@ fun TunnelDnsProtocol.asIcon(): ImageVector {
         TunnelDnsProtocol.Doh -> Icons.Outlined.Https
         TunnelDnsProtocol.Dot -> Icons.Outlined.EnhancedEncryption
         TunnelDnsProtocol.Plain -> Icons.Outlined.NoEncryption
+        TunnelDnsProtocol.Auto -> Icons.Outlined.AutoMode
     }
 }
 

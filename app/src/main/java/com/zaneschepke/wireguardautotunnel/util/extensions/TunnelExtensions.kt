@@ -66,8 +66,22 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
             ?: runCatching { URI(endpoint).host }.getOrNull()
             ?: endpoint.substringBefore(':')
 
+    // The tunnel's DNS servers, asked for the encrypted server they designate
+    fun designatingResolvers(): List<String> =
+        config
+            .parseDnsServersOnly()
+            .filter { DnsHostUtils.isIpAddress(it) }
+            .map { DnsHostUtils.ensurePort53(it) }
+            .ifEmpty {
+                throw BackendException.ConfigMissingDNS(
+                    "Automatic DNS requires DNS servers in the tunnel config",
+                )
+            }
+
     fun splitUpstream(): Triple<String, String?, List<String>> {
-        return if (tunnelDnsProtocol == TunnelDnsProtocol.Plain && useTunnelDnsServersInSplit) {
+        return if (tunnelDnsProtocol == TunnelDnsProtocol.Auto) {
+            Triple("ddr", null, designatingResolvers())
+        } else if (tunnelDnsProtocol == TunnelDnsProtocol.Plain && useTunnelDnsServersInSplit) {
             val endpoints = config.parseDnsServersOnly().map { DnsHostUtils.ensurePort53(it) }
             if (endpoints.isEmpty()) {
                 throw BackendException.ConfigMissingDNS(
@@ -86,6 +100,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 TunnelDnsProtocol.Dot -> Triple("dot", getHost(endpoint), listOf(endpoint))
                 TunnelDnsProtocol.Plain ->
                     Triple("plain", null, listOf(DnsHostUtils.ensurePort53(endpoint)))
+                TunnelDnsProtocol.Auto -> Triple("ddr", null, designatingResolvers())
             }
         }
     }
@@ -100,7 +115,8 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                     // DNS lines may also carry search domains, only servers are usable here
                     config.parseDnsServersOnly().filter { DnsHostUtils.isIpAddress(it) }
                 }
-            TunnelDnsProtocol.Plain -> emptyList()
+            TunnelDnsProtocol.Plain,
+            TunnelDnsProtocol.Auto -> emptyList()
         }
 
     fun parseSuffixes(): List<String> =
@@ -114,6 +130,13 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
             )
 
+        TunnelDnsMode.Encrypted if tunnelDnsProtocol == TunnelDnsProtocol.Auto ->
+            TunnelDnsConfig(
+                defaultTransport = "ddr",
+                upstream = designatingResolvers(),
+                foreignDnsPolicy = foreignDnsPolicy.toCore(),
+            )
+
         TunnelDnsMode.Encrypted -> {
             val endpoint =
                 tunnelDnsEndpoint
@@ -124,7 +147,8 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 when (tunnelDnsProtocol) {
                     TunnelDnsProtocol.Doh -> "doh" to getHost(endpoint)
                     TunnelDnsProtocol.Dot -> "dot" to getHost(endpoint)
-                    TunnelDnsProtocol.Plain ->
+                    TunnelDnsProtocol.Plain,
+                    TunnelDnsProtocol.Auto ->
                         throw BackendException.ConfigMissingDNS(
                             "Plain is invalid for encrypted mode",
                         )

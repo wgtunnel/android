@@ -325,10 +325,14 @@ fun DnsSettingsScreen(
                     setOf(TunnelDnsMode.Encrypted, TunnelDnsMode.Split, TunnelDnsMode.AllLocal),
             ) {
                 Column {
+                    val isAutoProtocol =
+                        uiState.dnsSettings.tunnelDnsProtocol == TunnelDnsProtocol.Auto
                     val showCustomServer =
-                        !isSplitMode ||
-                            !(uiState.dnsSettings.useTunnelDnsServersInSplit &&
-                                uiState.dnsSettings.tunnelDnsProtocol == TunnelDnsProtocol.Plain)
+                        !isAutoProtocol &&
+                            (!isSplitMode ||
+                                !(uiState.dnsSettings.useTunnelDnsServersInSplit &&
+                                    uiState.dnsSettings.tunnelDnsProtocol ==
+                                        TunnelDnsProtocol.Plain))
                     if (uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal) {
                         SurfaceRow(
                             leading = { Icon(Icons.Outlined.Router, contentDescription = null) },
@@ -370,6 +374,15 @@ fun DnsSettingsScreen(
                         )
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (
+                            isAutoProtocol &&
+                                uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal
+                        ) {
+                            DescriptionText(
+                                stringResource(R.string.auto_dns_note),
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                            )
+                        }
                         if (
                             showCustomServer &&
                                 uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal

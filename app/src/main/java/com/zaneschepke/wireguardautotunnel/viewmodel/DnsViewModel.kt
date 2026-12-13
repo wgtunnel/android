@@ -120,9 +120,10 @@ class DnsViewModel(
         }
 
         val usesTunnelDns =
-            settings.tunnelDnsMode.isSplitMode() &&
-                settings.tunnelDnsProtocol == TunnelDnsProtocol.Plain &&
-                settings.useTunnelDnsServersInSplit
+            settings.tunnelDnsProtocol == TunnelDnsProtocol.Auto ||
+                (settings.tunnelDnsMode.isSplitMode() &&
+                    settings.tunnelDnsProtocol == TunnelDnsProtocol.Plain &&
+                    settings.useTunnelDnsServersInSplit)
 
         val usesEncryptedEndpoint =
             (settings.tunnelDnsMode == TunnelDnsMode.Encrypted ||
