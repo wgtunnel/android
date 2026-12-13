@@ -1,1 +1,1 @@
-A WireGuard & AmneziaWG VPN client with auto-tunneling, lockdown & proxying.
+An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.
