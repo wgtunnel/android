@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Kontrol terowongan dan fitur terowongan otomatis.</string>
-    <string name="app_permission_description">Kontrol terowongan dan fitur terowongan otomatis.</string>
     <string name="error_file_extension">File bukan berformat .conf atau .zip</string>
     <string name="tunnels">Terowongan</string>
     <string name="tunnel_mobile_data">Terowongan pada data seluler</string>

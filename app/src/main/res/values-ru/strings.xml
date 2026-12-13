@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Управление туннелями и автотуннелированием</string>
-    <string name="app_permission_description">Управление туннелями и функцией автоматического туннелирования.</string>
     <string name="error_file_extension">Файл не имеет расширение .conf или .zip</string>
     <string name="tunnels">Туннели</string>
     <string name="tunnel_mobile_data">Туннелирование через сотовую сеть</string>
@@ -443,8 +441,6 @@
     <string name="restore_ipv6">Восстановить IPv6</string>
     <string name="restore_ipv6_desc">Пытаться восстановить подключение по IPv6, если туннель исправен и подключён к сети с поддержкой IPv6</string>
     <string name="no_tunnels_yet">Здесь пока ничего нет…</string>
-    <string name="getting_started_guidance">Используйте кнопку +, чтобы импортировать туннель, или просмотрите руководство по началу работы.</string>
-    <string name="getting_started_guide_link">посмотреть руководство по началу работы</string>
     <string name="metered_tunnel_desc">Отметить туннель как тарифицируемый, чтобы приложения работали с ним как в сотовой сети</string>
     <string name="local_proxy">Локальный прокси</string>
     <string name="local_proxy_desc">Открыть туннель как локальный прокси-сервер SOCKS5/HTTP</string>
@@ -503,9 +499,6 @@
     <string name="tunnel_recovery">Восстановление туннеля</string>
     <string name="recovery_bounce_delay">Задержка восстановления</string>
     <string name="recovery_bounce_delay_desc">Время ожидания ответа перед автоматическим восстановлением</string>
-    <string name="recovery_details">Подробности восстановления</string>
-    <string name="recovery_events">Восстановлений: %d</string>
-    <string name="recovery_last_event">Последнее восстановление: %s</string>
     <string name="now_in_template">Теперь в разделе «%1$s»</string>
     <string name="snackbar_seamless_recovery_attempt">Обнаружена проблема соединения. Восстановление %s…</string>
     <string name="seamless_recovery_attempt_title">Восстановление туннеля</string>

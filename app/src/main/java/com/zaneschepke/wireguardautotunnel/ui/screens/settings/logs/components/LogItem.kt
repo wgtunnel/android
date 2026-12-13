@@ -21,15 +21,9 @@ import androidx.compose.ui.unit.sp
 import com.zaneschepke.logcatter.model.LogMessage
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberClipboardHelper
 import com.zaneschepke.wireguardautotunnel.ui.common.text.LogTypeLabel
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-
-private val timeFormatter =
-    DateTimeFormatter.ofPattern("MM-dd HH:mm:ss.SSS").withZone(ZoneId.systemDefault())
 
 @Composable
-fun LogItem(log: LogMessage) {
+fun LogItem(log: LogMessage, displayTime: String) {
     val clipboardManager = rememberClipboardHelper()
 
     Column(
@@ -50,7 +44,7 @@ fun LogItem(log: LogMessage) {
         ) {
             // Timestamp
             Text(
-                text = formatLogTime(log.time),
+                text = displayTime,
                 fontSize = 10.sp,
                 fontFamily = FontFamily.Monospace,
                 color = Color.Gray,
@@ -87,14 +81,5 @@ fun LogItem(log: LogMessage) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
         )
-    }
-}
-
-private fun formatLogTime(timeString: String): String {
-    return try {
-        val instant = Instant.parse(timeString)
-        timeFormatter.format(instant)
-    } catch (e: Exception) {
-        timeString.takeLast(12)
     }
 }

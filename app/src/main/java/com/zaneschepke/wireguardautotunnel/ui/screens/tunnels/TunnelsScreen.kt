@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
@@ -47,7 +48,8 @@ import io.github.g00fy2.quickie.QRResult
 import io.github.g00fy2.quickie.ScanQRCode
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectSideEffect
-import timber.log.Timber
+
+private val log = Logger.withTag("TunnelsScreen")
 
 @Composable
 fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel()) {
@@ -91,7 +93,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             LocalSideEffect.Sheet.SelectionActions -> showSelectionActions = true
             LocalSideEffect.Sheet.ReorderActions -> showReorderActions = true
             LocalSideEffect.LaunchExportPicker -> {
-                val (fileName, mimeType) = uiState.tunnelsForExport.asFileExportName()
+                val [fileName, mimeType] = uiState.tunnelsForExport.asFileExportName()
                 // Fallback, especially for TV, for downloads export
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportSelectedTunnels(uri = null)
@@ -148,7 +150,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
         rememberLauncherForActivityResult(ScanQRCode()) { result ->
             when (result) {
                 is QRResult.QRError -> {
-                    Timber.e(result.exception, "QR Code")
+                    log.e(result.exception) { "QR Code" }
                 }
                 QRResult.QRMissingPermission -> {
                     sharedViewModel.showSnackMessage(
@@ -255,7 +257,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             onSelectAll = sharedViewModel::toggleSelectAllTunnels,
             onUngroup = sharedViewModel::ungroupSelected,
             onExport = {
-                val (fileName, mimeType) = uiState.tunnelsForExport.asFileExportName()
+                val [fileName, mimeType] = uiState.tunnelsForExport.asFileExportName()
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportSelectedTunnels(uri = null)
                 } else {
@@ -267,7 +269,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             onRenameGroup = { renameGroup = it },
             onExportGroup = { group ->
                 exportGroup = group
-                val (fileName, mimeType) = group.asExportFileName()
+                val [fileName, mimeType] = group.asExportFileName()
                 if (isTv && !context.hasSAFSupport(mimeType)) {
                     sharedViewModel.exportGroup(group, uri = null)
                     exportGroup = null
@@ -341,5 +343,10 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
         )
     }
 
-    TunnelList(uiState, Modifier.fillMaxSize(), sharedViewModel)
+    TunnelList(
+        uiState,
+        Modifier.fillMaxSize(),
+        sharedViewModel,
+        onAddTunnel = { showImportSheet = true },
+    )
 }

@@ -32,15 +32,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.networkmonitor.PrivateDnsMode
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.constants.TunnelDns
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
+import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -312,7 +313,7 @@ fun DnsSettingsScreen(
                                         R.string.hint_template,
                                         stringResource(R.string.comma_separated),
                                     )
-                                    .lowercase(Locale.current.platformLocale),
+                                    .lowercase(LocalLocale.current.platformLocale),
                             label = stringResource(R.string.dns_servers),
                             value = uiState.globalDnsServers,
                             onValueChange = viewModel::setGlobalDnsServers,
@@ -437,8 +438,24 @@ fun DnsSettingsScreen(
                                     },
                                     title = stringResource(R.string.split_suffix_target),
                                     description = {
+                                        val dns = uiState.dnsSettings
+                                        val target = dns.splitSuffixTarget.asString(context)
                                         DescriptionText(
-                                            uiState.dnsSettings.splitSuffixTarget.asString(context),
+                                            if (
+                                                dns.splitSuffixTarget ==
+                                                    SplitDnsSuffixTarget.Tunnel &&
+                                                    dns.tunnelDnsProtocol ==
+                                                        TunnelDnsProtocol.Plain &&
+                                                    dns.useTunnelDnsServersInSplit
+                                            ) {
+                                                stringResource(
+                                                    R.string
+                                                        .split_suffix_target_with_search_domains,
+                                                    target,
+                                                )
+                                            } else {
+                                                target
+                                            },
                                         )
                                     },
                                     onClick = { showSplitSuffixTargetSheet = true },

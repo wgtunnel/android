@@ -1,7 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.core.lock
 
 import android.os.SystemClock
-import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.SecuritySettingsRepository
 import com.zaneschepke.wireguardautotunnel.lifecyle.AppVisibilityObserver
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class AppLockManager(
-    private val settingsRepository: GeneralSettingRepository,
+    private val securityRepository: SecuritySettingsRepository,
     appVisibilityObserver: AppVisibilityObserver,
     applicationScope: CoroutineScope,
 ) {
@@ -22,7 +22,7 @@ class AppLockManager(
     val unlocked: StateFlow<Boolean> = _unlocked.asStateFlow()
 
     val lockEnabled: StateFlow<Boolean> =
-        settingsRepository.flow
+        securityRepository.flow
             .map { it.isPinLockEnabled }
             .stateIn(applicationScope, SharingStarted.Eagerly, false)
 
@@ -47,7 +47,7 @@ class AppLockManager(
 
     /** True when app lock is on and the PIN has not been entered recently. */
     suspend fun isLockRequired(): Boolean {
-        if (!settingsRepository.getGeneralSettings().isPinLockEnabled) return false
+        if (!securityRepository.getSecuritySettings().isPinLockEnabled) return false
         relockIfExpired()
         return !_unlocked.value
     }

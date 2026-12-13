@@ -13,4 +13,10 @@ interface MonitoringSettingsRepository {
     suspend fun updateStatisticRefresh(statisticRefresh: Int)
 
     suspend fun updateStatisticsEnabled(enabled: Boolean)
+
+    suspend fun updateLocalLogs(enabled: Boolean)
+
+    suspend fun updateSeamlessRecovery(enabled: Boolean)
+
+    suspend fun updateSeamlessRecoveryBounceDelay(seconds: Int)
 }

@@ -2,10 +2,10 @@ package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.dokar.sonner.ToastType
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.wgtunnel.parser.ConfigParseException
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
@@ -78,13 +78,8 @@ class GlobalAmneziaViewModel(
         reduce { state.copy(interfaceDraft = editableInterface) }
     }
 
-    fun onMimic(mimic: MimicMode) = intent {
-        val updated =
-            when (mimic) {
-                MimicMode.QUIC -> state.interfaceDraft.setQuicMimic()
-                MimicMode.DNS -> state.interfaceDraft.setDnsMimic()
-                MimicMode.SIP -> state.interfaceDraft.setSipMimic()
-            }
+    fun onMimic(mimic: Mimic) = intent {
+        val updated = state.interfaceDraft.setMimic(mimic)
         reduce { state.copy(interfaceDraft = updated) }
     }
 

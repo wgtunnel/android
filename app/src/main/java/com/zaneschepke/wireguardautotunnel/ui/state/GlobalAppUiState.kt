@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.ui.state
 
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
+import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 
 data class GlobalAppUiState(
@@ -25,4 +26,5 @@ data class GlobalAppUiState(
     val isPinVerified: Boolean = false,
     val pendingWgImportUrl: String? = null,
     val isScreenRecordingProtectionEnabled: Boolean = false,
+    val display: DisplaySettings = DisplaySettings(),
 )

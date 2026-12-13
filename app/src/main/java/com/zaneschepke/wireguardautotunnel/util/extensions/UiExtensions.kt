@@ -42,6 +42,7 @@ import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import java.time.Instant
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -148,12 +149,20 @@ fun StatisticRefresh.asIcon(): ImageVector {
     }
 }
 
+// Building a MeasureFormat loads plural rules and number formats, which is too costly for fast
+// stats ticks. Immutable and thread-safe, so one per locale is reused.
+private val measureFormats = ConcurrentHashMap<Locale, MeasureFormat>()
+
+private fun shortMeasureFormat(locale: Locale): MeasureFormat =
+    measureFormats.getOrPut(locale) {
+        MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
+    }
+
 fun Duration.localized(locale: Locale = Locale.getDefault()): String {
     require(this >= Duration.ZERO) { "Duration cannot be negative" }
 
     if (this < 1.seconds) {
-        return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
-            .format(Measure(0, MeasureUnit.SECOND))
+        return shortMeasureFormat(locale).format(Measure(0, MeasureUnit.SECOND))
     }
 
     val measures = buildList {
@@ -163,8 +172,7 @@ fun Duration.localized(locale: Locale = Locale.getDefault()): String {
         if (inWholeSeconds % 60 > 0) add(Measure(inWholeSeconds % 60, MeasureUnit.SECOND))
     }
 
-    return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT)
-        .formatMeasures(*measures.toTypedArray())
+    return shortMeasureFormat(locale).formatMeasures(*measures.toTypedArray())
 }
 
 fun Long?.toAgoDisplay(currentTimeMillis: Long = System.currentTimeMillis()): String? {

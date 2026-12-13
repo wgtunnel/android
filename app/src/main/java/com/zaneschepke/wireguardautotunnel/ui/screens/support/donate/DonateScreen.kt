@@ -118,11 +118,11 @@ fun DonateScreen(viewModel: SettingsViewModel = koinViewModel()) {
                 },
                 trailing = {
                     ThemedSwitch(
-                        checked = uiState.settings.alreadyDonated,
+                        checked = uiState.display.alreadyDonated,
                         onClick = { viewModel.setAlreadyDonated(it) },
                     )
                 },
-                onClick = { viewModel.setAlreadyDonated(!uiState.settings.alreadyDonated) },
+                onClick = { viewModel.setAlreadyDonated(!uiState.display.alreadyDonated) },
             )
         }
     }

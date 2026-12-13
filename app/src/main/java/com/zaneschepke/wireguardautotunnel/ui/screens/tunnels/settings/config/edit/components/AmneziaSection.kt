@@ -9,9 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.ConfigurationTextBox
@@ -24,7 +24,7 @@ fun AmneziaSection(
     globalValues: EditableInterface? = null,
     modifier: Modifier = Modifier,
 ) {
-    val locale = Locale.current.platformLocale
+    val locale = LocalLocale.current.platformLocale
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Junk packets

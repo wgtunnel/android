@@ -10,6 +10,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.util.Constants
@@ -17,7 +18,8 @@ import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import java.io.File
 import java.io.InputStream
 import java.util.Locale
-import timber.log.Timber
+
+private val log = Logger.withTag("ContextExtensions")
 
 fun Context.openWebUrl(url: String): Result<Unit> = runCatching {
     val webpage: Uri = url.toUri()
@@ -53,12 +55,12 @@ fun Context.hasSAFSupport(mimeType: String): Boolean {
         } else {
             packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)
         }
-    Timber.d(
-        "Found ${activitiesToResolveIntent.size} activities: ${activitiesToResolveIntent.map { it.activityInfo.packageName }}",
-    )
+    log.d {
+        "Found ${activitiesToResolveIntent.size} activities: ${activitiesToResolveIntent.map { it.activityInfo.packageName }}"
+    }
 
     return if (activitiesToResolveIntent.isEmpty()) {
-        Timber.w("No activities found to handle SAF intent")
+        log.w { "No activities found to handle SAF intent" }
         false
     } else if (
         isRunningOnTv() &&
@@ -68,7 +70,7 @@ fun Context.hasSAFSupport(mimeType: String): Boolean {
                     name.startsWith(FileUtils.ANDROID_TV_EXPLORER_STUB)
             }
     ) {
-        Timber.w("Only stub file explorers found on TV")
+        log.w { "Only stub file explorers found on TV" }
         false
     } else {
         true

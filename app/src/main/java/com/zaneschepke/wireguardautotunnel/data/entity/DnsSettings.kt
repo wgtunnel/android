@@ -12,9 +12,9 @@ import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 @Entity(tableName = "dns_settings")
 data class DnsSettings(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    @ColumnInfo(name = "dns_boostrap_bootstrap_protocol", defaultValue = "0")
+    @ColumnInfo(name = "dns_bootstrap_protocol", defaultValue = "0")
     val bootstrapDnsProtocol: BootstrapDnsProtocol = BootstrapDnsProtocol.fromValue(0),
-    @ColumnInfo(name = "dns_boostrap_endpoint") val bootstrapDnsEndpoint: String? = null,
+    @ColumnInfo(name = "dns_bootstrap_endpoint") val bootstrapDnsEndpoint: String? = null,
     @ColumnInfo(name = "global_tunnel_config_dns_enabled", defaultValue = "0")
     val isGlobalTunnelConfigDnsEnabled: Boolean = false,
     @ColumnInfo(name = "tunnel_dns_mode", defaultValue = "0")

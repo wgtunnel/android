@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.ui.state
 
 import com.wgtunnel.backend.state.BackendStatus
+import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
 
@@ -16,6 +17,7 @@ data class TunnelsUiState(
     val reorderScopeGroupId: Int? = null,
     val reorderLatencies: Map<Int, Double> = emptyMap(),
     val pingLatencies: Map<Int, Double> = emptyMap(),
+    val display: DisplaySettings = DisplaySettings(),
 ) {
     val hasActiveTunnel: Boolean
         get() = backendStatus.activeTunnels.isNotEmpty()

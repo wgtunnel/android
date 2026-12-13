@@ -3,6 +3,7 @@ package com.zaneschepke.wireguardautotunnel.core.broadcast
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import co.touchlab.kermit.Logger
 import com.zaneschepke.wireguardautotunnel.core.lock.AppLockManager
 import com.zaneschepke.wireguardautotunnel.core.orchestration.NotificationActionCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Scope
@@ -12,7 +13,8 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 import org.koin.core.qualifier.named
-import timber.log.Timber
+
+private val log = Logger.withTag("NotificationActionReceiver")
 
 class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
 
@@ -27,7 +29,7 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
         applicationScope.launch {
             // With app lock on, actions go through PinGateActivity
             if (appLockManager.isLockRequired()) {
-                Timber.w("Ignoring notification action ${intent.action}, app is locked")
+                log.w { "Ignoring notification action ${intent.action}, app is locked" }
                 return@launch
             }
             notificationActionCoordinator.handle(intent)

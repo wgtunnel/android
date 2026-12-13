@@ -42,3 +42,17 @@ internal fun looksLikeServedOrLocalWifi(
     if (!hasInternet) return true
     return false
 }
+
+/**
+ * Ethernet the phone serves or that only reaches a local link, like the Linux terminal VM's
+ * `avf_tap_fixed` (LOCAL_NETWORK). It must never stand in for the real underlay. Missing INTERNET
+ * alone is not checked, since LAN-only wired setups are valid underlays.
+ */
+internal fun looksLikeServedOrLocalEthernet(
+    interfaceName: String?,
+    hasLocalNetwork: Boolean,
+    tetheredIfaces: Set<String>,
+): Boolean {
+    if (hasLocalNetwork) return true
+    return !interfaceName.isNullOrEmpty() && interfaceName in tetheredIfaces
+}

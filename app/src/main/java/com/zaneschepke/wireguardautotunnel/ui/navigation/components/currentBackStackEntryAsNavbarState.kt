@@ -7,7 +7,6 @@ import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.RemoveRedEye
 import androidx.compose.material.icons.outlined.Visibility
@@ -118,6 +117,13 @@ fun currentRouteAsNavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
                         showBottomItems = true,
                         topTitle = context.getString(R.string.display_theme),
+                    )
+                }
+                Route.TunnelDetails -> {
+                    NavbarState(
+                        topLeading = { TvBackButton { navController.pop() } },
+                        showBottomItems = true,
+                        topTitle = context.getString(R.string.tunnel_details),
                     )
                 }
                 Dns -> {
@@ -716,20 +722,6 @@ fun currentRouteAsNavbarState(
                                 if (route is MonitoringAndRecovery) R.string.monitoring_and_recovery
                                 else R.string.tunnel_recovery,
                             ),
-                        topTrailing = {
-                            IconButton(
-                                onClick = {
-                                    sharedViewModel.postSideEffect(
-                                        LocalSideEffect.Modal.RecoveryDetails,
-                                    )
-                                },
-                            ) {
-                                Icon(
-                                    Icons.Outlined.Info,
-                                    contentDescription = stringResource(R.string.recovery_details),
-                                )
-                            }
-                        },
                         showBottomItems = true,
                     )
                 }

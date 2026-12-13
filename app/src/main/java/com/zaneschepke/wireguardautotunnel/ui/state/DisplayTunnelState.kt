@@ -23,6 +23,8 @@ sealed class DisplayTunnelState {
 
     data object HandshakeFailure : DisplayTunnelState()
 
+    data object Disconnecting : DisplayTunnelState()
+
     @StringRes
     fun labelRes(): Int =
         when (this) {
@@ -31,11 +33,13 @@ sealed class DisplayTunnelState {
             ResolvingDns -> R.string.tunnel_state_resolving_dns
             Connected -> R.string.tunnel_state_connected
             HandshakeFailure -> R.string.tunnel_state_handshake_failure
+            Disconnecting -> R.string.tunnel_state_disconnecting
         }
 
     fun asColor(): Color =
         when (this) {
-            Disconnected -> CoolGray
+            Disconnected,
+            Disconnecting -> CoolGray
             ResolvingDns,
             EstablishingConnection -> Straw
             Connected -> SilverTree
@@ -53,6 +57,7 @@ sealed class DisplayTunnelState {
 
             return when {
                 transport is Tunnel.State.Down -> Disconnected
+                transport is Tunnel.State.Stopping -> Disconnecting
                 bootstrap is BootstrapState.Failed -> HandshakeFailure
 
                 bootstrap is BootstrapState.ResolvingDns ||

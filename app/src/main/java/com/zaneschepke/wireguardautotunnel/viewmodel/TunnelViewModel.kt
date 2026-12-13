@@ -44,6 +44,7 @@ class TunnelViewModel(
                             userTunnels = snapshot.tunnels,
                             appliedSplit = appliedSplit(tunnel, snapshot.global, snapshot.settings),
                             activeConfig = snapshot.active?.activeConfig,
+                            outerActiveConfig = snapshot.active?.outerActiveConfig,
                             lastStatsAtMs = snapshot.active?.lastStatsAtMs ?: 0L,
                             isLoading = false,
                         )

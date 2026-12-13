@@ -37,4 +37,13 @@ interface MonitoringSettingsDao {
 """,
     )
     suspend fun updateStatisticsEnabled(enabled: Boolean)
+
+    @Query("UPDATE monitoring_settings SET is_local_logs_enabled = :enabled")
+    suspend fun updateLocalLogs(enabled: Boolean)
+
+    @Query("UPDATE monitoring_settings SET seamless_recovery = :enabled")
+    suspend fun updateSeamlessRecovery(enabled: Boolean)
+
+    @Query("UPDATE monitoring_settings SET seamless_recovery_bounce_delay_sec = :seconds")
+    suspend fun updateSeamlessRecoveryBounceDelay(seconds: Int)
 }

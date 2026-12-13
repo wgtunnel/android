@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">隧道控制和自动隧道功能。</string>
-    <string name="app_permission_description">隧道控制和自动隧道功能。</string>
     <string name="error_file_extension">文件类型不是 .conf 或 .zip</string>
     <string name="tunnels">隧道列表</string>
     <string name="tunnel_mobile_data">允许隧道使用数据流量</string>
@@ -382,8 +380,6 @@
     <string name="prefer_ipv6">优先使用 IPv6</string>
     <string name="restore_ipv6">恢复 IPv6</string>
     <string name="no_tunnels_yet">这里什么都没有。</string>
-    <string name="getting_started_guidance">使用 + 按钮导入隧道，或查看入门指南。</string>
-    <string name="getting_started_guide_link">查看入门指南</string>
     <string name="metered_tunnel_desc">将此隧道标记为按流量计费，以便应用将其视同移动数据。</string>
     <string name="local_proxy">本地代理</string>
     <string name="local_proxy_desc">将隧道作为本地的 SOCKS5/HTTP 代理</string>

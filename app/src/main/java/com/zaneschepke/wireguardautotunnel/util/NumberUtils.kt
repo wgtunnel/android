@@ -1,7 +1,9 @@
 package com.zaneschepke.wireguardautotunnel.util
 
+import co.touchlab.kermit.Logger
 import com.vdurmont.semver4j.Semver
-import timber.log.Timber
+
+private val log = Logger.withTag("NumberUtils")
 
 object NumberUtils {
 
@@ -19,7 +21,7 @@ object NumberUtils {
             val currentSemver = Semver(currentVersion, Semver.SemverType.LOOSE)
             return newSemver.compareTo(currentSemver)
         } catch (e: Exception) {
-            Timber.e(e, "Failed to compare versions $newVersion and $currentVersion")
+            log.e(e) { "Failed to compare versions $newVersion and $currentVersion" }
             return 0
         }
     }

@@ -15,12 +15,14 @@ import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.toUserFriendlyTimestamp
 import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.sample
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
 
@@ -33,10 +35,10 @@ class LoggerViewModel(
     private val logBuffer = ArrayDeque<IdentifiedLogMessage>()
     private var nextLogId = 0L
 
-    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+    @OptIn(ExperimentalCoroutinesApi::class)
     override val container =
         orbitContainer<LoggerUiState, Nothing>(
-            LoggerUiState(),
+            LoggerUiState(isLoading = logReader.bufferedLogs.replayCache.isNotEmpty()),
             buildSettings = { repeatOnSubscribedStopTimeout = 5000L },
         ) {
             intent {
@@ -44,20 +46,23 @@ class LoggerViewModel(
                     .onEach { logMessage ->
                         synchronized(logBuffer) {
                             if (logBuffer.size >= MAX_LOG_SIZE) logBuffer.removeFirst()
-                            logBuffer.addLast(IdentifiedLogMessage(nextLogId++, logMessage))
+                            logBuffer.addLast(
+                                IdentifiedLogMessage(
+                                    nextLogId++,
+                                    logMessage,
+                                    timeFormatter.format(logMessage.time),
+                                ),
+                            )
                         }
                     }
-                    .sample(BATCH_INTERVAL)
+                    // first batch goes out right away, later ones at most once per interval
+                    .map {}
+                    .conflate()
                     .collect {
                         val snapshot = synchronized(logBuffer) { logBuffer.toList() }
                         reduce { state.copy(messages = snapshot, isLoading = false) }
+                        delay(BATCH_INTERVAL)
                     }
-            }
-            intent {
-                delay(300.milliseconds)
-                if (state.isLoading) {
-                    reduce { state.copy(isLoading = false) }
-                }
             }
         }
 
@@ -94,5 +99,7 @@ class LoggerViewModel(
     companion object {
         const val MAX_LOG_SIZE = 10_000L
         private val BATCH_INTERVAL = 200.milliseconds
+        private val timeFormatter =
+            DateTimeFormatter.ofPattern("MM-dd HH:mm:ss.SSS").withZone(ZoneId.systemDefault())
     }
 }

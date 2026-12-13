@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_permission_title">Ponte di controllo WG Tunnel</string>
-    <string name="app_permission_description">Controllo tunnel e funzionalità automatiche.</string>
     <string name="error_file_extension">Il file non è di tipo \".conf\" o \".zip\"</string>
     <string name="tunnels">Tunnel</string>
     <string name="tunnel_mobile_data">Tunnel su dati mobili</string>
@@ -468,8 +466,6 @@
     <string name="restore_ipv6">Ripristina IPv6</string>
     <string name="restore_ipv6_desc">Prova a ripristinare gli endpoint IPv6 quando il tunnel funziona bene su una rete che supporta IPv6</string>
     <string name="no_tunnels_yet">Qui non c\'è niente… per ora.</string>
-    <string name="getting_started_guidance">Usa il pulsante + per importare un tunnel, oppure consulta la guida introduttiva.</string>
-    <string name="getting_started_guide_link">consulta la guida introduttiva</string>
     <string name="metered_tunnel_desc">Segna questo tunnel come a consumo, così le app lo trattano come i dati mobili</string>
     <string name="local_proxy">Proxy locale</string>
     <string name="local_proxy_desc">Esponi il tunnel come proxy SOCKS5/HTTP locale</string>
@@ -531,9 +527,6 @@
     <string name="tunnel_recovery">Recupero del tunnel</string>
     <string name="recovery_bounce_delay">Ritardo del recupero senza interruzioni</string>
     <string name="recovery_bounce_delay_desc">Soglia di handshake non riusciti prima che scatti il recupero senza interruzioni</string>
-    <string name="recovery_details">Dettagli del recupero</string>
-    <string name="recovery_events">Recuperi: %d</string>
-    <string name="recovery_last_event">Ultimo recupero: %s</string>
     <string name="now_in_template">Ora in %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problema di connessione rilevato. Recupero %s…</string>
     <string name="seamless_recovery_attempt_title">Recupero senza interruzioni</string>

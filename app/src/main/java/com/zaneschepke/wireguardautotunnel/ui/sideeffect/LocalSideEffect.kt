@@ -26,8 +26,6 @@ sealed class LocalSideEffect {
         data object QR : Modal()
 
         data object SelectTunnel : Modal()
-
-        data object RecoveryDetails : Modal()
     }
 
     sealed class SelectedTunnels : LocalSideEffect() {

@@ -7,21 +7,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
-import com.wgtunnel.parser.crypto.Key
+import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.enums.MimicMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
@@ -34,7 +29,7 @@ fun InterfaceSection(
     uiState: ConfigUiState,
     onInterfaceChange: (EditableInterface) -> Unit,
     onTunnelNameChange: (String) -> Unit,
-    onMimic: (MimicMode) -> Unit,
+    onMimic: (Mimic) -> Unit,
     onToggleScripts: () -> Unit,
     onToggleAmneziaValues: () -> Unit,
     onToggleAmneziaCompat: () -> Unit,
@@ -57,23 +52,12 @@ fun InterfaceSection(
                 }
                 Row {
                     if (isTv) {
-                        IconButton(
-                            enabled = true,
-                            onClick = {
-                                val privateKey = Key.generatePrivateKey()
-                                val publicKey = Key.generatePublicKey(privateKey)
-                                onInterfaceChange(
-                                    uiState.draft.config.`interface`.copy(
-                                        privateKey = privateKey.toBase64(),
-                                        publicKey = publicKey.toBase64(),
-                                    ),
-                                )
-                            },
-                        ) {
-                            Icon(
-                                Icons.Rounded.Refresh,
-                                stringResource(R.string.rotate_keys),
-                                tint = MaterialTheme.colorScheme.onSurface,
+                        RotateKeysButton { privateKey, publicKey ->
+                            onInterfaceChange(
+                                uiState.draft.config.`interface`.copy(
+                                    privateKey = privateKey,
+                                    publicKey = publicKey,
+                                ),
                             )
                         }
                     }
@@ -110,7 +94,7 @@ fun InterfaceSection(
                                 R.string.hint_template,
                                 stringResource(R.string.tunnel_name),
                             )
-                            .lowercase(locale = Locale.current.platformLocale),
+                            .lowercase(locale = LocalLocale.current.platformLocale),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 InterfaceFields(uiState = uiState, onInterfaceChange = onInterfaceChange)

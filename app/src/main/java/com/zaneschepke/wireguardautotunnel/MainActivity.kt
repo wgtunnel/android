@@ -65,10 +65,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -82,6 +82,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import co.touchlab.kermit.Logger
 import com.dokar.sonner.TextToastAction
 import com.dokar.sonner.Toast
 import com.dokar.sonner.ToastCloseButton
@@ -107,6 +108,7 @@ import com.zaneschepke.wireguardautotunnel.notification.NotificationService.Comp
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService.Companion.EXTRA_SHOW_UPDATE
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService.Companion.UPDATE_AVAILABLE_NOTIFICATION_ID
 import com.zaneschepke.wireguardautotunnel.service.tile.TunnelTileRefresher
+import com.zaneschepke.wireguardautotunnel.service.widget.TunnelWidgetRefresher
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.banner.AppAlertBanner
@@ -133,6 +135,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.settings.SettingsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.AdvancedScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.amnezia.GlobalAmneziaScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.AppearanceScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.details.TunnelDetailsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.display.DisplayScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.language.LanguageScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.notifications.NotificationsScreen
@@ -183,7 +186,8 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
 import org.orbitmvi.orbit.compose.collectAsState
-import timber.log.Timber
+
+private val log = Logger.withTag("MainActivity")
 
 class MainActivity : AppCompatActivity() {
 
@@ -449,7 +453,10 @@ class MainActivity : AppCompatActivity() {
             if (!uiState.isAppLoaded) return@setContent
 
             // Refresh tiles on tunnel size changes to catch deletes and adds
-            LaunchedEffect(uiState.tunnelNames.size) { TunnelTileRefresher.refresh(context) }
+            LaunchedEffect(uiState.tunnelNames.size) {
+                TunnelTileRefresher.refresh(context)
+                TunnelWidgetRefresher.refresh(context)
+            }
 
             LaunchedEffect(Unit) {
                 var currentToast: Toast? = null
@@ -626,10 +633,15 @@ class MainActivity : AppCompatActivity() {
 
                     LaunchedEffect(
                         uiState.isScreenRecordingProtectionEnabled,
+                        uiState.display.showsSensitiveInfo,
                         currentRoute,
                         isPinVisible,
                     ) {
-                        val isSecureRoute = currentRoute is SecureRoute
+                        // The tunnel list only needs protecting while it shows server details
+                        val isSecureRoute =
+                            currentRoute is SecureRoute &&
+                                (currentRoute !is Route.Tunnels ||
+                                    uiState.display.showsSensitiveInfo)
 
                         val shouldProtect =
                             uiState.isScreenRecordingProtectionEnabled &&
@@ -667,7 +679,7 @@ class MainActivity : AppCompatActivity() {
                                 if (uiState.tunnelMode == TunnelMode.LOCK_DOWN) {
                                     AppAlertBanner(
                                         stringResource(R.string.locked_down)
-                                            .uppercase(Locale.current.platformLocale),
+                                            .uppercase(LocalLocale.current.platformLocale),
                                         OffWhite,
                                         AlertRed,
                                         modifier = Modifier.fillMaxWidth().zIndex(2f),
@@ -834,6 +846,9 @@ class MainActivity : AppCompatActivity() {
                                                     entry<Route.Appearance> { AppearanceScreen() }
                                                     entry<Route.Language> { LanguageScreen() }
                                                     entry<Route.Display> { DisplayScreen() }
+                                                    entry<Route.TunnelDetails> {
+                                                        TunnelDetailsScreen()
+                                                    }
                                                     entry<Route.Notifications> {
                                                         NotificationsScreen()
                                                     }
@@ -1107,7 +1122,7 @@ class MainActivity : AppCompatActivity() {
                     !name.endsWith(FileUtils.CONF_FILE_EXTENSION) &&
                         !name.endsWith(FileUtils.ZIP_FILE_EXTENSION)
                 ) {
-                    Timber.d("Ignoring non-config URI in handleIncomingIntent: $uri")
+                    log.d { "Ignoring non-config URI in handleIncomingIntent: $uri" }
                     return
                 }
                 pendingConfigImport.value = uri

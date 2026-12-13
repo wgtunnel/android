@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -90,6 +91,15 @@ fun ConfigScreen(
             }
         }
 
+    val entryConfig by
+        remember(liveConfig, uiState.outerActiveConfig, uiState.lastStatsAtMs, now) {
+            derivedStateOf {
+                if (liveConfig) uiState.outerActiveConfig?.asQuickString() else null
+            }
+        }
+    val entryName =
+        tunnel.entryTunnelId?.let { id -> uiState.userTunnels.firstOrNull { it.id == id }?.name }
+
     sharedViewModel.collectSideEffect { sideEffect ->
         when (sideEffect) {
             is LocalSideEffect.Modal.QR -> {
@@ -125,8 +135,26 @@ fun ConfigScreen(
                     orientation = Orientation.Vertical,
                 ),
     ) {
+        val exitHeading =
+            listOfNotNull(stringResource(R.string.exit_tunnel), tunnel.name).joinToString(" · ")
+        val entryHeading =
+            listOfNotNull(stringResource(R.string.entry_tunnel), entryName).joinToString(" · ")
+        val shownConfig by
+            remember(rawConfig, entryConfig, exitHeading, entryHeading) {
+                derivedStateOf {
+                    entryConfig?.let { entry ->
+                        commentHeading(exitHeading) +
+                            rawConfig.trimEnd() +
+                            "\n\n" +
+                            commentHeading(entryHeading) +
+                            entry
+                    } ?: rawConfig
+                }
+            }
         val displayText by
-            remember(rawConfig, showKeys) { derivedStateOf { maskSensitive(rawConfig, showKeys) } }
+            remember(shownConfig, showKeys) {
+                derivedStateOf { maskSensitive(shownConfig, showKeys) }
+            }
         val annotated by
             remember(displayText) { derivedStateOf { buildConfigAnnotatedString(displayText) } }
 
@@ -139,6 +167,11 @@ fun ConfigScreen(
             )
         }
     }
+}
+
+private fun commentHeading(title: String): String {
+    val rule = "# " + "-".repeat(40)
+    return "$rule\n# $title\n$rule\n"
 }
 
 fun buildConfigAnnotatedString(text: String): AnnotatedString {

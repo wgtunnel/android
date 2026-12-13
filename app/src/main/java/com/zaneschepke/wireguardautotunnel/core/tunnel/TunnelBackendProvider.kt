@@ -6,7 +6,10 @@ import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.backend.model.dns.TunnelDnsConfig
 import com.wgtunnel.backend.state.BackendStatus
 import com.wgtunnel.parser.Config
+import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.LockdownSettings
+import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
+import com.zaneschepke.wireguardautotunnel.util.Constants
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -19,6 +22,7 @@ import kotlinx.coroutines.plus
 @OptIn(ExperimentalCoroutinesApi::class, ExperimentalAtomicApi::class)
 class TunnelBackendProvider(
     private val backend: Backend,
+    private val settingsRepository: GeneralSettingRepository,
     applicationScope: CoroutineScope,
     ioDispatcher: CoroutineDispatcher,
 ) : TunnelProvider {
@@ -38,6 +42,11 @@ class TunnelBackendProvider(
         tunnelDnsConfig: TunnelDnsConfig?,
         outerConfig: Config?,
     ): Result<Unit> {
+        // Read at start, so a restart always picks up a TTL that was just saved
+        backend.setPacketTtl(
+            if (BuildConfig.FLAVOR == Constants.GOOGLE_PLAY_FLAVOR) null
+            else settingsRepository.getGeneralSettings().packetTtl,
+        )
         return backend.start(
             tunnel = tunnel,
             mode = mode,

@@ -3,7 +3,6 @@ package com.zaneschepke.wireguardautotunnel.viewmodel
 import androidx.lifecycle.ViewModel
 import com.dokar.sonner.ToastType
 import com.wgtunnel.backend.model.isValidProxyBindAddress
-import com.wgtunnel.backend.model.parseProxyBindAddress
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
@@ -75,18 +74,16 @@ class ProxySettingsViewModel(
         if (!isHttpDefault && !updated.httpProxyBindAddress.isValidProxyBindAddress()) {
             return@intent reduce { state.copy(isHttpBindAddressError = true) }
         }
-        // Validate different ports
-        if (!isHttpDefault && !isSocks5Default) {
-            val socksPort = updated.socks5ProxyBindAddress.parseProxyBindAddress()?.second
-            val httpPort = updated.httpProxyBindAddress.parseProxyBindAddress()?.second
-            if (socksPort == null || httpPort == null || socksPort == httpPort) {
-                return@intent postSideEffect(
-                    GlobalSideEffect.Snackbar(
-                        StringValue.StringResource(R.string.ports_must_differ),
-                        ToastType.Error,
-                    ),
-                )
-            }
+        // Validate different ports, defaults included
+        val config = updated.toProxyConfig()
+        val socksPort = config.socks5?.port
+        if (socksPort != null && socksPort == config.http?.port) {
+            return@intent postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(R.string.ports_must_differ),
+                    ToastType.Error,
+                ),
+            )
         }
         // Validate username and password (both null or both not null)
         if (!areBothNullOrBothNotNull(updated.proxyUsername, updated.proxyPassword)) {
