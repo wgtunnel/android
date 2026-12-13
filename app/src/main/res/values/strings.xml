@@ -528,6 +528,9 @@
     <string name="dns_discovery_unreachable">DNS servers did not answer</string>
     <string name="dns_discovery_expected_unavailable">%1$s is not offered, or its certificate is not valid for the name</string>
     <string name="dns_status_failing">DNS: queries are failing</string>
+    <string name="dns_hint_expected_name_available">DNS: %1$s has a valid certificate, setting it as the expected server name would verify the server</string>
+    <string name="dns_hint_ddr_available">DNS: the tunnel\'s DNS servers offer the encrypted server %1$s, used with the Automatic protocol</string>
+    <string name="dns_hint_resolver_unreachable">DNS: tunnel DNS server %1$s does not answer</string>
     <string name="socks5_proxy_template">socks5 proxy: %1$s</string>
     <string name="socks5_proxy_protected_template">socks5 proxy: %1$s (password protected)</string>
     <string name="http_proxy_template">http proxy: %1$s</string>

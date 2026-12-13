@@ -267,6 +267,18 @@ fun ActiveTunnel.dnsStatusTexts(context: Context): List<String> {
             .takeIf { it.isNotEmpty() }
             ?.let { add(context.getString(R.string.dns_status_template, it)) }
         if (!status.healthy) add(context.getString(R.string.dns_status_failing))
+        // Reported only, any change is left to the user. Unknown codes are skipped
+        status.hints.forEach { hint ->
+            val value = hint.value ?: return@forEach
+            when (hint.code) {
+                TunnelDnsStatus.Hint.EXPECTED_NAME_AVAILABLE ->
+                    add(context.getString(R.string.dns_hint_expected_name_available, value))
+                TunnelDnsStatus.Hint.DDR_AVAILABLE ->
+                    add(context.getString(R.string.dns_hint_ddr_available, value))
+                TunnelDnsStatus.Hint.RESOLVER_UNREACHABLE ->
+                    add(context.getString(R.string.dns_hint_resolver_unreachable, value))
+            }
+        }
     }
 }
 
