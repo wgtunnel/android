@@ -519,8 +519,9 @@
     <string name="dns_status_dot" translatable="false">DoT</string>
     <string name="dns_status_plain">plain</string>
     <string name="dns_status_system">system</string>
-    <string name="dns_security_authenticated">encrypted, server verified</string>
-    <string name="dns_security_opportunistic">encrypted, server not verified</string>
+    <string name="dns_security_authenticated">encrypted, server identity verified</string>
+    <string name="dns_security_opportunistic">encrypted, server identity not verified</string>
+    <string name="dns_security_opportunistic_auto">encrypted, server identity not verified (no expected name set)</string>
     <string name="dns_security_unencrypted">not encrypted</string>
     <string name="dns_discovery_pending">looking for an encrypted server</string>
     <string name="dns_discovery_none">no usable encrypted server offered</string>

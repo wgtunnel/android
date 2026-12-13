@@ -235,7 +235,10 @@ fun ActiveTunnel.dnsStatusTexts(context: Context): List<String> {
     val security =
         when (status.security) {
             TunnelDnsStatus.Security.AUTHENTICATED -> R.string.dns_security_authenticated
-            TunnelDnsStatus.Security.OPPORTUNISTIC -> R.string.dns_security_opportunistic
+            // Automatic discovery can verify it once an expected server name is set
+            TunnelDnsStatus.Security.OPPORTUNISTIC ->
+                if (status.mode == "ddr") R.string.dns_security_opportunistic_auto
+                else R.string.dns_security_opportunistic
             TunnelDnsStatus.Security.UNENCRYPTED -> R.string.dns_security_unencrypted
             null -> null
         }
