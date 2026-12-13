@@ -245,9 +245,12 @@ fun ActiveTunnel.dnsStatusTexts(context: Context): List<String> {
     // Automatic discovery: say why there is no encrypted server
     val discovery =
         when (status.discovery) {
-            TunnelDnsStatus.Discovery.PENDING -> R.string.dns_discovery_pending
-            TunnelDnsStatus.Discovery.NONE -> R.string.dns_discovery_none
-            TunnelDnsStatus.Discovery.UNREACHABLE -> R.string.dns_discovery_unreachable
+            TunnelDnsStatus.Discovery.PENDING -> context.getString(R.string.dns_discovery_pending)
+            TunnelDnsStatus.Discovery.NONE -> context.getString(R.string.dns_discovery_none)
+            TunnelDnsStatus.Discovery.UNREACHABLE ->
+                context.getString(R.string.dns_discovery_unreachable)
+            TunnelDnsStatus.Discovery.EXPECTED_NAME_UNAVAILABLE ->
+                context.getString(R.string.dns_discovery_expected_unavailable, status.server ?: "")
             else -> null
         }
     return buildList {
@@ -259,8 +262,8 @@ fun ActiveTunnel.dnsStatusTexts(context: Context): List<String> {
                 ),
             )
         }
-        listOfNotNull(security, discovery)
-            .joinToString(" • ") { context.getString(it) }
+        listOfNotNull(security?.let { context.getString(it) }, discovery)
+            .joinToString(" • ")
             .takeIf { it.isNotEmpty() }
             ?.let { add(context.getString(R.string.dns_status_template, it)) }
         if (!status.healthy) add(context.getString(R.string.dns_status_failing))
