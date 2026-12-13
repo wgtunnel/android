@@ -105,7 +105,8 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 TunnelDnsProtocol.Dot -> Triple("dot", getHost(endpoint), listOf(endpoint))
                 TunnelDnsProtocol.Plain ->
                     Triple("plain", null, listOf(DnsHostUtils.ensurePort53(endpoint)))
-                TunnelDnsProtocol.Auto -> Triple("ddr", expectedServerName(), designatingResolvers())
+                TunnelDnsProtocol.Auto ->
+                    Triple("ddr", expectedServerName(), designatingResolvers())
             }
         }
     }
