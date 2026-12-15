@@ -1,8 +1,11 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.backend.state.ActiveTunnel
+import com.wgtunnel.parser.ActiveConfig
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
+import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
@@ -10,6 +13,7 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.ipv6.IPv6Intent
 import com.zaneschepke.wireguardautotunnel.ui.state.AppliedSplitApps
 import com.zaneschepke.wireguardautotunnel.ui.state.TunnelUiState
+import com.zaneschepke.wireguardautotunnel.ui.state.multihopSplitNote
 import com.zaneschepke.wireguardautotunnel.ui.state.splitAppListSummary
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -42,8 +46,14 @@ class TunnelViewModel(
                         state.copy(
                             tunnel = tunnel,
                             userTunnels = snapshot.tunnels,
-                            appliedSplit = appliedSplit(tunnel, snapshot.global, snapshot.settings),
-                            activeConfig = snapshot.active?.activeConfig,
+                            appliedSplit =
+                                appliedSplit(
+                                    tunnel,
+                                    snapshot.tunnels.firstOrNull { it.id == tunnel?.entryTunnelId },
+                                    snapshot.global,
+                                    snapshot.settings,
+                                ),
+                            activeConfig = snapshot.active?.let(::liveConfigWithApps),
                             outerActiveConfig = snapshot.active?.outerActiveConfig,
                             lastStatsAtMs = snapshot.active?.lastStatsAtMs ?: 0L,
                             isLoading = false,
@@ -54,20 +64,42 @@ class TunnelViewModel(
 
     private fun appliedSplit(
         tunnel: TunnelConfig?,
+        entry: TunnelConfig?,
         global: TunnelConfig?,
         settings: GeneralSettings,
     ): AppliedSplitApps? {
         // A missing global tunnel leaves this tunnel's own lists in effect.
         val managedGlobally = settings.isGlobalSplitTunnelEnabled && global != null
-        val source = if (managedGlobally) global else tunnel
-        val iface = source?.getConfig()?.`interface`
+        val multihopNote =
+            tunnel
+                ?.takeIf { settings.tunnelMode == TunnelMode.VPN }
+                ?.let { multihopSplitNote(it, entry, managedGlobally) }
+        val iface = (if (managedGlobally) global else tunnel)?.getConfig()?.`interface`
         val summary =
             splitAppListSummary(
                 includedCount = iface?.allIncludedApps?.size ?: 0,
                 excludedCount = iface?.allExcludedApps?.size ?: 0,
-                emptyMeansAllTunneled = managedGlobally,
+                emptyMeansAllTunneled = managedGlobally || multihopNote != null,
             ) ?: return null
-        return AppliedSplitApps(summary = summary, managedGlobally = managedGlobally)
+        return AppliedSplitApps(
+            summary = summary,
+            managedGlobally = managedGlobally,
+            multihopNote = multihopNote,
+        )
+    }
+
+    // The engine doesn't report app lists, so show the ones core applied, multihop merge included
+    private fun liveConfigWithApps(active: ActiveTunnel): ActiveConfig? {
+        val live = active.activeConfig ?: return null
+        val mode = active.mode as? BackendMode.Vpn ?: return live
+        val applied = mode.config.`interface`
+        return live.copy(
+            interfaceSection =
+                live.interfaceSection.copy(
+                    includedApplications = applied.includedApplications,
+                    excludedApplications = applied.excludedApplications,
+                ),
+        )
     }
 
     private data class TunnelSplitSnapshot(

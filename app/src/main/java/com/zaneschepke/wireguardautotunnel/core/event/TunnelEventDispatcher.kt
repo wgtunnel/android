@@ -242,6 +242,23 @@ class TunnelEventDispatcher(
                             backgroundAction = { notificationManager.showConfigMissingDns(name) },
                         )
                     }
+
+                    is TunnelErrorEvent.MultihopNoAppsLeft -> {
+                        val name = getTunnelName(error.tunnelId)
+                        val message = context.getString(R.string.multihop_no_apps_left_error, name)
+                        showOrNotify(
+                            scope = scope,
+                            foregroundAction = {
+                                globalEffectRepository.post(
+                                    Snackbar(
+                                        message = DynamicString(message),
+                                        type = ToastType.Error,
+                                    ),
+                                )
+                            },
+                            backgroundAction = { notificationManager.showError(message) },
+                        )
+                    }
                 }
             }
             .launchIn(scope)

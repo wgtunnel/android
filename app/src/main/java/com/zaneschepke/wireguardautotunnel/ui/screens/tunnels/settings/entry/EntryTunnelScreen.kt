@@ -19,6 +19,7 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.components.TunnelPickerList
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.components.MultihopSplitText
 import com.zaneschepke.wireguardautotunnel.viewmodel.TunnelViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 
@@ -52,6 +53,12 @@ fun EntryTunnelScreen(viewModel: TunnelViewModel) {
             stringResource(R.string.entry_tunnel_desc),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
+        uiState.appliedSplit?.multihopNote?.let { note ->
+            MultihopSplitText(
+                note,
+                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
+            )
+        }
         TunnelPickerList(
             modifier = Modifier.weight(1f),
             tunnels = candidates,

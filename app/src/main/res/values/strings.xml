@@ -126,6 +126,10 @@
     <string name="entry_tunnel_none">None</string>
     <string name="entry_tunnel_none_desc">Use this tunnel on its own.</string>
     <string name="entry_tunnel_add_another">Add another tunnel to use as entry.</string>
+    <string name="multihop_entry_includes_ignored">%1$s\'s tunneled apps aren\'t used in multihop</string>
+    <string name="multihop_no_apps_left">%1$s bypasses every app tunneled here, so this tunnel won\'t start</string>
+    <string name="multihop_entry_for_notice">This tunnel is the entry for %1$s. Apps bypassed here bypass it too, and apps tunneled here aren\'t used for it.</string>
+    <string name="multihop_no_apps_left_error">Can\'t start %1$s: its entry tunnel bypasses every app it tunnels.</string>
     <string name="via_entry">via %1$s</string>
     <string name="skip">Skip</string>
     <string name="launch_app_settings">Launch app settings</string>
@@ -563,6 +567,14 @@
     <plurals name="apps_tunneled">
         <item quantity="one">%d app tunneled</item>
         <item quantity="other">%d apps tunneled</item>
+    </plurals>
+    <plurals name="multihop_entry_bypasses_more">
+        <item quantity="one">Plus %1$d app bypassed in %2$s</item>
+        <item quantity="other">Plus %1$d apps bypassed in %2$s</item>
+    </plurals>
+    <plurals name="multihop_entry_bypasses_selected">
+        <item quantity="one">%1$d selected app is bypassed in %2$s</item>
+        <item quantity="other">%1$d selected apps are bypassed in %2$s</item>
     </plurals>
     <plurals name="apps_bypassed">
         <item quantity="one">%d app bypassed</item>

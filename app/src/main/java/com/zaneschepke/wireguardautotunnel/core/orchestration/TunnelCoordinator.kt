@@ -389,15 +389,17 @@ class TunnelCoordinator(
         }
         return runCatching {
             var outer = AmneziaConfigNormalizer.ensureAmneziaCompatibility(entry.getConfig())
-            if (policy.amnezia) {
+            // Core merges the entry's excluded apps into the VPN's app list, so a global app
+            // list replaces the entry's too
+            if (policy.amnezia || policy.splitTunnel) {
                 outer =
                     ConfigReconciler.reconcileConfig(
                         outer,
                         globalConfig,
                         ConfigReconciler.ConfigReconcilePolicy(
                             dns = false,
-                            splitTunnel = false,
-                            amnezia = true,
+                            splitTunnel = policy.splitTunnel,
+                            amnezia = policy.amnezia,
                         ),
                     )
             }

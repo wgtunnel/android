@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -81,6 +82,17 @@ fun SplitTunnelScreen(
         },
     )
 
+    val multihopNote =
+        remember(
+            uiState.tunnel,
+            uiState.multihopEntry,
+            uiState.activeBehavior,
+            uiState.includedPackages,
+            uiState.excludedPackages,
+        ) {
+            uiState.multihopNote()
+        }
+
     SplitTunnelContent(
         activeBehavior = uiState.activeBehavior,
         selectedPackages =
@@ -98,5 +110,7 @@ fun SplitTunnelScreen(
         globalOverride = uiState.globalOverride,
         strictSplitEnabled = uiState.strictSplitEnabled,
         onStrictSplitClick = { navController.push(Route.Advanced) },
+        multihopNote = multihopNote,
+        entryFor = uiState.entryFor,
     )
 }

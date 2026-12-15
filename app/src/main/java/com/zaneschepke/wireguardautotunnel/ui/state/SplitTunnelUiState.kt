@@ -20,4 +20,29 @@ data class SplitTunnelUiState(
     val globalOverride: SplitAppListSummary? = null,
     // Null where strict split tunneling can't apply, like before Android 10 or outside VPN mode.
     val strictSplitEnabled: Boolean? = null,
-)
+    // This tunnel's multihop entry, when its app list changes this tunnel's list
+    val multihopEntry: TunnelConfig? = null,
+    // Exit tunnels that use this tunnel as their entry, when its app list changes their app list
+    val entryFor: List<String> = emptyList(),
+) {
+    /** What [multihopEntry] changes, for the lists as edited. */
+    fun multihopNote(): MultihopSplitNote? {
+        val entry = multihopEntry ?: return null
+        val config = runCatching { tunnel?.getConfig() }.getOrNull() ?: return null
+        val (included, excluded) =
+            when (activeBehavior) {
+                SplitBehavior.ALL -> emptyList<String>() to emptyList()
+                SplitBehavior.INCLUDE -> includedPackages.toList() to emptyList()
+                SplitBehavior.EXCLUDE -> emptyList<String>() to excludedPackages.toList()
+            }
+        val edited =
+            config.copy(
+                `interface` =
+                    config.`interface`.copy(
+                        includedApplications = included,
+                        excludedApplications = excluded,
+                    ),
+            )
+        return multihopSplitNote(edited, entry)
+    }
+}

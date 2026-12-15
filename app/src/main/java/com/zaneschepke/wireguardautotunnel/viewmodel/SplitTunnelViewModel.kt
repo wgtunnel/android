@@ -77,6 +77,23 @@ class SplitTunnelViewModel(
                                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
                                     settings.tunnelMode == TunnelMode.VPN
                             }
+                        // Global split tunneling replaces both hop lists
+                        val multihopApplies =
+                            tunnel != null &&
+                                !tunnel.isGlobalConfig &&
+                                settings.tunnelMode == TunnelMode.VPN &&
+                                !(settings.isGlobalSplitTunnelEnabled && globalTunnel != null)
+                        val multihopEntry =
+                            tunnel
+                                ?.entryTunnelId
+                                ?.takeIf { multihopApplies }
+                                ?.let { id -> tunnels.firstOrNull { it.id == id } }
+                        val entryFor =
+                            if (multihopApplies) {
+                                tunnels.filter { it.entryTunnelId == tunnel?.id }.map { it.name }
+                            } else {
+                                emptyList()
+                            }
                         if (!state.initialized && incoming != null) {
                             val config = incoming.getConfig()
                             val included = config.`interface`.allIncludedApps.toSet()
@@ -93,6 +110,8 @@ class SplitTunnelViewModel(
                                 needsRestart = restart,
                                 globalOverride = override,
                                 strictSplitEnabled = strict,
+                                multihopEntry = multihopEntry,
+                                entryFor = entryFor,
                             )
                         } else {
                             state.copy(
@@ -103,6 +122,8 @@ class SplitTunnelViewModel(
                                 needsRestart = restart,
                                 globalOverride = override,
                                 strictSplitEnabled = strict,
+                                multihopEntry = multihopEntry,
+                                entryFor = entryFor,
                             )
                         }
                     }
