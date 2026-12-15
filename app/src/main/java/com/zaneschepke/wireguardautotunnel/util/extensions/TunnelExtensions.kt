@@ -2,6 +2,7 @@ package com.zaneschepke.wireguardautotunnel.util.extensions
 
 import com.wgtunnel.backend.exception.BackendException
 import com.wgtunnel.backend.model.dns.DnsSplitMode
+import com.wgtunnel.backend.model.dns.DnsValidator
 import com.wgtunnel.backend.model.dns.TunnelDnsConfig
 import com.wgtunnel.backend.util.DnsHostUtils
 import com.wgtunnel.backend.util.parseDnsServersOnly
@@ -67,8 +68,25 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
             ?: runCatching { URI(endpoint).host }.getOrNull()
             ?: endpoint.substringBefore(':')
 
+    // The tunnel's DNS servers, asked for the encrypted server they designate
+    fun designatingResolvers(): List<String> =
+        config
+            .parseDnsServersOnly()
+            .filter { DnsHostUtils.isIpAddress(it) }
+            .map { DnsHostUtils.ensurePort53(it) }
+            .ifEmpty {
+                throw BackendException.ConfigMissingDNS(
+                    "Automatic DNS requires DNS servers in the tunnel config",
+                )
+            }
+
+    // When set, discovery accepts only this server and never falls back to plain DNS
+    fun expectedServerName(): String? = tunnelDnsServerName?.trim()?.ifEmpty { null }
+
     fun splitUpstream(): Triple<String, String?, List<String>> {
-        return if (tunnelDnsProtocol == TunnelDnsProtocol.Plain && useTunnelDnsServersInSplit) {
+        return if (tunnelDnsProtocol == TunnelDnsProtocol.Auto) {
+            Triple("ddr", expectedServerName(), designatingResolvers())
+        } else if (tunnelDnsProtocol == TunnelDnsProtocol.Plain && useTunnelDnsServersInSplit) {
             val endpoints = config.parseDnsServersOnly().map { DnsHostUtils.ensurePort53(it) }
             if (endpoints.isEmpty()) {
                 throw BackendException.ConfigMissingDNS(
@@ -87,9 +105,25 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 TunnelDnsProtocol.Dot -> Triple("dot", getHost(endpoint), listOf(endpoint))
                 TunnelDnsProtocol.Plain ->
                     Triple("plain", null, listOf(DnsHostUtils.ensurePort53(endpoint)))
+                TunnelDnsProtocol.Auto ->
+                    Triple("ddr", expectedServerName(), designatingResolvers())
             }
         }
     }
+
+    // The endpoint hostname is resolved inside the tunnel: by the servers entered in settings,
+    // or else by the tunnel's own DNS servers. With neither, bootstrap DNS resolves it.
+    fun upstreamResolver(): List<String> =
+        when (tunnelDnsProtocol) {
+            TunnelDnsProtocol.Doh,
+            TunnelDnsProtocol.Dot ->
+                DnsValidator.parseUpstreamResolvers(tunnelDnsResolver).ifEmpty {
+                    // DNS lines may also carry search domains, only servers are usable here
+                    config.parseDnsServersOnly().filter { DnsHostUtils.isIpAddress(it) }
+                }
+            TunnelDnsProtocol.Plain,
+            TunnelDnsProtocol.Auto -> emptyList()
+        }
 
     fun parseSuffixes(): List<String> =
         localSuffixes?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
@@ -99,6 +133,14 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
         TunnelDnsMode.AllLocal ->
             TunnelDnsConfig(
                 defaultTransport = "local",
+                foreignDnsPolicy = foreignDnsPolicy.toCore(),
+            )
+
+        TunnelDnsMode.Encrypted if tunnelDnsProtocol == TunnelDnsProtocol.Auto ->
+            TunnelDnsConfig(
+                defaultTransport = "ddr",
+                upstream = designatingResolvers(),
+                serverName = expectedServerName(),
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
             )
 
@@ -112,7 +154,8 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 when (tunnelDnsProtocol) {
                     TunnelDnsProtocol.Doh -> "doh" to getHost(endpoint)
                     TunnelDnsProtocol.Dot -> "dot" to getHost(endpoint)
-                    TunnelDnsProtocol.Plain ->
+                    TunnelDnsProtocol.Plain,
+                    TunnelDnsProtocol.Auto ->
                         throw BackendException.ConfigMissingDNS(
                             "Plain is invalid for encrypted mode",
                         )
@@ -122,6 +165,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 upstream = listOf(endpoint),
                 serverName = host,
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
+                upstreamResolver = upstreamResolver(),
             )
         }
 
@@ -147,6 +191,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                 serverName = host,
                 foreignDnsPolicy = foreignDnsPolicy.toCore(),
                 splitMode = splitMode,
+                upstreamResolver = if (host != null) upstreamResolver() else emptyList(),
             )
         }
     }

@@ -326,10 +326,14 @@ fun DnsSettingsScreen(
                     setOf(TunnelDnsMode.Encrypted, TunnelDnsMode.Split, TunnelDnsMode.AllLocal),
             ) {
                 Column {
+                    val isAutoProtocol =
+                        uiState.dnsSettings.tunnelDnsProtocol == TunnelDnsProtocol.Auto
                     val showCustomServer =
-                        !isSplitMode ||
-                            !(uiState.dnsSettings.useTunnelDnsServersInSplit &&
-                                uiState.dnsSettings.tunnelDnsProtocol == TunnelDnsProtocol.Plain)
+                        !isAutoProtocol &&
+                            (!isSplitMode ||
+                                !(uiState.dnsSettings.useTunnelDnsServersInSplit &&
+                                    uiState.dnsSettings.tunnelDnsProtocol ==
+                                        TunnelDnsProtocol.Plain))
                     if (uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal) {
                         SurfaceRow(
                             leading = { Icon(Icons.Outlined.Router, contentDescription = null) },
@@ -372,6 +376,30 @@ fun DnsSettingsScreen(
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (
+                            isAutoProtocol &&
+                                uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal
+                        ) {
+                            DescriptionText(
+                                stringResource(R.string.auto_dns_note),
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                            )
+                            ConfigurationTextBox(
+                                modifier =
+                                    Modifier.padding(horizontal = 16.dp)
+                                        .padding(top = 8.dp)
+                                        .fillMaxWidth(),
+                                hint = stringResource(R.string.dns_server_name_hint),
+                                label = stringResource(R.string.dns_server_name_label),
+                                value = uiState.dnsSettings.tunnelDnsServerName ?: "",
+                                isError = uiState.tunnelServerNameError != null,
+                                onValueChange = viewModel::setTunnelDnsServerName,
+                            )
+                            DescriptionText(
+                                stringResource(R.string.dns_server_name_description),
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                            )
+                        }
+                        if (
                             showCustomServer &&
                                 uiState.dnsSettings.tunnelDnsMode != TunnelDnsMode.AllLocal
                         ) {
@@ -386,6 +414,23 @@ fun DnsSettingsScreen(
                                 isError = uiState.tunnelEndpointError != null,
                                 onValueChange = viewModel::setTunnelDnsEndpoint,
                             )
+                            if (uiState.dnsSettings.tunnelDnsProtocol != TunnelDnsProtocol.Plain) {
+                                ConfigurationTextBox(
+                                    modifier =
+                                        Modifier.padding(horizontal = 16.dp)
+                                            .padding(top = 8.dp)
+                                            .fillMaxWidth(),
+                                    hint = stringResource(R.string.dns_resolver_hint),
+                                    label = stringResource(R.string.dns_resolver_label),
+                                    value = uiState.dnsSettings.tunnelDnsResolver ?: "",
+                                    isError = uiState.tunnelResolverError != null,
+                                    onValueChange = viewModel::setTunnelDnsResolver,
+                                )
+                                DescriptionText(
+                                    stringResource(R.string.dns_resolver_description),
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                )
+                            }
                         }
                         AnimatedVisibility(isSplitMode) {
                             Column {

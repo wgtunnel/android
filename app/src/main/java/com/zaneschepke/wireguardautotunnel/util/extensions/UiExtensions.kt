@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallSplit
 import androidx.compose.material.icons.automirrored.outlined.Forward
+import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.BatterySaver
 import androidx.compose.material.icons.outlined.Block
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.backend.model.dns.DnsValidationError
+import com.wgtunnel.backend.model.dns.TunnelDnsStatus
 import com.wgtunnel.backend.state.ActiveTunnel
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
 import com.zaneschepke.wireguardautotunnel.R
@@ -123,6 +125,7 @@ fun TunnelDnsProtocol.asIcon(): ImageVector {
         TunnelDnsProtocol.Doh -> Icons.Outlined.Https
         TunnelDnsProtocol.Dot -> Icons.Outlined.EnhancedEncryption
         TunnelDnsProtocol.Plain -> Icons.Outlined.NoEncryption
+        TunnelDnsProtocol.Auto -> Icons.Outlined.AutoMode
     }
 }
 
@@ -199,6 +202,7 @@ fun DnsValidationError.labelRes(): Int {
         DnsValidationError.InvalidHost -> R.string.dns_error_invalid_host
         DnsValidationError.InvalidPort -> R.string.dns_error_invalid_port
         DnsValidationError.InvalidIpOrHost -> R.string.dns_error_invalid_ip_or_host
+        DnsValidationError.InvalidIp -> R.string.dns_error_invalid_ip
     }
 }
 
@@ -216,6 +220,74 @@ fun ActiveTunnel.uptimeText(context: Context, now: Long): String? {
     val uptimeDisplay = startedAt.toUptimeDisplay(now)
 
     return context.getString(R.string.uptime_template, uptimeDisplay)
+}
+
+// What the tunnel DNS is using: the server, how it is protected, and a warning when queries
+// stop getting answers.
+fun ActiveTunnel.dnsStatusTexts(context: Context): List<String> {
+    val status = dnsStatus ?: return emptyList()
+    val protocol =
+        when (status.protocol) {
+            "doh" -> context.getString(R.string.dns_status_doh)
+            "dot" -> context.getString(R.string.dns_status_dot)
+            "plain" -> context.getString(R.string.dns_status_plain)
+            "system" -> context.getString(R.string.dns_status_system)
+            else -> null
+        }
+    val server =
+        when {
+            status.server != null && status.address != null ->
+                "${status.server} (${status.address})"
+            else -> status.server ?: status.address
+        }
+    val security =
+        when (status.security) {
+            TunnelDnsStatus.Security.AUTHENTICATED -> R.string.dns_security_authenticated
+            // Automatic discovery can verify it once an expected server name is set
+            TunnelDnsStatus.Security.OPPORTUNISTIC ->
+                if (status.mode == "ddr") R.string.dns_security_opportunistic_auto
+                else R.string.dns_security_opportunistic
+            TunnelDnsStatus.Security.UNENCRYPTED -> R.string.dns_security_unencrypted
+            null -> null
+        }
+    // Automatic discovery: say why there is no encrypted server
+    val discovery =
+        when (status.discovery) {
+            TunnelDnsStatus.Discovery.PENDING -> context.getString(R.string.dns_discovery_pending)
+            TunnelDnsStatus.Discovery.NONE -> context.getString(R.string.dns_discovery_none)
+            TunnelDnsStatus.Discovery.UNREACHABLE ->
+                context.getString(R.string.dns_discovery_unreachable)
+            TunnelDnsStatus.Discovery.EXPECTED_NAME_UNAVAILABLE ->
+                context.getString(R.string.dns_discovery_expected_unavailable, status.server ?: "")
+            else -> null
+        }
+    return buildList {
+        if (protocol != null) {
+            add(
+                context.getString(
+                    R.string.dns_status_template,
+                    listOfNotNull(protocol, server).joinToString(" "),
+                ),
+            )
+        }
+        listOfNotNull(security?.let { context.getString(it) }, discovery)
+            .joinToString(" • ")
+            .takeIf { it.isNotEmpty() }
+            ?.let { add(context.getString(R.string.dns_status_template, it)) }
+        if (!status.healthy) add(context.getString(R.string.dns_status_failing))
+        // Reported only, any change is left to the user. Unknown codes are skipped
+        status.hints.forEach { hint ->
+            val value = hint.value ?: return@forEach
+            when (hint.code) {
+                TunnelDnsStatus.Hint.EXPECTED_NAME_AVAILABLE ->
+                    add(context.getString(R.string.dns_hint_expected_name_available, value))
+                TunnelDnsStatus.Hint.DDR_AVAILABLE ->
+                    add(context.getString(R.string.dns_hint_ddr_available, value))
+                TunnelDnsStatus.Hint.RESOLVER_UNREACHABLE ->
+                    add(context.getString(R.string.dns_hint_resolver_unreachable, value))
+            }
+        }
+    }
 }
 
 fun ActiveTunnel.proxyStatusTexts(context: Context): List<String> {

@@ -486,6 +486,12 @@
     <string name="dot_desc">Resolve using DNS-over-TLS</string>
     <string name="plain_dns">Plain DNS (port 53)</string>
     <string name="plain_dns_desc">Resolve using unencrypted DNS</string>
+    <string name="auto_dns">Automatic (DDR)</string>
+    <string name="auto_dns_desc">Use the encrypted server the tunnel\'s DNS servers point to</string>
+    <string name="dns_server_name_label">Expected server name (optional)</string>
+    <string name="dns_server_name_hint">dns.example.com</string>
+    <string name="dns_server_name_description">Only this server is accepted, and its certificate must be valid for the name. DNS fails if it cannot be used. Leave empty to accept the server the tunnel\'s DNS servers point to.</string>
+    <string name="auto_dns_note">Asks the tunnel\'s DNS servers which encrypted server to use and switches to it. If they offer none, DNS stays unencrypted inside the tunnel.</string>
     <string name="current_system_dns">Current system DNS</string>
     <string name="dns_error_empty">Endpoint cannot be empty</string>
     <string name="dns_error_invalid_url">Invalid URL format</string>
@@ -495,6 +501,10 @@
     <string name="dns_error_invalid_ip_or_host">Invalid IP address or hostname</string>
     <string name="dns_endpoint_label">DNS server endpoint</string>
     <string name="dns_endpoint_hint">IP, hostname, or DoH URL (user:pass@ for auth)</string>
+    <string name="dns_error_invalid_ip">Invalid IP address</string>
+    <string name="dns_resolver_label">Endpoint lookup DNS (optional)</string>
+    <string name="dns_resolver_hint">Plain DNS IPs, through the tunnel</string>
+    <string name="dns_resolver_description">Plain DNS servers that resolve the endpoint hostname inside the tunnel. Leave empty to use the tunnel\'s DNS servers.</string>
     <string name="no_system_dns_information">No system DNS information</string>
     <string name="private_dns_automatic">Private DNS: automatic</string>
     <string name="private_dns_hostname">Private DNS: hostname (%1$s)</string>
@@ -524,6 +534,23 @@
     <string name="detail_proxy_desc">The local SOCKS5 and HTTP proxy addresses, in proxy mode</string>
     <string name="recovery_attempts_template">recovery attempts: %1$d</string>
     <string name="uptime_template">uptime: %1$s</string>
+    <string name="dns_status_template">DNS: %1$s</string>
+    <string name="dns_status_doh" translatable="false">DoH</string>
+    <string name="dns_status_dot" translatable="false">DoT</string>
+    <string name="dns_status_plain">plain</string>
+    <string name="dns_status_system">system</string>
+    <string name="dns_security_authenticated">encrypted, server identity verified</string>
+    <string name="dns_security_opportunistic">encrypted, server identity not verified</string>
+    <string name="dns_security_opportunistic_auto">encrypted, server identity not verified (no expected name set)</string>
+    <string name="dns_security_unencrypted">not encrypted</string>
+    <string name="dns_discovery_pending">looking for an encrypted server</string>
+    <string name="dns_discovery_none">no usable encrypted server offered</string>
+    <string name="dns_discovery_unreachable">DNS servers did not answer</string>
+    <string name="dns_discovery_expected_unavailable">%1$s is not offered, or its certificate is not valid for the name</string>
+    <string name="dns_status_failing">DNS: queries are failing</string>
+    <string name="dns_hint_expected_name_available">DNS: %1$s has a valid certificate, setting it as the expected server name would verify the server</string>
+    <string name="dns_hint_ddr_available">DNS: the tunnel\'s DNS servers offer the encrypted server %1$s, used with the Automatic protocol</string>
+    <string name="dns_hint_resolver_unreachable">DNS: tunnel DNS server %1$s does not answer</string>
     <string name="socks5_proxy_template">socks5 proxy: %1$s</string>
     <string name="socks5_proxy_protected_template">socks5 proxy: %1$s (password protected)</string>
     <string name="http_proxy_template">http proxy: %1$s</string>

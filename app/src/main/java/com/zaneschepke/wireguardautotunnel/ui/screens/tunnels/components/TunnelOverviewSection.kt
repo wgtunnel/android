@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.wgtunnel.backend.state.ActiveTunnel
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
+import com.zaneschepke.wireguardautotunnel.util.extensions.dnsStatusTexts
 import com.zaneschepke.wireguardautotunnel.util.extensions.statusText
 import com.zaneschepke.wireguardautotunnel.util.extensions.uptimeText
 
@@ -39,6 +40,10 @@ fun TunnelOverviewSection(activeTunnel: ActiveTunnel, now: Long, display: Displa
                 style = style,
                 color = color,
             )
+        }
+
+        activeTunnel.dnsStatusTexts(context).forEach {
+            Text(text = it, style = style, color = color)
         }
     }
 }
