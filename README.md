@@ -53,7 +53,7 @@ Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDro
 
 WG Tunnel doesn't include any VPN servers. You'll need a WireGuard or AmneziaWG config from your VPN provider or your own server. See [Getting Started](https://wgtunnel.com/docs/getting-started) to set up your first tunnel.
 
-## Building
+## Development
 
 ### App build
 
@@ -76,11 +76,11 @@ parent/
 ```sh
 cd /path/to/parent
 git clone https://github.com/wgtunnel/android
-git clone https://github.com/wgtunnel/core
+git clone --recurse-submodules https://github.com/wgtunnel/core
 cd android
 ```
 
-You also need the [core build requirements](https://github.com/wgtunnel/core#requirements) (JDK 21, Android NDK, `make`, a C toolchain).
+You also need the [core build requirements](https://github.com/wgtunnel/core#requirements) (JDK 21, Android SDK and NDK, `make`, a C toolchain).
 
 Then switch Gradle from Maven Central to the composite build:
 
