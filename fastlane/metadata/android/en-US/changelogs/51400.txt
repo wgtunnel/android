@@ -1,0 +1,9 @@
+What's new:
+- App lock can now use your fingerprint, face or screen lock
+- Option to choose whether tiles, the widget and shortcuts need unlocking
+- Transit DNS Block now also blocks DNS over TLS and QUIC
+- Auto-tunnel keeps a manual start or stop after a brief disconnect
+- Bugfix for DoH servers with a username and password
+- Bugfix for multihop ignoring the entry tunnel's bypassed apps
+- Bugfix for new lines not showing in long log sessions
+- Various fixes and dependency updates
