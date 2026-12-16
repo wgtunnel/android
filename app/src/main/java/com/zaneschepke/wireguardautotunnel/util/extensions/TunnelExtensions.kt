@@ -59,9 +59,14 @@ fun InterfaceSection.isAmneziaEnabled(): Boolean {
 }
 
 fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
+    // Skips user:password@ (DoH auth)
     fun getHost(endpoint: String): String =
         TunnelDnsConfig.splitHostPort(
-                endpoint.removePrefix("https://").removePrefix("http://").substringBefore("/"),
+                endpoint
+                    .removePrefix("https://")
+                    .removePrefix("http://")
+                    .substringBefore("/")
+                    .substringAfterLast('@'),
             )
             ?.first
             ?: runCatching { URI(endpoint).host }.getOrNull()
@@ -108,7 +113,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
                     ?: throw BackendException.ConfigMissingDNS(
                         "No upstream endpoint configured for encrypted DNS mode",
                     )
-            val (transport, host) =
+            val [transport, host] =
                 when (tunnelDnsProtocol) {
                     TunnelDnsProtocol.Doh -> "doh" to getHost(endpoint)
                     TunnelDnsProtocol.Dot -> "dot" to getHost(endpoint)
@@ -126,7 +131,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? {
         }
 
         TunnelDnsMode.Split -> {
-            val (transport, host, endpoints) = splitUpstream()
+            val [transport, host, endpoints] = splitUpstream()
             val splitMode = splitSuffixTarget.toCore()
             // Names under the tunnel's search domains belong to the far network, so they go to
             // its DNS servers when the suffixes are routed there.
