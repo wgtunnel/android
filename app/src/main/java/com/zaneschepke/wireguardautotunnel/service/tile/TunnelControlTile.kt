@@ -48,7 +48,7 @@ class TunnelControlTile : TileService() {
     override fun onClick() {
         unlockAndRun {
             tileScope.launch {
-                if (appLockManager.isLockRequired()) {
+                if (appLockManager.isQuickControlLockRequired()) {
                     startPinGate(PinGateActivity.Action.TOGGLE_TUNNELS)
                     return@launch
                 }

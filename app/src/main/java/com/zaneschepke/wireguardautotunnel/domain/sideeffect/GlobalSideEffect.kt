@@ -37,6 +37,10 @@ sealed class GlobalSideEffect {
         GlobalSideEffect()
 
     data class InstallApk(val apk: File) : GlobalSideEffect()
+
+    data object CreateAppPin : GlobalSideEffect()
+
+    data object PromptDeviceLock : GlobalSideEffect()
 }
 
 sealed class NotificationPendingAction {

@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.data
 
 import androidx.room.TypeConverter
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
@@ -44,6 +45,10 @@ class DatabaseConverters {
             }
         }
     }
+
+    @TypeConverter fun fromAppLockMethod(method: AppLockMethod): Int = method.value
+
+    @TypeConverter fun toAppLockMethod(value: Int): AppLockMethod = AppLockMethod.fromValue(value)
 
     @TypeConverter fun fromStatus(status: WifiDetectionMethod): Int = status.value
 

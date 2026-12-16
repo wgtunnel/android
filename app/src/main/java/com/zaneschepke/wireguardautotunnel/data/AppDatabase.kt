@@ -49,7 +49,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             SecuritySettings::class,
             IntegrationSettings::class,
         ],
-    version = 46,
+    version = 47,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -93,6 +93,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 42, to = 43),
             AutoMigration(from = 43, to = 44),
             AutoMigration(from = 45, to = 46),
+            AutoMigration(from = 46, to = 47),
         ],
     exportSchema = true,
 )

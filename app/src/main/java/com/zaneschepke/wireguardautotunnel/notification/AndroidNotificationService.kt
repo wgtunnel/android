@@ -109,7 +109,7 @@ class AndroidNotificationService(
                 if (extraId != null) putExtra(EXTRA_ID, extraId)
             }
         val pendingIntent =
-            if (appLockManager.lockEnabled.value) {
+            if (appLockManager.state.value.quickControlsLocked) {
                 PinGateActivity.pendingIntent(
                     context,
                     extraId ?: 0,

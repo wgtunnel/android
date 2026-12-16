@@ -11,13 +11,12 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 
-/** True while the app is covered by the PIN lock */
 val LocalAppLocked = compositionLocalOf { false }
 
-/** Covers the app until the PIN is entered. */
 @Composable
-fun PinLockOverlay(active: Boolean, backKey: Any?, onBack: () -> Unit) {
+fun PinLockOverlay(active: Boolean, method: AppLockMethod, backKey: Any?, onBack: () -> Unit) {
     Box(
         modifier =
             Modifier.fillMaxSize()
@@ -27,7 +26,10 @@ fun PinLockOverlay(active: Boolean, backKey: Any?, onBack: () -> Unit) {
                 // While fading out after unlock, screen readers move on to the app
                 .then(if (active) Modifier else Modifier.clearAndSetSemantics {}),
     ) {
-        PinLockScreen()
+        when (method) {
+            AppLockMethod.PIN -> PinLockScreen()
+            AppLockMethod.DEVICE -> DeviceLockScreen()
+        }
     }
     if (active) key(backKey) { BackHandler(onBack = onBack) }
 }

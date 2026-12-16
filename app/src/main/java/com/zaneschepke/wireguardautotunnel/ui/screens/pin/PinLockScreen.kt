@@ -19,10 +19,12 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import org.koin.compose.viewmodel.koinActivityViewModel
 import xyz.teamgravity.pin_lock_compose.PinLock
@@ -41,7 +43,7 @@ fun PinLockScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
     LaunchedEffect(incorrectAttempts) {
         if (incorrectAttempts == 0) return@LaunchedEffect
         showIncorrect = true
-        delay(INCORRECT_MESSAGE_MS)
+        delay(INCORRECT_MESSAGE_MS.milliseconds)
         showIncorrect = false
     }
 
@@ -76,7 +78,7 @@ fun PinLockScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             )
             // Unlock first so turning the lock on doesn't show the PIN screen again
             onPinCorrect()
-            sharedViewModel.setPinLockEnabled(true)
+            sharedViewModel.setAppLock(enabled = true, method = AppLockMethod.PIN)
         },
     )
     BackHandler(enabled = (!pinAlreadyExists && !pinCreated)) {

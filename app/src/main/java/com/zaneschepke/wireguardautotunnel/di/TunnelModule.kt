@@ -46,7 +46,9 @@ val tunnelBackendProviderModule = module {
     single<TunnelNotificationService> { AndroidTunnelNotificationService(get()) }
     single { AppVisibilityObserver() }
     // Eager, so it sees the app go to the background and starts on the main thread
-    single(createdAtStart = true) { AppLockManager(get(), get(), get(named(Scope.APPLICATION))) }
+    single(createdAtStart = true) {
+        AppLockManager(androidContext(), get(), get(), get(named(Scope.APPLICATION)))
+    }
     singleOf(::TunnelEventDispatcher)
 
     singleOf(::TunnelOriginHolder)

@@ -51,8 +51,10 @@ fun NotificationEntity.toDomain(): NotificationSettings =
 fun SecurityEntity.toDomain(): SecuritySettings =
     SecuritySettings(
         id = id,
-        isPinLockEnabled = isPinLockEnabled,
+        isAppLockEnabled = isPinLockEnabled,
         screenRecordingSecurityEnabled = screenRecordingSecurityEnabled,
+        appLockMethod = appLockMethod,
+        lockQuickControls = lockQuickControls,
     )
 
 fun IntegrationEntity.toDomain(): IntegrationSettings =

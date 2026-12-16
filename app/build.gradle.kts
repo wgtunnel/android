@@ -216,6 +216,7 @@ dependencies {
     implementation(libs.bundles.androidx.core.full)
     implementation(libs.bundles.androidx.lifecycle.core)
     implementation(libs.bundles.androidx.appcompat)
+    implementation(libs.androidx.biometric)
 
     // Compose setup
     implementation(platform(libs.androidx.compose.bom))

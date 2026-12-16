@@ -42,7 +42,6 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -55,7 +54,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -74,6 +72,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.app.ActivityCompat
+import androidx.core.net.toUri
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -91,15 +90,15 @@ import com.dokar.sonner.Toaster
 import com.dokar.sonner.rememberToasterState
 import com.zaneschepke.networkmonitor.NetworkMonitor
 import com.zaneschepke.wireguardautotunnel.core.lock.AppLockManager
+import com.zaneschepke.wireguardautotunnel.core.lock.DeviceLock
 import com.zaneschepke.wireguardautotunnel.core.orchestration.FileExportCoordinator
 import com.zaneschepke.wireguardautotunnel.data.backup.BackupWriteResult
 import com.zaneschepke.wireguardautotunnel.data.backup.DatabaseBackup
 import com.zaneschepke.wireguardautotunnel.data.backup.RestoreResult
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.enums.StrictSplitNotice
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
-import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
-import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.NotificationPendingAction
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
@@ -169,6 +168,7 @@ import com.zaneschepke.wireguardautotunnel.util.extensions.installApk
 import com.zaneschepke.wireguardautotunnel.util.extensions.isRunningOnTv
 import com.zaneschepke.wireguardautotunnel.util.extensions.openWebUrl
 import com.zaneschepke.wireguardautotunnel.util.permission.LocalNetworkPermissionHelper
+import com.zaneschepke.wireguardautotunnel.util.permission.NotificationPermissionHelper
 import com.zaneschepke.wireguardautotunnel.viewmodel.ConfigEditViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SplitTunnelViewModel
@@ -180,6 +180,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.compose.koinViewModel
@@ -191,8 +192,6 @@ private val log = Logger.withTag("MainActivity")
 
 class MainActivity : AppCompatActivity() {
 
-    private val appStateRepository: AppStateRepository by inject()
-    private val tunnelRepository: TunnelRepository by inject()
     private val networkMonitor: NetworkMonitor by inject()
     private val fileExportCoordinator: FileExportCoordinator by inject()
     private val notificationService: NotificationService by inject()
@@ -231,7 +230,6 @@ class MainActivity : AppCompatActivity() {
     private val showUpdateChannel = Channel<Unit>(Channel.BUFFERED)
     private val pendingConfigImport = MutableStateFlow<Uri?>(null)
 
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
@@ -253,7 +251,6 @@ class MainActivity : AppCompatActivity() {
             val context = LocalContext.current
             val isTv = isRunningOnTv()
             val uiState by viewModel.collectAsState()
-            val scope = rememberCoroutineScope()
 
             LaunchedEffect(uiState.isAppLoaded) {
                 if (uiState.isAppLoaded) {
@@ -303,7 +300,7 @@ class MainActivity : AppCompatActivity() {
                 rememberLauncherForActivityResult(
                     contract = ActivityResultContracts.RequestPermission(),
                 ) { isGranted ->
-                    if (!isGranted) {
+                    if (!isGranted && LocalNetworkPermissionHelper.shouldRequestPermission()) {
                         val canAskAgain =
                             ActivityCompat.shouldShowRequestPermissionRationale(
                                 this,
@@ -371,7 +368,7 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             vpnPermissionDenied = false
                             showVpnPermissionDialog = false
-                            val (appMode, config) = requestingTunnelMode
+                            val [appMode, config] = requestingTunnelMode
                             when (appMode) {
                                 TunnelMode.VPN -> if (config != null) viewModel.startTunnel(config)
                                 TunnelMode.LOCK_DOWN -> viewModel.setAppMode(TunnelMode.LOCK_DOWN)
@@ -384,12 +381,7 @@ class MainActivity : AppCompatActivity() {
 
             val notificationPermissionLauncher =
                 rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-                    when (val action = pendingNotificationAction) {
-                        is NotificationPendingAction.StartTunnel ->
-                            viewModel.startTunnel(action.config)
-                        NotificationPendingAction.ToggleAutoTunnel -> viewModel.toggleAutoTunnel()
-                        null -> Unit
-                    }
+                    pendingNotificationAction?.let(::runNotificationPendingAction)
                     pendingNotificationAction = null
                 }
 
@@ -409,7 +401,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             LaunchedEffect(Unit) {
-                for (unit in showUpdateChannel) {
+                showUpdateChannel.receiveAsFlow().collect {
                     if (previousRoute !is Route.Support) {
                         navController.push(Route.Support)
                     }
@@ -437,15 +429,25 @@ class MainActivity : AppCompatActivity() {
                             vpnActivity.launch(VpnService.prepare(this@MainActivity))
                         }
                         is GlobalSideEffect.RequestNotificationPermission -> {
-                            pendingNotificationAction = sideEffect.pendingAction
-                            notificationPermissionLauncher.launch(
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            )
+                            if (NotificationPermissionHelper.shouldRequestPermission()) {
+                                pendingNotificationAction = sideEffect.pendingAction
+                                notificationPermissionLauncher.launch(
+                                    Manifest.permission.POST_NOTIFICATIONS,
+                                )
+                            } else {
+                                runNotificationPendingAction(sideEffect.pendingAction)
+                            }
                         }
                         is GlobalSideEffect.Snackbar -> snackbarChannel.send(sideEffect)
                         is GlobalSideEffect.LaunchUrl -> context.openWebUrl(sideEffect.url)
                         is GlobalSideEffect.InstallApk -> context.installApk(sideEffect.apk)
                         is GlobalSideEffect.ExportFile -> startExport(sideEffect)
+                        GlobalSideEffect.CreateAppPin -> navController.push(Route.Lock)
+                        GlobalSideEffect.PromptDeviceLock ->
+                            DeviceLock.authenticate(this@MainActivity) { success ->
+                                if (success) viewModel.authenticated()
+                                else viewModel.cancelLockChange()
+                            }
                     }
                 }
             }
@@ -462,13 +464,13 @@ class MainActivity : AppCompatActivity() {
                 var currentToast: Toast? = null
                 var lastShownTime = 0L
 
-                for (sideEffect in snackbarChannel) {
+                for ((val message, val type, val durationMs) in snackbarChannel) {
                     val now = System.currentTimeMillis()
                     val timeSinceLastToast = now - lastShownTime
 
                     // If we have an active toast and hasn't shown for 2 seconds
                     if (currentToast != null && timeSinceLastToast < 2_000L) {
-                        delay(2_000L - timeSinceLastToast)
+                        delay((2_000L - timeSinceLastToast).milliseconds)
                     }
 
                     // Dismiss current
@@ -477,21 +479,25 @@ class MainActivity : AppCompatActivity() {
                     // Show new toast
                     currentToast =
                         toaster.show(
-                            message = sideEffect.message.asString(context),
-                            type = sideEffect.type,
-                            duration = (sideEffect.durationMs ?: 4_000L).milliseconds,
+                            message = message.asString(context),
+                            type = type,
+                            duration = (durationMs ?: 4_000L).milliseconds,
                         )
                     lastShownTime = System.currentTimeMillis()
                 }
             }
 
             val unlocked by appLockManager.unlocked.collectAsStateWithLifecycle()
-            val showLock = uiState.pinLockEnabled && !unlocked
+            val lockMethod = uiState.appLock.activeMethod
+            val showLock = lockMethod != null && !unlocked
+            val isConfirmingPin = uiState.lockConfirmation?.method == AppLockMethod.PIN
+            // Also covers the app while the PIN is asked for again to change app lock
+            val showLockOverlay = showLock || isConfirmingPin
 
             // Keeps tunnels out of the recents screenshot and the app's reopen animation
-            LaunchedEffect(uiState.pinLockEnabled) {
+            LaunchedEffect(lockMethod) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    setRecentsScreenshotEnabled(!uiState.pinLockEnabled)
+                    setRecentsScreenshotEnabled(lockMethod == null)
                 }
             }
 
@@ -507,7 +513,7 @@ class MainActivity : AppCompatActivity() {
             CompositionLocalProvider(
                 LocalIsAndroidTV provides isTv,
                 LocalNavController provides navController,
-                LocalAppLocked provides showLock,
+                LocalAppLocked provides showLockOverlay,
             ) {
                 WireguardAutoTunnelTheme(theme = uiState.theme) {
                     VpnDeniedDialog(
@@ -531,10 +537,11 @@ class MainActivity : AppCompatActivity() {
                             },
                             onAttest = {
                                 showLocalNetworkRationale = false
-
-                                localNetworkPermissionLauncher.launch(
-                                    Manifest.permission.ACCESS_LOCAL_NETWORK,
-                                )
+                                if (LocalNetworkPermissionHelper.shouldRequestPermission()) {
+                                    localNetworkPermissionLauncher.launch(
+                                        Manifest.permission.ACCESS_LOCAL_NETWORK,
+                                    )
+                                }
                             },
                         )
                     }
@@ -542,7 +549,7 @@ class MainActivity : AppCompatActivity() {
                     val strictSplitNotice by
                         viewModel.strictSplitNotice.collectAsStateWithLifecycle()
                     strictSplitNotice
-                        ?.takeUnless { showLock }
+                        ?.takeUnless { showLockOverlay }
                         ?.let { notice ->
                             val openAdvanced = {
                                 // Back from Advanced lands on Settings, as if opened from there
@@ -575,9 +582,9 @@ class MainActivity : AppCompatActivity() {
                         }
 
                     uiState.pendingWgImportUrl
-                        ?.takeUnless { showLock }
+                        ?.takeUnless { showLockOverlay }
                         ?.let { url ->
-                            val host = Uri.parse(url).host ?: url
+                            val host = url.toUri().host ?: url
                             InfoDialog(
                                 onDismiss = { viewModel.dismissWgImport() },
                                 onAttest = { viewModel.importFromUrl(url) },
@@ -625,7 +632,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
 
-                    val isPinVisible by remember { derivedStateOf { showLock } }
+                    val isPinVisible by remember { derivedStateOf { showLockOverlay } }
 
                     val currentRoute by remember {
                         derivedStateOf { backStack.lastOrNull() as? Route }
@@ -653,7 +660,7 @@ class MainActivity : AppCompatActivity() {
                                 WindowManager.LayoutParams.FLAG_SECURE,
                             )
                         } else {
-                            delay(500L)
+                            delay(500L.milliseconds)
                             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                             awaitCancellation()
                         }
@@ -663,7 +670,7 @@ class MainActivity : AppCompatActivity() {
                         // Composed behind the lock so unlocking reveals a screen that is already
                         // laid
                         // out. While locked it is hidden from accessibility and cannot take focus.
-                        Box(modifier = Modifier.fillMaxSize().lockedContent(showLock)) {
+                        Box(modifier = Modifier.fillMaxSize().lockedContent(showLockOverlay)) {
                             val currentTab by remember {
                                 derivedStateOf { Tab.fromRoute(currentRoute ?: Route.Tunnels) }
                             }
@@ -876,7 +883,7 @@ class MainActivity : AppCompatActivity() {
                                 }
                                 // Toasts draw in their own window above the lock, so they wait for
                                 // unlock
-                                if (!showLock) {
+                                if (!showLockOverlay) {
                                     Toaster(
                                         state = toaster,
                                         maxVisibleToasts = 1,
@@ -931,7 +938,7 @@ class MainActivity : AppCompatActivity() {
                                             }
                                         },
                                         iconSlot = { toast ->
-                                            val (icon, color) =
+                                            val [icon, color] =
                                                 (toast.icon as? ImageVector)?.let {
                                                     it to MaterialTheme.colorScheme.primary
                                                 }
@@ -970,26 +977,44 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
 
-                        val lockAlpha = remember { Animatable(if (showLock) 1f else 0f) }
-                        LaunchedEffect(showLock) {
-                            if (showLock) lockAlpha.snapTo(1f)
+                        val lockAlpha = remember { Animatable(if (showLockOverlay) 1f else 0f) }
+                        LaunchedEffect(showLockOverlay) {
+                            if (showLockOverlay) lockAlpha.snapTo(1f)
                             else lockAlpha.animateTo(0f, tween(durationMillis = LOCK_FADE_OUT_MS))
                         }
-                        if (showLock || lockAlpha.value > 0f) {
+                        // Kept while fading out, after the lock method is already cleared
+                        var overlayMethod by remember { mutableStateOf(AppLockMethod.PIN) }
+                        if (showLockOverlay) {
+                            overlayMethod =
+                                if (isConfirmingPin) AppLockMethod.PIN
+                                else lockMethod ?: AppLockMethod.PIN
+                        }
+                        if (showLockOverlay || lockAlpha.value > 0f) {
                             Box(
                                 modifier =
                                     Modifier.fillMaxSize().graphicsLayer {
-                                        alpha = if (showLock) 1f else lockAlpha.value
+                                        alpha = if (showLockOverlay) 1f else lockAlpha.value
                                     },
                             ) {
-                                PinLockOverlay(active = showLock, backKey = backStack.size) {
-                                    finish()
+                                PinLockOverlay(
+                                    active = showLockOverlay,
+                                    method = overlayMethod,
+                                    backKey = backStack.size,
+                                ) {
+                                    if (isConfirmingPin) viewModel.cancelLockChange() else finish()
                                 }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+
+    private fun runNotificationPendingAction(action: NotificationPendingAction) {
+        when (action) {
+            is NotificationPendingAction.StartTunnel -> viewModel.startTunnel(action.config)
+            NotificationPendingAction.ToggleAutoTunnel -> viewModel.toggleAutoTunnel()
         }
     }
 
@@ -1050,17 +1075,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private suspend fun showBackupResult(result: BackupWriteResult) {
-        val message =
+        (val first, val second) =
             when (result) {
                 BackupWriteResult.Success ->
                     StringValue.StringResource(R.string.backup_success) to ToastType.Success
+
                 is BackupWriteResult.SavedToDownloads ->
                     StringValue.StringResource(R.string.backup_saved_downloads, result.fileName) to
                         ToastType.Success
+
                 BackupWriteResult.Failed ->
                     StringValue.StringResource(R.string.backup_failed) to ToastType.Error
             }
-        viewModel.postSideEffect(GlobalSideEffect.Snackbar(message.first, message.second))
+        viewModel.postSideEffect(GlobalSideEffect.Snackbar(first, second))
     }
 
     private suspend fun showRestoreResult(result: RestoreResult) {
@@ -1116,8 +1143,8 @@ class MainActivity : AppCompatActivity() {
             Intent.ACTION_VIEW,
             Intent.ACTION_EDIT,
             Intent.ACTION_SEND -> {
-                val uri: Uri? = intent.data ?: return
-                val name = uri?.lastPathSegment?.lowercase() ?: return
+                val uri: Uri = intent.data ?: return
+                val name = uri.lastPathSegment?.lowercase() ?: return
                 if (
                     !name.endsWith(FileUtils.CONF_FILE_EXTENSION) &&
                         !name.endsWith(FileUtils.ZIP_FILE_EXTENSION)

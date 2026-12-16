@@ -53,7 +53,7 @@ class AutoTunnelControlTile : TileService() {
     override fun onClick() {
         unlockAndRun {
             tileScope.launch {
-                if (appLockManager.isLockRequired()) {
+                if (appLockManager.isQuickControlLockRequired()) {
                     startPinGate(PinGateActivity.Action.TOGGLE_AUTO_TUNNEL)
                     return@launch
                 }

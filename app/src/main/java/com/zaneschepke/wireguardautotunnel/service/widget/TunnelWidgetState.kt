@@ -67,14 +67,14 @@ object TunnelWidgetStateSource : KoinComponent {
             combine(
                     tunnelRepository.userTunnelsFlow,
                     tunnelCoordinator.backendStatus.map { it.activeTunnels }.distinctUntilChanged(),
-                    appLockManager.lockEnabled,
+                    appLockManager.state.map { it.quickControlsLocked }.distinctUntilChanged(),
                     displaySettingsRepository.flow.map { it.theme }.distinctUntilChanged(),
                 ) { tunnels, active, lockEnabled, theme ->
-                    val widgetTunnels = tunnels.map { config ->
+                    val widgetTunnels = tunnels.map { (val id, val name) ->
                         WidgetTunnel(
-                            id = config.id,
-                            name = config.name,
-                            state = active[config.id]?.let { DisplayTunnelState.from(it) },
+                            id = id,
+                            name = name,
+                            state = active[id]?.let { DisplayTunnelState.from(it) },
                         )
                     }
                     TunnelWidgetState(widgetTunnels, emptyList(), lockEnabled, theme)

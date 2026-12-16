@@ -219,25 +219,26 @@ fun ActiveTunnel.uptimeText(context: Context, now: Long): String? {
 }
 
 fun ActiveTunnel.proxyStatusTexts(context: Context): List<String> {
-    val proxyConfig = (mode as? BackendMode.Proxy.Standard)?.proxyConfig ?: return emptyList()
+    (val socks5, val http) =
+        (mode as? BackendMode.Proxy.Standard)?.proxyConfig ?: return emptyList()
     return buildList {
-        proxyConfig.socks5?.let { socks5 ->
-            val protected = !socks5.username.isNullOrBlank() || !socks5.password.isNullOrBlank()
+        socks5?.let { (val host, val port, val username, val password) ->
+            val protected = !username.isNullOrBlank() || !password.isNullOrBlank()
             add(
                 context.getString(
                     if (protected) R.string.socks5_proxy_protected_template
                     else R.string.socks5_proxy_template,
-                    "${socks5.host}:${socks5.port}",
+                    "$host:$port",
                 ),
             )
         }
-        proxyConfig.http?.let { http ->
-            val protected = !http.username.isNullOrBlank() || !http.password.isNullOrBlank()
+        http?.let { (val host, val port, val username, val password) ->
+            val protected = !username.isNullOrBlank() || !password.isNullOrBlank()
             add(
                 context.getString(
                     if (protected) R.string.http_proxy_protected_template
                     else R.string.http_proxy_template,
-                    "${http.host}:${http.port}",
+                    "$host:$port",
                 ),
             )
         }

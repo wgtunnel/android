@@ -159,7 +159,6 @@
 		<activity
 			android:name=".core.lock.PinGateActivity"
 			android:exported="false"
-			android:noHistory="true"
 			android:excludeFromRecents="true"
 			android:taskAffinity=""
 			android:theme="@style/Theme.WireguardAutoTunnel.PinGate" />
