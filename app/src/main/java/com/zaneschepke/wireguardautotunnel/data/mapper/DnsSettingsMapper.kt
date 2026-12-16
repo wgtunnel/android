@@ -14,7 +14,7 @@ fun Entity.toDomain(): Domain =
         tunnelDnsEndpoint = tunnelDnsEndpoint,
         useTunnelDnsServersInSplit = useTunnelDnsServersInSplit,
         localSuffixes = localSuffixes,
-        foreignDnsPolicy = foreignDnsPolicy,
+        transitDnsPolicy = transitDnsPolicy,
         splitSuffixTarget = splitSuffixTarget,
     )
 
@@ -29,6 +29,6 @@ fun Domain.toEntity(): Entity =
         useTunnelDnsServersInSplit = useTunnelDnsServersInSplit,
         tunnelDnsEndpoint = tunnelDnsEndpoint,
         localSuffixes = localSuffixes,
-        foreignDnsPolicy = foreignDnsPolicy,
+        transitDnsPolicy = transitDnsPolicy,
         splitSuffixTarget = splitSuffixTarget,
     )

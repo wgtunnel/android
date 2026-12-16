@@ -29,9 +29,9 @@ import com.wgtunnel.backend.state.ActiveTunnel
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
-import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
 import com.zaneschepke.wireguardautotunnel.domain.enums.StatisticRefresh
+import com.zaneschepke.wireguardautotunnel.domain.enums.TransitDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -126,11 +126,11 @@ fun TunnelDnsProtocol.asIcon(): ImageVector {
     }
 }
 
-fun ForeignDnsPolicy.asIcon(): ImageVector {
+fun TransitDnsPolicy.asIcon(): ImageVector {
     return when (this) {
-        ForeignDnsPolicy.Redirect -> Icons.AutoMirrored.Outlined.Forward
-        ForeignDnsPolicy.Block -> Icons.Outlined.Block
-        ForeignDnsPolicy.Allow -> Icons.Outlined.LockOpen
+        TransitDnsPolicy.Redirect -> Icons.AutoMirrored.Outlined.Forward
+        TransitDnsPolicy.Block -> Icons.Outlined.Block
+        TransitDnsPolicy.Allow -> Icons.Outlined.LockOpen
     }
 }
 

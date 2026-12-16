@@ -9,8 +9,8 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.DnsSettingsCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
-import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
+import com.zaneschepke.wireguardautotunnel.domain.enums.TransitDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.repository.DnsSettingsRepository
@@ -271,8 +271,8 @@ class DnsViewModel(
         reduce { state.copy(dnsSettings = state.dnsSettings.copy(useTunnelDnsServersInSplit = to)) }
     }
 
-    fun setForeignDnsPolicy(policy: ForeignDnsPolicy) = intent {
-        reduce { state.copy(dnsSettings = state.dnsSettings.copy(foreignDnsPolicy = policy)) }
+    fun setTransitDnsPolicy(policy: TransitDnsPolicy) = intent {
+        reduce { state.copy(dnsSettings = state.dnsSettings.copy(transitDnsPolicy = policy)) }
     }
 
     fun setSplitSuffixTarget(target: SplitDnsSuffixTarget) = intent {

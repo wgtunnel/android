@@ -40,8 +40,8 @@ import com.zaneschepke.networkmonitor.PrivateDnsMode
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.constants.TunnelDns
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
-import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
+import com.zaneschepke.wireguardautotunnel.domain.enums.TransitDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -129,8 +129,8 @@ fun DnsSettingsScreen(
 
     if (showTransitPolicySheet) {
         TransitDnsPolicyBottomSheet(
-            onPolicyChange = viewModel::setForeignDnsPolicy,
-            policy = uiState.dnsSettings.foreignDnsPolicy,
+            onPolicyChange = viewModel::setTransitDnsPolicy,
+            policy = uiState.dnsSettings.transitDnsPolicy,
         ) {
             showTransitPolicySheet = false
         }
@@ -448,8 +448,8 @@ fun DnsSettingsScreen(
                     }
                     val transitPolicyLocked = sharedUiState.tunnelMode == TunnelMode.PROXY
                     val transitPolicyValue =
-                        if (transitPolicyLocked) ForeignDnsPolicy.Redirect
-                        else uiState.dnsSettings.foreignDnsPolicy
+                        if (transitPolicyLocked) TransitDnsPolicy.Redirect
+                        else uiState.dnsSettings.transitDnsPolicy
                     SurfaceRow(
                         leading = {
                             Icon(

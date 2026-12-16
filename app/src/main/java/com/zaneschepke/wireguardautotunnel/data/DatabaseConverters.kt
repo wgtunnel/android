@@ -3,8 +3,8 @@ package com.zaneschepke.wireguardautotunnel.data
 import androidx.room.TypeConverter
 import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.enums.BootstrapDnsProtocol
-import com.zaneschepke.wireguardautotunnel.domain.enums.ForeignDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.SplitDnsSuffixTarget
+import com.zaneschepke.wireguardautotunnel.domain.enums.TransitDnsPolicy
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelDnsProtocol
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -74,9 +74,9 @@ class DatabaseConverters {
     @TypeConverter fun fromTunnelDnsProtocol(protocol: TunnelDnsProtocol): Int = protocol.value
 
     @TypeConverter
-    fun toForeignDnsPolicy(value: Int): ForeignDnsPolicy = ForeignDnsPolicy.fromValue(value)
+    fun toTransitDnsPolicy(value: Int): TransitDnsPolicy = TransitDnsPolicy.fromValue(value)
 
-    @TypeConverter fun fromForeignDnsPolicy(policy: ForeignDnsPolicy): Int = policy.value
+    @TypeConverter fun fromTransitDnsPolicy(policy: TransitDnsPolicy): Int = policy.value
 
     @TypeConverter
     fun toSplitDnsSuffixTarget(value: Int): SplitDnsSuffixTarget =
