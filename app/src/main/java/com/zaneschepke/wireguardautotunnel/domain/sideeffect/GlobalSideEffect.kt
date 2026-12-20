@@ -30,8 +30,11 @@ sealed class GlobalSideEffect {
         val onComplete: () -> Unit = {},
     ) : GlobalSideEffect()
 
-    data class RequestVpnPermission(val requestingMode: TunnelMode, val config: TunnelConfig?) :
-        GlobalSideEffect()
+    data class RequestVpnPermission(
+        val requestingMode: TunnelMode?,
+        val config: TunnelConfig?,
+        val enableKillSwitch: Boolean = false,
+    ) : GlobalSideEffect()
 
     data class RequestNotificationPermission(val pendingAction: NotificationPendingAction) :
         GlobalSideEffect()

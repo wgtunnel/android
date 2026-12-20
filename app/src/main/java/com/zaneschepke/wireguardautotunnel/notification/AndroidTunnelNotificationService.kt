@@ -233,6 +233,10 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
         showError(notificationService.context.getString(R.string.vpn_permission_required))
     }
 
+    override fun showKillSwitchPermissionLost() {
+        showError(context.getString(R.string.kill_switch_permission_lost))
+    }
+
     override fun showRootShellAccess() {
         // TODO could improve with fix action
         val context = notificationService.context

@@ -50,7 +50,11 @@ class LockdownViewModel(
 
         lockdownSettingsRepository.upsert(updated)
         val applied =
-            withContext(Dispatchers.IO) { tunnelCoordinator.applyLockdownSettings(updated) }
+            if (updated.enabled) {
+                withContext(Dispatchers.IO) { tunnelCoordinator.applyKillSwitch(updated) }
+            } else {
+                Result.success(Unit)
+            }
         if (applied.isFailure) {
             return@intent postSideEffect(
                 GlobalSideEffect.Snackbar(

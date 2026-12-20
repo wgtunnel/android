@@ -267,7 +267,6 @@
     <string name="tunnel_running_name_message">Nama tidak dapat diubah saat terowongan aktif.</string>
     <string name="metered_tunnel">Terowongan terukur</string>
     <string name="lockdown_settings">Pengaturan lockdown</string>
-    <string name="unavailable_in_mode">Tidak tersedia dalam mode saat ini</string>
     <string name="dual_stack_description">Terowongan harus mendukung IPv4 dan IPv6</string>
     <string name="save_changes">Simpan perubahan</string>
     <string name="restart_message_template">Menyimpan perubahan akan menyebabkan %1$s dimulai ulang, apakah Anda ingin melanjutkan?</string>

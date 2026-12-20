@@ -267,7 +267,6 @@
     <string name="tunnel_running_name_message">نام در حین فعال بودن تونل قابل تغییر نیست.</string>
     <string name="metered_tunnel">تونل اندازه‌گیری شده </string>
     <string name="lockdown_settings">تنظیمات قفل‌گذاری </string>
-    <string name="unavailable_in_mode">در حالت فعلی در دسترس نیست </string>
     <string name="restart_message_template">ذخیره تغییرات باعث می‌شود %1$s دوباره راه‌اندازی شود، آیا مایل به ادامه هستید؟</string>
     <!-- AmneziaWG 3.0 -->
     <!-- Tunnel states -->

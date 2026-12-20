@@ -25,6 +25,8 @@ interface TunnelNotificationService {
 
     fun showVpnRequired()
 
+    fun showKillSwitchPermissionLost()
+
     fun showSocks5PortUnavailable(port: Int, tunnelName: String)
 
     fun showHttpPortUnavailable(port: Int, tunnelName: String)

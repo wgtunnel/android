@@ -267,7 +267,6 @@
     <string name="tunnel_running_name_message">Der Name kann nicht geändert werden, solange der Tunnel aktiv ist.</string>
     <string name="metered_tunnel">Getakteter Tunnel</string>
     <string name="lockdown_settings">Sperreinstellungen</string>
-    <string name="unavailable_in_mode">Im aktuellen Modus nicht verfügbar</string>
     <string name="dual_stack_description">Tunnel müssen IPv4 und IPv6 unterstützen</string>
     <string name="save_changes">Änderungen speichern</string>
     <string name="restart_message_template">Durch das Speichern der Änderungen wird %1$s neu gestartet. Möchtest du fortfahren?</string>

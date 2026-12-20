@@ -315,7 +315,6 @@
     <string name="tunnel_running_name_message">Невозможно изменить имя, пока туннель активен.</string>
     <string name="metered_tunnel">Тарифицируемый туннель</string>
     <string name="lockdown_settings">Настройки блокировки</string>
-    <string name="unavailable_in_mode">Недоступно в текущем режиме</string>
     <string name="dual_stack">Двухуровневое</string>
     <string name="dual_stack_description">Туннели должны поддерживать IPv4 и IPv6</string>
     <string name="save_changes">Сохранить изменения</string>

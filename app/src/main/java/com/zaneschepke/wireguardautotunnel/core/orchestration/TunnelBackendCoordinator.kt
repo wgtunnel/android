@@ -28,34 +28,19 @@ class TunnelBackendCoordinator(
         return withContext(NonCancellable) {
             tunnelCoordinator.exclusively {
                 runCatching {
+                    // The kill switch stays up through the switch
                     tunnelProvider.stopActiveTunnels().getOrThrow()
-                    exitMode(oldMode)
-                    enterMode(newMode)
-
                     settingsRepository.updateAppMode(newMode)
                 }
             }
         }
     }
 
-    private suspend fun exitMode(oldMode: TunnelMode) {
-        when (oldMode) {
-            TunnelMode.LOCK_DOWN -> {
-                tunnelProvider.disableLockDown().getOrThrow()
+    suspend fun setKillSwitchEnabled(enabled: Boolean): Result<Unit> =
+        withContext(NonCancellable) {
+            val updated = lockdownRepository.getLockdownSettings().copy(enabled = enabled)
+            tunnelCoordinator.applyKillSwitch(updated).onSuccess {
+                lockdownRepository.upsert(updated)
             }
-            else -> Unit
         }
-    }
-
-    private suspend fun enterMode(newMode: TunnelMode) {
-        when (newMode) {
-            TunnelMode.LOCK_DOWN -> {
-                val lockdownSettings = lockdownRepository.getLockdownSettings()
-                tunnelProvider.setLockDown(lockdownSettings).getOrThrow()
-            }
-
-            TunnelMode.VPN,
-            TunnelMode.PROXY -> Unit
-        }
-    }
 }

@@ -63,11 +63,14 @@ class TunnelBackendProvider(
         return backend.stopAllActiveTunnels()
     }
 
-    override suspend fun setLockDown(settings: LockdownSettings): Result<Unit> {
-        return backend.setKillSwitch(settings.toKillSwitchConfig())
+    override suspend fun applyKillSwitch(settings: LockdownSettings): Result<Unit> {
+        if (!settings.enabled) return backend.disableKillSwitch()
+        return backend.setAllowedLocalNetworks(settings.localNetworks()).mapCatching {
+            backend.setKillSwitch(settings.toKillSwitchConfig()).getOrThrow()
+        }
     }
 
-    override suspend fun disableLockDown(): Result<Unit> {
+    override suspend fun disableKillSwitch(): Result<Unit> {
         return backend.disableKillSwitch()
     }
 

@@ -288,7 +288,6 @@
     <string name="tunnel_running_name_message">El nombre del túnel no se puede cambiar mientras está activo.</string>
     <string name="metered_tunnel">Túnel de uso medido</string>
     <string name="lockdown_settings">Configuración de aislamiento</string>
-    <string name="unavailable_in_mode">No disponible en el modo actual</string>
     <string name="dual_stack">Dual-Stack</string>
     <string name="dual_stack_description">Los túneles deben soportar IPv4 e IPv6</string>
     <string name="save_changes">Guardar cambios</string>

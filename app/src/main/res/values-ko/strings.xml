@@ -288,7 +288,6 @@
     <string name="tunnel_running_name_message">터널이 활성화된 동안은 이름을 변경할 수 없습니다.</string>
     <string name="metered_tunnel">과금 터널</string>
     <string name="lockdown_settings">락다운 설정</string>
-    <string name="unavailable_in_mode">현재 모드에서는 이용 불가</string>
     <string name="dual_stack">듀얼 스택</string>
     <string name="dual_stack_description">터널이 IPv4 및 IPv6를 지원해야 합니다</string>
     <string name="save_changes">변경사항 저장</string>

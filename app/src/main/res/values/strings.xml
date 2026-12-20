@@ -63,7 +63,7 @@
     <string name="cancel">Cancel</string>
     <string name="unknown_error">Unknown error occurred</string>
     <string name="mode_change_failed">Couldn\'t switch app mode, please try again</string>
-    <string name="lockdown_apply_failed">Couldn\'t apply lockdown settings, please try again</string>
+    <string name="lockdown_apply_failed">Couldn\'t apply kill switch settings, please try again</string>
     <string name="tunnel_on_wifi">Tunnel on Wi-Fi</string>
     <string name="my_email" translatable="false">support@wgtunnel.com</string>
     <string name="email_subject">WG Tunnel Support</string>
@@ -294,7 +294,7 @@
     <string name="http_bind_address">HTTP bind address</string>
     <string name="defaults_to_template">(defaults to %1$s)</string>
     <string name="dns_settings">DNS settings</string>
-    <string name="locked_down">Locked down</string>
+    <string name="locked_down">Kill switch on</string>
     <string name="system">System</string>
     <string name="doh">DNS over HTTPS (DoH)</string>
     <string name="doh_desc">Resolve using DNS-over-HTTPS</string>
@@ -318,7 +318,7 @@
         Automatically update the server endpoint when its IP changes
     </string>
     <string name="mode_disabled_template">Feature unavailable in %1$s mode.</string>
-    <string name="lockdown">Lockdown</string>
+    <string name="lockdown">Kill switch</string>
     <string name="donate_title">Donate</string>
     <string name="crypto">Cryptocurrency addresses</string>
     <string name="github_sponsors">GitHub Sponsors</string>
@@ -399,8 +399,13 @@
     <string name="monitoring">Monitoring</string>
     <string name="tunnel_running_name_message">Name unchangeable while tunnel is active.</string>
     <string name="metered_tunnel">Metered tunnel</string>
-    <string name="lockdown_settings">Lockdown settings</string>
-    <string name="unavailable_in_mode">Unavailable in current mode</string>
+    <string name="lockdown_settings">Kill switch</string>
+    <string name="not_applied_in_proxy_mode">Not applied in proxy mode</string>
+    <string name="not_applied_with_kill_switch">Not applied with kill switch on</string>
+    <string name="transit_redirect_in_proxy_mode">Always Redirect in proxy mode</string>
+    <string name="transit_redirect_with_kill_switch">Always Redirect with kill switch on</string>
+    <string name="split_not_applied_kill_switch">Your app list is saved and applies again when you turn off the kill switch. Until then, every app uses the tunnel.</string>
+    <string name="split_not_applied_proxy">Your app list is saved and applies again in VPN mode. In proxy mode, only apps set to use the proxy go through the tunnel.</string>
     <string name="dual_stack">Dual-stack</string>
     <string name="dual_stack_description">Tunnels must support IPv4 and IPv6</string>
     <string name="save_changes">Save changes</string>
@@ -617,7 +622,7 @@
     <string name="amnezia_for_all_tunnels">Amnezia for all tunnels</string>
     <string name="amnezia_for_all_tunnels_desc">Use the same Amnezia options on every tunnel</string>
     <string name="amnezia_options_saved_until_enabled">These options are saved and unused until Amnezia for all tunnels is on.</string>
-    <string name="split_tunneling_for_all_tunnels">App split tunneling for all tunnels</string>
+    <string name="for_all_tunnels">For all tunnels</string>
     <string name="split_tunneling_for_all_tunnels_desc">Use the same app split tunneling on every tunnel</string>
     <string name="scripts">Scripts</string>
     <string name="monitoring_and_recovery">Monitoring and recovery</string>
@@ -667,7 +672,15 @@
     <string name="metered_tunnel_desc">Mark this tunnel as metered so apps treat it like mobile data</string>
     <string name="local_proxy">Local proxy</string>
     <string name="local_proxy_desc">Expose the tunnel as a local SOCKS5/HTTP proxy</string>
-    <string name="lockdown_desc">Permanent kill switch that blocks all non-tunnel traffic</string>
+    <string name="kill_switch_turn_on">Turn on the kill switch?</string>
+    <string name="kill_switch_turn_off">Turn off the kill switch?</string>
+    <string name="kill_switch_toggle_leak">Your tunnel will restart, and some traffic can briefly leave outside the tunnel while it does. Only continue on a network you trust.</string>
+    <string name="restore_confirm_title">Restore from backup?</string>
+    <string name="restore_confirm_leak">Restoring stops your tunnels and auto-tunnel and turns off the kill switch, then restarts the app with the backup\'s settings. Some traffic can leave outside the tunnel until then. Only continue on a network you trust.</string>
+    <string name="restore_confirm_stop">Restoring stops your tunnels and auto-tunnel, then restarts the app with the backup\'s settings.</string>
+    <string name="kill_switch_permission_lost">The kill switch was turned off because WG Tunnel no longer has VPN permission. Turn it on again to restore it.</string>
+    <string name="kill_switch_limitations">In VPN mode with the kill switch on, every app uses the tunnel, so split tunneling doesn\'t apply. Ping and incoming connections don\'t work through the tunnel.</string>
+    <string name="lockdown_desc">Blocks all traffic outside the tunnel, even while it\'s down</string>
     <string name="vpn_desc">Standard system-wide VPN mode</string>
     <string name="stop_on_no_internet_desc">Stop the tunnel when the device has no network connection</string>
     <string name="start_on_boot_desc">Start auto-tunnel automatically on boot</string>

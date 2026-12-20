@@ -320,7 +320,6 @@
     <string name="tunnel_running_name_message">Il nome non può essere modificato mentre il tunnel è attivo.</string>
     <string name="metered_tunnel">Tunnel a consumo</string>
     <string name="lockdown_settings">Impostazioni di blocco</string>
-    <string name="unavailable_in_mode">Non disponibile nella modalità corrente</string>
     <string name="dual_stack">Dual-stack</string>
     <string name="dual_stack_description">I tunnel devono supportare IPv4 e IPv6</string>
     <string name="save_changes">Salva modifiche</string>

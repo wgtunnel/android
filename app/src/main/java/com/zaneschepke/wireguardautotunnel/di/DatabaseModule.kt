@@ -126,6 +126,7 @@ val databaseModule = module {
             get(),
             get(),
             get(),
+            get(),
             get(named(Dispatcher.IO)),
         )
     }

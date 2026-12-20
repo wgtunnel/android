@@ -16,6 +16,11 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -37,7 +42,11 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
 
@@ -47,6 +56,7 @@ fun SurfaceRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     description: @Composable (() -> Unit)? = null,
+    inactiveReason: String? = null,
     expandedContent: @Composable (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
@@ -179,6 +189,9 @@ fun SurfaceRow(
                     if (description != null) {
                         description()
                     }
+                    if (inactiveReason != null) {
+                        InactiveNote(inactiveReason)
+                    }
                 }
                 if (trailing != null && !trailingOutsideClickTarget) {
                     trailing(trailingModifier)
@@ -202,6 +215,7 @@ fun SurfaceRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     description: @Composable (() -> Unit)? = null,
+    inactiveReason: String? = null,
     expandedContent: @Composable (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
@@ -215,6 +229,7 @@ fun SurfaceRow(
         title = AnnotatedString(title),
         onClick = onClick,
         description = description,
+        inactiveReason = inactiveReason,
         expandedContent = expandedContent,
         onLongClick = onLongClick,
         enabled = enabled,
@@ -226,3 +241,30 @@ fun SurfaceRow(
         modifier = modifier,
     )
 }
+
+@Composable
+private fun InactiveNote(reason: String) {
+    // Inline so wrapped lines start under the icon, like the rest of the description
+    val text = buildAnnotatedString {
+        // Blank so screen readers read only the reason
+        appendInlineContent(NOTE_ICON_ID, " ")
+        append(" ")
+        append(reason)
+    }
+    val icon =
+        InlineTextContent(Placeholder(14.sp, 14.sp, PlaceholderVerticalAlign.TextCenter)) {
+            Icon(
+                Icons.Outlined.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    Text(
+        text = text,
+        inlineContent = mapOf(NOTE_ICON_ID to icon),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+private const val NOTE_ICON_ID = "inactive_note_icon"

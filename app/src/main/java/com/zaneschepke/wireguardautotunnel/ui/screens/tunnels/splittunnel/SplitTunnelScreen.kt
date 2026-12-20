@@ -14,8 +14,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.rememberRestartToApplyChanges
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
@@ -38,6 +41,7 @@ fun SplitTunnelScreen(
 
     val navController = LocalNavController.current
     val uiState by viewModel.collectAsState()
+    val sharedUiState by sharedViewModel.collectAsState()
     val showSystemApps by sharedViewModel.showSplitSystemApps.collectAsStateWithLifecycle()
 
     DisposableEffect(viewModel.tunnelId) {
@@ -48,7 +52,8 @@ fun SplitTunnelScreen(
     var showSelectionDialog by rememberSaveable { mutableStateOf(false) }
     val requestApply =
         rememberRestartToApplyChanges(
-            needsRestart = uiState.needsRestart,
+            // Behind the kill switch the list isn't used, so there is nothing to restart
+            needsRestart = uiState.needsRestart && sharedUiState.nativeVpn,
             onSave = viewModel::save,
         )
 
@@ -111,6 +116,15 @@ fun SplitTunnelScreen(
         strictSplitEnabled = uiState.strictSplitEnabled,
         onStrictSplitClick = { navController.push(Route.Advanced) },
         multihopNote = multihopNote,
+        inactiveNotice =
+            sharedUiState.vpnOnlyInactiveReason?.let {
+                stringResource(it) to
+                    stringResource(
+                        if (sharedUiState.tunnelMode == TunnelMode.PROXY)
+                            R.string.split_not_applied_proxy
+                        else R.string.split_not_applied_kill_switch,
+                    )
+            },
         entryFor = uiState.entryFor,
     )
 }

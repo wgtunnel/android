@@ -278,7 +278,6 @@
     <string name="tunnel_running_name_message">隧道活跃时无法更改名称。</string>
     <string name="metered_tunnel">流量计费的隧道</string>
     <string name="lockdown_settings">锁定设置</string>
-    <string name="unavailable_in_mode">当前模式下不可用</string>
     <string name="dual_stack">双栈</string>
     <string name="dual_stack_description">隧道必须支持 IPv4 和 IPv6</string>
     <string name="save_changes">保存更改</string>

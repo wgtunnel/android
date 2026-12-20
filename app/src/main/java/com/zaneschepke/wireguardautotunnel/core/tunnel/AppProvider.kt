@@ -127,7 +127,7 @@ class AppProvider(
         }
         val prefs = notificationOptionsCache
         val extrasKey =
-            status.activeTunnels.mapValues { (_, tunnel) ->
+            status.activeTunnels.mapValues { [_, tunnel] ->
                 listOf(
                     if (prefs.showRecovery) tunnel.recoveryAttempts else 0,
                     if (prefs.showTransfer) tunnel.lastStatsAtMs else 0L,
@@ -172,20 +172,21 @@ class AppProvider(
         val activeTunnels = status.activeTunnels
         val allTunnels = tunnelRepository.userTunnelsFlow.first()
         return activeTunnels
-            .mapNotNull { (id, activeTunnel) ->
+            .mapNotNull { [id, activeTunnel] ->
                 val mode = activeTunnel.mode ?: return@mapNotNull null
-                if (mode !is BackendMode.Vpn && mode !is BackendMode.Proxy.KillSwitchPrimary)
-                    return@mapNotNull null
-                val tunnel = allTunnels.find { it.id == id } ?: return@mapNotNull null
+                // Behind the kill switch, proxy tunnels run under the VPN's service too
+                if (mode !is BackendMode.Vpn && !status.killSwitch.enabled) return@mapNotNull null
+                (val name, val entryTunnelId) =
+                    allTunnels.find { it.id == id } ?: return@mapNotNull null
                 notificationLine(
                     id = id,
-                    name = tunnel.name,
+                    name = name,
                     viaName =
-                        tunnel.entryTunnelId?.let { entryId ->
+                        entryTunnelId?.let { entryId ->
                             allTunnels.firstOrNull { it.id == entryId }?.name
                         },
                     activeTunnel = activeTunnel,
-                    lockdown = mode is BackendMode.Proxy.KillSwitchPrimary,
+                    lockdown = status.killSwitch.enabled,
                 )
             }
             .associateBy { it.id }
@@ -197,15 +198,16 @@ class AppProvider(
         val activeTunnels = status.activeTunnels
         val allTunnels = tunnelRepository.userTunnelsFlow.first()
         return activeTunnels
-            .mapNotNull { (id, activeTunnel) ->
+            .mapNotNull { [id, activeTunnel] ->
                 val mode = activeTunnel.mode ?: return@mapNotNull null
-                if (mode !is BackendMode.Proxy.Standard) return@mapNotNull null
-                val tunnel = allTunnels.find { it.id == id } ?: return@mapNotNull null
+                if (mode !is BackendMode.Proxy || status.killSwitch.enabled) return@mapNotNull null
+                (val name, val entryTunnelId) =
+                    allTunnels.find { it.id == id } ?: return@mapNotNull null
                 notificationLine(
                     id = id,
-                    name = tunnel.name,
+                    name = name,
                     viaName =
-                        tunnel.entryTunnelId?.let { entryId ->
+                        entryTunnelId?.let { entryId ->
                             allTunnels.firstOrNull { it.id == entryId }?.name
                         },
                     activeTunnel = activeTunnel,

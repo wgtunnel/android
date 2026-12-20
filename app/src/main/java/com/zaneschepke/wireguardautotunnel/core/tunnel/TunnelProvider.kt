@@ -23,9 +23,13 @@ interface TunnelProvider {
 
     suspend fun stopActiveTunnels(): Result<Unit>
 
-    suspend fun setLockDown(settings: LockdownSettings): Result<Unit>
+    /**
+     * Turns the kill switch off if [settings] has it disabled. Otherwise sets which local networks
+     * can bypass it, then turns it on with [settings].
+     */
+    suspend fun applyKillSwitch(settings: LockdownSettings): Result<Unit>
 
-    suspend fun disableLockDown(): Result<Unit>
+    suspend fun disableKillSwitch(): Result<Unit>
 
     suspend fun updateTunnel(tunnel: Tunnel): Result<Unit>
 

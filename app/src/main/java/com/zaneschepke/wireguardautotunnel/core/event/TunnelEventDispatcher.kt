@@ -11,9 +11,11 @@ import com.zaneschepke.wireguardautotunnel.lifecyle.AppVisibilityObserver
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationService
 import com.zaneschepke.wireguardautotunnel.util.StringValue.DynamicString
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
@@ -25,7 +27,6 @@ class TunnelEventDispatcher(
     private val globalEffectRepository: GlobalEffectRepository,
 ) {
 
-    @OptIn(FlowPreview::class)
     fun bind(
         scope: CoroutineScope,
         providerEvents: Flow<TunnelEvent>,
@@ -143,12 +144,20 @@ class TunnelEventDispatcher(
                             },
                         )
                     }
+
+                    // Shown with the coordinator's errors below
+                    is TunnelEvent.StartFailed -> Unit
                 }
             }
             .launchIn(scope)
 
-        // Errors from our tunnel coordinator
-        coordinatorErrors
+        // Errors from our tunnel coordinator, and starts that failed after bootstrap
+        val startFailures =
+            providerEvents.filterIsInstance<TunnelEvent.StartFailed>().map {
+                (val tunnelId, val error) ->
+                TunnelErrorEvent.from(error, tunnelId)
+            }
+        merge(coordinatorErrors, startFailures)
             .onEach { error ->
                 when (error) {
                     is TunnelErrorEvent.VpnPermissionDenied -> {

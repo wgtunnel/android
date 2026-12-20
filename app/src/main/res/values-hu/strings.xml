@@ -271,7 +271,6 @@
     <string name="tunnel_running_name_message">A név nem módosítható, amíg az alagút aktív.</string>
     <string name="metered_tunnel">Forgalmi díjas (Metered) alagút</string>
     <string name="lockdown_settings">Lezárási (Lockdown) beállítások</string>
-    <string name="unavailable_in_mode">Nem érhető el a jelenlegi módban</string>
     <string name="dual_stack">IPv4 - IPv6 támogatás</string>
     <string name="dual_stack_description">Az alagutaknak támogatniuk kell az IPv4 és IPv6 protokollokat</string>
     <string name="save_changes">Módosítások mentése</string>

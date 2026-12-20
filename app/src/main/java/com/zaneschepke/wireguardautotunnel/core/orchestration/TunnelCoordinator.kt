@@ -117,32 +117,37 @@ class TunnelCoordinator(
                     runtimeSettingsSnapshot,
                     tunnelRepository.userTunnelsFlow,
                     backendStatus,
-                ) { snapshot, tunnels, status ->
+                ) { (val general, val monitoring), tunnels, status ->
                     val activeIds = status.activeTunnels.keys
                     LiveTunnelFeatureKey(
-                        statsEnabled = snapshot.monitoring.tunnelStatisticsEnabled,
-                        statsInterval = snapshot.monitoring.tunnelStatisticsPollInterval,
-                        seamlessRecovery = snapshot.monitoring.seamlessRecoveryEnabled,
-                        bounceDelaySec = snapshot.monitoring.seamlessRecoveryBounceDelaySec,
+                        statsEnabled = monitoring.tunnelStatisticsEnabled,
+                        statsInterval = monitoring.tunnelStatisticsPollInterval,
+                        seamlessRecovery = monitoring.seamlessRecoveryEnabled,
+                        bounceDelaySec = monitoring.seamlessRecoveryBounceDelaySec,
                         perTunnel =
-                            tunnels.associate { tun ->
-                                tun.id to
+                            tunnels.associate {
+                                (
+                                    val id,
+                                    val isIpv6Preferred,
+                                    val ipv6RestoreEnabled,
+                                    val isDDNSTunnel) ->
+                                id to
                                     Triple(
-                                        tun.isDDNSTunnel,
-                                        tun.isIpv6Preferred,
-                                        tun.ipv6RestoreEnabled,
+                                        isDDNSTunnel,
+                                        isIpv6Preferred,
+                                        ipv6RestoreEnabled,
                                     )
                             },
                     ) to
                         LiveTunnelFeaturePayload(
-                            general = snapshot.general,
-                            monitoring = snapshot.monitoring,
+                            general = general,
+                            monitoring = monitoring,
                             tunnels = tunnels.filter { it.id in activeIds },
                         )
                 }
                 .distinctUntilChangedBy { it.first }
                 .drop(1)
-                .collect { (_, payload) ->
+                .collect { [_, payload] ->
                     payload.tunnels.forEach { config ->
                         tunnelProvider
                             .updateTunnel(
@@ -310,7 +315,7 @@ class TunnelCoordinator(
                 ConfigReconciler.reconcileConfig(config, globalConfig, policy)
             } else config
 
-        settings = strictSplitDefaults.beforeStart(settings, runConfig)
+        settings = strictSplitDefaults.beforeStart(settings, runConfig, lockdownSettings.enabled)
 
         val tunnelDnsConfig = dnsSettings.toTunnelDnsConfigOrNull(runConfig)
         val outerConfig = resolveOuterConfig(tunnelConfig, globalConfig, policy)
@@ -328,16 +333,13 @@ class TunnelCoordinator(
                 }
 
                 TunnelMode.PROXY -> {
-                    BackendMode.Proxy.Standard(
+                    if (lockdownSettings.enabled && !serviceManager.hasVpnPermission()) {
+                        _errors.emit(TunnelErrorEvent.VpnPermissionDenied(tunnelConfig.id))
+                        return
+                    }
+                    BackendMode.Proxy(
                         config = runConfig,
                         proxyConfig = proxySettings.toProxyConfig(),
-                    )
-                }
-
-                TunnelMode.LOCK_DOWN -> {
-                    BackendMode.Proxy.KillSwitchPrimary(
-                        runConfig,
-                        lockdownSettings.toKillSwitchConfig(),
                     )
                 }
             }
@@ -411,10 +413,6 @@ class TunnelCoordinator(
             .getOrNull()
     }
 
-    suspend fun startDefault() {
-        tunnelRepository.getDefaultTunnel()?.let { tunnel -> startTunnel(tunnel) }
-    }
-
     suspend fun restartActiveTunnels() = tunnelMutex.withLock {
         val configs =
             backendStatus.value.activeTunnels.keys.mapNotNull { tunnelRepository.getById(it) }
@@ -424,15 +422,15 @@ class TunnelCoordinator(
     }
 
     /**
-     * Rebuild the kill-switch TUN in place. HEV is rebound to the new fd by VpnService using the
-     * still-running SOCKS listener
+     * Turns the kill switch on or off, or rebuilds its interface for new settings. Running tunnels
+     * keep going, moved behind it or out from it by the backend.
      */
-    // Not cancellable so leaving the screen mid rebuild left a new TUN without HEV rebound
-    suspend fun applyLockdownSettings(settings: LockdownSettings): Result<Unit> =
+    // Not cancellable so leaving the screen mid rebuild can't leave the kill switch half applied
+    suspend fun applyKillSwitch(settings: LockdownSettings): Result<Unit> =
         withContext(NonCancellable) {
             tunnelMutex.withLock {
-                tunnelProvider.setLockDown(settings).onFailure {
-                    log.e(it) { "Failed to apply lockdown/kill-switch settings" }
+                tunnelProvider.applyKillSwitch(settings).onFailure {
+                    log.e(it) { "Failed to apply the kill switch settings" }
                 }
             }
         }

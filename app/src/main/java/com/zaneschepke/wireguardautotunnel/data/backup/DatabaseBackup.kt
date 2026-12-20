@@ -12,6 +12,7 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordina
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.tunnel.TunnelProvider
 import com.zaneschepke.wireguardautotunnel.data.AppDatabase
+import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -19,6 +20,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 private val log = Logger.withTag("DatabaseBackup")
@@ -49,6 +52,7 @@ class DatabaseBackup(
     private val tunnelCoordinator: TunnelCoordinator,
     private val autoTunnelCoordinator: AutoTunnelCoordinator,
     private val tunnelProvider: TunnelProvider,
+    private val lockdownRepository: LockdownSettingsRepository,
     private val fileUtils: FileUtils,
     private val ioDispatcher: CoroutineDispatcher,
 ) {
@@ -59,11 +63,12 @@ class DatabaseBackup(
 
     suspend fun backupTo(uri: Uri?, password: String?): BackupWriteResult =
         withContext(ioDispatcher) {
-            val snapshot = runCatching {
-                snapshotDatabase()
-            }
-                .getOrElse {
-                    log.e(it) { "Backup snapshot failed" }
+            val snapshot =
+                try {
+                    snapshotDatabase()
+                } catch (error: Exception) {
+                    ensureActive()
+                    log.e(error) { "Backup snapshot failed" }
                     return@withContext BackupWriteResult.Failed
                 }
             try {
@@ -87,14 +92,20 @@ class DatabaseBackup(
                 } else {
                     val name = newBackupFileName()
                     val file = File(context.cacheDir, name)
-                    file.outputStream().use { BackupArchive.write(it, bytes, manifest, password) }
                     val exported =
-                        fileUtils.exportFile(file, uri = null, FileUtils.ZIP_FILE_MIME_TYPE)
-                    file.delete()
+                        try {
+                            file.outputStream().use {
+                                BackupArchive.write(it, bytes, manifest, password)
+                            }
+                            fileUtils.exportFile(file, uri = null, FileUtils.ZIP_FILE_MIME_TYPE)
+                        } finally {
+                            file.delete()
+                        }
                     if (exported.isSuccess) BackupWriteResult.SavedToDownloads(name)
                     else BackupWriteResult.Failed
                 }
             } catch (error: Exception) {
+                ensureActive()
                 log.e(error) { "Backup write failed" }
                 BackupWriteResult.Failed
             } finally {
@@ -110,14 +121,16 @@ class DatabaseBackup(
             val appSchema = database.openHelper.readableDatabase.version
             when (val decoded = BackupArchive.read(bytes, displayName(uri), password, appSchema)) {
                 is DecodedBackup.Ok ->
-                    runCatching { stopVpnAndStage(decoded.database) }
-                        .fold(
-                            onSuccess = { RestoreResult.Success },
-                            onFailure = {
-                                log.e(it) { "Restore failed" }
-                                RestoreResult.Failed
-                            },
-                        )
+                    try {
+                        // Once started it finishes, so leaving the screen can't turn off the kill
+                        // switch and auto tunnel without staging the restore
+                        withContext(NonCancellable) { stopVpnAndStage(decoded.database) }
+                        RestoreResult.Success
+                    } catch (error: Exception) {
+                        ensureActive()
+                        log.e(error) { "Restore failed" }
+                        RestoreResult.Failed
+                    }
                 DecodedBackup.WrongPassword -> RestoreResult.WrongPassword
                 DecodedBackup.NewerVersion,
                 DecodedBackup.WrongPlatform -> RestoreResult.NewerVersion
@@ -158,14 +171,23 @@ class DatabaseBackup(
         val partial = File(staged.path + ".tmp")
         // Written under a temporary name so a partial write is never applied
         partial.writeBytes(databaseBytes)
+        val killSwitch = lockdownRepository.getLockdownSettings()
+        val autoTunnelEnabled = autoTunnelCoordinator.isEnabled()
         try {
             autoTunnelCoordinator.disable()
-            tunnelProvider.disableLockDown().getOrThrow()
+            tunnelProvider.disableKillSwitch().getOrThrow()
             tunnelCoordinator.stopActiveTunnels()
             if (!partial.renameTo(staged)) error("Could not stage restored database")
         } catch (error: Throwable) {
             partial.delete()
             staged.delete()
+            // Nothing was staged, so put back what the restore turned off
+            if (killSwitch.enabled) {
+                tunnelProvider.applyKillSwitch(killSwitch).onFailure {
+                    log.e(it) { "Failed to turn the kill switch back on after a failed restore" }
+                }
+            }
+            if (autoTunnelEnabled) autoTunnelCoordinator.enable()
             throw error
         }
     }

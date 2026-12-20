@@ -20,5 +20,6 @@ class DatabaseCallback(private val databaseProvider: Lazy<AppDatabase>) : RoomDa
         db.execSQL("INSERT INTO auto_tunnel_settings DEFAULT VALUES")
         db.execSQL("INSERT INTO monitoring_settings DEFAULT VALUES")
         db.execSQL("INSERT INTO dns_settings DEFAULT VALUES")
+        db.execSQL("INSERT INTO lockdown_settings DEFAULT VALUES")
     }
 }

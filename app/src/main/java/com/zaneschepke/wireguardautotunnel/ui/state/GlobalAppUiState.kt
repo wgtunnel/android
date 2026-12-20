@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.ui.state
 
+import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.lock.AppLockState
 import com.zaneschepke.wireguardautotunnel.core.lock.LockConfirmation
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
@@ -12,6 +13,7 @@ data class GlobalAppUiState(
     val appLock: AppLockState = AppLockState(),
     val lockConfirmation: LockConfirmation? = null,
     val tunnelMode: TunnelMode = TunnelMode.VPN,
+    val killSwitchEnabled: Boolean = false,
     val shouldShowDonationSnackbar: Boolean = false,
     val isDesktopPromptShown: Boolean = false,
     val isLocationDisclosureShown: Boolean = false,
@@ -30,4 +32,20 @@ data class GlobalAppUiState(
     val pendingWgImportUrl: String? = null,
     val isScreenRecordingProtectionEnabled: Boolean = false,
     val display: DisplaySettings = DisplaySettings(),
-)
+) {
+    /**
+     * Tunnels get their own VPN interface, so per-app and per-tunnel VPN settings apply. Behind the
+     * kill switch they share its interface instead.
+     */
+    val nativeVpn: Boolean
+        get() = tunnelMode == TunnelMode.VPN && !killSwitchEnabled
+
+    /** Why VPN only settings are saved but not applied, or null when they apply. */
+    val vpnOnlyInactiveReason: Int?
+        get() =
+            when {
+                nativeVpn -> null
+                tunnelMode == TunnelMode.PROXY -> R.string.not_applied_in_proxy_mode
+                else -> R.string.not_applied_with_kill_switch
+            }
+}

@@ -45,6 +45,7 @@ fun SplitTunnelContent(
     strictSplitEnabled: Boolean? = null,
     onStrictSplitClick: () -> Unit = {},
     multihopNote: MultihopSplitNote? = null,
+    inactiveNotice: Pair<String, String>? = null,
     entryFor: List<String> = emptyList(),
 ) {
     val isTv = LocalIsAndroidTV.current
@@ -78,6 +79,9 @@ fun SplitTunnelContent(
         }
 
     Column(modifier = Modifier.fillMaxSize()) {
+        if (inactiveNotice != null) {
+            InfoNotice(title = inactiveNotice.first, message = inactiveNotice.second)
+        }
         if (globalOverride != null) {
             InfoNotice(
                 title = stringResource(R.string.managed_globally),

@@ -295,7 +295,6 @@
     <string name="tunnel_running_name_message">Izena ezin da aldatu tunela aktibo dagoen bitartean.</string>
     <string name="metered_tunnel">Tunel neurtua</string>
     <string name="lockdown_settings">Blokeo osoaren ezarpenak</string>
-    <string name="unavailable_in_mode">Ez dago erabilgarri uneko moduan</string>
     <string name="dual_stack">Pila bikoitza</string>
     <string name="dual_stack_description">Tunelek IPv4 eta IPv6 onartu behar dituzte</string>
     <string name="save_changes">Gorde aldaketak</string>

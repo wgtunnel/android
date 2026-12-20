@@ -286,7 +286,6 @@
     <string name="tunnel_running_name_message">Jméno nelze změnit, dokud je tunel aktivní.</string>
     <string name="metered_tunnel">Měřený tunel</string>
     <string name="lockdown_settings">Nastavení uzamčení</string>
-    <string name="unavailable_in_mode">V aktuálním režimu nedostupné</string>
     <string name="dual_stack">Dual-stack</string>
     <string name="dual_stack_description">Tunely musí podporovat IPv4 a IPv6</string>
     <string name="save_changes">Uložit změny</string>

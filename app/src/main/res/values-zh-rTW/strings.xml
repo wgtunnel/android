@@ -269,7 +269,6 @@
     <string name="monitoring">監測</string>
     <string name="tunnel_running_name_message">隧道正在使用時無法變更名稱。</string>
     <string name="lockdown_settings">鎖定設定</string>
-    <string name="unavailable_in_mode">當前模式下不可用</string>
     <string name="dual_stack">雙堆疊</string>
     <string name="dual_stack_description">隧道必須支援 IPv4 和 IPv6</string>
     <string name="save_changes">儲存變更</string>

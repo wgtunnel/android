@@ -280,7 +280,6 @@
     <string name="tunnel_running_name_message">Неможливо змінити назву, поки тунель активний.</string>
     <string name="metered_tunnel">Тунель з обмеженим трафіком</string>
     <string name="lockdown_settings">Налаштування блокування</string>
-    <string name="unavailable_in_mode">Недоступно в поточному режимі</string>
     <string name="dual_stack">Подвійний стек</string>
     <string name="dual_stack_description">Тунелі мають підтримувати IPv4 та IPv6</string>
     <string name="save_changes">Зберегти зміни</string>

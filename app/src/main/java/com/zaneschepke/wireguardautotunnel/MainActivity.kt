@@ -270,6 +270,7 @@ class MainActivity : AppCompatActivity() {
             var requestingTunnelMode by remember {
                 mutableStateOf<Pair<TunnelMode?, TunnelConfig?>>(Pair(null, null))
             }
+            var requestingKillSwitch by remember { mutableStateOf(false) }
             var pendingNotificationAction by remember {
                 mutableStateOf<NotificationPendingAction?>(null)
             }
@@ -369,13 +370,14 @@ class MainActivity : AppCompatActivity() {
                             vpnPermissionDenied = false
                             showVpnPermissionDialog = false
                             val [appMode, config] = requestingTunnelMode
-                            when (appMode) {
-                                TunnelMode.VPN -> if (config != null) viewModel.startTunnel(config)
-                                TunnelMode.LOCK_DOWN -> viewModel.setAppMode(TunnelMode.LOCK_DOWN)
-                                else -> Unit
+                            when {
+                                requestingKillSwitch -> viewModel.setKillSwitchEnabled(true)
+                                appMode == TunnelMode.VPN && config != null ->
+                                    viewModel.startTunnel(config)
                             }
                         }
                         requestingTunnelMode = Pair(null, null)
+                        requestingKillSwitch = false
                     },
                 )
 
@@ -426,6 +428,7 @@ class MainActivity : AppCompatActivity() {
                         is GlobalSideEffect.RequestVpnPermission -> {
                             requestingTunnelMode =
                                 Pair(sideEffect.requestingMode, sideEffect.config)
+                            requestingKillSwitch = sideEffect.enableKillSwitch
                             vpnActivity.launch(VpnService.prepare(this@MainActivity))
                         }
                         is GlobalSideEffect.RequestNotificationPermission -> {
@@ -683,7 +686,7 @@ class MainActivity : AppCompatActivity() {
                                 )
 
                             Box(modifier = Modifier.fillMaxSize()) {
-                                if (uiState.tunnelMode == TunnelMode.LOCK_DOWN) {
+                                if (uiState.killSwitchEnabled) {
                                     AppAlertBanner(
                                         stringResource(R.string.locked_down)
                                             .uppercase(LocalLocale.current.platformLocale),

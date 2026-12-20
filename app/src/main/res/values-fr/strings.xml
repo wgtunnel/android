@@ -288,7 +288,6 @@
     <string name="tunnel_running_name_message">Le nom ne peut pas être modifié tant que le tunnel est actif.</string>
     <string name="metered_tunnel">Connexion mesurée</string>
     <string name="lockdown_settings">Paramètres de confinement</string>
-    <string name="unavailable_in_mode">Indisponible en mode actuel</string>
     <string name="dual_stack">Double pile</string>
     <string name="dual_stack_description">Les tunnels doivent prendre en charge les protocoles IPv4 et IPv6</string>
     <string name="save_changes">Enregistrer les modifications</string>

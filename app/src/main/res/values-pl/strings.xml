@@ -320,7 +320,6 @@
     <string name="tunnel_running_name_message">Nazwy nie można zmienić, gdy tunel jest aktywny.</string>
     <string name="metered_tunnel">Tunel taryfowy</string>
     <string name="lockdown_settings">Ustawienia blokady</string>
-    <string name="unavailable_in_mode">Niedostępne w obecnym trybie</string>
     <string name="dual_stack">Sieć dual-stack</string>
     <string name="dual_stack_description">Tunele muszą obsługiwać protokoły IPv4 i IPv6</string>
     <string name="save_changes">Zapisz zmiany</string>

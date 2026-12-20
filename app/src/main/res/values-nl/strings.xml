@@ -241,7 +241,6 @@
     <string name="monitoring">Opvolging</string>
     <string name="tunnel_running_name_message">Naam kan niet veranderd worden wanneer de tunnel actief is.</string>
     <string name="lockdown_settings">Lockdown instellingen</string>
-    <string name="unavailable_in_mode">Niet beschikbaar in huidige mode</string>
     <string name="dual_stack_description">Tunnels moeten IPv4 and IPv6 ondersteunen</string>
     <string name="save_changes">Wijzigingen opslaan</string>
     <string name="restart_message_template">Als u de wijzigingen opslaat, wordt %1$s opnieuw opgestart. Wilt u doorgaan?</string>

@@ -276,7 +276,6 @@
     <string name="tunnel_running_name_message">Kui tunnel on aktiivne, siis nime ei saa muuta.</string>
     <string name="metered_tunnel">Mahupõhise ühenduse tunnel</string>
     <string name="lockdown_settings">Rakenduse lukustuse seadistused</string>
-    <string name="unavailable_in_mode">Pole saadaval praeguses režiimis</string>
     <string name="dual_stack">Kahepinuline</string>
     <string name="dual_stack_description">Tunnelid peavad toetama IPv4 ja IPv6 protokolle</string>
     <string name="save_changes">Salvesta muudatused</string>

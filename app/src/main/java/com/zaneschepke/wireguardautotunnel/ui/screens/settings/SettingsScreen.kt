@@ -13,6 +13,7 @@ import androidx.compose.material.icons.automirrored.outlined.ViewQuilt
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MonitorHeart
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.SettingsBackupRestore
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.outlined.ViewHeadline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +50,7 @@ import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.PreferenceTrailing
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
+import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberFileImportLauncherForResult
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
@@ -80,6 +83,7 @@ fun SettingsScreen(
     val locale = LocalLocale.current.platformLocale
 
     val uiState by viewModel.collectAsState()
+    val sharedUiState by sharedViewModel.collectAsState()
 
     if (uiState.isLoading) return
 
@@ -116,9 +120,58 @@ fun SettingsScreen(
             },
         )
 
-    var showAppModeSheet by rememberSaveable { mutableStateOf(false) }
+    var showRestoreWarning by rememberSaveable { mutableStateOf(false) }
 
+    if (showRestoreWarning) {
+        InfoDialog(
+            onDismiss = { showRestoreWarning = false },
+            onAttest = {
+                showRestoreWarning = false
+                isRestoreAction = true
+                showEncryptionDialog = true
+            },
+            title = stringResource(R.string.restore_confirm_title),
+            body = {
+                Text(
+                    stringResource(
+                        if (sharedUiState.killSwitchEnabled) R.string.restore_confirm_leak
+                        else R.string.restore_confirm_stop,
+                    ),
+                )
+            },
+            confirmText = stringResource(R.string._continue),
+        )
+    }
+
+    var showAppModeSheet by rememberSaveable { mutableStateOf(false) }
     val appMode = uiState.settings.tunnelMode
+    var pendingKillSwitch by rememberSaveable { mutableStateOf<Boolean?>(null) }
+
+    pendingKillSwitch?.let { enabled ->
+        InfoDialog(
+            onDismiss = { pendingKillSwitch = null },
+            onAttest = {
+                pendingKillSwitch = null
+                sharedViewModel.setKillSwitchEnabled(enabled)
+            },
+            title =
+                stringResource(
+                    if (enabled) R.string.kill_switch_turn_on else R.string.kill_switch_turn_off,
+                ),
+            body = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (sharedUiState.hasActiveTunnel) {
+                        Text(stringResource(R.string.kill_switch_toggle_leak))
+                    }
+                    if (enabled && appMode == TunnelMode.VPN) {
+                        Text(stringResource(R.string.kill_switch_limitations))
+                    }
+                }
+            },
+            confirmText = stringResource(R.string._continue),
+        )
+    }
+
     val dnsEnabled by rememberSaveable(appMode) { mutableStateOf(true) }
 
     if (showBackupSheet) {
@@ -130,8 +183,16 @@ fun SettingsScreen(
             },
             onRestore = {
                 showBackupSheet = false
-                isRestoreAction = true
-                showEncryptionDialog = true
+                if (
+                    sharedUiState.killSwitchEnabled ||
+                        sharedUiState.hasActiveTunnel ||
+                        sharedUiState.isAutoTunnelActive
+                ) {
+                    showRestoreWarning = true
+                } else {
+                    isRestoreAction = true
+                    showEncryptionDialog = true
+                }
             },
             onDismiss = { showBackupSheet = false },
         )
@@ -191,10 +252,7 @@ fun SettingsScreen(
                         }
                     when (uiState.settings.tunnelMode) {
                         TunnelMode.VPN -> expand()
-                        TunnelMode.PROXY,
-                        TunnelMode.LOCK_DOWN -> {
-                            PreferenceTrailing { expand() }
-                        }
+                        TunnelMode.PROXY -> PreferenceTrailing { expand() }
                     }
                 },
                 title = stringResource(R.string.backend_mode),
@@ -202,11 +260,30 @@ fun SettingsScreen(
                 onClick = {
                     when (appMode) {
                         TunnelMode.PROXY -> navController.push(Route.ProxySettings)
-                        TunnelMode.LOCK_DOWN -> navController.push(Route.LockdownSettings)
                         TunnelMode.VPN -> showAppModeSheet = true
                     }
                 },
                 modifier = Modifier.focusRequester(focusRequester),
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.Lock, contentDescription = null) },
+                title = stringResource(R.string.kill_switch).capitalize(locale),
+                description = { DescriptionText(stringResource(R.string.lockdown_desc)) },
+                trailing = {
+                    SwitchWithDivider(
+                        checked = sharedUiState.killSwitchEnabled,
+                        onClick = {
+                            if (
+                                sharedUiState.hasActiveTunnel || (it && appMode == TunnelMode.VPN)
+                            ) {
+                                pendingKillSwitch = it
+                            } else {
+                                sharedViewModel.setKillSwitchEnabled(it)
+                            }
+                        },
+                    )
+                },
+                onClick = { navController.push(Route.LockdownSettings) },
             )
             SurfaceRow(
                 leading = {

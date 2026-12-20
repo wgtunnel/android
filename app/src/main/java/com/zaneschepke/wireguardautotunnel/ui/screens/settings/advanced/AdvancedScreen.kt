@@ -18,7 +18,6 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,7 +32,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
@@ -49,7 +47,6 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.componen
 import com.zaneschepke.wireguardautotunnel.ui.screens.settings.advanced.components.PacketTtlBottomSheet
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.components.splitAppsLabel
 import com.zaneschepke.wireguardautotunnel.ui.state.splitAppListSummary
-import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
 import com.zaneschepke.wireguardautotunnel.util.Constants
 import com.zaneschepke.wireguardautotunnel.viewmodel.SettingsViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
@@ -68,9 +65,9 @@ fun AdvancedScreen(
     if (uiState.isLoading) return
 
     val strictSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-    val strictApplies = sharedUiState.tunnelMode == TunnelMode.VPN
-    val proxyDisabled = sharedUiState.tunnelMode == TunnelMode.PROXY
-    val vpnActive = uiState.tunnelActive && strictApplies
+    // Saved either way, but only a running native VPN needs a restart to pick changes up
+    val vpnActive = uiState.tunnelActive && sharedUiState.nativeVpn
+    val inactiveReason = sharedUiState.vpnOnlyInactiveReason?.let { stringResource(it) }
     var pendingStrict by rememberSaveable { mutableStateOf<Boolean?>(null) }
     var pendingGlobalSplit by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val applyStrict =
@@ -161,45 +158,6 @@ fun AdvancedScreen(
                 stringResource(AdvancedSection.PRIVACY.title),
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
-            if (strictSupported) {
-                SurfaceRow(
-                    leading = {
-                        Icon(
-                            Icons.Outlined.Shield,
-                            contentDescription = null,
-                            tint =
-                                if (strictApplies) MaterialTheme.colorScheme.onSurface
-                                else Disabled,
-                        )
-                    },
-                    enabled = strictApplies,
-                    title = stringResource(R.string.strict_split_tunnel),
-                    trailing = { modifier ->
-                        ThemedSwitch(
-                            checked = uiState.settings.strictSplitTunnelEnabled,
-                            onClick = {
-                                pendingStrict = it
-                                applyStrict()
-                            },
-                            enabled = strictApplies,
-                            modifier = modifier,
-                        )
-                    },
-                    description = {
-                        DescriptionText(
-                            stringResource(
-                                if (strictApplies) R.string.strict_split_tunnel_desc
-                                else R.string.unavailable_in_mode,
-                            ),
-                            disabled = !strictApplies,
-                        )
-                    },
-                    onClick = {
-                        pendingStrict = !uiState.settings.strictSplitTunnelEnabled
-                        applyStrict()
-                    },
-                )
-            }
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.HdrAuto, contentDescription = null) },
                 title = stringResource(R.string.amnezia_for_all_tunnels),
@@ -247,14 +205,9 @@ fun AdvancedScreen(
             )
             SurfaceRow(
                 leading = {
-                    Icon(
-                        Icons.AutoMirrored.Outlined.CallSplit,
-                        contentDescription = null,
-                        tint = if (proxyDisabled) Disabled else MaterialTheme.colorScheme.onSurface,
-                    )
+                    Icon(Icons.AutoMirrored.Outlined.CallSplit, contentDescription = null)
                 },
-                enabled = !proxyDisabled,
-                title = stringResource(R.string.split_tunneling_for_all_tunnels),
+                title = stringResource(R.string.for_all_tunnels),
                 trailing = { modifier ->
                     SwitchWithDivider(
                         checked = uiState.settings.isGlobalSplitTunnelEnabled,
@@ -263,30 +216,45 @@ fun AdvancedScreen(
                             applyGlobalSplit()
                         },
                         modifier = modifier,
-                        enabled = !proxyDisabled,
                     )
                 },
                 description = {
-                    if (proxyDisabled) {
-                        DescriptionText(
-                            stringResource(R.string.unavailable_in_mode),
-                            disabled = true,
-                        )
-                    } else {
-                        DescriptionText(
-                            stringResource(R.string.split_tunneling_for_all_tunnels_desc),
-                        )
-                        if (uiState.settings.isGlobalSplitTunnelEnabled) {
-                            globalSummary?.let { DescriptionText(splitAppsLabel(it)) }
-                        }
+                    DescriptionText(stringResource(R.string.split_tunneling_for_all_tunnels_desc))
+                    if (uiState.settings.isGlobalSplitTunnelEnabled) {
+                        globalSummary?.let { DescriptionText(splitAppsLabel(it)) }
                     }
                 },
+                inactiveReason = inactiveReason,
                 onClick = {
                     uiState.globalTunnelConfig?.let {
                         navController.push(Route.SplitTunnelGlobal(id = it.id))
                     }
                 },
             )
+            if (strictSupported) {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.Shield, contentDescription = null) },
+                    title = stringResource(R.string.strict_split_tunnel),
+                    trailing = { modifier ->
+                        ThemedSwitch(
+                            checked = uiState.settings.strictSplitTunnelEnabled,
+                            onClick = {
+                                pendingStrict = it
+                                applyStrict()
+                            },
+                            modifier = modifier,
+                        )
+                    },
+                    description = {
+                        DescriptionText(stringResource(R.string.strict_split_tunnel_desc))
+                    },
+                    inactiveReason = inactiveReason,
+                    onClick = {
+                        pendingStrict = !uiState.settings.strictSplitTunnelEnabled
+                        applyStrict()
+                    },
+                )
+            }
         }
         Column {
             GroupLabel(

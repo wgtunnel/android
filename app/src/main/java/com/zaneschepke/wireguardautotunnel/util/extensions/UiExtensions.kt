@@ -14,7 +14,6 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.EnhancedEncryption
 import androidx.compose.material.icons.outlined.Https
-import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.NoEncryption
 import androidx.compose.material.icons.outlined.PhoneAndroid
@@ -78,7 +77,6 @@ fun TunnelMode.asTitleString(context: Context): String {
     return when (this) {
         TunnelMode.VPN -> asString(context)
         TunnelMode.PROXY -> asString(context)
-        TunnelMode.LOCK_DOWN -> asString(context)
     }
 }
 
@@ -86,7 +84,6 @@ fun TunnelMode.asString(context: Context): String {
     return when (this) {
         TunnelMode.VPN -> context.getString(R.string.vpn)
         TunnelMode.PROXY -> context.getString(R.string.local_proxy)
-        TunnelMode.LOCK_DOWN -> context.getString(R.string.lockdown)
     }
 }
 
@@ -95,7 +92,6 @@ fun TunnelMode.asIcon(): ImageVector {
     return when (this) {
         TunnelMode.VPN -> Icons.Outlined.VpnKey
         TunnelMode.PROXY -> ImageVector.vectorResource(R.drawable.proxy)
-        TunnelMode.LOCK_DOWN -> Icons.Outlined.Lock
     }
 }
 
@@ -219,8 +215,7 @@ fun ActiveTunnel.uptimeText(context: Context, now: Long): String? {
 }
 
 fun ActiveTunnel.proxyStatusTexts(context: Context): List<String> {
-    (val socks5, val http) =
-        (mode as? BackendMode.Proxy.Standard)?.proxyConfig ?: return emptyList()
+    (val socks5, val http) = (mode as? BackendMode.Proxy)?.proxyConfig ?: return emptyList()
     return buildList {
         socks5?.let { (val host, val port, val username, val password) ->
             val protected = !username.isNullOrBlank() || !password.isNullOrBlank()

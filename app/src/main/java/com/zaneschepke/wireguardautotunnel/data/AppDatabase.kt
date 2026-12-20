@@ -49,7 +49,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             SecuritySettings::class,
             IntegrationSettings::class,
         ],
-    version = 47,
+    version = 48,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -94,6 +94,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 43, to = 44),
             AutoMigration(from = 45, to = 46),
             AutoMigration(from = 46, to = 47),
+            AutoMigration(from = 47, to = 48, spec = KillSwitchMigration::class),
         ],
     exportSchema = true,
 )
@@ -271,3 +272,21 @@ class SeamlessRecoveryMigration : AutoMigrationSpec
     ),
 )
 class TunnelDnsMigration : AutoMigrationSpec
+
+// Lockdown was an app mode (2). It's now the kill switch, on top of VPN mode.
+class KillSwitchMigration : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "INSERT INTO lockdown_settings (id) SELECT NULL " +
+                "WHERE NOT EXISTS (SELECT 1 FROM lockdown_settings)",
+        )
+        db.execSQL(
+            """
+            UPDATE lockdown_settings SET enabled = 1
+            WHERE EXISTS (SELECT 1 FROM general_settings WHERE app_mode = 2)
+            """
+                .trimIndent(),
+        )
+        db.execSQL("UPDATE general_settings SET app_mode = 0 WHERE app_mode = 2")
+    }
+}
