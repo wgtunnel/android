@@ -1,15 +1,19 @@
 package com.zaneschepke.wireguardautotunnel.service.autotunnel
 
 import android.content.Intent
+import android.net.Network
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import co.touchlab.kermit.Logger
 import com.wgtunnel.backend.Backend
 import com.wgtunnel.backend.autotunnel.AutoTunnelReconciler
+import com.wgtunnel.backend.model.BackendMode
+import com.wgtunnel.backend.state.BackendStatus
 import com.zaneschepke.networkmonitor.ActiveNetwork
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
 import com.zaneschepke.networkmonitor.StableNetworkEngine
+import com.zaneschepke.networkmonitor.VpnState
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Dispatcher
@@ -38,9 +42,11 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
@@ -64,6 +70,22 @@ class AutoTunnelService : LifecycleService() {
     private val tunnelsRepository: TunnelRepository by inject()
     private val tunnelCoordinator: TunnelCoordinator by inject()
     private val backend: Backend by inject()
+
+    // Kept out of the network flow, so a VPN change never restarts its settle. Shared, as the auto
+    // tunnel state has more than one collector.
+    private val otherVpnActive: Flow<Boolean> by lazy {
+        combine(networkEngine.stableState.map { it?.state?.vpnState }, backend.status) {
+                vpnState,
+                status ->
+                vpnState to status
+            }
+            .scan(VpnOwnership()) { ownership, pair -> ownership.next(pair.first, pair.second) }
+            .drop(1)
+            .map { it.otherActive }
+            .distinctUntilChanged()
+            .onEach { log.i { "Another VPN connected: $it" } }
+            .shareIn(lifecycleScope, SharingStarted.WhileSubscribed(), replay = 1)
+    }
 
     private val reconciler by lazy {
         AutoTunnelReconciler(
@@ -136,14 +158,21 @@ class AutoTunnelService : LifecycleService() {
                 settingsFlow,
                 confirmedCaptivePortalFlow,
                 confirmedHasUsableNetworkFlow,
-            ) { network, settings, confirmedCaptivePortal, confirmedHasUsableNetwork ->
+                otherVpnActive,
+            ) {
+                network,
+                (val first, val second, val third),
+                confirmedCaptivePortal,
+                confirmedHasUsableNetwork,
+                otherVpn ->
                 AutoTunnelState(
                     networkState = network,
-                    settings = settings.second,
-                    tunnelMode = settings.first,
-                    tunnels = settings.third,
+                    settings = second,
+                    tunnelMode = first,
+                    tunnels = third,
                     confirmedCaptivePortal = confirmedCaptivePortal,
                     confirmedHasUsableNetwork = confirmedHasUsableNetwork,
+                    otherVpnActive = otherVpn,
                 )
             }
             .distinctUntilChanged()
@@ -188,6 +217,7 @@ class AutoTunnelService : LifecycleService() {
     override fun onDestroy() {
         reconciler.stop()
         tunnelCoordinator.userOverrideListener = null
+        stateHolder.vpnRevokedListener = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stateHolder.setActive(false)
         AutoTunnelTileRefresher.refresh(this)
@@ -198,12 +228,14 @@ class AutoTunnelService : LifecycleService() {
         // The wait is unbounded and the reconciler's actions are not cancellable, so it goes first
         tunnelCoordinator.awaitReady()
         tunnelCoordinator.userOverrideListener = { reconciler.notifyUserOverride() }
+        stateHolder.vpnRevokedListener = { reconciler.notifyVpnRevoked() }
         reconciler.start(autoTunnelStateFlow.map { it.toCore() })
         try {
             awaitCancellation()
         } finally {
             reconciler.stop()
             tunnelCoordinator.userOverrideListener = null
+            stateHolder.vpnRevokedListener = null
         }
     }
 
@@ -247,26 +279,29 @@ class AutoTunnelService : LifecycleService() {
 
     private suspend fun runLocationPermissionsNotificationJob() {
         autoTunnelStateFlow
-            .map { state ->
+            .map { (val networkState, val settings, val tunnels) ->
                 PermissionWarningState(
-                    detectionMethod = state.settings.wifiDetectionMethod.to(),
-                    locationServicesEnabled = state.networkState.locationServicesEnabled,
-                    locationPermissionsEnabled = state.networkState.locationPermissionGranted,
+                    detectionMethod = settings.wifiDetectionMethod.to(),
+                    locationServicesEnabled = networkState.locationServicesEnabled,
+                    locationPermissionsEnabled = networkState.locationPermissionGranted,
                     ssidReadRequired =
-                        state.tunnels.any { it.tunnelNetworks.isNotEmpty() } ||
-                            state.settings.trustedNetworkSSIDs.isNotEmpty(),
+                        tunnels.any { it.tunnelNetworks.isNotEmpty() } ||
+                            settings.trustedNetworkSSIDs.isNotEmpty(),
                 )
             }
             .distinctUntilChanged()
-            .collect { state ->
-                val wifiMode = state.detectionMethod
-
+            .collect {
+                (
+                    val wifiMode = detectionMethod,
+                    val locationServicesEnabled,
+                    val locationPermissionsEnabled,
+                    val ssidReadRequired) ->
                 if (
                     wifiMode == AndroidNetworkMonitor.WifiDetectionMethod.DEFAULT ||
                         wifiMode == AndroidNetworkMonitor.WifiDetectionMethod.LEGACY
                 ) {
 
-                    if (!state.ssidReadRequired) {
+                    if (!ssidReadRequired) {
                         notificationService.remove(
                             NotificationService.AUTO_TUNNEL_LOCATION_SERVICES_ID,
                         )
@@ -276,7 +311,7 @@ class AutoTunnelService : LifecycleService() {
                         return@collect
                     }
 
-                    if (!state.locationPermissionsEnabled) {
+                    if (!locationPermissionsEnabled) {
                         val notification =
                             notificationService.createNotification(
                                 AndroidNotificationService.NotificationChannels.AutoTunnel,
@@ -294,7 +329,7 @@ class AutoTunnelService : LifecycleService() {
                         )
                     }
 
-                    if (!state.locationServicesEnabled) {
+                    if (!locationServicesEnabled) {
                         val notification =
                             notificationService.createNotification(
                                 AndroidNotificationService.NotificationChannels.AutoTunnel,
@@ -313,6 +348,29 @@ class AutoTunnelService : LifecycleService() {
                     }
                 }
             }
+    }
+
+    /**
+     * Below Android 11 a VPN's owner isn't shown. VPN networks that were up while we ran a VPN
+     * tunnel or the kill switch are taken as ours, so our own VPN going down after a revoke isn't
+     * mistaken for another app's.
+     */
+    private data class VpnOwnership(
+        val ours: Set<Network> = emptySet(),
+        val otherActive: Boolean = false,
+    ) {
+        fun next(vpnState: VpnState?, status: BackendStatus): VpnOwnership {
+            if (vpnState !is VpnState.Active) return VpnOwnership()
+            vpnState.isOtherApp?.let {
+                return VpnOwnership(otherActive = it)
+            }
+            val running =
+                status.killSwitch.enabled ||
+                    status.activeTunnels.values.any { it.mode is BackendMode.Vpn }
+            val known = if (running) ours + vpnState.networks else ours
+            val stillUp = known intersect vpnState.networks
+            return VpnOwnership(stillUp, otherActive = (vpnState.networks - stillUp).isNotEmpty())
+        }
     }
 
     companion object {

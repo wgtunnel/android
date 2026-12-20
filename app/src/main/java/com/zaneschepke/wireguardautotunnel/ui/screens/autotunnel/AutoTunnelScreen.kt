@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.SignalCellular4Bar
+import androidx.compose.material.icons.outlined.VpnLock
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -127,7 +128,7 @@ fun AutoTunnelScreen(
         )
     }
 
-    val (ethernetTunnel, mobileDataTunnel, mappedTunnels) =
+    val [ethernetTunnel, mobileDataTunnel, mappedTunnels] =
         remember(uiState.tunnels) {
             Triple(
                 uiState.tunnels.firstOrNull { it.isEthernetTunnel },
@@ -231,7 +232,7 @@ fun AutoTunnelScreen(
                     },
                 description =
                     (uiState.connectivityState?.activeNetwork as? ActiveNetwork.Wifi)?.let {
-                        activeNetworkWifi ->
+                        (val ssid, val bssid, val securityType) ->
                         {
                             SelectionContainer {
                                 Column {
@@ -242,31 +243,25 @@ fun AutoTunnelScreen(
                                                 style = SpanStyle(fontWeight = FontWeight.Bold),
                                             ) {
                                                 append(
-                                                    activeNetworkWifi.securityType?.name
+                                                    securityType?.name
                                                         ?: stringResource(R.string.unknown),
                                                 )
                                             }
                                         },
                                     )
-                                    if (
-                                        activeNetworkWifi.ssid !=
-                                            AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID
-                                    ) {
+                                    if (ssid != AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID) {
                                         DescriptionText(
                                             buildAnnotatedString {
                                                 append(stringResource(R.string.network_name))
                                                 withStyle(
                                                     style = SpanStyle(fontWeight = FontWeight.Bold),
                                                 ) {
-                                                    append(activeNetworkWifi.ssid)
+                                                    append(ssid)
                                                 }
                                             },
                                         )
                                     }
-                                    if (
-                                        activeNetworkWifi.bssid !=
-                                            AndroidNetworkMonitor.ANDROID_UNKNOWN_BSSID
-                                    ) {
+                                    if (bssid != AndroidNetworkMonitor.ANDROID_UNKNOWN_BSSID) {
                                         DescriptionText(
                                             buildAnnotatedString {
                                                 append(stringResource(R.string.bssid))
@@ -274,7 +269,7 @@ fun AutoTunnelScreen(
                                                 withStyle(
                                                     style = SpanStyle(fontWeight = FontWeight.Bold),
                                                 ) {
-                                                    append(activeNetworkWifi.bssid)
+                                                    append(bssid)
                                                 }
                                             },
                                         )
@@ -412,6 +407,22 @@ fun AutoTunnelScreen(
                     },
                 )
             }
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.VpnLock, contentDescription = null) },
+                title = stringResource(R.string.respect_other_vpn),
+                trailing = {
+                    ThemedSwitch(
+                        checked = uiState.autoTunnelSettings.isRespectOtherVpnEnabled,
+                        onClick = { viewModel.setRespectOtherVpn(it) },
+                    )
+                },
+                description = { DescriptionText(stringResource(R.string.respect_other_vpn_desc)) },
+                onClick = {
+                    viewModel.setRespectOtherVpn(
+                        !uiState.autoTunnelSettings.isRespectOtherVpnEnabled,
+                    )
+                },
+            )
         }
     }
 }

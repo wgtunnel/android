@@ -138,5 +138,13 @@ sealed class ActiveNetwork {
 sealed interface VpnState {
     object Inactive : VpnState
 
-    data class Active(val hasInternet: Boolean) : VpnState
+    /**
+     * [isOtherApp] is whether another app owns the VPN, or null below Android 11, where a VPN's
+     * owner isn't shown to apps. [networks] are the VPN networks that are up.
+     */
+    data class Active(
+        val hasInternet: Boolean,
+        val isOtherApp: Boolean? = null,
+        val networks: Set<Network> = emptySet(),
+    ) : VpnState
 }

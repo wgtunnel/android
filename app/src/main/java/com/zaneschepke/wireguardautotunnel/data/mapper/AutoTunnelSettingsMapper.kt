@@ -21,6 +21,7 @@ fun Entity.toDomain(): Domain =
         isWifiWithoutInternetAsMobileEnabled = isWifiWithoutInternetAsMobileEnabled,
         isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
         wifiStopDelaySec = wifiStopDelaySec,
+        isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
     )
 
 fun Domain.toEntity(): Entity =
@@ -41,4 +42,5 @@ fun Domain.toEntity(): Entity =
         isWifiWithoutInternetAsMobileEnabled = isWifiWithoutInternetAsMobileEnabled,
         isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
         wifiStopDelaySec = wifiStopDelaySec,
+        isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
     )

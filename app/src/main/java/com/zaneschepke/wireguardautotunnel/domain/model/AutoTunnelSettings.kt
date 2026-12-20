@@ -20,4 +20,5 @@ data class AutoTunnelSettings(
     val isWifiWithoutInternetAsMobileEnabled: Boolean = true,
     val isAndroidAutoSettleEnabled: Boolean = true,
     val wifiStopDelaySec: Int = WifiStopDelay.DEFAULT.seconds,
+    val isRespectOtherVpnEnabled: Boolean = false,
 )

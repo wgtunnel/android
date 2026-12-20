@@ -24,6 +24,7 @@ import com.zaneschepke.wireguardautotunnel.ui.state.AutoTunnelUiState
 import com.zaneschepke.wireguardautotunnel.util.BssidUtils.isValidBssidPattern
 import com.zaneschepke.wireguardautotunnel.util.BssidUtils.normalizeBssid
 import com.zaneschepke.wireguardautotunnel.util.StringValue
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
 import org.orbitmvi.orbit.OrbitContainerHost
@@ -291,6 +292,10 @@ class AutoTunnelViewModel(
         autoTunnelRepository.updateAndroidAutoSettle(enabled)
     }
 
+    fun setRespectOtherVpn(enabled: Boolean) = intent {
+        autoTunnelRepository.updateRespectOtherVpn(enabled)
+    }
+
     fun removeTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {
         tunnelsRepository.save(
             tunnel.copy(
@@ -350,6 +355,8 @@ class AutoTunnelViewModel(
             autoTunnelRepository.upsert(
                 state.autoTunnelSettings.copy(wifiDetectionMethod = WifiDetectionMethod.SHIZUKU),
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
             postSideEffect(
                 GlobalSideEffect.Snackbar(

@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 48,
-    "identityHash": "3951d7b0a743a5e3f4a6c599045d67c3",
+    "identityHash": "70afe7aa1283d1a6c0fc29ccd7eb5beb",
     "entities": [
       {
         "tableName": "tunnel_config",
@@ -341,7 +341,7 @@
       },
       {
         "tableName": "auto_tunnel_settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_mobile_data_enabled` INTEGER NOT NULL DEFAULT 0, `trusted_network_ssids` TEXT NOT NULL DEFAULT '[]', `is_tunnel_on_ethernet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_wifi_enabled` INTEGER NOT NULL DEFAULT 0, `is_wildcards_enabled` INTEGER NOT NULL DEFAULT 0, `is_stop_on_no_internet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_unsecure_enabled` INTEGER NOT NULL DEFAULT 0, `wifi_detection_method` INTEGER NOT NULL DEFAULT 0, `start_on_boot` INTEGER NOT NULL DEFAULT 0, `disable_on_captive_portal` INTEGER NOT NULL DEFAULT 1, `trusted_network_bssids` TEXT NOT NULL DEFAULT '[]', `is_wifi_without_internet_as_mobile_enabled` INTEGER NOT NULL DEFAULT 1, `is_android_auto_settle_enabled` INTEGER NOT NULL DEFAULT 1, `wifi_stop_delay_sec` INTEGER NOT NULL DEFAULT 10)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_mobile_data_enabled` INTEGER NOT NULL DEFAULT 0, `trusted_network_ssids` TEXT NOT NULL DEFAULT '[]', `is_tunnel_on_ethernet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_wifi_enabled` INTEGER NOT NULL DEFAULT 0, `is_wildcards_enabled` INTEGER NOT NULL DEFAULT 0, `is_stop_on_no_internet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_unsecure_enabled` INTEGER NOT NULL DEFAULT 0, `wifi_detection_method` INTEGER NOT NULL DEFAULT 0, `start_on_boot` INTEGER NOT NULL DEFAULT 0, `disable_on_captive_portal` INTEGER NOT NULL DEFAULT 1, `trusted_network_bssids` TEXT NOT NULL DEFAULT '[]', `is_wifi_without_internet_as_mobile_enabled` INTEGER NOT NULL DEFAULT 1, `is_android_auto_settle_enabled` INTEGER NOT NULL DEFAULT 1, `wifi_stop_delay_sec` INTEGER NOT NULL DEFAULT 10, `is_respect_other_vpn_enabled` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
@@ -453,6 +453,13 @@
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "10"
+          },
+          {
+            "fieldPath": "isRespectOtherVpnEnabled",
+            "columnName": "is_respect_other_vpn_enabled",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -875,7 +882,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3951d7b0a743a5e3f4a6c599045d67c3')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '70afe7aa1283d1a6c0fc29ccd7eb5beb')"
     ]
   }
 }

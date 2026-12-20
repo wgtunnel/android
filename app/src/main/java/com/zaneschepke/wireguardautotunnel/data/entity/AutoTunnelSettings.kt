@@ -36,4 +36,6 @@ data class AutoTunnelSettings(
     @ColumnInfo(name = "is_android_auto_settle_enabled", defaultValue = "1")
     val isAndroidAutoSettleEnabled: Boolean = true,
     @ColumnInfo(name = "wifi_stop_delay_sec", defaultValue = "10") val wifiStopDelaySec: Int = 10,
+    @ColumnInfo(name = "is_respect_other_vpn_enabled", defaultValue = "0")
+    val isRespectOtherVpnEnabled: Boolean = false,
 )

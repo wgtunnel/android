@@ -39,6 +39,10 @@ class RoomAutoTunnelSettingsRepository(private val autoTunnelSettingsDao: AutoTu
         autoTunnelSettingsDao.updateAndroidAutoSettle(enabled)
     }
 
+    override suspend fun updateRespectOtherVpn(enabled: Boolean) {
+        autoTunnelSettingsDao.updateRespectOtherVpn(enabled)
+    }
+
     override suspend fun updateWifiStopDelay(seconds: Int) {
         autoTunnelSettingsDao.updateWifiStopDelay(seconds)
     }

@@ -11,4 +11,11 @@ class AutoTunnelStateHolder {
     fun setActive(active: Boolean) {
         _active.value = active
     }
+
+    // Invoked synchronously from VpnService.onRevoke, before our tunnels stop
+    @Volatile var vpnRevokedListener: (() -> Unit)? = null
+
+    fun notifyVpnRevoked() {
+        vpnRevokedListener?.invoke()
+    }
 }
