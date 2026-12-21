@@ -4,6 +4,7 @@ import com.zaneschepke.wireguardautotunnel.domain.model.AppSettings
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DnsSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.FailoverSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
@@ -30,6 +31,7 @@ class RoomSettingsStore(
     lockdown: LockdownSettingsRepository,
     autoTunnel: AutoTunnelSettingsRepository,
     proxy: ProxySettingsRepository,
+    failover: FailoverSettingsRepository,
     scope: CoroutineScope,
 ) : SettingsStore {
 
@@ -44,13 +46,17 @@ class RoomSettingsStore(
         }
 
     private val features =
-        combine(monitoring.flow, dns.flow, lockdown.flow, autoTunnel.flow, proxy.flow) {
-            m,
-            d,
-            l,
-            a,
-            p ->
-            AppSettings(monitoring = m, dns = d, lockdown = l, autoTunnel = a, proxy = p)
+        combine(
+            listOf(monitoring.flow, dns.flow, lockdown.flow, autoTunnel.flow, proxy.flow, failover.flow)
+        ) { values ->
+            AppSettings(
+                monitoring = values[0] as com.zaneschepke.wireguardautotunnel.domain.model.MonitoringSettings,
+                dns = values[1] as com.zaneschepke.wireguardautotunnel.domain.model.DnsSettings,
+                lockdown = values[2] as com.zaneschepke.wireguardautotunnel.domain.model.LockdownSettings,
+                autoTunnel = values[3] as com.zaneschepke.wireguardautotunnel.domain.model.AutoTunnelSettings,
+                proxy = values[4] as com.zaneschepke.wireguardautotunnel.domain.model.ProxySettings,
+                failover = values[5] as com.zaneschepke.wireguardautotunnel.domain.model.FailoverSettings,
+            )
         }
 
     // Replay without an initial value, so collectors get real data rather than defaults first.
@@ -62,6 +68,7 @@ class RoomSettingsStore(
                     lockdown = f.lockdown,
                     autoTunnel = f.autoTunnel,
                     proxy = f.proxy,
+                    failover = f.failover,
                 )
             }
             .distinctUntilChanged()

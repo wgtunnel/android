@@ -58,8 +58,19 @@ class LogcatStreamReader(private val pid: Int, private val fileManager: LogFileM
             "VRI[",
         )
 
+    // Defense-in-depth: never let WireGuard key material (or config blobs that embed it) into the
+    // captured log stream. Base64 32-byte keys are 44 chars ending in '='. Drops the whole line.
+    private val secretPatterns =
+        listOf(
+            Regex("""(?i)private[-_ ]?key"""),
+            Regex("""(?i)quickconfig"""),
+            Regex("""\b[A-Za-z0-9+/]{43}=\b"""),
+        )
+
     fun shouldLog(line: String): Boolean =
-        noisy.none { line.contains(it) } && noisyIgnoreCase.none { line.contains(it, true) }
+        noisy.none { line.contains(it) } &&
+            noisyIgnoreCase.none { line.contains(it, true) } &&
+            secretPatterns.none { it.containsMatchIn(line) }
 
     // skips everything logged before now on the next read
     fun resumeFromNow() {

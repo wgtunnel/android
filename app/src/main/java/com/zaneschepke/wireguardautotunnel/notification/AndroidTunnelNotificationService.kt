@@ -229,6 +229,21 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
         )
     }
 
+    override fun showFailover(fromName: String, toName: String) {
+        showEvent(
+            title = context.getString(R.string.failover_event_title),
+            message =
+                context.getString(R.string.notification_failover_message, fromName, toName),
+        )
+    }
+
+    override fun showFailoverHold(reason: String) {
+        showErrorNotification(
+            title = context.getString(R.string.failover_hold_title),
+            message = context.getString(R.string.notification_failover_hold_message, reason),
+        )
+    }
+
     override fun showVpnRequired() {
         showError(notificationService.context.getString(R.string.vpn_permission_required))
     }

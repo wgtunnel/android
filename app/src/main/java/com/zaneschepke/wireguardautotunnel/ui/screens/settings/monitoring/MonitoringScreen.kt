@@ -11,6 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Analytics
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -137,6 +138,42 @@ fun MonitoringScreen(
                 optionToString = { (it ?: SeamlessRecoveryBounceDelay.THIRTY).asString() },
             )
         }
+        Column {
+            GroupLabel(
+                stringResource(MonitoringSection.FAILOVER.title),
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.SwapHoriz, contentDescription = null) },
+                title = stringResource(R.string.failover_enabled_title),
+                trailing = { modifier ->
+                    ThemedSwitch(
+                        checked = settingsState.failover.enabled,
+                        onClick = { settingsViewModel.setFailoverEnabled(it) },
+                        modifier = modifier,
+                    )
+                },
+                description = {
+                    DescriptionText(stringResource(R.string.failover_enabled_summary))
+                },
+                onClick = {
+                    settingsViewModel.setFailoverEnabled(!settingsState.failover.enabled)
+                },
+            )
+            LabeledDropdown(
+                title = stringResource(R.string.failover_threshold_title),
+                description = {
+                    DescriptionText(stringResource(R.string.failover_threshold_summary))
+                },
+                leading = { Icon(Icons.Outlined.Timer, contentDescription = null) },
+                currentValue = settingsState.failover.failureThresholdSec,
+                onSelected = { selected ->
+                    selected?.let { settingsViewModel.setFailoverThreshold(it) }
+                },
+                options = listOf(60, 120, 180, 300, 600),
+                optionToString = { "$it s" },
+            )
+        }
     }
 }
 
@@ -144,4 +181,5 @@ fun MonitoringScreen(
 enum class MonitoringSection(@StringRes override val title: Int) : ScreenSection {
     STATISTICS(R.string.statistics),
     RECOVERY(R.string.tunnel_recovery),
+    FAILOVER(R.string.failover_settings_title),
 }

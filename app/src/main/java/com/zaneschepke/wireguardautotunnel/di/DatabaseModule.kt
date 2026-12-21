@@ -17,6 +17,7 @@ import com.zaneschepke.wireguardautotunnel.data.repository.DataStoreAppStateRepo
 import com.zaneschepke.wireguardautotunnel.data.repository.InstalledAndroidPackageRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomAutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomDisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.data.repository.RoomFailoverSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomDnsSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomIntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomLockdownSettingsRepository
@@ -31,6 +32,7 @@ import com.zaneschepke.wireguardautotunnel.data.repository.RoomTunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.FailoverSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DnsSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.InstalledPackageRepository
@@ -87,6 +89,7 @@ val databaseModule = module {
     single { get<AppDatabase>().proxySettingsDoa() }
     single { get<AppDatabase>().tunnelConfigDoa() }
     single { get<AppDatabase>().tunnelGroupDao() }
+    single { get<AppDatabase>().failoverSettingsDao() }
 
     single { DataStoreManager(androidContext(), get(named(Dispatcher.IO))) }
 
@@ -97,6 +100,7 @@ val databaseModule = module {
     singleOf(::RoomDnsSettingsRepository) bind DnsSettingsRepository::class
     singleOf(::RoomLockdownSettingsRepository) bind LockdownSettingsRepository::class
     singleOf(::RoomMonitoringSettingsRepository) bind MonitoringSettingsRepository::class
+    singleOf(::RoomFailoverSettingsRepository) bind FailoverSettingsRepository::class
     singleOf(::RoomProxySettingsRepository) bind ProxySettingsRepository::class
     singleOf(::RoomSettingsRepository) bind GeneralSettingRepository::class
     singleOf(::RoomDisplaySettingsRepository) bind DisplaySettingsRepository::class
@@ -115,6 +119,7 @@ val databaseModule = module {
             lockdown = get(),
             autoTunnel = get(),
             proxy = get(),
+            failover = get(),
             scope = get(named(Scope.APPLICATION)),
         )
     }

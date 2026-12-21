@@ -8,6 +8,7 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.shortcut.ShortcutManager
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.FailoverSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
@@ -35,6 +36,7 @@ class SettingsViewModel(
     private val shortcutManager: ShortcutManager,
     private val tunnelsRepository: TunnelRepository,
     private val monitoringRepository: MonitoringSettingsRepository,
+    private val failoverRepository: FailoverSettingsRepository,
     private val globalEffectRepository: GlobalEffectRepository,
     private val tunnelCoordinator: TunnelCoordinator,
     private val appStateRepository: AppStateRepository,
@@ -60,6 +62,7 @@ class SettingsViewModel(
                             notifications = settings.notifications,
                             integrations = settings.integrations,
                             monitoring = settings.monitoring,
+                            failover = settings.failover,
                             isLoading = false,
                             tunnelActive = tunnelActive,
                             globalTunnelConfig = global,
@@ -168,6 +171,14 @@ class SettingsViewModel(
 
     fun setSeamlessRecoveryBounceDelay(seconds: Int) = intent {
         monitoringRepository.updateSeamlessRecoveryBounceDelay(seconds)
+    }
+
+    fun setFailoverEnabled(enabled: Boolean) = intent {
+        failoverRepository.updateEnabled(enabled)
+    }
+
+    fun setFailoverThreshold(seconds: Int) = intent {
+        failoverRepository.updateFailureThreshold(seconds)
     }
 
     fun setPacketTtl(ttl: Int?, restart: Boolean) = intent {

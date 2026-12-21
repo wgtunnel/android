@@ -47,7 +47,13 @@ data class TunnelConfig(
     @ColumnInfo(name = "is_ddns_tunnel", defaultValue = "0") val isDDNSTunnel: Boolean = false,
     @ColumnInfo(name = "group_id", defaultValue = "NULL") val groupId: Int? = null,
     @ColumnInfo(name = "entry_tunnel_id", defaultValue = "NULL") val entryTunnelId: Int? = null,
+    @ColumnInfo(name = "failover_eligible", defaultValue = "0")
+    val failoverEligible: Boolean = false,
 ) {
+    /** Never stringify quickConfig — it holds the WireGuard private key (logcatter exports logs). */
+    override fun toString(): String =
+        "TunnelConfig(id=$id, name=$name, failoverEligible=$failoverEligible, quickConfig=<redacted>)"
+
     companion object {
         const val GLOBAL_CONFIG_NAME = "4675ab06-903a-438b-8485-6ea4187a9512"
     }

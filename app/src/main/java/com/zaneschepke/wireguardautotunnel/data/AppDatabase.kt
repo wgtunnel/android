@@ -10,6 +10,7 @@ import androidx.room.migration.AutoMigrationSpec
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.zaneschepke.wireguardautotunnel.data.dao.AutoTunnelSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.DisplaySettingsDao
+import com.zaneschepke.wireguardautotunnel.data.dao.FailoverSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.DnsSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.GeneralSettingsDao
 import com.zaneschepke.wireguardautotunnel.data.dao.IntegrationSettingsDao
@@ -23,6 +24,7 @@ import com.zaneschepke.wireguardautotunnel.data.dao.TunnelGroupDao
 import com.zaneschepke.wireguardautotunnel.data.entity.AutoTunnelSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.DisplaySettings
 import com.zaneschepke.wireguardautotunnel.data.entity.DnsSettings
+import com.zaneschepke.wireguardautotunnel.data.entity.FailoverSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.GeneralSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.IntegrationSettings
 import com.zaneschepke.wireguardautotunnel.data.entity.LockdownSettings
@@ -48,8 +50,9 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             NotificationSettings::class,
             SecuritySettings::class,
             IntegrationSettings::class,
+            FailoverSettings::class,
         ],
-    version = 49,
+    version = 50,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -95,6 +98,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 45, to = 46),
             AutoMigration(from = 46, to = 47),
             AutoMigration(from = 47, to = 48, spec = KillSwitchMigration::class),
+            AutoMigration(from = 49, to = 50),
         ],
     exportSchema = true,
 )
@@ -123,6 +127,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun securitySettingsDao(): SecuritySettingsDao
 
     abstract fun integrationSettingsDao(): IntegrationSettingsDao
+
+    abstract fun failoverSettingsDao(): FailoverSettingsDao
 }
 
 @DeleteColumn(tableName = "Settings", columnName = "default_tunnel")

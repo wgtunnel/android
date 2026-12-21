@@ -12,4 +12,5 @@ data class AppSettings(
     val lockdown: LockdownSettings = LockdownSettings(),
     val autoTunnel: AutoTunnelSettings = AutoTunnelSettings(),
     val proxy: ProxySettings = ProxySettings(),
+    val failover: FailoverSettings = FailoverSettings(),
 )

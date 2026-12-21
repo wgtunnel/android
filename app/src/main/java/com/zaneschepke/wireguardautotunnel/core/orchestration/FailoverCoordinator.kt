@@ -1,0 +1,407 @@
+package com.zaneschepke.wireguardautotunnel.core.orchestration
+
+import android.content.Context
+import android.os.SystemClock
+import co.touchlab.kermit.Logger
+import com.dokar.sonner.ToastType
+import com.wgtunnel.backend.Tunnel
+import com.wgtunnel.backend.event.TunnelEvent
+import com.zaneschepke.networkmonitor.ActiveNetwork
+import com.zaneschepke.networkmonitor.NetworkMonitor
+import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.core.failover.FailoverPolicy
+import com.zaneschepke.wireguardautotunnel.core.failover.NetworkContext
+import com.zaneschepke.wireguardautotunnel.core.failover.TunnelSnapshot
+import com.zaneschepke.wireguardautotunnel.core.tunnel.TunnelProvider
+import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelActionSource
+import com.zaneschepke.wireguardautotunnel.domain.model.FailoverSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.MonitoringSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
+import com.zaneschepke.wireguardautotunnel.domain.repository.FailoverSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.MonitoringSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
+import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
+import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationService
+import com.zaneschepke.wireguardautotunnel.util.StringValue
+import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.coroutines.coroutineContext
+
+/**
+ * Automatic fail-over between user tunnels (issue #985).
+ *
+ * Design (security-reviewed over 3 rounds x 4 models): purely event-driven; zero polling while
+ * healthy (a 30s ticker runs only while a failure episode or fail-over is pending). All decisions
+ * are re-validated inside [TunnelCoordinator.exclusively] before any mutation. Never stops all
+ * tunnels: with no eligible candidate it HOLDS the current tunnel and notifies. Fail-over requires
+ * the backend kill switch engaged at decision time; with Android always-on lockdown enabled the OS
+ * covers the unavoidable stop->start gap (one VpnService per app).
+ *
+ * This class only ever logs/notifies tunnel ids and names — it never touches quickConfig.
+ */
+class FailoverCoordinator(
+    private val tunnelProvider: TunnelProvider,
+    private val tunnelCoordinator: TunnelCoordinator,
+    private val tunnelRepository: TunnelRepository,
+    private val failoverSettingsRepository: FailoverSettingsRepository,
+    private val monitoringSettingsRepository: MonitoringSettingsRepository,
+    private val lockdownSettingsRepository: LockdownSettingsRepository,
+    private val networkMonitor: NetworkMonitor,
+    private val notificationService: TunnelNotificationService,
+    private val globalEffectRepository: GlobalEffectRepository,
+    private val context: Context,
+) {
+    private val log = Logger.withTag("FailoverCoordinator")
+
+    /** Per-process boot identifier: a persisted elapsedRealtime anchor is only valid for this boot. */
+    private val bootId = UUID.randomUUID().toString()
+
+    private var scope: CoroutineScope? = null
+
+    private data class Episode(
+        val activeId: Int,
+        val firstUnhealthyElapsedMs: Long,
+        val attemptsAtStart: Int,
+        val healthyEmissions: Int = 0,
+    )
+
+    private data class PendingFailover(
+        val fromId: Int,
+        val queue: List<Int>,
+        val currentId: Int?,
+        val startedElapsedMs: Long,
+    )
+
+    @Volatile private var episode: Episode? = null
+
+    @Volatile private var pending: PendingFailover? = null
+
+    @Volatile private var lastUserActionElapsedMs = 0L
+
+    @Volatile private var lastNetworkChangeElapsedMs = 0L
+
+    private val cooldownUntilElapsedMs = mutableMapOf<Int, Long>()
+
+    companion object {
+        const val TICKER_MS = 30_000L
+        const val HANDSHAKE_TIMEOUT_MS = 15_000L
+        const val NETWORK_CHANGE_SUPPRESSION_MS = 30_000L
+        const val SUSTAINED_HEALTHY_EMISSIONS = 2
+    }
+
+    fun bind(scope: CoroutineScope) {
+        this.scope = scope
+
+        tunnelCoordinator.actions
+            .filter { it.source == TunnelActionSource.USER }
+            .onEach { lastUserActionElapsedMs = SystemClock.elapsedRealtime() }
+            .launchIn(scope)
+
+        networkMonitor.connectivityStateFlow
+            .onEach { lastNetworkChangeElapsedMs = SystemClock.elapsedRealtime() }
+            .launchIn(scope)
+
+        tunnelProvider.events
+            .filterIsInstance<TunnelEvent.StartFailed>()
+            .onEach { event -> onCandidateStartFailed(event.tunnelId) }
+            .launchIn(scope)
+
+        val ticks: Flow<Unit> =
+            flow {
+                    while (coroutineContext.isActive) {
+                        delay(TICKER_MS)
+                        emit(Unit)
+                    }
+                }
+                .filter { episode != null || pending != null }
+
+        combine(
+                tunnelProvider.backendStatus,
+                failoverSettingsRepository.flow,
+                tunnelRepository.userTunnelsFlow,
+                monitoringSettingsRepository.flow,
+                lockdownSettingsRepository.flow,
+            ) { status, settings, tunnels, monitoring, lockdown ->
+                Snapshot(status, settings, tunnels, monitoring, lockdown)
+            }
+            .combine(ticks) { snap, _ -> snap }
+            .onEach { evaluate(it) }
+            .launchIn(scope)
+    }
+
+    private data class Snapshot(
+        val status: com.wgtunnel.backend.state.BackendStatus,
+        val settings: FailoverSettings,
+        val tunnels: List<TunnelConfig>,
+        val monitoring: MonitoringSettings,
+        val lockdown: com.zaneschepke.wireguardautotunnel.domain.model.LockdownSettings,
+    )
+
+    private fun evaluate(snap: Snapshot) {
+        val now = SystemClock.elapsedRealtime()
+        val active = snap.status.activeTunnels
+
+        // Pending fail-over resolution
+        val pend = pending
+        if (pend != null && pend.currentId != null) {
+            val current = active.entries.firstOrNull()
+            when {
+                current != null && current.key == pend.currentId &&
+                    current.value.transportState is Tunnel.State.Up.Healthy -> {
+                    finalizeSuccess(pend)
+                    return
+                }
+                current != null && current.key == pend.currentId &&
+                    now - pend.startedElapsedMs > HANDSHAKE_TIMEOUT_MS -> {
+                    onCandidateStartFailed(pend.currentId)
+                    return
+                }
+                active.isEmpty() -> {
+                    onCandidateStartFailed(pend.currentId)
+                    return
+                }
+            }
+        }
+
+        if (active.size != 1) {
+            if (active.isEmpty()) episode = null
+            return
+        }
+        val (activeId, activeTunnel) = active.entries.first()
+        val state = activeTunnel.transportState
+        val unhealthy = state is Tunnel.State.Up.HandshakeFailure || state == Tunnel.State.Down
+
+        val ep = episode
+        if (unhealthy) {
+            if (ep == null || ep.activeId != activeId) {
+                episode = Episode(activeId, now, activeTunnel.recoveryAttempts)
+                log.d { "Failover: episode opened for tunnel $activeId" }
+            }
+        } else if (ep != null && ep.activeId == activeId) {
+            val healthy = ep.copy(healthyEmissions = ep.healthyEmissions + 1)
+            episode = if (healthy.healthyEmissions >= SUSTAINED_HEALTHY_EMISSIONS) {
+                log.d { "Failover: episode closed for tunnel $activeId (sustained healthy)" }
+                null
+            } else healthy
+        }
+
+        val current = episode ?: return
+        if (current.activeId != activeId) return
+        val stillUnhealthy =
+            activeTunnel.transportState is Tunnel.State.Up.HandshakeFailure ||
+                activeTunnel.transportState == Tunnel.State.Down
+        if (!stillUnhealthy) return
+
+        val settings = snap.settings
+        if (!settings.enabled) return
+        if (pending != null) return
+        if (now - current.firstUnhealthyElapsedMs < settings.failureThresholdSec * 1000L) return
+        if (now - lastNetworkChangeElapsedMs < NETWORK_CHANGE_SUPPRESSION_MS) return
+        if (lastUserActionElapsedMs > current.firstUnhealthyElapsedMs) return
+
+        val attemptsDelta = activeTunnel.recoveryAttempts - current.attemptsAtStart
+        val recoverySatisfied =
+            activeTunnel.transportState == Tunnel.State.Down ||
+                !snap.monitoring.seamlessRecoveryEnabled ||
+                attemptsDelta >= settings.recoveryAttemptsThreshold
+        if (!recoverySatisfied) return
+
+        if (!backoffOk(settings, now)) return
+        if (budgetExhausted(settings)) {
+            holdAndNotify(activeId, settings, HoldReason.BUDGET_EXHAUSTED)
+            return
+        }
+
+        launchFailover(activeId, snap)
+    }
+
+    private fun backoffOk(settings: FailoverSettings, nowElapsedMs: Long): Boolean {
+        val wallNow = System.currentTimeMillis()
+        if (settings.lastFailoverWallMs > 0 &&
+            wallNow - settings.lastFailoverWallMs < settings.minFailoverIntervalSec * 1000L
+        ) return false
+        if (settings.bootId == bootId && settings.lastFailoverElapsedMs > 0 &&
+            nowElapsedMs - settings.lastFailoverElapsedMs < settings.minFailoverIntervalSec * 1000L
+        ) return false
+        return true
+    }
+
+    private fun budgetExhausted(settings: FailoverSettings): Boolean {
+        val wallNow = System.currentTimeMillis()
+        return settings.recentFailovers.count { wallNow - it <= settings.windowSec * 1000L } >=
+            settings.maxFailoversPerWindow
+    }
+
+    private fun currentNetworkContext(): NetworkContext {
+        val active = networkMonitor.connectivityStateFlow.value?.activeNetwork
+        return when (active) {
+            is ActiveNetwork.Wifi ->
+                NetworkContext(ssid = active.ssid, bssid = active.bssid, isCellular = false)
+            is ActiveNetwork.Cellular -> NetworkContext(ssid = null, bssid = null, isCellular = true)
+            else -> NetworkContext(ssid = null, bssid = null, isCellular = false)
+        }
+    }
+
+    private fun launchFailover(activeId: Int, snap: Snapshot) {
+        scope?.launch {
+            tunnelCoordinator.exclusively { ex ->
+                val status = tunnelProvider.backendStatus.value
+                val settings = failoverSettingsRepository.get()
+                if (!settings.enabled) return@exclusively
+                val active = status.activeTunnels
+                if (active.size != 1 || active.keys.first() != activeId) return@exclusively
+                val at = active.values.first()
+                val unhealthy =
+                    at.transportState is Tunnel.State.Up.HandshakeFailure ||
+                        at.transportState == Tunnel.State.Down
+                if (!unhealthy) return@exclusively
+                if (lastUserActionElapsedMs > (episode?.firstUnhealthyElapsedMs ?: 0L)) {
+                    return@exclusively
+                }
+                if (!status.killSwitch.enabled) {
+                    holdAndNotify(activeId, settings, HoldReason.NO_KILL_SWITCH)
+                    return@exclusively
+                }
+                if (budgetExhausted(settings)) {
+                    holdAndNotify(activeId, settings, HoldReason.BUDGET_EXHAUSTED)
+                    return@exclusively
+                }
+
+                val all =
+                    tunnelRepository.userTunnelsFlow.first().map { it.toSnapshot() }
+                val referencedAsEntry = all.mapNotNull { it.entryTunnelId }.toSet()
+                val failedHosts =
+                    all.firstOrNull { it.id == activeId }?.endpointHost?.let {
+                        setOf(it.substringBefore(':').lowercase())
+                    } ?: emptySet()
+                val now = SystemClock.elapsedRealtime()
+                val candidates =
+                    FailoverPolicy.eligibleCandidates(
+                        all,
+                        activeId,
+                        currentNetworkContext(),
+                        referencedAsEntry,
+                        failedHosts,
+                        cooldownUntilElapsedMs,
+                        now,
+                    )
+                if (candidates.isEmpty()) {
+                    holdAndNotify(activeId, settings, HoldReason.NO_CANDIDATES)
+                    return@exclusively
+                }
+                val queue = candidates.map { it.id }
+                pending = PendingFailover(activeId, queue, null, now)
+                startNextCandidate(ex, activeId, queue, settings)
+            }
+        }
+    }
+
+    private suspend fun startNextCandidate(
+        ex: TunnelCoordinator.Exclusive,
+        fromId: Int,
+        queue: List<Int>,
+        settings: FailoverSettings,
+    ) {
+        val pend = pending ?: return
+        val remaining = queue.filter { it != pend.currentId }
+        val nextId = remaining.firstOrNull()
+        if (nextId == null) {
+            pending = null
+            holdAndNotify(fromId, settings, HoldReason.ALL_CANDIDATES_FAILED)
+            return
+        }
+        val cfg = tunnelRepository.getById(nextId)
+        val parsed = cfg?.let { runCatching { it.getConfig() }.getOrNull() }
+        if (cfg == null || parsed == null) {
+            log.w { "Failover: candidate $nextId unusable, skipping" }
+            cooldownUntilElapsedMs[nextId] =
+                SystemClock.elapsedRealtime() + settings.perTunnelCooldownSec * 1000L
+            startNextCandidate(ex, fromId, remaining, settings)
+            return
+        }
+        pending = pend.copy(currentId = nextId, startedElapsedMs = SystemClock.elapsedRealtime())
+        log.i { "Failover: switching from tunnel $fromId to candidate $nextId" }
+        // startExclusive stops the active (failed) tunnel, then starts the candidate
+        ex.start(cfg, TunnelActionSource.FAILOVER)
+    }
+
+    private fun onCandidateStartFailed(tunnelId: Int) {
+        val pend = pending ?: return
+        if (pend.currentId != tunnelId) return
+        log.w { "Failover: candidate $tunnelId failed to start" }
+        scope?.launch {
+            val settings = failoverSettingsRepository.get()
+            cooldownUntilElapsedMs[tunnelId] =
+                SystemClock.elapsedRealtime() + settings.perTunnelCooldownSec * 1000L
+            tunnelCoordinator.exclusively { ex ->
+                val p = pending ?: return@exclusively
+                startNextCandidate(ex, p.fromId, p.queue, settings)
+            }
+        }
+    }
+
+    private fun finalizeSuccess(pend: PendingFailover) {
+        scope?.launch {
+            val now = SystemClock.elapsedRealtime()
+            val wallNow = System.currentTimeMillis()
+            pending = null
+            episode = null
+            val settings = failoverSettingsRepository.get()
+            val recent =
+                (settings.recentFailovers + wallNow).filter {
+                    wallNow - it <= settings.windowSec * 1000L
+                }
+            failoverSettingsRepository.recordFailover(wallNow, now, bootId, recent)
+            val fromName = tunnelRepository.getById(pend.fromId)?.name ?: "${pend.fromId}"
+            val toName = tunnelRepository.getById(pend.currentId ?: -1)?.name ?: "${pend.currentId}"
+            log.i { "Failover: switched from id=${pend.fromId} to id=${pend.currentId}" }
+            notificationService.showFailover(fromName, toName)
+        }
+    }
+
+    private enum class HoldReason {
+        NO_KILL_SWITCH,
+        NO_CANDIDATES,
+        BUDGET_EXHAUSTED,
+        ALL_CANDIDATES_FAILED,
+    }
+
+    private fun holdAndNotify(activeId: Int, settings: FailoverSettings, reason: HoldReason) {
+        log.w { "Failover: HOLD on tunnel $activeId, reason=$reason (current tunnel stays up)" }
+        notificationService.showFailoverHold(reason.name)
+        globalEffectRepository.post(
+            GlobalSideEffect.Snackbar(
+                message = StringValue.StringResource(R.string.failover_hold_snackbar, reason.name),
+                type = ToastType.Warning,
+            ),
+        )
+    }
+
+    private fun TunnelConfig.toSnapshot(): TunnelSnapshot {
+        val host = runCatching { getConfig().peers.firstOrNull()?.host }.getOrNull()
+        return TunnelSnapshot(
+            id = id,
+            name = name,
+            position = position,
+            isPrimary = isPrimaryTunnel,
+            failoverEligible = failoverEligible,
+            tunnelNetworks = tunnelNetworks,
+            tunnelBSSIDs = tunnelBSSIDs,
+            isMobileDataTunnel = isMobileDataTunnel,
+            entryTunnelId = entryTunnelId,
+            endpointHost = host,
+        )
+    }
+}

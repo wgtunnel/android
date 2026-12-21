@@ -119,6 +119,10 @@ class TunnelViewModel(
 
     fun onDDNSTunnel(to: Boolean) = intent { tunnelRepository.setDDNSTunnel(tunnelId, to) }
 
+    fun onFailoverEligible(to: Boolean) = intent {
+        tunnelRepository.setFailoverEligible(tunnelId, to)
+    }
+
     fun onEntryTunnel(entryId: Int?) = intent {
         val tunnel = state.tunnel ?: return@intent
         if (entryId == tunnel.id || entryId == tunnel.entryTunnelId) return@intent

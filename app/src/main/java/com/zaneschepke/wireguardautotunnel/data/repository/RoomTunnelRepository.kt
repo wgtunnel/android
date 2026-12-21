@@ -40,6 +40,10 @@ class RoomTunnelRepository(
         tunnelConfigDao.setDDNSTunnel(tunnelId, value)
     }
 
+    override suspend fun setFailoverEligible(tunnelId: Int, value: Boolean) {
+        tunnelConfigDao.setFailoverEligible(tunnelId, value)
+    }
+
     override suspend fun save(tunnelConfig: Domain) {
         tunnelConfigDao.upsert(tunnelConfig.toEntity())
     }

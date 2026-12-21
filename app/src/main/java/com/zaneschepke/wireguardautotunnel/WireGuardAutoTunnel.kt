@@ -123,6 +123,8 @@ class WireGuardAutoTunnel : Application(), KoinComponent, Configuration.Provider
         dispatcher.bind(applicationScope, provider.events, tunnelCoordinator.errors)
         get<TunnelOriginHolder>().bind(applicationScope, tunnelCoordinator.actions)
         get<AppProvider>().bind(applicationScope)
+        get<com.zaneschepke.wireguardautotunnel.core.orchestration.FailoverCoordinator>()
+            .bind(applicationScope)
 
         // WorkManager keeps its database in credential encrypted storage, which is locked until the
         // first unlock after boot.

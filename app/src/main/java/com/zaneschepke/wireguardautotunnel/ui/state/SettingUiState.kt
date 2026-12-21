@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.ui.state
 
 import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
+import com.zaneschepke.wireguardautotunnel.domain.model.FailoverSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.IntegrationSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.MonitoringSettings
@@ -13,6 +14,7 @@ data class SettingUiState(
     val notifications: NotificationSettings = NotificationSettings(),
     val integrations: IntegrationSettings = IntegrationSettings(),
     val monitoring: MonitoringSettings = MonitoringSettings(),
+    val failover: FailoverSettings = FailoverSettings(),
     val isLoading: Boolean = true,
     val globalTunnelConfig: TunnelConfig? = null,
     val tunnels: List<TunnelConfig> = emptyList(),

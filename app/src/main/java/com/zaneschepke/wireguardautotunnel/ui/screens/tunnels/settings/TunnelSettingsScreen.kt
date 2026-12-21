@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -168,6 +169,18 @@ fun TunnelSettingsScreen(
                     ThemedSwitch(isDDNSTunnel, onClick = { viewModel.onDDNSTunnel(it) })
                 },
                 onClick = { viewModel.onDDNSTunnel(!isDDNSTunnel) },
+            )
+            val failoverEligible = uiState.tunnel?.failoverEligible == true
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.SwapHoriz, contentDescription = null) },
+                title = stringResource(R.string.failover_eligible_title),
+                description = {
+                    DescriptionText(text = stringResource(R.string.failover_eligible_description))
+                },
+                trailing = {
+                    ThemedSwitch(failoverEligible, onClick = { viewModel.onFailoverEligible(it) })
+                },
+                onClick = { viewModel.onFailoverEligible(!failoverEligible) },
             )
         }
     }

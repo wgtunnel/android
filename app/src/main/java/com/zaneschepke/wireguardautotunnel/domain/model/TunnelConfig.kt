@@ -26,7 +26,12 @@ data class TunnelConfig(
     val isDDNSTunnel: Boolean = false,
     val groupId: Int? = null,
     val entryTunnelId: Int? = null,
+    val failoverEligible: Boolean = false,
 ) {
+
+    /** Never stringify quickConfig — it holds the WireGuard private key (logcatter exports logs). */
+    override fun toString(): String =
+        "TunnelConfig(id=$id, name=$name, position=$position, isPrimaryTunnel=$isPrimaryTunnel, failoverEligible=$failoverEligible, quickConfig=<redacted>)"
 
     fun toSummary() = TunnelSummary(id = id, name = name)
 

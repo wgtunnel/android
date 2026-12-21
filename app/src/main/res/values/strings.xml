@@ -547,6 +547,18 @@
     <string name="notification_ipv4_fallback_message">
         %1$s switched to IPv4 connectivity
     </string>
+    <string name="failover_event_title">Tunnel fail-over</string>
+    <string name="notification_failover_message">%1$s failed; switched to %2$s</string>
+    <string name="failover_hold_title">Tunnel fail-over held</string>
+    <string name="notification_failover_hold_message">No fail-over performed (%1$s). The current tunnel stays up.</string>
+    <string name="failover_hold_snackbar">Fail-over held: %1$s</string>
+    <string name="failover_settings_title">Fail-over</string>
+    <string name="failover_enabled_title">Automatic fail-over</string>
+    <string name="failover_enabled_summary">Switch to another eligible tunnel when the active one fails. Requires the kill switch to be enabled.</string>
+    <string name="failover_threshold_title">Fail after (seconds)</string>
+    <string name="failover_threshold_summary">How long the active tunnel must be unhealthy before failing over.</string>
+    <string name="failover_eligible_title">Eligible for fail-over</string>
+    <string name="failover_eligible_description">This tunnel may be selected automatically when the active tunnel fails.</string>
 
     <string name="notification_ipv6_recovery_message">
         %1$s recovered IPv6 connectivity
