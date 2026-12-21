@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -94,9 +95,10 @@ class FailoverCoordinator(
 
     @Volatile private var pending: PendingFailover? = null
 
-    @Volatile private var lastUserActionElapsedMs = 0L
+    // -1 = "never happened": gates must pass right after boot, not block for threshold seconds
+    @Volatile private var lastUserActionElapsedMs = -1L
 
-    @Volatile private var lastNetworkChangeElapsedMs = 0L
+    @Volatile private var lastNetworkChangeElapsedMs = -1L
 
     private val cooldownUntilElapsedMs = mutableMapOf<Int, Long>()
 
@@ -148,14 +150,11 @@ class FailoverCoordinator(
             .onEach { event -> onCandidateStartFailed(event.tunnelId) }
             .launchIn(scope)
 
-        val ticks: Flow<Unit> =
-            flow {
-                    while (coroutineContext.isActive) {
-                        delay(TICKER_MS)
-                        emit(Unit)
-                    }
-                }
-                .filter { episode != null || pending != null }
+        // Event-driven main loop (fires on any status/settings/tunnel change). The ticker below
+        // runs ONLY while an episode/pending exists (flatMapLatest cancels it when healthy), so
+        // there is zero polling when healthy and no bootstrap deadlock (episode is set inside
+        // evaluate, which the main flow drives).
+        val episodeActive = kotlinx.coroutines.flow.MutableStateFlow(false)
 
         combine(
                 tunnelProvider.backendStatus,
@@ -166,10 +165,42 @@ class FailoverCoordinator(
             ) { status, settings, tunnels, monitoring, lockdown ->
                 Snapshot(status, settings, tunnels, monitoring, lockdown)
             }
-            .combine(ticks) { snap, _ -> snap }
-            .onEach { evaluate(it) }
+            .onEach {
+                lastSnap = it
+                evaluate(it)
+            }
             .launchIn(scope)
+
+        scope.launch {
+            episodeActive
+                .flatMapLatest { on ->
+                    if (on) {
+                        flow {
+                            while (coroutineContext.isActive) {
+                                delay(TICKER_MS)
+                                emit(Unit)
+                            }
+                        }
+                    } else {
+                        kotlinx.coroutines.flow.emptyFlow()
+                    }
+                }
+                .collect {
+                    val s = lastSnap ?: return@collect
+                    evaluate(s)
+                }
+        }
+
+        // keep the ticker's on/off in sync with episode/pending state
+        scope.launch {
+            while (coroutineContext.isActive) {
+                episodeActive.value = episode != null || pending != null
+                delay(1_000)
+            }
+        }
     }
+
+    @Volatile private var lastSnap: Snapshot? = null
 
     private data class Snapshot(
         val status: com.wgtunnel.backend.state.BackendStatus,
@@ -242,10 +273,16 @@ class FailoverCoordinator(
         if (!settings.enabled) return
         if (pending != null) return
         if (now - current.firstUnhealthyElapsedMs < settings.failureThresholdSec * 1000L) return
-        if (now - lastNetworkChangeElapsedMs < NETWORK_CHANGE_SUPPRESSION_MS) return
-        if (lastUserActionElapsedMs > current.firstUnhealthyElapsedMs) return
+        if (lastNetworkChangeElapsedMs >= 0 &&
+            now - lastNetworkChangeElapsedMs < NETWORK_CHANGE_SUPPRESSION_MS
+        ) return
+        if (lastUserActionElapsedMs >= 0 && lastUserActionElapsedMs > current.firstUnhealthyElapsedMs) {
+            return
+        }
         // settling window: honor an explicit USER start for at least the failure threshold
-        if (now - lastUserActionElapsedMs < settings.failureThresholdSec * 1000L) return
+        if (lastUserActionElapsedMs >= 0 &&
+            now - lastUserActionElapsedMs < settings.failureThresholdSec * 1000L
+        ) return
         // episode TTL: never let an episode (and its ticker) live longer than the budget window
         if (now - current.firstUnhealthyElapsedMs > settings.windowSec * 1000L) {
             episode = null
@@ -322,7 +359,9 @@ class FailoverCoordinator(
                     at.transportState is Tunnel.State.Up.HandshakeFailure ||
                         at.transportState == Tunnel.State.Down
                 if (!unhealthy) return@exclusively
-                if (lastUserActionElapsedMs > (episode?.firstUnhealthyElapsedMs ?: 0L)) {
+                if (lastUserActionElapsedMs >= 0 &&
+                    lastUserActionElapsedMs > (episode?.firstUnhealthyElapsedMs ?: 0L)
+                ) {
                     return@exclusively
                 }
                 if (!status.killSwitch.enabled) {
@@ -376,13 +415,19 @@ class FailoverCoordinator(
             queue.filter { it != pend.currentId && (cooldownUntilElapsedMs[it] ?: 0L) <= nowElapsed }
         val nextId = remaining.firstOrNull()
         if (nextId == null) {
-            pending = null
             // Last resort: restart the original tunnel rather than resting in "no tunnel".
-            // The kill-switch gate above still governs the stop->start gap.
-            val prev = tunnelRepository.getById(fromId)
+            // The kill-switch gate above still governs the stop->start gap. Skip the revert if
+            // the original is in cooldown (it just failed) or was deleted mid-episode.
+            val nowElapsed = SystemClock.elapsedRealtime()
+            val prev =
+                if ((cooldownUntilElapsedMs[fromId] ?: 0L) > nowElapsed) null
+                else tunnelRepository.getById(fromId)
             if (prev != null && safeParse { prev.getConfig() } != null) {
                 log.w { "Failover: all candidates failed, reverting to tunnel $fromId" }
+                pending = pend.copy(currentId = fromId, startedElapsedMs = nowElapsed)
                 ex.start(prev, TunnelActionSource.FAILOVER)
+            } else {
+                pending = null
             }
             holdAndNotify(fromId, settings, HoldReason.ALL_CANDIDATES_FAILED)
             return
@@ -431,10 +476,22 @@ class FailoverCoordinator(
 
     private fun finalizeSuccess(pend: PendingFailover) {
         scope?.launch {
+            // currency check under the lock: only finalize if this pending is still the live one
+            // and the active tunnel really is the candidate (no phantom failovers)
+            var confirmed = false
+            tunnelCoordinator.exclusively {
+                val p = pending
+                if (p != null && p.currentId == pend.currentId &&
+                    tunnelProvider.backendStatus.value.activeTunnels.keys.singleOrNull() == pend.currentId
+                ) {
+                    pending = null
+                    confirmed = true
+                }
+            }
+            if (!confirmed) return@launch
+            episode = null
             val now = SystemClock.elapsedRealtime()
             val wallNow = System.currentTimeMillis()
-            pending = null
-            episode = null
             val settings = failoverSettingsRepository.get()
             val recent =
                 (settings.recentFailovers + wallNow).filter {

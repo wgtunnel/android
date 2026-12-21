@@ -37,12 +37,16 @@ object FailoverPolicy {
      */
     fun matchesCurrentNetwork(t: TunnelSnapshot, net: NetworkContext): Boolean {
         if (t.isMobileDataTunnel && !net.isCellular) return false
-        val hasBindings = t.tunnelNetworks.isNotEmpty() || t.tunnelBSSIDs.isNotEmpty()
-        if (!hasBindings) return true
-        if (net.ssid == null && net.bssid == null) return false
-        val ssidOk = net.ssid != null && t.tunnelNetworks.contains(net.ssid)
-        val bssidOk = net.bssid != null && t.tunnelBSSIDs.contains(net.bssid)
-        return ssidOk || bssidOk
+        val ssidRequired = t.tunnelNetworks.isNotEmpty()
+        val bssidRequired = t.tunnelBSSIDs.isNotEmpty()
+        if (!ssidRequired && !bssidRequired) return true
+        // fail closed: configured but unreadable (e.g. location permission revoked) => ineligible
+        if (ssidRequired && net.ssid == null) return false
+        if (bssidRequired && net.bssid == null) return false
+        // AND semantics: every configured binding must match (SSID alone is evil-twin spoofable)
+        if (ssidRequired && net.ssid !in t.tunnelNetworks) return false
+        if (bssidRequired && net.bssid !in t.tunnelBSSIDs) return false
+        return true
     }
 
     fun participatesInMultihop(t: TunnelSnapshot, referencedAsEntry: Set<Int>): Boolean =
