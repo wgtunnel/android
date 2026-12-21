@@ -108,6 +108,7 @@ class FailoverCoordinator(
         const val NETWORK_CHANGE_SUPPRESSION_MS = 30_000L
         const val SUSTAINED_HEALTHY_MS = 60_000L
         const val HANDOVER_GRACE_MS = 5_000L
+        const val PENDING_TTL_MS = 60_000L
     }
 
     private val bound = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -235,16 +236,40 @@ class FailoverCoordinator(
                     onCandidateStartFailed(pend.currentId)
                     return
                 }
+                // absolute pending TTL: never let a stuck pending silently disable fail-over
+                now - pend.startedElapsedMs > PENDING_TTL_MS -> {
+                    pending = null
+                    holdAndNotify(pend.fromId, snap.settings, HoldReason.PENDING_TIMEOUT)
+                    return
+                }
             }
         }
 
-        if (active.size != 1) {
-            episode = null
+        if (active.size > 1) {
+            episode = null // multihop/multi-active: v1 does not fail over from these
             return
         }
-        val (activeId, activeTunnel) = active.entries.first()
-        val state = activeTunnel.transportState
-        val unhealthy = state is Tunnel.State.Up.HandshakeFailure || state == Tunnel.State.Down
+        val activeId: Int
+        val unhealthy: Boolean
+        val attemptsNow: Int
+        if (active.isEmpty()) {
+            // hard-down: backend reports no active tunnel; treat last known active as Down so the
+            // episode can still anchor and fail over (size 1->0 transition)
+            val lastId = lastActiveId
+            if (lastId == null) return
+            activeId = lastId
+            unhealthy = true
+            attemptsNow = 0
+        } else {
+            val (id, at) = active.entries.first()
+            lastActiveId = id
+            activeId = id
+            val state = at.transportState
+            unhealthy = state is Tunnel.State.Up.HandshakeFailure || state == Tunnel.State.Down
+            attemptsNow = at.recoveryAttempts
+        }
+        val activeTunnelState: Tunnel.State? =
+            if (active.isEmpty()) Tunnel.State.Down else active.entries.first().value.transportState
 
         val ep = episode
         if (unhealthy) {
@@ -453,6 +478,18 @@ class FailoverCoordinator(
             val settings = failoverSettingsRepository.get()
             cooldownUntilElapsedMs[tunnelId] =
                 SystemClock.elapsedRealtime() + settings.perTunnelCooldownSec * 1000L
+            // count failed ATTEMPTS against the persisted budget too (not just successes)
+            val wallNow = System.currentTimeMillis()
+            val recent =
+                (settings.recentFailovers + wallNow).filter {
+                    wallNow - it <= settings.windowSec * 1000L
+                }
+            failoverSettingsRepository.recordFailover(
+                wallNow,
+                SystemClock.elapsedRealtime(),
+                bootId,
+                recent,
+            )
             tunnelCoordinator.exclusively { ex ->
                 // check-and-set under the lock: only advance if this failure is still current
                 val p = pending
@@ -510,6 +547,7 @@ class FailoverCoordinator(
         NO_CANDIDATES,
         BUDGET_EXHAUSTED,
         ALL_CANDIDATES_FAILED,
+        PENDING_TIMEOUT,
     }
 
     @Volatile private var lastHoldNotifyElapsedMs = 0L
