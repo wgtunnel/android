@@ -109,7 +109,7 @@ jobs:
 
       - name: Generate Changelog
         id: changelog
-        uses: requarks/changelog-action@v1.11.0
+        uses: requarks/changelog-action@v1.12.0
         with:
           token: ${{ github.token }}
           toTag: ${{ steps.latest_release.outputs.tag_name }}
