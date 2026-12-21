@@ -79,9 +79,9 @@ class FailoverPolicyTest {
 
     @Test
     fun `candidate sharing failed endpoint host excluded`() {
-        val failed = snap(1, host = "vpn.example.com:51820")
-        val same = snap(2, host = "vpn.example.com:51821")
-        val other = snap(3, host = "other.example.com:51820")
+        val failed = snap(1, host = "vpn.example.com")
+        val same = snap(2, host = "vpn.example.com") // same normalized host (ports stripped upstream)
+        val other = snap(3, host = "other.example.com")
         val result =
             FailoverPolicy.eligibleCandidates(
                 listOf(same, other), activeId = 1, net = wifi,
