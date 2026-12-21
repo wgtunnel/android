@@ -15,9 +15,17 @@ data class TunnelSnapshot(
     val isMobileDataTunnel: Boolean,
     val entryTunnelId: Int?,
     val endpointHost: String?,
-)
+) {
+    /** Never stringify network bindings or endpoint host into logs. */
+    override fun toString(): String =
+        "TunnelSnapshot(id=$id, position=$position, isPrimary=$isPrimary, failoverEligible=$failoverEligible)"
+}
 
-data class NetworkContext(val ssid: String?, val bssid: String?, val isCellular: Boolean)
+data class NetworkContext(val ssid: String?, val bssid: String?, val isCellular: Boolean) {
+    /** Never stringify SSID/BSSID — they are location identifiers and must stay out of logs. */
+    override fun toString(): String =
+        "NetworkContext(isCellular=$isCellular, hasSsid=${ssid != null}, hasBssid=${bssid != null})"
+}
 
 object FailoverPolicy {
 
@@ -60,10 +68,8 @@ object FailoverPolicy {
             .filter { !participatesInMultihop(it, referencedAsEntry) }
             .filter { matchesCurrentNetwork(it, net) }
             .filter { (cooldownUntilElapsedMs[it.id] ?: 0L) <= nowElapsedMs }
-            .filter { t ->
-                val host = t.endpointHost?.substringBefore(':')?.lowercase()
-                host == null || host !in failedEndpointHosts
-            }
+            // endpointHost arrives pre-normalized (bare host, lowercase) from the coordinator
+            .filter { t -> t.endpointHost == null || t.endpointHost !in failedEndpointHosts }
             .sortedWith(
                 compareByDescending<TunnelSnapshot> { it.isPrimary }
                     .thenBy { it.position }

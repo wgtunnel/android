@@ -35,4 +35,7 @@ interface FailoverSettingsDao {
         "UPDATE failover_settings SET last_failover_wall_ms = :wallMs, last_failover_elapsed_ms = :elapsedMs, boot_id = :bootId, recent_failovers = :recent"
     )
     suspend fun recordFailover(wallMs: Long, elapsedMs: Long, bootId: String, recent: String)
+
+    @Query("UPDATE failover_settings SET boot_id = :bootId")
+    suspend fun updateBootId(bootId: String)
 }

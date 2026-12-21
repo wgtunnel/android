@@ -40,4 +40,6 @@ class RoomFailoverSettingsRepository(private val dao: FailoverSettingsDao) :
         bootId: String,
         recent: List<Long>,
     ) = dao.recordFailover(wallMs, elapsedMs, bootId, recent.joinToString(","))
+
+    override suspend fun updateBootId(bootId: String) = dao.updateBootId(bootId)
 }

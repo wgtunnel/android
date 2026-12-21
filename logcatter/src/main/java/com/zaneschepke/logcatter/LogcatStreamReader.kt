@@ -62,9 +62,14 @@ class LogcatStreamReader(private val pid: Int, private val fileManager: LogFileM
     // captured log stream. Base64 32-byte keys are 44 chars ending in '='. Drops the whole line.
     private val secretPatterns =
         listOf(
-            Regex("""(?i)private[-_ ]?key"""),
-            Regex("""(?i)quickconfig"""),
-            Regex("""\b[A-Za-z0-9+/]{43}=\b"""),
+            Regex("""(?i)private[-_ ]?key|privkey|psk|pre[-_ ]?shared[-_ ]?key"""),
+            Regex("""(?i)quick[-_ ]?config"""),
+            // base64 32-byte key (44 chars w/ padding) — lookbehind, not \b (a leading '/' or '+' has no word boundary)
+            Regex("""(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/])"""),
+            // unpadded base64url variant
+            Regex("""(?<![A-Za-z0-9-_])[A-Za-z0-9-_]{43}=?(?![A-Za-z0-9-_])"""),
+            // hex-encoded 32-byte key
+            Regex("""(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])"""),
         )
 
     fun shouldLog(line: String): Boolean =

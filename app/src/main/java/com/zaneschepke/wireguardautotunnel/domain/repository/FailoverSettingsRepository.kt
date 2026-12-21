@@ -21,4 +21,6 @@ interface FailoverSettingsRepository {
     suspend fun updatePerTunnelCooldown(seconds: Int)
 
     suspend fun recordFailover(wallMs: Long, elapsedMs: Long, bootId: String, recent: List<Long>)
+
+    suspend fun updateBootId(bootId: String)
 }
