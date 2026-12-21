@@ -18,6 +18,7 @@ import com.zaneschepke.wireguardautotunnel.domain.model.FailoverSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.MonitoringSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.FailoverSettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.MonitoringSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
@@ -149,7 +150,7 @@ class FailoverCoordinator(
         val lockdown: com.zaneschepke.wireguardautotunnel.domain.model.LockdownSettings,
     )
 
-    private fun evaluate(snap: Snapshot) {
+    private suspend fun evaluate(snap: Snapshot) {
         val now = SystemClock.elapsedRealtime()
         val active = snap.status.activeTunnels
 
@@ -378,7 +379,11 @@ class FailoverCoordinator(
         ALL_CANDIDATES_FAILED,
     }
 
-    private fun holdAndNotify(activeId: Int, settings: FailoverSettings, reason: HoldReason) {
+    private suspend fun holdAndNotify(
+        activeId: Int,
+        settings: FailoverSettings,
+        reason: HoldReason,
+    ) {
         log.w { "Failover: HOLD on tunnel $activeId, reason=$reason (current tunnel stays up)" }
         notificationService.showFailoverHold(reason.name)
         globalEffectRepository.post(

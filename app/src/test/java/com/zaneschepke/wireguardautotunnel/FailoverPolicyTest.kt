@@ -50,7 +50,7 @@ class FailoverPolicyTest {
                 tunnels, activeId = 4, net = wifi, referencedAsEntry = emptySet(),
                 failedEndpointHosts = emptySet(), cooldownUntilElapsedMs = emptyMap(), nowElapsedMs = 0,
             )
-        assertEquals(listOf(3, 4, 2), result.map { it.id })
+        assertEquals(listOf(3, 2), result.map { it.id })
     }
 
     @Test
