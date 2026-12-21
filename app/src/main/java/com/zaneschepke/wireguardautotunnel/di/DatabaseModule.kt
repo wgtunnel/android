@@ -12,6 +12,7 @@ import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_23_24
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_25_26
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_28_29
 import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_44_45
+import com.zaneschepke.wireguardautotunnel.data.migrations.MIGRATION_48_49
 import com.zaneschepke.wireguardautotunnel.data.repository.DataStoreAppStateRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.InstalledAndroidPackageRepository
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomAutoTunnelSettingsRepository
@@ -67,6 +68,7 @@ val databaseModule = module {
                 MIGRATION_25_26,
                 MIGRATION_28_29,
                 MIGRATION_44_45,
+                MIGRATION_48_49,
             )
             .fallbackToDestructiveMigration(true)
             .addCallback(get())
