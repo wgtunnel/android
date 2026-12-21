@@ -42,6 +42,17 @@ class SecretFilterTest {
     }
 
     @Test
+    fun `key embedded in a longer base64 blob still dropped`() {
+        val blob = "prefix${b64Key}suffix-more-base64-chars"
+        assertFalse(reader.shouldLog("E/dump: $blob"))
+    }
+
+    @Test
+    fun `compact PrivateKey=value form dropped`() {
+        assertFalse(reader.shouldLog("E/parse: PrivateKey=$b64Key"))
+    }
+
+    @Test
     fun `ordinary log lines kept`() {
         assertTrue(reader.shouldLog("D/FailoverCoordinator: episode opened for tunnel 7"))
         assertTrue(reader.shouldLog("I/Activity: resumed"))

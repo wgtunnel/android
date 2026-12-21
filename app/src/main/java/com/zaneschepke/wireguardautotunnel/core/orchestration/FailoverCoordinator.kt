@@ -203,6 +203,8 @@ class FailoverCoordinator(
 
     @Volatile private var lastSnap: Snapshot? = null
 
+    @Volatile private var lastActiveId: Int? = null
+
     private data class Snapshot(
         val status: com.wgtunnel.backend.state.BackendStatus,
         val settings: FailoverSettings,
@@ -274,7 +276,7 @@ class FailoverCoordinator(
         val ep = episode
         if (unhealthy) {
             if (ep == null || ep.activeId != activeId) {
-                episode = Episode(activeId, now, activeTunnel.recoveryAttempts)
+                episode = Episode(activeId, now, attemptsNow)
                 log.d { "Failover: episode opened for tunnel $activeId" }
             }
         } else if (ep != null && ep.activeId == activeId) {
@@ -289,9 +291,7 @@ class FailoverCoordinator(
 
         val current = episode ?: return
         if (current.activeId != activeId) return
-        val stillUnhealthy =
-            activeTunnel.transportState is Tunnel.State.Up.HandshakeFailure ||
-                activeTunnel.transportState == Tunnel.State.Down
+        val stillUnhealthy = unhealthy
         if (!stillUnhealthy) return
 
         val settings = snap.settings
@@ -314,14 +314,13 @@ class FailoverCoordinator(
             return
         }
 
-        if (activeTunnel.recoveryAttempts < current.attemptsAtStart) {
+        if (attemptsNow < current.attemptsAtStart) {
             // counter regressed (backend restart): re-anchor instead of deadlocking the trigger
-            episode = current.copy(attemptsAtStart = activeTunnel.recoveryAttempts)
+            episode = current.copy(attemptsAtStart = attemptsNow)
         }
-        val attemptsDelta =
-            (activeTunnel.recoveryAttempts - current.attemptsAtStart).coerceAtLeast(0)
+        val attemptsDelta = (attemptsNow - current.attemptsAtStart).coerceAtLeast(0)
         val recoverySatisfied =
-            activeTunnel.transportState == Tunnel.State.Down ||
+            activeTunnelState == Tunnel.State.Down ||
                 !snap.monitoring.seamlessRecoveryEnabled ||
                 attemptsDelta >= settings.recoveryAttemptsThreshold
         if (!recoverySatisfied) return

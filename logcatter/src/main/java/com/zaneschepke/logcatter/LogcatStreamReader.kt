@@ -64,12 +64,14 @@ class LogcatStreamReader(private val pid: Int, private val fileManager: LogFileM
         listOf(
             Regex("""(?i)private[-_ ]?key|privkey|psk|pre[-_ ]?shared[-_ ]?key"""),
             Regex("""(?i)quick[-_ ]?config"""),
-            // base64 32-byte key (44 chars w/ padding) — lookbehind, not \b (a leading '/' or '+' has no word boundary)
-            Regex("""(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/])"""),
-            // unpadded base64url variant
-            Regex("""(?<![A-Za-z0-9-_])[A-Za-z0-9-_]{43}=?(?![A-Za-z0-9-_])"""),
-            // hex-encoded 32-byte key
-            Regex("""(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])"""),
+            // base64 32-byte key (44 chars w/ padding); 40+ chars so keys EMBEDDED in longer
+            // base64 blobs also match (lookbehind/lookahead only exclude a base64 char directly
+            // adjacent, so 'PrivateKey=<key>' matches — '=' is not in the class)
+            Regex("""(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{40,}={0,2}"""),
+            // base64url variant (may be unpadded)
+            Regex("""(?<![A-Za-z0-9\-_])[A-Za-z0-9\-_]{40,}={0,2}"""),
+            // hex-encoded key (>= 28 bytes worth of hex)
+            Regex("""(?<![0-9a-fA-F])[0-9a-fA-F]{56,}"""),
         )
 
     fun shouldLog(line: String): Boolean =
