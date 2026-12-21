@@ -36,6 +36,7 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -79,7 +80,7 @@ class FailoverCoordinator(
         val activeId: Int,
         val firstUnhealthyElapsedMs: Long,
         val attemptsAtStart: Int,
-        val healthyEmissions: Int = 0,
+        val healthySinceElapsedMs: Long? = null,
     )
 
     private data class PendingFailover(
@@ -103,7 +104,7 @@ class FailoverCoordinator(
         const val TICKER_MS = 30_000L
         const val HANDSHAKE_TIMEOUT_MS = 15_000L
         const val NETWORK_CHANGE_SUPPRESSION_MS = 30_000L
-        const val SUSTAINED_HEALTHY_EMISSIONS = 2
+        const val SUSTAINED_HEALTHY_MS = 60_000L
         const val HANDOVER_GRACE_MS = 5_000L
     }
 
@@ -126,7 +127,14 @@ class FailoverCoordinator(
 
         tunnelCoordinator.actions
             .filter { it.source == TunnelActionSource.USER }
-            .onEach { lastUserActionElapsedMs = SystemClock.elapsedRealtime() }
+            .onEach {
+                lastUserActionElapsedMs = SystemClock.elapsedRealtime()
+                // an explicit user action cancels any in-flight fail-over
+                val s = scope
+                if (pending != null && s != null) {
+                    s.launch { tunnelCoordinator.exclusively { pending = null } }
+                }
+            }
             .launchIn(scope)
 
         networkMonitor.connectivityStateFlow
@@ -214,11 +222,13 @@ class FailoverCoordinator(
                 log.d { "Failover: episode opened for tunnel $activeId" }
             }
         } else if (ep != null && ep.activeId == activeId) {
-            val healthy = ep.copy(healthyEmissions = ep.healthyEmissions + 1)
-            episode = if (healthy.healthyEmissions >= SUSTAINED_HEALTHY_EMISSIONS) {
-                log.d { "Failover: episode closed for tunnel $activeId (sustained healthy)" }
-                null
-            } else healthy
+            // time-based sustained health (emission-count based closes can be gamed by flapping)
+            val healthySince = ep.healthySinceElapsedMs ?: now
+            episode =
+                if (now - healthySince >= SUSTAINED_HEALTHY_MS) {
+                    log.d { "Failover: episode closed for tunnel $activeId (sustained healthy)" }
+                    null
+                } else ep.copy(healthySinceElapsedMs = healthySince)
         }
 
         val current = episode ?: return
@@ -360,7 +370,10 @@ class FailoverCoordinator(
         settings: FailoverSettings,
     ) {
         val pend = pending ?: return
-        val remaining = queue.filter { it != pend.currentId }
+        // exclude the current candidate AND anything in cooldown (prevents ping-pong B->C->B)
+        val nowElapsed = SystemClock.elapsedRealtime()
+        val remaining =
+            queue.filter { it != pend.currentId && (cooldownUntilElapsedMs[it] ?: 0L) <= nowElapsed }
         val nextId = remaining.firstOrNull()
         if (nextId == null) {
             pending = null
