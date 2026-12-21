@@ -15,6 +15,9 @@ sealed interface TunnelErrorEvent {
 
     data class MultihopNoAppsLeft(val tunnelId: Int) : TunnelErrorEvent
 
+    /** A fail-over (automatic) start failed; message deliberately carries no backend detail. */
+    data class AutoStartFailed(val tunnelId: Int) : TunnelErrorEvent
+
     companion object {
         fun from(throwable: Throwable, id: Int): TunnelErrorEvent {
             return when (throwable) {

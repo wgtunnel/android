@@ -20,26 +20,45 @@ class RoomFailoverSettingsRepository(private val dao: FailoverSettingsDao) :
         dao.upsert(settings.toEntity())
     }
 
-    override suspend fun updateEnabled(enabled: Boolean) = dao.updateEnabled(enabled)
+    // The UPDATEs below have no WHERE clause: they silently no-op if the singleton row is
+    // missing, so guarantee the row exists before every mutation (F1 hardening).
+    override suspend fun updateEnabled(enabled: Boolean) {
+        dao.ensureRow()
+        dao.updateEnabled(enabled)
+    }
 
-    override suspend fun updateFailureThreshold(seconds: Int) =
+    override suspend fun updateFailureThreshold(seconds: Int) {
+        dao.ensureRow()
         dao.updateFailureThreshold(seconds)
+    }
 
-    override suspend fun updateRecoveryAttemptsThreshold(attempts: Int) =
+    override suspend fun updateRecoveryAttemptsThreshold(attempts: Int) {
+        dao.ensureRow()
         dao.updateRecoveryAttemptsThreshold(attempts)
+    }
 
-    override suspend fun updateMinFailoverInterval(seconds: Int) =
+    override suspend fun updateMinFailoverInterval(seconds: Int) {
+        dao.ensureRow()
         dao.updateMinFailoverInterval(seconds)
+    }
 
-    override suspend fun updatePerTunnelCooldown(seconds: Int) =
+    override suspend fun updatePerTunnelCooldown(seconds: Int) {
+        dao.ensureRow()
         dao.updatePerTunnelCooldown(seconds)
+    }
 
     override suspend fun recordFailover(
         wallMs: Long,
         elapsedMs: Long,
         bootId: String,
         recent: List<Long>,
-    ) = dao.recordFailover(wallMs, elapsedMs, bootId, recent.joinToString(","))
+    ) {
+        dao.ensureRow()
+        dao.recordFailover(wallMs, elapsedMs, bootId, recent.joinToString(","))
+    }
 
-    override suspend fun updateBootId(bootId: String) = dao.updateBootId(bootId)
+    override suspend fun updateBootId(bootId: String) {
+        dao.ensureRow()
+        dao.updateBootId(bootId)
+    }
 }

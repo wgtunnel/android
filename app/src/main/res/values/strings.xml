@@ -130,6 +130,7 @@
     <string name="multihop_no_apps_left">%1$s bypasses every app tunneled here, so this tunnel won\'t start</string>
     <string name="multihop_entry_for_notice">This tunnel is the entry for %1$s. Apps bypassed here bypass it too, and apps tunneled here aren\'t used for it.</string>
     <string name="multihop_no_apps_left_error">Can\'t start %1$s: its entry tunnel bypasses every app it tunnels.</string>
+    <string name="failover_start_failed">Automatic fail-over to the backup tunnel failed. Check that the tunnel configuration is valid.</string>
     <string name="via_entry">via %1$s</string>
     <string name="skip">Skip</string>
     <string name="launch_app_settings">Launch app settings</string>

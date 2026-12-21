@@ -252,6 +252,22 @@ class TunnelEventDispatcher(
                         )
                     }
 
+                    is TunnelErrorEvent.AutoStartFailed -> {
+                        val message = context.getString(R.string.failover_start_failed)
+                        showOrNotify(
+                            scope = scope,
+                            foregroundAction = {
+                                globalEffectRepository.post(
+                                    Snackbar(
+                                        message = DynamicString(message),
+                                        type = ToastType.Error,
+                                    ),
+                                )
+                            },
+                            backgroundAction = { notificationManager.showError(message) },
+                        )
+                    }
+
                     is TunnelErrorEvent.MultihopNoAppsLeft -> {
                         val name = getTunnelName(error.tunnelId)
                         val message = context.getString(R.string.multihop_no_apps_left_error, name)

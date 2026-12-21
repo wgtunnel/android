@@ -16,6 +16,10 @@ interface FailoverSettingsDao {
 
     @Upsert suspend fun upsert(settings: FailoverSettings)
 
+    /** The settings are a singleton row; mutators must not silently no-op if it is missing. */
+    @Query("INSERT OR IGNORE INTO failover_settings (id) VALUES (1)")
+    suspend fun ensureRow()
+
     @Query("UPDATE failover_settings SET enabled = :enabled")
     suspend fun updateEnabled(enabled: Boolean)
 

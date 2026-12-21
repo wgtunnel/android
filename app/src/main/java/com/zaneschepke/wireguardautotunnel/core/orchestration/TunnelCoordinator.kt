@@ -361,13 +361,24 @@ class TunnelCoordinator(
                 _actions.emit(
                     TunnelActionEvent.Started(tunnelId = tunnelConfig.id, source = source),
                 )
-                replaceLastActiveTunnelIds(
-                    tunnelProvider.backendStatus.value.activeTunnels.keys + tunnelConfig.id,
-                )
+                // A fail-over target must not become the "last active" tunnel: boot/tile/
+                // always-on auto-start logic would otherwise bring it up later (F14).
+                if (source != TunnelActionSource.FAILOVER) {
+                    replaceLastActiveTunnelIds(
+                        tunnelProvider.backendStatus.value.activeTunnels.keys + tunnelConfig.id,
+                    )
+                }
             }
             .onFailure {
                 log.e(it) { it.message ?: "Error" }
-                _errors.emit(TunnelErrorEvent.from(it, tunnelConfig.id))
+                _errors.emit(
+                    if (source == TunnelActionSource.FAILOVER) {
+                        // Never surface raw backend messages for automatic starts (F8).
+                        TunnelErrorEvent.AutoStartFailed(tunnelConfig.id)
+                    } else {
+                        TunnelErrorEvent.from(it, tunnelConfig.id)
+                    },
+                )
             }
     }
 

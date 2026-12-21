@@ -59,25 +59,12 @@ class LogcatStreamReader(private val pid: Int, private val fileManager: LogFileM
         )
 
     // Defense-in-depth: never let WireGuard key material (or config blobs that embed it) into the
-    // captured log stream. Base64 32-byte keys are 44 chars ending in '='. Drops the whole line.
-    private val secretPatterns =
-        listOf(
-            Regex("""(?i)private[-_ ]?key|privkey|psk|pre[-_ ]?shared[-_ ]?key"""),
-            Regex("""(?i)quick[-_ ]?config"""),
-            // base64 32-byte key (44 chars w/ padding); 40+ chars so keys EMBEDDED in longer
-            // base64 blobs also match (lookbehind/lookahead only exclude a base64 char directly
-            // adjacent, so 'PrivateKey=<key>' matches — '=' is not in the class)
-            Regex("""(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{40,}={0,2}"""),
-            // base64url variant (may be unpadded)
-            Regex("""(?<![A-Za-z0-9\-_])[A-Za-z0-9\-_]{40,}={0,2}"""),
-            // hex-encoded key (>= 28 bytes worth of hex)
-            Regex("""(?<![0-9a-fA-F])[0-9a-fA-F]{56,}"""),
-        )
-
+    // captured log stream. Drops the whole line. Patterns live in [SecretPatterns] so log export
+    // applies the same redaction (F9) with the same fixed char classes (F22).
     fun shouldLog(line: String): Boolean =
         noisy.none { line.contains(it) } &&
             noisyIgnoreCase.none { line.contains(it, true) } &&
-            secretPatterns.none { it.containsMatchIn(line) }
+            !SecretPatterns.containsSecret(line)
 
     // skips everything logged before now on the next read
     fun resumeFromNow() {

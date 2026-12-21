@@ -54,7 +54,18 @@ class LogFileManager(
                 val relativePath =
                     file.absolutePath.removePrefix(sourceDir.absolutePath).removePrefix("/")
                 zos.putNextEntry(ZipEntry("$relativePath${if (file.isDirectory) "/" else ""}"))
-                if (file.isFile) file.inputStream().use { it.copyTo(zos) }
+                if (file.isFile) {
+                    // F9: pre-upgrade log files were written unfiltered — redact secret-bearing
+                    // lines at export time too, not just on the live stream.
+                    file.bufferedReader().use { r ->
+                        r.lineSequence().forEach { line ->
+                            if (!SecretPatterns.containsSecret(line)) {
+                                zos.write(line.toByteArray())
+                                zos.write('\n'.code)
+                            }
+                        }
+                    }
+                }
             }
         }
     }

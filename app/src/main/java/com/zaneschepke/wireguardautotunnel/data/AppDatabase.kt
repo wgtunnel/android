@@ -98,7 +98,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 45, to = 46),
             AutoMigration(from = 46, to = 47),
             AutoMigration(from = 47, to = 48, spec = KillSwitchMigration::class),
-            AutoMigration(from = 49, to = 50),
+            AutoMigration(from = 49, to = 50, spec = FailoverSettingsMigration::class),
         ],
     exportSchema = true,
 )
@@ -134,6 +134,13 @@ abstract class AppDatabase : RoomDatabase() {
 @DeleteColumn(tableName = "Settings", columnName = "default_tunnel")
 @DeleteColumn(tableName = "Settings", columnName = "is_battery_saver_enabled")
 class RemoveLegacySettingColumnsMigration : AutoMigrationSpec
+
+/** Seeds the singleton failover_settings row on upgrade (AutoMigration creates the table empty). */
+class FailoverSettingsMigration : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        db.execSQL("INSERT OR IGNORE INTO failover_settings (id) VALUES (1)")
+    }
+}
 
 @DeleteColumn(tableName = "Settings", columnName = "is_auto_tunnel_paused")
 class RemoveTunnelPauseMigration : AutoMigrationSpec

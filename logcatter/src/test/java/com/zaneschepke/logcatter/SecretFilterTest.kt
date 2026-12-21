@@ -42,6 +42,16 @@ class SecretFilterTest {
     }
 
     @Test
+    fun `base64url key with hyphen in the middle dropped`() {
+        // F22 regression: a mid-key '-' used to split the 44-char key into two sub-40 runs that
+        // evaded the {40,} match because '-' was a range operator in the char class
+        val midHyphen = "GAFakesyntheticprivatekeycanary00000000000-00000="
+        assertFalse(reader.shouldLog("E/dump: $midHyphen"))
+        assertFalse(SecretPatterns.containsSecret("E/dump: ordinary line"))
+        assertTrue(SecretPatterns.containsSecret("E/dump: $midHyphen"))
+    }
+
+    @Test
     fun `key embedded in a longer base64 blob still dropped`() {
         val blob = "prefix${b64Key}suffix-more-base64-chars"
         assertFalse(reader.shouldLog("E/dump: $blob"))
