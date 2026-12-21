@@ -304,6 +304,7 @@ class FailoverCoordinator(
                 }
                 val queue = candidates.map { it.id }
                 pending = PendingFailover(activeId, queue, null, now)
+                episode = null // fail-over in flight; a fresh episode anchors on the new tunnel if it fails
                 startNextCandidate(ex, activeId, queue, settings)
             }
         }
