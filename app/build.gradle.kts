@@ -43,9 +43,6 @@ configure<ApplicationExtension> {
         includeInBundle = false
     }
 
-    // fix okhttp proguard issue
-    packaging { resources { pickFirsts.add("okhttp3/internal/publicsuffix/publicsuffixes.gz") } }
-
     splits {
         abi {
             val noSplits = providers.gradleProperty("noSplits").isPresent

@@ -109,7 +109,7 @@ jobs:
 
       - name: Generate Changelog
         id: changelog
-        uses: requarks/changelog-action@v1.11.0
+        uses: requarks/changelog-action@v1.12.0
         with:
           token: ${{ github.token }}
           toTag: ${{ steps.latest_release.outputs.tag_name }}
@@ -166,7 +166,7 @@ jobs:
 
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           # Must be a PAT because bot creates release
           token: ${{ secrets.PAT }}
@@ -275,7 +275,7 @@ jobs:
         run: printf '%s' "$SERVICE_ACCOUNT_JSON" > service_account.json
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@v1.349.0
         with:
           ruby-version: '3.4'
           bundler-cache: true
