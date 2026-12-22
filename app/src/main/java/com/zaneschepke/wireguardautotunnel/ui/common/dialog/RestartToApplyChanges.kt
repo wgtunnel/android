@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
+import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun rememberRestartToApplyChanges(
@@ -51,7 +52,7 @@ fun rememberRestartToApplyChanges(
                             Text(stringResource(R.string.save))
                         }
                     },
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.raisedSurface,
                     title = { Text(stringResource(R.string.restart_required)) },
                     text = { Text(stringResource(R.string.restart_to_apply_message)) },
                     properties = DialogProperties(usePlatformDefaultWidth = true),

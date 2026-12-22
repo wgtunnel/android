@@ -86,7 +86,6 @@
     <string name="automatic">跟随系统</string>
     <string name="light">亮色</string>
     <string name="dark">暗色</string>
-    <string name="dynamic">动态颜色</string>
     <string name="language">语言</string>
     <string name="display_theme">主题</string>
     <string name="trusted_wifi_names">可信 WiFi 名称</string>

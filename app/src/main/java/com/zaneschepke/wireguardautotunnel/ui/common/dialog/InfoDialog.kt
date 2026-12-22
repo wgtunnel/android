@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
+import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun InfoDialog(
@@ -39,7 +40,7 @@ fun InfoDialog(
                 dismissButton = {
                     TextButton(onClick = { onDismissButton() }) { Text(text = dismissText) }
                 },
-                containerColor = MaterialTheme.colorScheme.surface,
+                containerColor = MaterialTheme.colorScheme.raisedSurface,
                 title = { Text(text = title) },
                 text = { body() },
                 properties = DialogProperties(usePlatformDefaultWidth = true),

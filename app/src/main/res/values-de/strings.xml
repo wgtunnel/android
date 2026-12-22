@@ -85,7 +85,6 @@
     <string name="automatic">Automatisch</string>
     <string name="light">Hell</string>
     <string name="dark">Dunkel</string>
-    <string name="dynamic">Dynamisch</string>
     <string name="language">Sprache</string>
     <string name="display_theme">Anzeigetheme</string>
     <string name="trusted_wifi_names">Vertrauenswürdige WLAN Namen</string>

@@ -87,7 +87,6 @@
     <string name="automatic">自動</string>
     <string name="light">亮色</string>
     <string name="dark">灰色</string>
-    <string name="dynamic">動態</string>
     <string name="language">語言</string>
     <string name="display_theme">主題</string>
     <string name="trusted_wifi_names">信任的 WiFi 名稱</string>

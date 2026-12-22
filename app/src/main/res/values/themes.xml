@@ -18,10 +18,66 @@
 
     <style name="Theme.App.Start" parent="@style/Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
         <item name="postSplashScreenTheme">@style/Theme.WireguardAutoTunnel</item>
         <item name="android:colorPrimary">@color/background</item>
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
         <item name="android:windowAllowEnterTransitionOverlap">true</item>
+    </style>
+
+    <!-- Splash variants, chosen at runtime on Android 13+ to match the theme settings -->
+    <style name="Theme.App.Start.Light">
+        <item name="windowSplashScreenBackground">@color/background_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_black</item>
+    </style>
+
+    <style name="Theme.App.Start.Dark">
+        <item name="windowSplashScreenBackground">@color/background_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_white</item>
+    </style>
+
+    <style name="Theme.App.Start.Darker">
+        <item name="windowSplashScreenBackground">@color/background_darker</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_white</item>
+    </style>
+
+    <style name="Theme.App.Start.Darkest">
+        <item name="windowSplashScreenBackground">@color/background_darkest</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_white</item>
+    </style>
+
+    <style name="Theme.App.Start.Black">
+        <item name="windowSplashScreenBackground">@color/background_black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_white</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemDarker">
+        <item name="windowSplashScreenBackground">@color/background_system_darker</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemDarkest">
+        <item name="windowSplashScreenBackground">@color/background_system_darkest</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemBlack">
+        <item name="windowSplashScreenBackground">@color/background_system_black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemColors">
+        <item name="windowSplashScreenBackground">@color/background_system_colors</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemColorsLight">
+        <item name="windowSplashScreenBackground">@color/background_system_colors_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_black</item>
+    </style>
+
+    <style name="Theme.App.Start.SystemColorsDark">
+        <item name="windowSplashScreenBackground">@color/background_system_colors_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_white</item>
     </style>
 </resources>

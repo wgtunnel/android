@@ -87,7 +87,6 @@
     <string name="automatic">Automatico</string>
     <string name="light">Chiaro</string>
     <string name="dark">Scuro</string>
-    <string name="dynamic">Dinamico</string>
     <string name="language">Lingua</string>
     <string name="display_theme">Tema schermo</string>
     <string name="trusted_wifi_names">Elenco reti Wi-Fi affidabili</string>

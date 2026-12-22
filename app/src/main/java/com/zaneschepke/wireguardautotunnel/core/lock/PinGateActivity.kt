@@ -100,13 +100,13 @@ class PinGateActivity : FragmentActivity() {
 
     private fun showPinPad(action: Action) {
         lifecycleScope.launch {
-            val theme = displayRepository.getDisplaySettings().theme
+            val themeConfig = displayRepository.getDisplaySettings().themeConfig
             // The PIN pad must never show up in screenshots or recordings
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             enableEdgeToEdge()
             PinManager.initialize(context = this@PinGateActivity)
             setContent {
-                WireguardAutoTunnelTheme(theme = theme) {
+                WireguardAutoTunnelTheme(config = themeConfig) {
                     Box(
                         modifier =
                             Modifier.fillMaxSize()

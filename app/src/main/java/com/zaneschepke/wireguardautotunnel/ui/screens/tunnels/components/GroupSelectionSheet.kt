@@ -55,6 +55,7 @@ import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.ConfigurationTextBox
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
+import com.zaneschepke.wireguardautotunnel.ui.theme.RaisedSurfaceTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,45 +75,47 @@ fun GroupSelectionSheet(
         )
     var tabIndex by rememberSaveable { mutableIntStateOf(0) }
 
-    ModalBottomSheet(
-        containerColor = MaterialTheme.colorScheme.surface,
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-    ) {
-        SecondaryTabRow(
-            selectedTabIndex = tabIndex,
+    RaisedSurfaceTheme {
+        ModalBottomSheet(
             containerColor = MaterialTheme.colorScheme.surface,
+            onDismissRequest = onDismiss,
+            sheetState = sheetState,
         ) {
-            Tab(
-                selected = tabIndex == 0,
-                onClick = { tabIndex = 0 },
-                text = { Text(stringResource(R.string.create)) },
-            )
-            Tab(
-                selected = tabIndex == 1,
-                onClick = { tabIndex = 1 },
-                text = { Text(stringResource(R.string.move)) },
-            )
-        }
-        when (tabIndex) {
-            0 ->
-                CreateGroupTab(
-                    selectedCount = selectedCount,
-                    onCreateGroup = {
-                        onCreateGroup(it)
-                        onDismiss()
-                    },
+            SecondaryTabRow(
+                selectedTabIndex = tabIndex,
+                containerColor = MaterialTheme.colorScheme.surface,
+            ) {
+                Tab(
+                    selected = tabIndex == 0,
+                    onClick = { tabIndex = 0 },
+                    text = { Text(stringResource(R.string.create)) },
                 )
-            else ->
-                MoveToGroupTab(
-                    groups = groups,
-                    tunnels = tunnels,
-                    selectedCount = selectedCount,
-                    onMoveToGroup = {
-                        onMoveToGroup(it)
-                        onDismiss()
-                    },
+                Tab(
+                    selected = tabIndex == 1,
+                    onClick = { tabIndex = 1 },
+                    text = { Text(stringResource(R.string.move)) },
                 )
+            }
+            when (tabIndex) {
+                0 ->
+                    CreateGroupTab(
+                        selectedCount = selectedCount,
+                        onCreateGroup = {
+                            onCreateGroup(it)
+                            onDismiss()
+                        },
+                    )
+                else ->
+                    MoveToGroupTab(
+                        groups = groups,
+                        tunnels = tunnels,
+                        selectedCount = selectedCount,
+                        onMoveToGroup = {
+                            onMoveToGroup(it)
+                            onDismiss()
+                        },
+                    )
+            }
         }
     }
 }
@@ -199,20 +202,20 @@ private fun MoveToGroupTab(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         LazyColumn(modifier = Modifier.weight(1f).nestedScroll(listNestedScrollConnection)) {
-            items(sortedGroups, key = { it.id }) { group ->
-                val count = tunnels.count { it.groupId == group.id }
+            items(sortedGroups, key = { it.id }) { (val id, val name) ->
+                val count = tunnels.count { it.groupId == id }
                 SurfaceRow(
                     leading = { Icon(Icons.Outlined.Folder, contentDescription = null) },
-                    title = group.name,
+                    title = name,
                     description = {
                         DescriptionText(
                             pluralStringResource(R.plurals.group_tunnel_count, count, count),
                         )
                     },
                     trailing = {
-                        RadioButton(selected = selectedGroupId == group.id, onClick = null)
+                        RadioButton(selected = selectedGroupId == id, onClick = null)
                     },
-                    onClick = { selectedGroupId = group.id },
+                    onClick = { selectedGroupId = id },
                 )
             }
         }

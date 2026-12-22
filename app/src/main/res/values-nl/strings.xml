@@ -75,7 +75,6 @@
     <string name="automatic">Automatisch</string>
     <string name="light">Licht</string>
     <string name="dark">Donker</string>
-    <string name="dynamic">Dynamisch</string>
     <string name="language">Taal</string>
     <string name="display_theme">Scherm thema</string>
     <string name="trusted_wifi_names">Vertrouwde Wi-Fi namen</string>

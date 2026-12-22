@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
+import com.zaneschepke.wireguardautotunnel.ui.theme.selectedTint
 
 @Composable
 fun SurfaceRow(
@@ -109,7 +110,7 @@ fun SurfaceRow(
                 .indication(interactionSource, ripple())
                 .background(
                     if (!selected) MaterialTheme.colorScheme.surface
-                    else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                    else MaterialTheme.colorScheme.selectedTint,
                 )
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .defaultMinSize(minHeight = 42.dp)

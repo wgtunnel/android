@@ -87,7 +87,6 @@
     <string name="automatic">Otomatik</string>
     <string name="light">Açık</string>
     <string name="dark">Koyu</string>
-    <string name="dynamic">Dinamik</string>
     <string name="language">Dil</string>
     <string name="display_theme">Ekran teması</string>
     <string name="trusted_wifi_names">Güvenilir wifi adları</string>

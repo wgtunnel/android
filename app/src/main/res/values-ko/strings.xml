@@ -87,7 +87,6 @@
     <string name="automatic">자동</string>
     <string name="light">밝게</string>
     <string name="dark">어둡게</string>
-    <string name="dynamic">동적</string>
     <string name="language">언어</string>
     <string name="display_theme">표시 테마</string>
     <string name="trusted_wifi_names">신뢰하는 Wi-Fi 이름</string>

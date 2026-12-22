@@ -5,11 +5,9 @@ import com.zaneschepke.wireguardautotunnel.core.lock.AppLockState
 import com.zaneschepke.wireguardautotunnel.core.lock.LockConfirmation
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
-import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 
 data class GlobalAppUiState(
     val isAppLoaded: Boolean = false,
-    val theme: Theme = Theme.AUTOMATIC,
     val appLock: AppLockState = AppLockState(),
     val lockConfirmation: LockConfirmation? = null,
     val tunnelMode: TunnelMode = TunnelMode.VPN,

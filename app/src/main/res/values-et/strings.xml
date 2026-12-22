@@ -87,7 +87,6 @@
     <string name="automatic">Automaatne</string>
     <string name="light">Hele kujundus</string>
     <string name="dark">Tume kujundus</string>
-    <string name="dynamic">Dünaamiline kujundus</string>
     <string name="language">Keel</string>
     <string name="display_theme">Kujundus</string>
     <string name="trusted_wifi_names">Usaldusväärsete WiFi-võrkude nimed</string>

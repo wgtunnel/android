@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#FF21272A</color>
+    <color name="background_system_darker">#FF1A1F21</color>
+    <color name="background_system_darkest">#FF121212</color>
+    <color name="background_system_black">#FF000000</color>
+    <color name="background_system_colors">#FF21272A</color>
+</resources>

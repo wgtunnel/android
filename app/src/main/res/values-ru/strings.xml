@@ -87,7 +87,6 @@
     <string name="automatic">Автовыбор</string>
     <string name="light">Светлая</string>
     <string name="dark">Тёмная</string>
-    <string name="dynamic">Динамическая</string>
     <string name="language">Язык</string>
     <string name="display_theme">Тема</string>
     <string name="trusted_wifi_names">Доверенные сети Wi-Fi</string>

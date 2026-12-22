@@ -1,11 +1,11 @@
 package com.zaneschepke.wireguardautotunnel.domain.model
 
 import com.zaneschepke.wireguardautotunnel.domain.enums.MainScreenItem
-import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
+import com.zaneschepke.wireguardautotunnel.ui.theme.ThemeConfig
 
 data class DisplaySettings(
     val id: Int = 0,
-    val theme: Theme = Theme.AUTOMATIC,
+    val themeConfig: ThemeConfig = ThemeConfig(),
     val locale: String? = null,
     val showStatus: Boolean = true,
     val showUptime: Boolean = true,

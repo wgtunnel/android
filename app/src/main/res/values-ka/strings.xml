@@ -63,7 +63,6 @@
     <string name="automatic">ავტომატური</string>
     <string name="light">ნათელი</string>
     <string name="dark">მუქი</string>
-    <string name="dynamic">დინამიური</string>
     <string name="language">ენა</string>
     <string name="trusted_wifi_names">სანდო Wi-Fi სახელები</string>
     <string name="add_wifi_name">დაამატე Wi-Fi სახელი</string>

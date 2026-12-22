@@ -49,6 +49,7 @@ import com.zaneschepke.wireguardautotunnel.ui.state.sortGroupChildrenByName
 import com.zaneschepke.wireguardautotunnel.ui.state.sortRootByName
 import com.zaneschepke.wireguardautotunnel.ui.state.ungroupKeepingOrder
 import com.zaneschepke.wireguardautotunnel.ui.state.uniqueDisplayName
+import com.zaneschepke.wireguardautotunnel.ui.theme.DarkBackground
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.LocaleUtil
@@ -266,7 +267,6 @@ class SharedAppViewModel(
                             val shouldShowDonationSnackbar,
                             val isDesktopPromptShown) ->
                         state.copy(
-                            theme = settings.display.theme,
                             tunnelMode = settings.general.tunnelMode,
                             killSwitchEnabled = settings.lockdown.enabled,
                             tunnelNames = tunNames,
@@ -341,6 +341,17 @@ class SharedAppViewModel(
     }
 
     fun setTheme(theme: Theme) = intent { displayRepository.updateTheme(theme) }
+
+    fun setDarkBackground(darkBackground: DarkBackground) = intent {
+        displayRepository.updateDarkBackground(darkBackground)
+    }
+
+    fun setUseSystemColors(enabled: Boolean) = intent {
+        displayRepository.updateUseSystemColors(enabled)
+    }
+
+    /** Null resets to the default accent */
+    fun setSeedColor(color: Int?) = intent { displayRepository.updateSeedColor(color) }
 
     fun setMainScreenItem(item: MainScreenItem, visible: Boolean) = intent {
         displayRepository.updateMainScreenItem(item, visible)

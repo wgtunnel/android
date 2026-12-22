@@ -7,18 +7,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Autorenew
 import androidx.compose.material.icons.outlined.Bolt
-import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FormatListNumbered
 import androidx.compose.material.icons.outlined.Healing
 import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,10 +30,10 @@ import com.wgtunnel.backend.autotunnel.UnreachableAction
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
+import com.zaneschepke.wireguardautotunnel.ui.common.button.SheetRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.CustomBottomSheet
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.SheetOption
-import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
 import com.zaneschepke.wireguardautotunnel.ui.state.TunnelUiState
@@ -235,41 +231,6 @@ fun TunnelUiState.fallbackInactiveReason(
 private fun chosenSummary(uiState: TunnelUiState, tunnel: TunnelConfig): String {
     val names = tunnel.resolveFallbacks(uiState.userTunnels).joinToString { it.name }
     return names.ifEmpty { stringResource(R.string.fallback_tunnels_none) }
-}
-
-@Composable
-private fun SheetRow(
-    icon: ImageVector,
-    title: String,
-    value: String,
-    onClick: () -> Unit,
-    inactiveReason: String? = null,
-    // Opens a screen rather than a sheet
-    navigates: Boolean = false,
-) {
-    SurfaceRow(
-        leading = { Icon(icon, contentDescription = null) },
-        title = title,
-        description = { DescriptionText(value) },
-        inactiveReason = inactiveReason,
-        trailing = { modifier ->
-            if (navigates) {
-                Icon(
-                    Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                    contentDescription = null,
-                    modifier = modifier,
-                )
-            } else {
-                IconButton(onClick = onClick, modifier) {
-                    Icon(
-                        Icons.Outlined.ExpandMore,
-                        contentDescription = stringResource(R.string.select),
-                    )
-                }
-            }
-        },
-        onClick = onClick,
-    )
 }
 
 private fun UnreachableAction.icon(): ImageVector =

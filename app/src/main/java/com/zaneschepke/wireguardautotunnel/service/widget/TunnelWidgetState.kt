@@ -5,7 +5,7 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
-import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
+import com.zaneschepke.wireguardautotunnel.ui.theme.ThemeConfig
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -25,7 +25,7 @@ data class TunnelWidgetState(
     // What connect starts when nothing is active
     val quickStartNames: List<String>,
     val lockEnabled: Boolean,
-    val theme: Theme,
+    val themeConfig: ThemeConfig,
 ) {
     val active: List<WidgetTunnel> = tunnels.filter { it.isActive }
 
@@ -43,16 +43,6 @@ data class TunnelWidgetState(
                             ?: DisplayTunnelState.Connected
                 }
             }
-
-    companion object {
-        val Empty =
-            TunnelWidgetState(
-                tunnels = emptyList(),
-                quickStartNames = emptyList(),
-                lockEnabled = false,
-                theme = Theme.AUTOMATIC,
-            )
-    }
 }
 
 object TunnelWidgetStateSource : KoinComponent {
@@ -68,8 +58,8 @@ object TunnelWidgetStateSource : KoinComponent {
                     tunnelRepository.userTunnelsFlow,
                     tunnelCoordinator.backendStatus.map { it.activeTunnels }.distinctUntilChanged(),
                     appLockManager.state.map { it.quickControlsLocked }.distinctUntilChanged(),
-                    displaySettingsRepository.flow.map { it.theme }.distinctUntilChanged(),
-                ) { tunnels, active, lockEnabled, theme ->
+                    displaySettingsRepository.flow.map { it.themeConfig }.distinctUntilChanged(),
+                ) { tunnels, active, lockEnabled, themeConfig ->
                     val widgetTunnels = tunnels.map { (val id, val name) ->
                         WidgetTunnel(
                             id = id,
@@ -77,7 +67,7 @@ object TunnelWidgetStateSource : KoinComponent {
                             state = active[id]?.let { DisplayTunnelState.from(it) },
                         )
                     }
-                    TunnelWidgetState(widgetTunnels, emptyList(), lockEnabled, theme)
+                    TunnelWidgetState(widgetTunnels, emptyList(), lockEnabled, themeConfig)
                 }
                 .mapLatest { state ->
                     if (state.active.isNotEmpty() || state.tunnels.isEmpty()) state

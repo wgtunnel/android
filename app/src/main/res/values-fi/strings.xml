@@ -67,7 +67,6 @@
     <string name="automatic">Automaattinen</string>
     <string name="light">Vaalea</string>
     <string name="dark">Tumma</string>
-    <string name="dynamic">Dynaaminen</string>
     <string name="language">Kieli</string>
     <string name="display_theme">Teema</string>
     <string name="trusted_wifi_names">Luotetut WIFI:t</string>

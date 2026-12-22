@@ -164,6 +164,7 @@ import com.zaneschepke.wireguardautotunnel.ui.theme.OffWhite
 import com.zaneschepke.wireguardautotunnel.ui.theme.SilverTree
 import com.zaneschepke.wireguardautotunnel.ui.theme.Straw
 import com.zaneschepke.wireguardautotunnel.ui.theme.WireguardAutoTunnelTheme
+import com.zaneschepke.wireguardautotunnel.ui.theme.splashTheme
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.installApk
@@ -233,6 +234,11 @@ class MainActivity : AppCompatActivity() {
     private val pendingConfigImport = MutableStateFlow<Uri?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Before super.onCreate, as it swaps the splash theme for the app theme
+        installSplashScreen().apply {
+            setKeepOnScreenCondition { !viewModel.container.stateFlow.value.isAppLoaded }
+        }
+
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
@@ -245,15 +251,18 @@ class MainActivity : AppCompatActivity() {
         handleConfigFileIntent(intent)
         handleWgDeepLinkIntent(intent)
 
-        installSplashScreen().apply {
-            setKeepOnScreenCondition { !viewModel.container.stateFlow.value.isAppLoaded }
-        }
-
         setContent {
             val context = LocalContext.current
             val resources = LocalResources.current
             val isTv = isRunningOnTv()
             val uiState by viewModel.collectAsState()
+
+            // Android 13+ shows this splash on the next launch, so it matches the theme settings
+            LaunchedEffect(uiState.isAppLoaded, uiState.display.themeConfig) {
+                if (uiState.isAppLoaded && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    splashScreen.setSplashScreenTheme(uiState.display.themeConfig.splashTheme())
+                }
+            }
 
             LaunchedEffect(uiState.isAppLoaded) {
                 if (uiState.isAppLoaded) {
@@ -521,7 +530,10 @@ class MainActivity : AppCompatActivity() {
                 LocalNavController provides navController,
                 LocalAppLocked provides showLockOverlay,
             ) {
-                WireguardAutoTunnelTheme(theme = uiState.theme) {
+                WireguardAutoTunnelTheme(
+                    config = uiState.display.themeConfig,
+                    drawWindowBackground = true,
+                ) {
                     VpnDeniedDialog(
                         showVpnPermissionDialog,
                         onDismiss = {

@@ -113,7 +113,6 @@
     <string name="automatic">Automatic</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
-    <string name="dynamic">Dynamic</string>
     <string name="language">Language</string>
     <string name="display_theme">Display theme</string>
     <string name="trusted_wifi_names">Trusted Wi-Fi</string>
@@ -228,8 +227,6 @@
     <string name="licenses">Licenses</string>
     <string name="update_check_unsupported">Update check is not supported for this build type.</string>
     <string name="darker">Darker</string>
-    <string name="amoled" translatable="false">AMOLED</string>
-    <string name="amoled_dynamic" translatable="false">AMOLED Dynamic</string>
     <string name="show_qr">Show QR</string>
     <string name="done">Done</string>
     <string name="wifi_detection_method">Wi-Fi detection method</string>
@@ -903,4 +900,13 @@
     <string name="widget_connect">Connect</string>
     <string name="widget_disconnect">Disconnect</string>
     <string name="widget_description">Connect and disconnect tunnels from your home screen</string>
+    <string name="theme">Theme</string>
+    <string name="dark_background">Dark background</string>
+    <string name="default_background">Default</string>
+    <string name="darkest">Darkest</string>
+    <string name="black">Black</string>
+    <string name="not_applied_in_light_mode">Not applied in light mode</string>
+    <string name="accent_color">Accent color</string>
+    <string name="use_system_colors">Use system colors</string>
+    <string name="choose_accent_color">Choose accent color</string>
 </resources>

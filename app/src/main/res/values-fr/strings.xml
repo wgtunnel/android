@@ -87,7 +87,6 @@
     <string name="automatic">Automatique</string>
     <string name="light">Clair</string>
     <string name="dark">Sombre</string>
-    <string name="dynamic">Dynamique</string>
     <string name="language">Langue</string>
     <string name="display_theme">Thème d\'affichage</string>
     <string name="trusted_wifi_names">Nom wifi approuvés</string>

@@ -51,7 +51,7 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.lock.PinGateActivity
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
 import com.zaneschepke.wireguardautotunnel.ui.theme.BalticSea
-import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
+import com.zaneschepke.wireguardautotunnel.ui.theme.ThemeConfig
 import com.zaneschepke.wireguardautotunnel.ui.theme.colorSchemeFor
 import kotlinx.coroutines.flow.first
 
@@ -68,7 +68,7 @@ class TunnelWidget : GlanceAppWidget() {
         provideContent {
             val flow = remember { TunnelWidgetStateSource.flow }
             val state by flow.collectAsState(initial)
-            WidgetTheme(state.theme) { WidgetContent(state) }
+            WidgetTheme(state.themeConfig) { WidgetContent(state) }
         }
     }
 
@@ -87,13 +87,13 @@ class TunnelWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun WidgetTheme(theme: Theme, content: @Composable () -> Unit) {
+private fun WidgetTheme(config: ThemeConfig, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors =
-        remember(theme) {
+        remember(config) {
             ColorProviders(
-                light = colorSchemeFor(theme, context, systemDark = false).first,
-                dark = colorSchemeFor(theme, context, systemDark = true).first,
+                light = colorSchemeFor(config, context, systemDark = false).first,
+                dark = colorSchemeFor(config, context, systemDark = true).first,
             )
         }
     GlanceTheme(colors = colors, content = content)
@@ -156,7 +156,7 @@ private fun PowerButton(state: TunnelWidgetState, modifier: GlanceModifier) {
     Box(
         modifier
             .cornerRadius(CORNER_RADIUS)
-            .background(accent ?: GlanceTheme.colors.secondary)
+            .background(accent ?: GlanceTheme.colors.secondaryContainer)
             .clickable(primaryAction(state)),
         contentAlignment = Alignment.Center,
     ) {
@@ -165,7 +165,8 @@ private fun PowerButton(state: TunnelWidgetState, modifier: GlanceModifier) {
             contentDescription = primaryLabel(state),
             colorFilter =
                 ColorFilter.tint(
-                    if (accent != null) ColorProvider(BalticSea) else GlanceTheme.colors.onSurface,
+                    if (accent != null) ColorProvider(BalticSea)
+                    else GlanceTheme.colors.onSecondaryContainer,
                 ),
             modifier = GlanceModifier.size(24.dp),
         )
@@ -261,13 +262,14 @@ private fun TunnelList(state: TunnelWidgetState, modifier: GlanceModifier) {
 @Composable
 private fun ConnectButton(state: TunnelWidgetState) {
     val connected = state.active.isNotEmpty()
-    // Fixed dark text on the theme's primary, dynamic themes bring their own pairing
-    val dynamic = state.theme == Theme.DYNAMIC || state.theme == Theme.AMOLED_DYNAMIC
     Box(
         GlanceModifier.fillMaxWidth()
             .height(44.dp)
             .cornerRadius(22.dp)
-            .background(if (connected) GlanceTheme.colors.secondary else GlanceTheme.colors.primary)
+            .background(
+                if (connected) GlanceTheme.colors.secondaryContainer
+                else GlanceTheme.colors.primary,
+            )
             .clickable(primaryAction(state)),
         contentAlignment = Alignment.Center,
     ) {
@@ -277,11 +279,8 @@ private fun ConnectButton(state: TunnelWidgetState) {
             style =
                 TextStyle(
                     color =
-                        when {
-                            connected -> GlanceTheme.colors.onSurface
-                            dynamic -> GlanceTheme.colors.onPrimary
-                            else -> ColorProvider(BalticSea)
-                        },
+                        if (connected) GlanceTheme.colors.onSecondaryContainer
+                        else GlanceTheme.colors.onPrimary,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                 ),

@@ -10,7 +10,9 @@ import com.zaneschepke.wireguardautotunnel.domain.model.GeneralSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.IntegrationSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.NotificationSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.SecuritySettings
+import com.zaneschepke.wireguardautotunnel.ui.theme.DarkBackground
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
+import com.zaneschepke.wireguardautotunnel.ui.theme.ThemeConfig
 
 fun GeneralEntity.toDomain(): GeneralSettings =
     GeneralSettings(
@@ -27,7 +29,13 @@ fun GeneralEntity.toDomain(): GeneralSettings =
 fun DisplayEntity.toDomain(): DisplaySettings =
     DisplaySettings(
         id = id,
-        theme = runCatching { Theme.valueOf(theme.uppercase()) }.getOrDefault(Theme.AUTOMATIC),
+        themeConfig =
+            ThemeConfig(
+                theme = enumOrDefault(theme, Theme.SYSTEM),
+                darkBackground = enumOrDefault(darkBackground, DarkBackground.DEFAULT),
+                useSystemColors = useSystemColors,
+                seedColor = customSeedColor,
+            ),
         locale = locale,
         showStatus = showStatus,
         showUptime = showUptime,
@@ -66,3 +74,7 @@ fun IntegrationEntity.toDomain(): IntegrationSettings =
         isRemoteControlEnabled = isRemoteControlEnabled,
         remoteKey = remoteKey,
     )
+
+/** Unknown values, from a newer version or a bad restore, fall back instead of crashing */
+private inline fun <reified T : Enum<T>> enumOrDefault(value: String, default: T): T =
+    enumValues<T>().firstOrNull { it.name.equals(value, ignoreCase = true) } ?: default

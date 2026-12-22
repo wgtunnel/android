@@ -66,7 +66,7 @@
             android:name=".MainActivity"
             android:exported="true"
 			android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.WireguardAutoTunnel"
+            android:theme="@style/Theme.App.Start"
 			android:configChanges="orientation|screenSize|keyboardHidden"
 			>
 
