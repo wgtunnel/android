@@ -211,14 +211,6 @@ class AutoTunnelViewModel(
         setTrustedNetworkBSSIDs(current - bssid)
     }
 
-    fun setPreferredMobileDataTunnel(tunnel: TunnelConfig?) = intent {
-        tunnelsRepository.updateMobileDataTunnel(tunnel)
-    }
-
-    fun setPreferredEthernetTunnel(tunnel: TunnelConfig?) = intent {
-        tunnelsRepository.updateEthernetTunnel(tunnel)
-    }
-
     fun saveTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {
         if (ssid.isBlank()) return@intent
 
@@ -294,6 +286,10 @@ class AutoTunnelViewModel(
 
     fun setRespectOtherVpn(enabled: Boolean) = intent {
         autoTunnelRepository.updateRespectOtherVpn(enabled)
+    }
+
+    fun setTunnelFallback(enabled: Boolean) = intent {
+        autoTunnelRepository.updateTunnelFallback(enabled)
     }
 
     fun removeTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {

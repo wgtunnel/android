@@ -23,6 +23,10 @@ interface TunnelNotificationService {
 
     fun showSeamlessRecoveryAttempt(tunnelName: String)
 
+    fun showFailedOver(fromName: String, toName: String)
+
+    fun showStoppedUnreachable(tunnelName: String)
+
     fun showVpnRequired()
 
     fun showKillSwitchPermissionLost()

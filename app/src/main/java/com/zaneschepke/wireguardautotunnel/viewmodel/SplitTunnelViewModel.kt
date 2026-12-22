@@ -65,12 +65,12 @@ class SplitTunnelViewModel(
                 ) { lists, settingsAndGlobal, status ->
                     Triple(lists, settingsAndGlobal, status)
                 }
-                .collect { (lists, settingsAndGlobal, status) ->
-                    val (settings, globalTunnel) = settingsAndGlobal
+                .collect { [lists, settingsAndGlobal, status] ->
+                    val [settings, globalTunnel] = settingsAndGlobal
                     reduce {
-                        val (packages, tunnels, incoming) = lists
+                        val [packages, tunnels, incoming] = lists
                         val tunnel = incoming ?: state.tunnel
-                        val restart = needsRestart(tunnel, settings, status)
+                        val restart = needsRestart(tunnel, tunnels, settings, status)
                         val override = globalOverrideSummary(tunnel, settings, globalTunnel)
                         val strict =
                             settings.strictSplitTunnelEnabled.takeIf {
@@ -90,7 +90,7 @@ class SplitTunnelViewModel(
                                 ?.let { id -> tunnels.firstOrNull { it.id == id } }
                         val entryFor =
                             if (multihopApplies) {
-                                tunnels.filter { it.entryTunnelId == tunnel?.id }.map { it.name }
+                                tunnels.filter { it.entryTunnelId == tunnel.id }.map { it.name }
                             } else {
                                 emptyList()
                             }
@@ -147,6 +147,7 @@ class SplitTunnelViewModel(
 
     private fun needsRestart(
         tunnel: TunnelConfig?,
+        tunnels: List<TunnelConfig>,
         settings: GeneralSettings,
         status: BackendStatus,
     ): Boolean {
@@ -156,25 +157,34 @@ class SplitTunnelViewModel(
         return if (tunnel.isGlobalConfig) {
             settings.isGlobalSplitTunnelEnabled && activeIds.isNotEmpty()
         } else {
-            !settings.isGlobalSplitTunnelEnabled && tunnel.id in activeIds
+            !settings.isGlobalSplitTunnelEnabled &&
+                (tunnel.id in activeIds ||
+                    runningExitsOf(tunnel.id, tunnels, activeIds).isNotEmpty())
         }
     }
+
+    // Running multihop tunnels that use this one as their entry, and so its bypassed apps
+    private fun runningExitsOf(id: Int, tunnels: List<TunnelConfig>, activeIds: Set<Int>) =
+        tunnels.filter {
+            it.entryTunnelId == id && it.id in activeIds
+        }
 
     suspend fun postSideEffect(globalSideEffect: GlobalSideEffect) {
         globalEffectRepository.post(globalSideEffect)
     }
 
     fun save(restart: Boolean = false) = intent {
-        val current = state
-        val tunnel = current.tunnel ?: return@intent
+        (val tunnel1 = tunnel, val activeBehavior, val includedPackages, val excludedPackages) =
+            state
+        val tunnel = tunnel1 ?: return@intent
         val config = tunnel.getConfig()
         val editableConfig = EditableConfig.from(config)
         val editableInterface = EditableInterface.from(config.`interface`)
-        val (included, excluded) =
-            when (current.activeBehavior) {
+        val [included, excluded] =
+            when (activeBehavior) {
                 SplitBehavior.ALL -> emptySet<String>() to emptySet()
-                SplitBehavior.INCLUDE -> current.includedPackages to emptySet()
-                SplitBehavior.EXCLUDE -> emptySet<String>() to current.excludedPackages
+                SplitBehavior.INCLUDE -> includedPackages to emptySet()
+                SplitBehavior.EXCLUDE -> emptySet<String>() to excludedPackages
             }
         val updatedInterface =
             editableInterface.copy(
@@ -190,8 +200,15 @@ class SplitTunnelViewModel(
             if (updatedTunnel.isGlobalConfig) {
                 tunnelCoordinator.restartActiveTunnels()
             } else {
-                tunnelCoordinator.stopTunnel(updatedTunnel.id)
-                tunnelCoordinator.startTunnel(updatedTunnel)
+                val activeIds = tunnelCoordinator.backendStatus.value.activeTunnels.keys
+                if (updatedTunnel.id in activeIds) {
+                    tunnelCoordinator.stopTunnel(updatedTunnel.id)
+                    tunnelCoordinator.startTunnel(updatedTunnel)
+                }
+                runningExitsOf(updatedTunnel.id, tunnelRepository.getAll(), activeIds).forEach {
+                    tunnelCoordinator.stopTunnel(it.id)
+                    tunnelCoordinator.startTunnel(it)
+                }
             }
         }
         postSideEffect(
@@ -229,10 +246,8 @@ class SplitTunnelViewModel(
         }
     }
 
-    fun applyCopySource() = intent {
-        val id = state.selectedCopySourceTunnelId ?: return@intent
-
-        val tunnel = tunnelRepository.getById(id) ?: return@intent
+    fun applyCopySource(sourceId: Int) = intent {
+        val tunnel = tunnelRepository.getById(sourceId) ?: return@intent
 
         val config = tunnel.getConfig()
         val included = config.`interface`.allIncludedApps.toSet()
@@ -242,12 +257,7 @@ class SplitTunnelViewModel(
                 activeBehavior = splitBehaviorOf(included, excluded),
                 includedPackages = included,
                 excludedPackages = excluded,
-                selectedCopySourceTunnelId = null,
             )
         }
-    }
-
-    fun selectCopySource(tunnelId: Int?) = intent {
-        reduce { state.copy(selectedCopySourceTunnelId = tunnelId) }
     }
 }

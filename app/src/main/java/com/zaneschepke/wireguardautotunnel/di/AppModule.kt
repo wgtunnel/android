@@ -13,7 +13,9 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.SelectedTunnelsRepo
 import com.zaneschepke.wireguardautotunnel.notification.AndroidNotificationService
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
 import com.zaneschepke.wireguardautotunnel.service.ServiceManager
+import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelEvents
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickResults
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.network.NetworkUtils
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
@@ -28,12 +30,12 @@ import com.zaneschepke.wireguardautotunnel.viewmodel.SettingsViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SplitTunnelViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SupportViewModel
+import com.zaneschepke.wireguardautotunnel.viewmodel.TunnelPickerViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.TunnelViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.android.ext.koin.androidContext
-import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -41,7 +43,6 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
-@OptIn(KoinExperimentalAPI::class)
 val appModule = module {
     single<CoroutineScope>(named(Scope.APPLICATION)) {
         CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -80,7 +81,7 @@ val appModule = module {
     single { NetworkUtils(get(named(Dispatcher.IO))) }
 
     viewModelOf(::AutoTunnelViewModel)
-    viewModel { (id: Int?) -> ConfigEditViewModel(get(), get(), get(), get(), get(), get(), id) }
+    viewModel { [id: Int?] -> ConfigEditViewModel(get(), get(), get(), get(), get(), get(), id) }
     viewModelOf(::DnsViewModel)
     viewModelOf(::GlobalAmneziaViewModel)
     viewModelOf(::LockdownViewModel)
@@ -89,9 +90,12 @@ val appModule = module {
     viewModelOf(::ProxySettingsViewModel)
     viewModelOf(::SettingsViewModel)
     viewModelOf(::SharedAppViewModel)
-    viewModel { (id: Int) -> SplitTunnelViewModel(get(), get(), get(), get(), get(), id) }
+    viewModel { [id: Int] -> SplitTunnelViewModel(get(), get(), get(), get(), get(), id) }
     viewModel { SupportViewModel(get(), get(), get()) }
-    viewModel { (id: Int) -> TunnelViewModel(get(), get(), get(), id) }
+    viewModelOf(::TunnelPickerViewModel)
+    single { TunnelPickResults() }
+    single { AutoTunnelEvents() }
+    viewModel { [id: Int] -> TunnelViewModel(get(), get(), get(), get(), get(), get(), get(), id) }
 
     singleOf(::AutoTunnelStateHolder)
 }

@@ -1,5 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.data.mapper
 
+import com.wgtunnel.backend.autotunnel.FailoverTiming
+import com.wgtunnel.backend.autotunnel.UnreachableAction
 import com.zaneschepke.wireguardautotunnel.data.entity.TunnelConfig as Entity
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig as Domain
 
@@ -21,6 +23,12 @@ fun Entity.toDomain(): Domain =
         isDDNSTunnel = isDDNSTunnel,
         groupId = groupId,
         entryTunnelId = entryTunnelId,
+        onUnreachable =
+            UnreachableAction.entries.getOrElse(onUnreachable) { UnreachableAction.KeepRetrying },
+        failoverTiming =
+            FailoverTiming.entries.getOrElse(failoverTiming) { FailoverTiming.AfterRecovery },
+        fallbackTunnelIds = fallbackTunnelIds.split(',').mapNotNull { it.trim().toIntOrNull() },
+        fallbackGroupId = fallbackGroupId,
     )
 
 fun Domain.toEntity(): Entity =
@@ -41,4 +49,8 @@ fun Domain.toEntity(): Entity =
         isDDNSTunnel = isDDNSTunnel,
         groupId = groupId,
         entryTunnelId = entryTunnelId,
+        onUnreachable = onUnreachable.ordinal,
+        failoverTiming = failoverTiming.ordinal,
+        fallbackTunnelIds = fallbackTunnelIds.joinToString(","),
+        fallbackGroupId = fallbackGroupId,
     )

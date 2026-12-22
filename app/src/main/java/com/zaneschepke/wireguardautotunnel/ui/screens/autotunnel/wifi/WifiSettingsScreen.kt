@@ -41,9 +41,9 @@ import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberRotatingH
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
-import com.zaneschepke.wireguardautotunnel.ui.navigation.TunnelNetwork
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreenSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.components.NetworkRuleInput
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
 import com.zaneschepke.wireguardautotunnel.util.extensions.asTitleString
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -68,7 +68,7 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
     var currentSsidText by rememberSaveable { mutableStateOf("") }
     var currentBssidText by rememberSaveable { mutableStateOf("") }
 
-    viewModel.collectSideEffect() {
+    viewModel.collectSideEffect {
         when (it) {
             AutoTunnelScreenSideEffect.BSSID_SAVED -> currentBssidText = ""
             AutoTunnelScreenSideEffect.SSID_SAVED -> currentSsidText = ""
@@ -77,8 +77,6 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
 
     LaunchedEffect(uiState.autoTunnelSettings.trustedNetworkSSIDs) { currentSsidText = "" }
     LaunchedEffect(uiState.autoTunnelSettings.trustedNetworkBSSIDs) { currentBssidText = "" }
-
-    val bssidFormatError = stringResource(R.string.invalid_bssid_format)
 
     Column(
         horizontalAlignment = Alignment.Start,
@@ -238,7 +236,7 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
                 description = {
                     DescriptionText(stringResource(R.string.tunnel_mapping_description))
                 },
-                onClick = { navController.push(Route.PreferredTunnel(TunnelNetwork.WIFI)) },
+                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.WIFI)) },
             )
         }
     }

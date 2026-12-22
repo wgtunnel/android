@@ -20,6 +20,7 @@ data class GlobalAppUiState(
     val isBatteryOptimizationShown: Boolean = false,
     val isAutoTunnelActive: Boolean = false,
     val tunnelNames: Map<Int, String> = emptyMap(),
+    val anyTunnelStopsWhenUnreachable: Boolean = false,
     val selectedTunnelCount: Int = 0,
     val canMoveToGroup: Boolean = false,
     val isReorderMode: Boolean = false,

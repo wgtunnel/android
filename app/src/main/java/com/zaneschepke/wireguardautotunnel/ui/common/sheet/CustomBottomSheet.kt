@@ -3,6 +3,8 @@ package com.zaneschepke.wireguardautotunnel.ui.common.sheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,23 +58,36 @@ fun CustomBottomSheet(
             }
             HorizontalDivider()
         }
-        options.forEachIndexed { index, option ->
-            SurfaceRow(
-                title = option.label,
-                onClick = option.onClick,
-                leading = { Icon(imageVector = option.leadingIcon, contentDescription = null) },
-                trailing =
-                    if (option.selected) {
-                        {
-                            Icon(
-                                imageVector = Icons.Outlined.Check,
-                                contentDescription = stringResource(R.string.selected),
-                            )
-                        }
-                    } else null,
-                description = option.description?.let { { DescriptionText(it) } },
-            )
-            if (index != options.size - 1) HorizontalDivider()
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            options.forEachIndexed {
+                index,
+                (
+                    val leadingIcon,
+                    val label,
+                    val onClick,
+                    val selected,
+                    val description1 = description,
+                    val enabled,
+                    val inactiveReason) ->
+                SurfaceRow(
+                    title = label,
+                    onClick = onClick,
+                    enabled = enabled,
+                    inactiveReason = inactiveReason,
+                    leading = { Icon(imageVector = leadingIcon, contentDescription = null) },
+                    trailing =
+                        if (selected) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Outlined.Check,
+                                    contentDescription = stringResource(R.string.selected),
+                                )
+                            }
+                        } else null,
+                    description = description1?.let { { DescriptionText(it) } },
+                )
+                if (index != options.size - 1) HorizontalDivider()
+            }
         }
     }
 }
@@ -83,4 +98,6 @@ data class SheetOption(
     val onClick: () -> Unit,
     val selected: Boolean = false,
     val description: String? = null,
+    val enabled: Boolean = true,
+    val inactiveReason: String? = null,
 )

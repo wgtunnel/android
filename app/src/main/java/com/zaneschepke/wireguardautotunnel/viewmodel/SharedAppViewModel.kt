@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
+import com.wgtunnel.backend.autotunnel.UnreachableAction
 import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigParseException
 import com.wgtunnel.parser.archive.ConfigArchive
@@ -224,7 +225,10 @@ class SharedAppViewModel(
             intent {
                 combine(
                         tunnelRepository.userTunnelsFlow
-                            .map { tuns -> tuns.associate { (val id, val name) -> id to name } }
+                            .map { tuns ->
+                                tuns.associate { (val id, val name) -> id to name } to
+                                    tuns.any { it.onUnreachable == UnreachableAction.Stop }
+                            }
                             .distinctUntilChanged(),
                         combine(settingsStore.flow, appLockManager.deviceLockAvailable, ::Pair),
                         autoTunnelStateHolder.active,
@@ -244,7 +248,7 @@ class SharedAppViewModel(
                             .distinctUntilChanged(),
                         appStateRepository.flow,
                     ) {
-                        tunNames,
+                        [tunNames, anyStopsWhenUnreachable],
                         [settings, deviceLockAvailable],
                         autoTunnelActive,
                         (
@@ -266,6 +270,7 @@ class SharedAppViewModel(
                             tunnelMode = settings.general.tunnelMode,
                             killSwitchEnabled = settings.lockdown.enabled,
                             tunnelNames = tunNames,
+                            anyTunnelStopsWhenUnreachable = anyStopsWhenUnreachable,
                             alreadyDonated = settings.display.alreadyDonated,
                             isAutoTunnelActive = autoTunnelActive,
                             isLocationDisclosureShown = isLocationDisclosureShown,

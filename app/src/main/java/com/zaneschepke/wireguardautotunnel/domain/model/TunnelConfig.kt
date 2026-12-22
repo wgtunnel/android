@@ -1,6 +1,8 @@
 package com.zaneschepke.wireguardautotunnel.domain.model
 
 import com.wgtunnel.backend.Tunnel
+import com.wgtunnel.backend.autotunnel.FailoverTiming
+import com.wgtunnel.backend.autotunnel.UnreachableAction
 import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.InterfaceSection
 import com.wgtunnel.parser.PeerSection
@@ -26,7 +28,20 @@ data class TunnelConfig(
     val isDDNSTunnel: Boolean = false,
     val groupId: Int? = null,
     val entryTunnelId: Int? = null,
+    val onUnreachable: UnreachableAction = UnreachableAction.KeepRetrying,
+    val failoverTiming: FailoverTiming = FailoverTiming.AfterRecovery,
+    val fallbackTunnelIds: List<Int> = emptyList(),
+    val fallbackGroupId: Int? = null,
 ) {
+
+    fun resolveFallbacks(tunnels: List<TunnelConfig>): List<TunnelConfig> {
+        val others = tunnels.filter { it.id != id && !it.isGlobalConfig }
+        return if (fallbackGroupId != null) {
+            others.filter { it.groupId == fallbackGroupId }.sortedBy { it.position }
+        } else {
+            fallbackTunnelIds.mapNotNull { fallback -> others.firstOrNull { it.id == fallback } }
+        }
+    }
 
     fun toSummary() = TunnelSummary(id = id, name = name)
 
@@ -112,6 +127,7 @@ data class TunnelConfig(
     }
 
     companion object {
+        const val MAX_FALLBACKS = 3
 
         fun fromConfig(config: Config, nameIfMissing: String? = null): TunnelConfig {
             return TunnelConfig(

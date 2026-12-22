@@ -22,6 +22,7 @@ fun Entity.toDomain(): Domain =
         isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
         wifiStopDelaySec = wifiStopDelaySec,
         isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
+        isTunnelFallbackEnabled = isTunnelFallbackEnabled,
     )
 
 fun Domain.toEntity(): Entity =
@@ -43,4 +44,5 @@ fun Domain.toEntity(): Entity =
         isAndroidAutoSettleEnabled = isAndroidAutoSettleEnabled,
         wifiStopDelaySec = wifiStopDelaySec,
         isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
+        isTunnelFallbackEnabled = isTunnelFallbackEnabled,
     )

@@ -70,6 +70,7 @@ class AutoTunnelService : LifecycleService() {
     private val tunnelsRepository: TunnelRepository by inject()
     private val tunnelCoordinator: TunnelCoordinator by inject()
     private val backend: Backend by inject()
+    private val autoTunnelEvents: AutoTunnelEvents by inject()
 
     // Kept out of the network flow, so a VPN change never restarts its settle. Shared, as the auto
     // tunnel state has more than one collector.
@@ -91,7 +92,7 @@ class AutoTunnelService : LifecycleService() {
         AutoTunnelReconciler(
             scope = CoroutineScope(lifecycleScope.coroutineContext + ioDispatcher),
             status = backend.status,
-            host = AndroidAutoTunnelHost(tunnelCoordinator, tunnelsRepository),
+            host = AndroidAutoTunnelHost(tunnelCoordinator, tunnelsRepository, autoTunnelEvents),
             startupSettle = STARTUP_SETTLE_MS.milliseconds,
         )
     }

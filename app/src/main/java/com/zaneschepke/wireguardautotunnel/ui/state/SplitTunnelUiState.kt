@@ -12,7 +12,6 @@ data class SplitTunnelUiState(
     val activeBehavior: SplitBehavior = SplitBehavior.ALL,
     val includedPackages: Set<String> = emptySet(),
     val excludedPackages: Set<String> = emptySet(),
-    val selectedCopySourceTunnelId: Int? = null,
     // Set once. Later emissions must not replace the app sets.
     val initialized: Boolean = false,
     val needsRestart: Boolean = false,
@@ -29,7 +28,7 @@ data class SplitTunnelUiState(
     fun multihopNote(): MultihopSplitNote? {
         val entry = multihopEntry ?: return null
         val config = runCatching { tunnel?.getConfig() }.getOrNull() ?: return null
-        val (included, excluded) =
+        val [included, excluded] =
             when (activeBehavior) {
                 SplitBehavior.ALL -> emptyList<String>() to emptyList()
                 SplitBehavior.INCLUDE -> includedPackages.toList() to emptyList()

@@ -120,6 +120,10 @@ configure<ApplicationExtension> {
                 "FILE_PROVIDER_AUTHORITY",
                 "\"${Constants.APP_NAME}.provider.debug\"",
             )
+            // LeakCanary stays installed but off unless built with -Pleakcanary=true
+            val leakCanary = providers.gradleProperty("leakcanary").getOrElse("false")
+            buildConfigField("boolean", "LEAK_CANARY", leakCanary)
+            resValue("bool", "leak_canary_add_launcher_icon", leakCanary)
         }
 
         create(Constants.NIGHTLY) {

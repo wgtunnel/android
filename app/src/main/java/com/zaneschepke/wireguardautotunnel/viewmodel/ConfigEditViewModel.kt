@@ -25,6 +25,9 @@ import com.zaneschepke.wireguardautotunnel.ui.state.TunnelSummary
 import com.zaneschepke.wireguardautotunnel.ui.state.shiftRootPositionsBy
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.asStringValue
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import org.orbitmvi.orbit.OrbitContainerHost
@@ -143,7 +146,7 @@ class ConfigEditViewModel(
             return@intent
         }
 
-        runCatching {
+        try {
             val config = state.draft.config.validatedConfig(state.draft.tunnelName)
 
             val tunnelConfig =
@@ -151,7 +154,7 @@ class ConfigEditViewModel(
                     // New tunnels land at the top
                     val groups = tunnelGroupRepository.getAll()
                     val tunnels = tunnelRepository.getAll()
-                    val (shiftedGroups, shiftedTunnels) =
+                    val [shiftedGroups, shiftedTunnels] =
                         shiftRootPositionsBy(groups, tunnels, count = 1)
                     tunnelGroupRepository.saveAll(shiftedGroups)
                     if (shiftedTunnels.isNotEmpty()) tunnelRepository.updateAll(shiftedTunnels)
@@ -180,18 +183,18 @@ class ConfigEditViewModel(
 
                 postSideEffect(GlobalSideEffect.PopBackStack)
             }
+        } catch (e: Exception) {
+            if (e is CancellationException) currentCoroutineContext().ensureActive()
+            log.e(e) { e.message ?: "Error" }
+
+            val message =
+                when (e) {
+                    is ConfigParseException -> e.asStringValue()
+                    else -> StringValue.StringResource(R.string.unknown_error)
+                }
+
+            postSideEffect(GlobalSideEffect.Snackbar(message, ToastType.Error))
         }
-            .onFailure {
-                log.e(it) { it.message ?: "Error" }
-
-                val message =
-                    when (it) {
-                        is ConfigParseException -> it.asStringValue()
-                        else -> StringValue.StringResource(R.string.unknown_error)
-                    }
-
-                postSideEffect(GlobalSideEffect.Snackbar(message, ToastType.Error))
-            }
     }
 
     fun onRemovePeer(index: Int) = intent {
@@ -271,21 +274,12 @@ class ConfigEditViewModel(
         }
     }
 
-    fun applyCopySource() = intent {
-        val id = state.ui.selectedCopySourceTunnelId ?: return@intent
-
-        val tunnel = tunnelRepository.getById(id) ?: return@intent
+    fun applyCopySource(sourceId: Int) = intent {
+        val tunnel = tunnelRepository.getById(sourceId) ?: return@intent
 
         reduce {
-            state.copy(
-                draft = state.draft.copy(config = EditableConfig.from(tunnel.getConfig())),
-                ui = state.ui.copy(selectedCopySourceTunnelId = null),
-            )
+            state.copy(draft = state.draft.copy(config = EditableConfig.from(tunnel.getConfig())))
         }
-    }
-
-    fun selectCopySource(tunnelId: Int?) = intent {
-        reduce { state.copy(ui = state.ui.copy(selectedCopySourceTunnelId = tunnelId)) }
     }
 
     fun onMimicChange(mimic: Mimic) = intent {
@@ -308,7 +302,7 @@ class ConfigEditViewModel(
     fun toggleAmneziaCompat() = intent {
         val current = state.draft.config.`interface`
 
-        val (show, updated) =
+        val [show, updated] =
             if (current.isAmneziaCompatibilityModeSet()) {
                 false to current.resetAmneziaProperties()
             } else {

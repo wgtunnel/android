@@ -31,12 +31,14 @@ import com.zaneschepke.wireguardautotunnel.di.tunnelBackendProviderModule
 import com.zaneschepke.wireguardautotunnel.di.workerModule
 import com.zaneschepke.wireguardautotunnel.domain.repository.IntegrationSettingsRepository
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
+import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelEvents
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.util.Constants
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.get
 import org.koin.android.ext.android.inject
@@ -120,7 +122,11 @@ class WireGuardAutoTunnel : Application(), KoinComponent, Configuration.Provider
         val provider = get<TunnelProvider>()
 
         // for notifications
-        dispatcher.bind(applicationScope, provider.events, tunnelCoordinator.errors)
+        dispatcher.bind(
+            applicationScope,
+            merge(provider.events, get<AutoTunnelEvents>().events),
+            tunnelCoordinator.errors,
+        )
         get<TunnelOriginHolder>().bind(applicationScope, tunnelCoordinator.actions)
         get<AppProvider>().bind(applicationScope)
 

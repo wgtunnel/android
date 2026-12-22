@@ -229,6 +229,20 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
         )
     }
 
+    override fun showFailedOver(fromName: String, toName: String) {
+        showEvent(
+            title = "${context.getString(R.string.tunnel_fallback)} • $toName",
+            message = context.getString(R.string.fallback_switched_message, fromName, toName),
+        )
+    }
+
+    override fun showStoppedUnreachable(tunnelName: String) {
+        showEvent(
+            title = "${context.getString(R.string.tunnel_fallback)} • $tunnelName",
+            message = context.getString(R.string.fallback_stopped_message, tunnelName),
+        )
+    }
+
     override fun showVpnRequired() {
         showError(notificationService.context.getString(R.string.vpn_permission_required))
     }

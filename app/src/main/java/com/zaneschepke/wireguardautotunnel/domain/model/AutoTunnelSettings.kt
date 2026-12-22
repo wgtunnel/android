@@ -21,4 +21,5 @@ data class AutoTunnelSettings(
     val isAndroidAutoSettleEnabled: Boolean = true,
     val wifiStopDelaySec: Int = WifiStopDelay.DEFAULT.seconds,
     val isRespectOtherVpnEnabled: Boolean = false,
+    val isTunnelFallbackEnabled: Boolean = true,
 )

@@ -166,6 +166,9 @@ fun SettingsScreen(
                     if (enabled && appMode == TunnelMode.VPN) {
                         Text(stringResource(R.string.kill_switch_limitations))
                     }
+                    if (enabled && sharedUiState.anyTunnelStopsWhenUnreachable) {
+                        Text(stringResource(R.string.kill_switch_unreachable_stop))
+                    }
                 }
             },
             confirmText = stringResource(R.string._continue),
@@ -274,7 +277,9 @@ fun SettingsScreen(
                         checked = sharedUiState.killSwitchEnabled,
                         onClick = {
                             if (
-                                sharedUiState.hasActiveTunnel || (it && appMode == TunnelMode.VPN)
+                                sharedUiState.hasActiveTunnel ||
+                                    (it && appMode == TunnelMode.VPN) ||
+                                    (it && sharedUiState.anyTunnelStopsWhenUnreachable)
                             ) {
                                 pendingKillSwitch = it
                             } else {

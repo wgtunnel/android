@@ -50,7 +50,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.ConfigGlobal
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Display
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Dns
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Donate
-import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.EntryTunnel
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.GlobalAmnezia
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.IPv6
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Language
@@ -62,7 +61,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Logs
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Monitoring
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.MonitoringAndRecovery
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Notifications
-import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.PreferredTunnel
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.ProxySettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Security
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Settings
@@ -75,7 +73,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.TunnelSettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Tunnels
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiPreferences
-import com.zaneschepke.wireguardautotunnel.ui.navigation.TunnelNetwork
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.GlobalAppUiState
@@ -587,16 +584,19 @@ fun currentRouteAsNavbarState(
                         showBottomItems = true,
                     )
                 }
-                is PreferredTunnel -> {
-                    val title =
-                        when (route.tunnelNetwork) {
-                            TunnelNetwork.MOBILE_DATA,
-                            TunnelNetwork.ETHERNET -> context.getString(R.string.preferred_tunnel)
-                            TunnelNetwork.WIFI -> context.getString(R.string.tunnel_mapping)
-                        }
+                is Route.TunnelPicker -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = title,
+                        topTitle = context.getString(route.kind.titleRes),
+                        showBottomItems = true,
+                    )
+                }
+                is Route.WifiRules -> {
+                    NavbarState(
+                        topLeading = { TvBackButton { navController.pop() } },
+                        topTitle =
+                            globalState.tunnelNames[route.id]
+                                ?: context.getString(R.string.tunnel_mapping),
                         showBottomItems = true,
                     )
                 }
@@ -678,10 +678,10 @@ fun currentRouteAsNavbarState(
                         showBottomItems = true,
                     )
                 }
-                is EntryTunnel -> {
+                is Route.Failover -> {
                     NavbarState(
                         topLeading = { TvBackButton { navController.pop() } },
-                        topTitle = context.getString(R.string.entry_tunnel),
+                        topTitle = context.getString(R.string.tunnel_fallback),
                         showBottomItems = true,
                     )
                 }

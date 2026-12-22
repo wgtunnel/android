@@ -145,6 +145,52 @@ class TunnelEventDispatcher(
                         )
                     }
 
+                    is TunnelEvent.FailedOver -> {
+                        val from = getTunnelName(event.fromTunnelId)
+                        val to = getTunnelName(event.toTunnelId)
+                        showOrNotify(
+                            scope = scope,
+                            foregroundAction = {
+                                globalEffectRepository.post(
+                                    Snackbar(
+                                        message =
+                                            DynamicString(
+                                                context.getString(
+                                                    R.string.fallback_switched_message,
+                                                    from,
+                                                    to,
+                                                ),
+                                            ),
+                                        type = ToastType.Info,
+                                    ),
+                                )
+                            },
+                            backgroundAction = { notificationManager.showFailedOver(from, to) },
+                        )
+                    }
+
+                    is TunnelEvent.StoppedUnreachable -> {
+                        val name = getTunnelName(event.tunnelId)
+                        showOrNotify(
+                            scope = scope,
+                            foregroundAction = {
+                                globalEffectRepository.post(
+                                    Snackbar(
+                                        message =
+                                            DynamicString(
+                                                context.getString(
+                                                    R.string.fallback_stopped_message,
+                                                    name,
+                                                ),
+                                            ),
+                                        type = ToastType.Warning,
+                                    ),
+                                )
+                            },
+                            backgroundAction = { notificationManager.showStoppedUnreachable(name) },
+                        )
+                    }
+
                     // Shown with the coordinator's errors below
                     is TunnelEvent.StartFailed -> Unit
                 }
