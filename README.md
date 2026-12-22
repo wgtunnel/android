@@ -366,6 +366,11 @@ Thank you to the following:
 
 WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
 
+## Trademarks
+
+"WG Tunnel" and the WG Tunnel logo are trademarks of Zane Schepke and aren't covered by
+the MIT License. Forks must use their own name, icon and app id. See [TRADEMARKS.md](TRADEMARKS.md).
+
 ## Contributing
 
 Any contributions in the form of feedback, issues, code, or translations are welcome and much
