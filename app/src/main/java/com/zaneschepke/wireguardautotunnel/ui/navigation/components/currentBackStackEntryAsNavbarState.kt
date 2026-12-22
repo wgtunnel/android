@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
@@ -296,6 +297,8 @@ fun currentRouteAsNavbarState(
                             var showOverflowMenu by remember { mutableStateOf(false) }
                             val showSystemApps by
                                 sharedViewModel.showSplitSystemApps.collectAsStateWithLifecycle()
+                            val appListSize by
+                                sharedViewModel.splitAppListSize.collectAsStateWithLifecycle()
                             Row {
                                 IconButton(
                                     onClick = {
@@ -333,6 +336,42 @@ fun currentRouteAsNavbarState(
                                             )
                                         },
                                     )
+                                    // Only the include and exclude modes have an app list
+                                    appListSize?.let { size ->
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.copy_app_list)) },
+                                            leadingIcon = {
+                                                Icon(
+                                                    Icons.Outlined.ContentCopy,
+                                                    contentDescription = null,
+                                                )
+                                            },
+                                            enabled = size > 0,
+                                            onClick = {
+                                                showOverflowMenu = false
+                                                sharedViewModel.postSideEffect(
+                                                    LocalSideEffect.CopyToClipboard,
+                                                )
+                                            },
+                                        )
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(stringResource(R.string.paste_app_list))
+                                            },
+                                            leadingIcon = {
+                                                Icon(
+                                                    Icons.Outlined.ContentPaste,
+                                                    contentDescription = null,
+                                                )
+                                            },
+                                            onClick = {
+                                                showOverflowMenu = false
+                                                sharedViewModel.postSideEffect(
+                                                    LocalSideEffect.PasteFromClipboard,
+                                                )
+                                            },
+                                        )
+                                    }
                                     DropdownMenuItem(
                                         text = {
                                             Text(

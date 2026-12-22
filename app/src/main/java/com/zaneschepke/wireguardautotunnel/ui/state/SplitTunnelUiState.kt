@@ -24,6 +24,13 @@ data class SplitTunnelUiState(
     // Exit tunnels that use this tunnel as their entry, when its app list changes their app list
     val entryFor: List<String> = emptyList(),
 ) {
+    fun selectedPackages(): Set<String> =
+        when (activeBehavior) {
+            SplitBehavior.INCLUDE -> includedPackages
+            SplitBehavior.EXCLUDE -> excludedPackages
+            SplitBehavior.ALL -> emptySet()
+        }
+
     /** What [multihopEntry] changes, for the lists as edited. */
     fun multihopNote(): MultihopSplitNote? {
         val entry = multihopEntry ?: return null

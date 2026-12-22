@@ -7,6 +7,8 @@ sealed class LocalSideEffect {
 
     data object CopyToClipboard : LocalSideEffect()
 
+    data object PasteFromClipboard : LocalSideEffect()
+
     sealed class Sheet : LocalSideEffect() {
 
         data object ImportTunnels : Sheet()

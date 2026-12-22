@@ -18,6 +18,7 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.rememberRestartToApplyChanges
+import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberClipboardHelper
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickResults
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
@@ -54,9 +55,19 @@ fun SplitTunnelScreen(
             onSave = viewModel::save,
         )
 
+    val clipboard = rememberClipboardHelper()
+    LaunchedEffect(uiState.isLoading, uiState.activeBehavior, uiState.selectedPackages().size) {
+        sharedViewModel.setSplitAppListSize(
+            if (uiState.isLoading || uiState.activeBehavior == SplitBehavior.ALL) null
+            else uiState.selectedPackages().size,
+        )
+    }
+
     sharedViewModel.collectSideEffect { sideEffect ->
         when (sideEffect) {
             is LocalSideEffect.SaveChanges -> requestApply()
+            is LocalSideEffect.CopyToClipboard -> viewModel.copyAppList { clipboard.copy(it) }
+            is LocalSideEffect.PasteFromClipboard -> clipboard.paste(viewModel::pasteAppList)
             is LocalSideEffect.Modal.SelectTunnel ->
                 navController.push(
                     Route.TunnelPicker(TunnelPickerKind.COPY_SPLIT, viewModel.tunnelId),
@@ -91,12 +102,7 @@ fun SplitTunnelScreen(
 
     SplitTunnelContent(
         activeBehavior = uiState.activeBehavior,
-        selectedPackages =
-            when (uiState.activeBehavior) {
-                SplitBehavior.INCLUDE -> uiState.includedPackages
-                SplitBehavior.EXCLUDE -> uiState.excludedPackages
-                SplitBehavior.ALL -> emptySet()
-            },
+        selectedPackages = uiState.selectedPackages(),
         installedPackages = uiState.installedPackages,
         onActiveBehaviorChange = { viewModel.setActiveBehavior(it) },
         onAppSelectionToggle = { appPackage, enabled ->

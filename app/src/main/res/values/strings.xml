@@ -457,6 +457,9 @@
     <string name="random_trailers" translatable="false">RandomTrailers</string>
     <string name="disable_cookies" translatable="false">DisableCookies</string>
     <string name="copy_from">Copy from</string>
+    <string name="copy_app_list">Copy app list</string>
+    <string name="paste_app_list">Paste app list</string>
+    <string name="no_app_ids_in_clipboard">No app IDs found in the clipboard</string>
     <string name="show_system_apps">Show system apps</string>
     <string name="hide_system_apps">Hide system apps</string>
     <string name="split_tunneling">Split tunneling</string>
@@ -571,6 +574,18 @@
         %1$s apps excluded
     </string>
 
+    <plurals name="apps_copied">
+        <item quantity="one">Copied %d app</item>
+        <item quantity="other">Copied %d apps</item>
+    </plurals>
+    <plurals name="apps_pasted">
+        <item quantity="one">Selected %d app</item>
+        <item quantity="other">Selected %d apps</item>
+    </plurals>
+    <plurals name="apps_pasted_some_missing">
+        <item quantity="one">Selected %1$d app, %2$d not installed</item>
+        <item quantity="other">Selected %1$d apps, %2$d not installed</item>
+    </plurals>
     <plurals name="apps_tunneled">
         <item quantity="one">%d app tunneled</item>
         <item quantity="other">%d apps tunneled</item>

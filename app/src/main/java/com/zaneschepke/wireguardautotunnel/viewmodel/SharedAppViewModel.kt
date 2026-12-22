@@ -154,7 +154,16 @@ class SharedAppViewModel(
         if (splitSystemAppsTunnelId == tunnelId) {
             splitSystemAppsTunnelId = null
             _showSplitSystemApps.value = false
+            _splitAppListSize.value = null
         }
+    }
+
+    // How many apps the split tunnel screen has selected, null when it shows no app list
+    private val _splitAppListSize = MutableStateFlow<Int?>(null)
+    val splitAppListSize = _splitAppListSize.asStateFlow()
+
+    fun setSplitAppListSize(size: Int?) {
+        _splitAppListSize.value = size
     }
 
     val strictSplitNotice =

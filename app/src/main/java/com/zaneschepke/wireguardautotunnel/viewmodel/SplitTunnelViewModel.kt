@@ -15,6 +15,8 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.InstalledPackageRep
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.SplitBehavior
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.formatPackageNames
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.parsePackageNames
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.splitBehaviorOf
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableConfig
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableInterface
@@ -165,8 +167,8 @@ class SplitTunnelViewModel(
 
     // Running multihop tunnels that use this one as their entry, and so its bypassed apps
     private fun runningExitsOf(id: Int, tunnels: List<TunnelConfig>, activeIds: Set<Int>) =
-        tunnels.filter {
-            it.entryTunnelId == id && it.id in activeIds
+        tunnels.filter { (val id1 = id, val entryTunnelId) ->
+            entryTunnelId == id && id1 in activeIds
         }
 
     suspend fun postSideEffect(globalSideEffect: GlobalSideEffect) {
@@ -244,6 +246,61 @@ class SplitTunnelViewModel(
                 }
             }
         }
+    }
+
+    fun copyAppList(copy: (String) -> Unit) = intent {
+        val packages = state.selectedPackages()
+        if (packages.isEmpty()) return@intent
+        copy(formatPackageNames(packages))
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                StringValue.PluralResource(R.plurals.apps_copied, packages.size, packages.size),
+                ToastType.Success,
+            ),
+        )
+    }
+
+    fun pasteAppList(text: String?) = intent {
+        if (state.activeBehavior == SplitBehavior.ALL) return@intent
+        val pasted = parsePackageNames(text.orEmpty())
+        if (pasted.isEmpty()) {
+            postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(R.string.no_app_ids_in_clipboard),
+                    ToastType.Warning,
+                ),
+            )
+            return@intent
+        }
+        val installed = state.installedPackages.mapTo(HashSet()) { it.packageName }
+        // Android rejects a VPN app list with apps that aren't installed
+        val [found, missing] = pasted.partition { it in installed }
+        reduce {
+            when (state.activeBehavior) {
+                SplitBehavior.ALL -> state
+                SplitBehavior.INCLUDE ->
+                    state.copy(includedPackages = state.includedPackages + found)
+                SplitBehavior.EXCLUDE ->
+                    state.copy(excludedPackages = state.excludedPackages + found)
+            }
+        }
+        val message =
+            if (missing.isEmpty()) {
+                StringValue.PluralResource(R.plurals.apps_pasted, found.size, found.size)
+            } else {
+                StringValue.PluralResource(
+                    R.plurals.apps_pasted_some_missing,
+                    found.size,
+                    found.size,
+                    missing.size,
+                )
+            }
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                message,
+                if (found.isEmpty()) ToastType.Warning else ToastType.Success,
+            ),
+        )
     }
 
     fun applyCopySource(sourceId: Int) = intent {
