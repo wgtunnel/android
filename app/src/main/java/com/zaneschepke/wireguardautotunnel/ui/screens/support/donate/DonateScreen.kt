@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
@@ -43,6 +44,7 @@ fun DonateScreen(viewModel: SettingsViewModel = koinViewModel()) {
     val uiState by viewModel.collectAsState()
     if (uiState.isLoading) return
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navController = LocalNavController.current
     val isGoogleFlavor = remember { BuildConfig.FLAVOR == Constants.GOOGLE_PLAY_FLAVOR }
     Column(
@@ -74,7 +76,7 @@ fun DonateScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.github_sponsors),
                     trailing = { Icon(Icons.AutoMirrored.Outlined.Launch, null) },
                     onClick = {
-                        context.openWebUrl(context.getString(R.string.github_sponsors_url))
+                        context.openWebUrl(resources.getString(R.string.github_sponsors_url))
                     },
                 )
                 SurfaceRow(
@@ -87,7 +89,7 @@ fun DonateScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     title = stringResource(R.string.liberapay),
                     trailing = { Icon(Icons.AutoMirrored.Outlined.Launch, null) },
-                    onClick = { context.openWebUrl(context.getString(R.string.liberapay_url)) },
+                    onClick = { context.openWebUrl(resources.getString(R.string.liberapay_url)) },
                 )
                 SurfaceRow(
                     leading = {
@@ -99,7 +101,7 @@ fun DonateScreen(viewModel: SettingsViewModel = koinViewModel()) {
                     },
                     title = stringResource(R.string.kofi),
                     trailing = { Icon(Icons.AutoMirrored.Outlined.Launch, null) },
-                    onClick = { context.openWebUrl(context.getString(R.string.kofi_url)) },
+                    onClick = { context.openWebUrl(resources.getString(R.string.kofi_url)) },
                 )
             } else {
                 GoogleDonationMessage()

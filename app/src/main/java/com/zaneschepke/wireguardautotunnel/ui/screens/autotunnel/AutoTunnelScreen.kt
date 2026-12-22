@@ -40,6 +40,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
@@ -76,6 +77,7 @@ fun AutoTunnelScreen(
     sharedViewModel: SharedAppViewModel = koinActivityViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navController = LocalNavController.current
     val isTv = LocalIsAndroidTV.current
 
@@ -157,18 +159,18 @@ fun AutoTunnelScreen(
         }
         Column {
             val [title, buttonText, icon] =
-                remember(uiState.autoTunnelActive) {
+                remember(uiState.autoTunnelActive, resources) {
                     when (uiState.autoTunnelActive) {
                         true ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_running),
-                                context.getString(R.string.stop),
+                                resources.getString(R.string.auto_tunnel_running),
+                                resources.getString(R.string.stop),
                                 Icons.Outlined.CheckCircle,
                             )
                         false ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_not_running),
-                                context.getString(R.string.start),
+                                resources.getString(R.string.auto_tunnel_not_running),
+                                resources.getString(R.string.start),
                                 Icons.Outlined.Info,
                             )
                     }
@@ -206,14 +208,15 @@ fun AutoTunnelScreen(
             )
 
             val localizedNetworkType by
-                remember(uiState.connectivityState) {
+                remember(uiState.connectivityState, resources) {
                     derivedStateOf {
                         when (uiState.connectivityState?.activeNetwork) {
-                            is ActiveNetwork.Wifi -> context.getString(R.string.wifi)
-                            is ActiveNetwork.Ethernet -> context.getString(R.string.ethernet)
-                            is ActiveNetwork.Cellular -> context.getString(R.string.mobile_data)
-                            is ActiveNetwork.Disconnected -> context.getString(R.string.no_network)
-                            null -> context.getString(R.string.no_network)
+                            is ActiveNetwork.Wifi -> resources.getString(R.string.wifi)
+                            is ActiveNetwork.Ethernet -> resources.getString(R.string.ethernet)
+                            is ActiveNetwork.Cellular -> resources.getString(R.string.mobile_data)
+                            is ActiveNetwork.Disconnected ->
+                                resources.getString(R.string.no_network)
+                            null -> resources.getString(R.string.no_network)
                         }
                     }
                 }

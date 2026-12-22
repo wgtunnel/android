@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
@@ -250,6 +251,7 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             val context = LocalContext.current
+            val resources = LocalResources.current
             val isTv = isRunningOnTv()
             val uiState by viewModel.collectAsState()
 
@@ -318,7 +320,7 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             toaster.show(
                                 message =
-                                    context.getString(R.string.local_network_permission_denied),
+                                    resources.getString(R.string.local_network_permission_denied),
                                 type = ToastType.Warning,
                                 duration = 6000.milliseconds,
                             )
@@ -534,7 +536,9 @@ class MainActivity : AppCompatActivity() {
                                 showLocalNetworkRationale = false
                                 toaster.show(
                                     message =
-                                        context.getString(R.string.local_network_permission_denied),
+                                        resources.getString(
+                                            R.string.local_network_permission_denied,
+                                        ),
                                     type = ToastType.Warning,
                                     duration = 6000.milliseconds,
                                 )
@@ -605,16 +609,16 @@ class MainActivity : AppCompatActivity() {
                             viewModel.setShouldShowDonationSnackbar(false)
                             toaster.show(
                                 message =
-                                    context.getString(R.string.donation_prompt_prefix) +
+                                    resources.getString(R.string.donation_prompt_prefix) +
                                         " " +
-                                        context.getString(R.string.donation_prompt_link) +
+                                        resources.getString(R.string.donation_prompt_link) +
                                         " " +
-                                        context.getString(R.string.donation_prompt_suffix),
+                                        resources.getString(R.string.donation_prompt_suffix),
                                 type = ToastType.Normal,
                                 duration = 30_000L.milliseconds,
                                 action =
                                     TextToastAction(
-                                        text = context.getString(R.string.donate_title),
+                                        text = resources.getString(R.string.donate_title),
                                         onClick = { toastId ->
                                             toaster.dismiss(toastId)
                                             navController.push(Route.Donate)
@@ -628,7 +632,7 @@ class MainActivity : AppCompatActivity() {
                         if (!uiState.isDesktopPromptShown) {
                             viewModel.setDesktopPromptShown(true)
                             toaster.show(
-                                message = context.getString(R.string.desktop_prompt_message),
+                                message = resources.getString(R.string.desktop_prompt_message),
                                 icon = Icons.Outlined.Celebration,
                                 type = ToastType.Normal,
                                 duration = 10_000L.milliseconds,

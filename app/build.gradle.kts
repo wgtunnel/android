@@ -38,6 +38,9 @@ configure<ApplicationExtension> {
 
     androidResources { generateLocaleConfig = true }
 
+    // Translations come from Crowdin and fall back to English until they land
+    lint { disable += "MissingTranslation" }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
