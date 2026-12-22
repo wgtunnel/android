@@ -122,11 +122,13 @@ If WG Tunnel is useful to you, please consider [sponsoring the project](https://
 <p align="center">
   <b>Top Sponsors</b>
   <br />
+  <br />
   <a href="https://getblancvpn.com"><img src="https://raw.githubusercontent.com/wgtunnel/sponsors/master/output/top/blancvpn.svg" alt="BlancVPN" height="64" /></a>
 </p>
 
 <p align="center">
   <b>Backers</b>
+  <br />
   <br />
   <a href="https://liberapay.com/~1937554"><img src="https://seccdn.libravatar.org/avatar/794c23cf2741c7fe1d952b1c8698f8d4?s=160&amp;d=404&amp;=1" alt="Liberapay patron" title="Liberapay patron" width="40" height="40" /></a>
 </p>
