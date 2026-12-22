@@ -23,9 +23,13 @@ val Straw = Color(0xFFD4C483)
 
 val Disabled = CoolGray.copy(alpha = 0.4f)
 
-// Other colors
+// Config syntax colors, fixed so they stand out from the accent. Darker on light backgrounds.
 val ConfigHeaderColor = Color(0xFFBB86FC)
 val ConfigKeyColor = Color(0xFF03DAC5)
+val ConfigHeaderColorLight = Color(0xFF7B3FC4)
+val ConfigKeyColorLight = Color(0xFF00796B)
+
+// Other colors
 val Heart = Color(0xFFDB61A2)
 
 // Light mode's background, kept from the original light theme
