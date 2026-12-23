@@ -2,15 +2,15 @@ package com.zaneschepke.wireguardautotunnel.ui.theme
 
 import android.app.Activity
 import android.content.Context
-import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -26,6 +26,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.materialkolor.dynamicColorScheme
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
+import androidx.core.graphics.drawable.toDrawable
 
 enum class Theme {
     SYSTEM,
@@ -186,7 +187,6 @@ val ColorScheme.selectedTint: Color
  * @param drawWindowBackground paints the window in the theme's surface, so the moment between the
  *   splash screen and the first frame matches. Off for translucent activities.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WireguardAutoTunnelTheme(
     config: ThemeConfig = ThemeConfig(),
@@ -196,7 +196,7 @@ fun WireguardAutoTunnelTheme(
     val context = LocalContext.current
     val isTv = LocalIsAndroidTV.current
     val systemDark = isSystemInDarkTheme()
-    val (colorScheme, isDark) =
+    val [colorScheme, isDark] =
         remember(config, systemDark) { colorSchemeFor(config, context, systemDark) }
 
     val view = LocalView.current
@@ -210,42 +210,53 @@ fun WireguardAutoTunnelTheme(
             insetsController.isAppearanceLightNavigationBars = !isDark
             // Screens are drawn in the surface color
             if (drawWindowBackground) {
-                window.setBackgroundDrawable(ColorDrawable(colorScheme.surface.toArgb()))
+                window.setBackgroundDrawable(colorScheme.surface.toArgb().toDrawable())
             }
         }
     }
 
+    // A ring reads better across a room than a tint, so TV focus uses Material's inset ring
+    val rippleThemeConfig =
+        if (isTv) RippleDefaults.InsetFocusRingThemeConfiguration
+        else RippleDefaults.OpacityFocusThemeConfiguration
     val rippleConfig =
-        RippleConfiguration(
-            color = colorScheme.primary,
-            rippleAlpha =
-                when {
-                    isTv ->
-                        RippleAlpha(
-                            pressedAlpha = 0.5f,
-                            focusedAlpha = 0.4f,
-                            draggedAlpha = 0.2f,
-                            hoveredAlpha = 0.4f,
-                        )
-                    // Faint ripples vanish on near-black backgrounds
-                    colorScheme.isNearBlack ->
+        if (isTv) {
+            RippleConfiguration(
+                focus =
+                    RippleConfiguration.Focus.InsetRing(
+                        outerStrokeColor = colorScheme.primary,
+                        innerStrokeColor = colorScheme.onPrimary,
+                    ),
+                color = colorScheme.primary,
+            )
+        } else {
+            // The replacement API can't set strengths, and faint ripples vanish on near-black
+            @Suppress("DEPRECATION")
+            RippleConfiguration(
+                color = colorScheme.primary,
+                rippleAlpha =
+                    if (colorScheme.isNearBlack) {
                         RippleAlpha(
                             pressedAlpha = 0.3f,
                             focusedAlpha = 0.2f,
                             draggedAlpha = 0.3f,
                             hoveredAlpha = 0.2f,
                         )
-                    else ->
+                    } else {
                         RippleAlpha(
                             pressedAlpha = 0.2f,
                             focusedAlpha = 0.1f,
                             draggedAlpha = 0.2f,
                             hoveredAlpha = 0.1f,
                         )
-                },
-        )
+                    },
+            )
+        }
 
-    CompositionLocalProvider(LocalRippleConfiguration provides rippleConfig) {
+    CompositionLocalProvider(
+        LocalRippleThemeConfiguration provides rippleThemeConfig,
+        LocalRippleConfiguration provides rippleConfig,
+    ) {
         MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
     }
 }

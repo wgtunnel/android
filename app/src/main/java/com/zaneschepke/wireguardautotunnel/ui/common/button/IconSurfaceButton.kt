@@ -16,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,13 +37,22 @@ fun IconSurfaceButton(
         } else {
             null
         }
+    val shape = RoundedCornerShape(8.dp)
     Card(
         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-        shape = RoundedCornerShape(8.dp),
+        shape = shape,
         border = border,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
-        Box(modifier = Modifier.clickable { onClick() }.fillMaxWidth()) {
+        Box(
+            modifier =
+                Modifier.clickable(
+                        interactionSource = null,
+                        indication = ripple(focusRingShape = shape),
+                        onClick = onClick,
+                    )
+                    .fillMaxWidth(),
+        ) {
             Column(
                 modifier =
                     modifier

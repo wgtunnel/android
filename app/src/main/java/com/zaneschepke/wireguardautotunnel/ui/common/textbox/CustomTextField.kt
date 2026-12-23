@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 
 @Composable
 fun CustomTextField(
@@ -239,7 +240,8 @@ private fun FieldContainer(
                     cursorColor = MaterialTheme.colorScheme.primary,
                 ),
         shape = RoundedCornerShape(8.dp),
-        focusedBorderThickness = 0.5.dp,
+        // On TV, as wide as the focus ring on other controls, so the selected field stands out
+        focusedBorderThickness = if (LocalIsAndroidTV.current) 2.dp else 0.5.dp,
         unfocusedBorderThickness = 0.5.dp,
         modifier = Modifier.height(48.dp),
     )

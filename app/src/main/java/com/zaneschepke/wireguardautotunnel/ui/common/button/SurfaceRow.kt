@@ -198,7 +198,8 @@ fun SurfaceRow(
                     if (inactiveReason != null) {
                         RowNote(Icons.Outlined.Info, AnnotatedString(inactiveReason))
                     }
-                    if (link != null) {
+                    // The D-pad can't reach text links, and most TVs have no browser to open them
+                    if (link != null && !isTv) {
                         RowNote(
                             Icons.AutoMirrored.Outlined.MenuBook,
                             buildAnnotatedString {

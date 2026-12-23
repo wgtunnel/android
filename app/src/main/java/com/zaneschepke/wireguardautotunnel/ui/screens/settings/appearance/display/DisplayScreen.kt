@@ -3,6 +3,7 @@ package com.zaneschepke.wireguardautotunnel.ui.screens.settings.appearance.displ
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,9 +24,11 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,6 +50,8 @@ import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.AccentColorPickerDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
+import com.zaneschepke.wireguardautotunnel.ui.common.modifier.HideInsetFocusRing
+import com.zaneschepke.wireguardautotunnel.ui.common.modifier.outsideFocusRing
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.CustomBottomSheet
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.SheetOption
 import com.zaneschepke.wireguardautotunnel.ui.theme.AccentPresets
@@ -225,32 +230,42 @@ private fun Swatch(
 ) {
     val outline = MaterialTheme.colorScheme.outline
     val ring = MaterialTheme.colorScheme.onSurface
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier =
-            Modifier.size(40.dp)
-                .clip(CircleShape)
-                .then(
-                    when {
-                        color != null && selected ->
-                            Modifier.background(color).border(2.dp, ring, CircleShape)
-                        color != null -> Modifier.background(color)
-                        else -> Modifier.border(1.dp, outline, CircleShape)
+    val interactionSource = remember { MutableInteractionSource() }
+    // Material's ring would land on the selected swatch's border
+    HideInsetFocusRing {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier.size(40.dp)
+                    .outsideFocusRing(interactionSource, CircleShape)
+                    .clip(CircleShape)
+                    .then(
+                        when {
+                            color != null && selected ->
+                                Modifier.background(color).border(2.dp, ring, CircleShape)
+                            color != null -> Modifier.background(color)
+                            else -> Modifier.border(1.dp, outline, CircleShape)
+                        },
+                    )
+                    .clickable(
+                        interactionSource = interactionSource,
+                        indication = ripple(),
+                        role = Role.RadioButton,
+                        onClick = onClick,
+                    )
+                    .semantics {
+                        contentDescription = description
+                        this.selected = selected
                     },
+        ) {
+            if (icon != null) {
+                Icon(
+                    icon,
+                    contentDescription = null,
+                    tint = color?.let { contentColorFor(it) } ?: outline,
+                    modifier = Modifier.size(20.dp),
                 )
-                .clickable(role = Role.RadioButton, onClick = onClick)
-                .semantics {
-                    contentDescription = description
-                    this.selected = selected
-                },
-    ) {
-        if (icon != null) {
-            Icon(
-                icon,
-                contentDescription = null,
-                tint = color?.let { contentColorFor(it) } ?: outline,
-                modifier = Modifier.size(20.dp),
-            )
+            }
         }
     }
 }
