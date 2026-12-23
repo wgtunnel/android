@@ -62,9 +62,12 @@ fun filterAndSortPackages(
                 query.isBlank() ||
                     pkg.name.contains(query, ignoreCase = true) ||
                     pkg.packageName.contains(query, ignoreCase = true)
-            // A selected system app stays visible.
+            // A selected system app stays visible, and a search finds system apps too
             val showPackage =
-                showSystemApps || !pkg.isSystem || selectedPackages.contains(pkg.packageName)
+                showSystemApps ||
+                    !pkg.isSystem ||
+                    query.isNotBlank() ||
+                    selectedPackages.contains(pkg.packageName)
             matchesQuery && showPackage
         }
         .sortedWith(
