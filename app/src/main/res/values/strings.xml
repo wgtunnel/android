@@ -13,6 +13,7 @@
     <string name="privacy_policy_url" translatable="false">https://wgtunnel.com/privacy-policy/</string>
     <string name="docs_wildcards" translatable="false">https://wgtunnel.com/docs/auto-tunneling</string>
     <string name="docs_remote_control" translatable="false">https://wgtunnel.com/docs/android/settings#remote-app-control-with-intents</string>
+    <string name="docs_adguard" translatable="false">https://wgtunnel.com/docs/app-modes#adguard</string>
     <string name="matrix_url" translatable="false">https://matrix.to/#/#wg-tunnel-space:matrix.org</string>
     <string name="telegram_url" translatable="false">https://t.me/wgtunnel</string>
     <string name="desktop_download_url" translatable="false">https://wgtunnel.com/download</string>
@@ -286,6 +287,14 @@
     <string name="password">Password</string>
     <string name="proxy_credentials">Proxy credentials</string>
     <string name="proxy_settings">Proxy settings</string>
+    <string name="adguard_integration">AdGuard integration</string>
+    <string name="adguard_integration_desc">Sets up AdGuard\'s outbound proxy and keeps it on only while a tunnel is running</string>
+    <string name="automation_password">Automation password</string>
+    <string name="setup_steps">Setup steps</string>
+    <string name="not_set">Not set</string>
+    <string name="require_login">Require login</string>
+    <string name="require_login_desc">Apps need this username and password to use the proxies</string>
+    <string name="adguard_credentials_unsupported">AdGuard can\'t use proxy credentials containing &amp; or =</string>
     <string name="vpn" translatable="false">VPN</string>
     <string name="android_integrations">Android integrations</string>
     <string name="show_password">Show password</string>

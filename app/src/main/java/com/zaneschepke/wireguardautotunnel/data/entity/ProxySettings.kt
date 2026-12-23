@@ -16,4 +16,7 @@ data class ProxySettings(
     @ColumnInfo(name = "http_proxy_bind_address") val httpProxyBindAddress: String? = null,
     @ColumnInfo(name = "proxy_username") val proxyUsername: String? = null,
     @ColumnInfo(name = "proxy_password") val proxyPassword: String? = null,
+    @ColumnInfo(name = "adguard_integration_enabled", defaultValue = "0")
+    val adGuardAutomationEnabled: Boolean = false,
+    @ColumnInfo(name = "adguard_automation_password") val adGuardAutomationPassword: String? = null,
 )

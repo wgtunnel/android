@@ -13,6 +13,8 @@ fun Entity.toDomain(): Domain =
         proxyUsername = proxyUsername,
         proxyPassword = proxyPassword,
         allowSocks4 = allowSocks4,
+        adGuardAutomationEnabled = adGuardAutomationEnabled,
+        adGuardAutomationPassword = adGuardAutomationPassword,
     )
 
 fun Domain.toEntity(): Entity =
@@ -25,4 +27,6 @@ fun Domain.toEntity(): Entity =
         proxyUsername = proxyUsername,
         proxyPassword = proxyPassword,
         allowSocks4 = allowSocks4,
+        adGuardAutomationEnabled = adGuardAutomationEnabled,
+        adGuardAutomationPassword = adGuardAutomationPassword,
     )

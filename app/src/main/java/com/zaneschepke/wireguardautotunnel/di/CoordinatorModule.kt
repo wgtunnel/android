@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.di
 
+import com.zaneschepke.wireguardautotunnel.core.integration.AdGuardAutomation
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AppBoostrapCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.DnsSettingsCoordinator
@@ -35,8 +36,10 @@ val coordinatorModule = module {
             get(),
             get(),
             get(),
+            get(),
             get(named(Scope.APPLICATION)),
         )
     }
+    single { AdGuardAutomation(get(), get(), get(), get(named(Scope.APPLICATION))) }
     singleOf(::AppBoostrapCoordinator)
 }

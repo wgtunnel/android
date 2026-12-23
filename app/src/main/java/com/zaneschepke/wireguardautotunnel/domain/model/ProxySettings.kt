@@ -12,6 +12,8 @@ data class ProxySettings(
     val proxyUsername: String? = null,
     val proxyPassword: String? = null,
     val allowSocks4: Boolean = false,
+    val adGuardAutomationEnabled: Boolean = false,
+    val adGuardAutomationPassword: String? = null,
 ) {
     // SOCKS4 has no auth mechanism, so the toggle only ever takes effect when no
     // username/password is configured.
@@ -22,7 +24,7 @@ data class ProxySettings(
         val socks5 =
             if (socks5ProxyEnabled) {
                 parseAddress(socks5ProxyBindAddress ?: DEFAULT_SOCKS_BIND_ADDRESS)?.let {
-                    (host, port) ->
+                    [host, port] ->
                     ProxyConfig.Socks5(
                         host = host,
                         port = port,
@@ -35,7 +37,7 @@ data class ProxySettings(
 
         val http =
             if (httpProxyEnabled) {
-                parseAddress(httpProxyBindAddress ?: DEFAULT_HTTP_BIND_ADDRESS)?.let { (host, port)
+                parseAddress(httpProxyBindAddress ?: DEFAULT_HTTP_BIND_ADDRESS)?.let { [host, port]
                     ->
                     ProxyConfig.Http(
                         host = host,

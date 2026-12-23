@@ -8,6 +8,8 @@ import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigReconciler
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.event.TunnelErrorEvent
+import com.zaneschepke.wireguardautotunnel.core.integration.AdGuardAutomation
+import com.zaneschepke.wireguardautotunnel.core.integration.hasProxyTunnel
 import com.zaneschepke.wireguardautotunnel.core.tunnel.StrictSplitDefaults
 import com.zaneschepke.wireguardautotunnel.core.tunnel.TunnelProvider
 import com.zaneschepke.wireguardautotunnel.data.repository.RoomDnsSettingsRepository
@@ -63,6 +65,7 @@ class TunnelCoordinator(
     lockdownModeRepository: LockdownSettingsRepository,
     private val appStateRepository: AppStateRepository,
     private val strictSplitDefaults: StrictSplitDefaults,
+    private val adGuardAutomation: AdGuardAutomation,
     scope: CoroutineScope,
 ) {
 
@@ -239,7 +242,7 @@ class TunnelCoordinator(
     // replaces it
     private suspend fun startExclusive(config: TunnelConfig, source: TunnelActionSource) {
         if (backendStatus.value.activeTunnels.isNotEmpty()) {
-            stopActiveTunnelsInternal(source, persistLastActive = false)
+            stopActiveTunnelsInternal(source, persistLastActive = false, handOff = true)
         }
 
         startTunnelInternal(config, source)
@@ -417,7 +420,7 @@ class TunnelCoordinator(
         val configs =
             backendStatus.value.activeTunnels.keys.mapNotNull { tunnelRepository.getById(it) }
         if (configs.isEmpty()) return@withLock
-        stopActiveTunnelsInternal(TunnelActionSource.USER, persistLastActive = true)
+        stopActiveTunnelsInternal(TunnelActionSource.USER, persistLastActive = true, handOff = true)
         configs.forEach { startTunnelInternal(it, TunnelActionSource.USER) }
     }
 
@@ -491,6 +494,13 @@ class TunnelCoordinator(
             .ifEmpty { listOfNotNull(tunnelRepository.getDefaultTunnel()) }
 
     private suspend fun stopTunnelInternal(id: Int, source: TunnelActionSource) {
+        val active = backendStatus.value.activeTunnels
+        val isLastProxyTunnel =
+            active[id]?.mode is BackendMode.Proxy &&
+                active.none { [otherId, tunnel] ->
+                    otherId != id && tunnel.mode is BackendMode.Proxy
+                }
+        if (isLastProxyTunnel) adGuardAutomation.beforeProxyStop()
         tunnelProvider
             .stopTunnel(id)
             .onSuccess {
@@ -502,11 +512,19 @@ class TunnelCoordinator(
             .onFailure { _errors.emit(TunnelErrorEvent.from(it, id)) }
     }
 
+    /**
+     * [handOff] means a start follows right away, so AdGuard keeps pointing at the proxy instead of
+     * sending traffic outside the tunnel for a moment.
+     */
     private suspend fun stopActiveTunnelsInternal(
         source: TunnelActionSource = TunnelActionSource.USER,
         persistLastActive: Boolean,
+        handOff: Boolean = false,
     ) {
         val active = tunnelProvider.backendStatus.value.activeTunnels
+        if (!handOff && tunnelProvider.backendStatus.value.hasProxyTunnel()) {
+            adGuardAutomation.beforeProxyStop()
+        }
 
         active.keys.forEach { id ->
             _actions.emit(TunnelActionEvent.Stopped(tunnelId = id, source = source))
