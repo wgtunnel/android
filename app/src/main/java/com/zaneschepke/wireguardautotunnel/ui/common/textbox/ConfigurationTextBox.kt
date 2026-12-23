@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,6 +37,7 @@ fun ConfigurationTextBox(
     supportingText: (@Composable () -> Unit)? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     textObfuscationMode: TextObfuscationMode? = null,
+    inputTransformation: InputTransformation? = null,
     enabled: Boolean = true,
     readOnly: Boolean = false,
     singleLine: Boolean = true,
@@ -50,6 +52,7 @@ fun ConfigurationTextBox(
             modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
             value = value,
             textObfuscationMode = textObfuscationMode,
+            inputTransformation = inputTransformation,
             singleLine = singleLine,
             interactionSource = interactionSource,
             onValueChange = onValueChange,

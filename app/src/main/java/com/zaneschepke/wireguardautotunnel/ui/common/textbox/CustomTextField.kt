@@ -8,12 +8,13 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActionScope
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.TextFieldColors
@@ -33,14 +34,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTextField(
     value: String,
@@ -61,111 +58,128 @@ fun CustomTextField(
     readOnly: Boolean = false,
     enabled: Boolean = true,
     textObfuscationMode: TextObfuscationMode? = null,
+    inputTransformation: InputTransformation? = null,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    if (textObfuscationMode != null) {
-        SecureTextField(
-            value = value,
-            onValueChange = onValueChange,
-            modifier = modifier,
-            textStyle = textStyle,
-            label = label,
-            containerColor = containerColor,
-            placeholder = placeholder,
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            supportingText = supportingText,
-            leading = leading,
-            trailing = trailing,
-            isError = isError,
-            enabled = enabled,
-            textObfuscationMode = textObfuscationMode,
-            interactionSource = interactionSource,
-        )
-        return
-    }
+    val state = rememberSyncedTextFieldState(value, onValueChange)
     var isFocused by remember { mutableStateOf(false) }
-    var textFieldValueState by remember { mutableStateOf(TextFieldValue(text = value)) }
-    val textFieldValue =
-        remember(value, textFieldValueState) {
-            if (textFieldValueState.text == value) {
-                textFieldValueState
-            } else {
-                textFieldValueState.copy(text = value, selection = TextRange(value.length))
-            }
-        }
-
-    val cursorBrush =
-        if (isFocused) SolidColor(MaterialTheme.colorScheme.primary)
-        else SolidColor(Color.Transparent)
     val editable = enabled && !readOnly
     val mainFocusRequester = remember { FocusRequester() }
     val trailingFocusRequester = remember { FocusRequester() }
     val effectiveTextStyle =
-        if (enabled) {
-            textStyle
-        } else {
-            textStyle.copy(color = textStyle.color.copy(alpha = DISABLED_ALPHA))
-        }
-
-    BasicTextField(
-        value = textFieldValue,
-        textStyle = effectiveTextStyle,
-        onValueChange = { newTextFieldValue ->
-            textFieldValueState = newTextFieldValue
-            if (value != newTextFieldValue.text) {
-                onValueChange(newTextFieldValue.text)
+        if (enabled) textStyle
+        else textStyle.copy(color = textStyle.color.copy(alpha = DISABLED_ALPHA))
+    val cursorBrush =
+        SolidColor(if (isFocused) MaterialTheme.colorScheme.primary else Color.Transparent)
+    val fieldModifier =
+        modifier
+            .focusRequester(mainFocusRequester)
+            .focusProperties {
+                canFocus = editable
+                if (canFocus && trailing != null) right = trailingFocusRequester
             }
-        },
-        keyboardActions = keyboardActions,
-        keyboardOptions = keyboardOptions,
-        readOnly = readOnly,
-        cursorBrush = cursorBrush,
-        modifier =
-            modifier
-                .focusRequester(mainFocusRequester)
-                .focusProperties {
-                    canFocus = editable
-                    if (canFocus && trailing != null) {
-                        right = trailingFocusRequester
-                    }
-                }
-                .onFocusChanged { focusState -> isFocused = focusState.isFocused },
-        interactionSource = interactionSource,
-        enabled = enabled,
-        singleLine = singleLine,
-    ) {
-        OutlinedTextFieldDefaults.DecorationBox(
-            value = value,
-            innerTextField = it,
+            .onFocusChanged { isFocused = it.isFocused }
+    val lineLimits =
+        if (singleLine || textObfuscationMode != null) TextFieldLineLimits.SingleLine
+        else TextFieldLineLimits.MultiLine()
+    val onKeyboardAction = keyboardActions.toHandler(keyboardOptions.imeAction)
+    val decorator =
+        OutlinedTextFieldDefaults.decorator(
+            state = state,
+            enabled = enabled,
+            lineLimits = lineLimits,
+            outputTransformation = null,
+            interactionSource = interactionSource,
+            label = label?.let { content -> { content() } },
             placeholder = placeholder,
-            contentPadding =
-                OutlinedTextFieldDefaults.contentPaddingWithoutLabel(top = 14.dp, bottom = 14.dp),
             leadingIcon = leading,
             trailingIcon =
-                if (trailing != null) {
+                trailing?.let {
                     {
-                        trailing(
+                        it(
                             Modifier.focusRequester(trailingFocusRequester).focusProperties {
-                                if (editable) {
-                                    left = mainFocusRequester
-                                }
+                                if (editable) left = mainFocusRequester
                             },
                         )
                     }
-                } else null,
-            singleLine = singleLine,
+                },
             supportingText = supportingText,
+            isError = isError,
             colors = fieldColors(containerColor),
+            contentPadding =
+                OutlinedTextFieldDefaults.contentPaddingWithoutLabel(top = 14.dp, bottom = 14.dp),
+            container = { FieldContainer(enabled, isError, interactionSource, containerColor) },
+        )
+
+    if (textObfuscationMode != null) {
+        BasicSecureTextField(
+            state = state,
+            modifier = fieldModifier,
             enabled = enabled,
-            label = label,
-            visualTransformation = VisualTransformation.None,
+            inputTransformation = inputTransformation,
+            textStyle = effectiveTextStyle,
+            keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction,
             interactionSource = interactionSource,
-            container = {
-                FieldContainer(enabled, isError, interactionSource, containerColor)
-            },
+            cursorBrush = cursorBrush,
+            decorator = decorator,
+            textObfuscationMode = textObfuscationMode,
+        )
+    } else {
+        BasicTextField(
+            state = state,
+            modifier = fieldModifier,
+            enabled = enabled,
+            readOnly = readOnly,
+            inputTransformation = inputTransformation,
+            textStyle = effectiveTextStyle,
+            keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction,
+            lineLimits = lineLimits,
+            interactionSource = interactionSource,
+            cursorBrush = cursorBrush,
+            decorator = decorator,
         )
     }
+}
+
+/**
+ * A [TextFieldState] that follows [value] and reports edits through [onValueChange], so callers
+ * keep the plain value API. Filter input with an [InputTransformation], not in [onValueChange], so
+ * rejected characters never show.
+ */
+@Composable
+private fun rememberSyncedTextFieldState(
+    value: String,
+    onValueChange: (String) -> Unit,
+): TextFieldState {
+    val state = rememberTextFieldState(value)
+    val currentValue by rememberUpdatedState(value)
+    val currentOnValueChange by rememberUpdatedState(onValueChange)
+    // Edits sent up that the caller may not have applied yet
+    val pending = remember { ArrayDeque<String>() }
+
+    // A new value from outside, like a reset, replaces the text. Our own edits coming back don't,
+    // so fast typing isn't undone by a value that's a frame behind.
+    LaunchedEffect(value) {
+        val echo = pending.indexOf(value)
+        if (echo >= 0) {
+            repeat(echo + 1) { pending.removeFirst() }
+            return@LaunchedEffect
+        }
+        pending.clear()
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
+
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }
+            .collect { text ->
+                if (text == currentValue) return@collect
+                pending.addLast(text)
+                currentOnValueChange(text)
+            }
+    }
+    return state
 }
 
 private const val DISABLED_ALPHA = 0.38f
@@ -228,95 +242,6 @@ private fun FieldContainer(
         focusedBorderThickness = 0.5.dp,
         unfocusedBorderThickness = 0.5.dp,
         modifier = Modifier.height(48.dp),
-    )
-}
-
-/** A password field that masks its text and can't be copied from. */
-@Composable
-private fun SecureTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier,
-    textStyle: TextStyle,
-    label: @Composable (() -> Unit)?,
-    containerColor: Color,
-    placeholder: @Composable (() -> Unit)?,
-    keyboardOptions: KeyboardOptions,
-    keyboardActions: KeyboardActions,
-    supportingText: @Composable (() -> Unit)?,
-    leading: @Composable (() -> Unit)?,
-    trailing: @Composable ((Modifier) -> Unit)?,
-    isError: Boolean,
-    enabled: Boolean,
-    textObfuscationMode: TextObfuscationMode,
-    interactionSource: MutableInteractionSource,
-) {
-    val state = rememberTextFieldState(value)
-    val currentValue by rememberUpdatedState(value)
-    val currentOnValueChange by rememberUpdatedState(onValueChange)
-    LaunchedEffect(value) {
-        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
-    }
-    LaunchedEffect(state) {
-        snapshotFlow { state.text.toString() }
-            .collect { if (it != currentValue) currentOnValueChange(it) }
-    }
-
-    var isFocused by remember { mutableStateOf(false) }
-    val mainFocusRequester = remember { FocusRequester() }
-    val trailingFocusRequester = remember { FocusRequester() }
-    val effectiveTextStyle =
-        if (enabled) textStyle
-        else textStyle.copy(color = textStyle.color.copy(alpha = DISABLED_ALPHA))
-
-    BasicSecureTextField(
-        state = state,
-        modifier =
-            modifier
-                .focusRequester(mainFocusRequester)
-                .focusProperties {
-                    canFocus = enabled
-                    if (canFocus && trailing != null) right = trailingFocusRequester
-                }
-                .onFocusChanged { isFocused = it.isFocused },
-        enabled = enabled,
-        textStyle = effectiveTextStyle,
-        keyboardOptions = keyboardOptions,
-        onKeyboardAction = keyboardActions.toHandler(keyboardOptions.imeAction),
-        interactionSource = interactionSource,
-        cursorBrush =
-            SolidColor(if (isFocused) MaterialTheme.colorScheme.primary else Color.Transparent),
-        textObfuscationMode = textObfuscationMode,
-        decorator =
-            OutlinedTextFieldDefaults.decorator(
-                state = state,
-                enabled = enabled,
-                lineLimits = TextFieldLineLimits.SingleLine,
-                outputTransformation = null,
-                interactionSource = interactionSource,
-                label = label?.let { content -> { content() } },
-                placeholder = placeholder,
-                leadingIcon = leading,
-                trailingIcon =
-                    trailing?.let {
-                        {
-                            it(
-                                Modifier.focusRequester(trailingFocusRequester).focusProperties {
-                                    if (enabled) left = mainFocusRequester
-                                },
-                            )
-                        }
-                    },
-                supportingText = supportingText,
-                isError = isError,
-                colors = fieldColors(containerColor),
-                contentPadding =
-                    OutlinedTextFieldDefaults.contentPaddingWithoutLabel(
-                        top = 14.dp,
-                        bottom = 14.dp,
-                    ),
-                container = { FieldContainer(enabled, isError, interactionSource, containerColor) },
-            ),
     )
 }
 

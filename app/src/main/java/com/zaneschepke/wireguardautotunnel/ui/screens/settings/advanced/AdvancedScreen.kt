@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallSplit
@@ -117,7 +119,8 @@ fun AdvancedScreen(
                     value = ttlInput,
                     label = stringResource(R.string.packet_ttl),
                     hint = stringResource(R.string.packet_ttl_hint),
-                    onValueChange = { ttlInput = it.filter(Char::isDigit).take(3) },
+                    onValueChange = { ttlInput = it },
+                    inputTransformation = DigitsOnly.maxLengthTrim(3),
                     isError = !ttlValid,
                     keyboardOptions =
                         KeyboardOptions(
@@ -287,4 +290,8 @@ enum class AdvancedSection(@StringRes override val title: Int) : ScreenSection {
     PRIVACY(R.string.privacy_and_censorship),
     SPLIT_TUNNELING(R.string.split_tunneling),
     SCRIPTS(R.string.scripts),
+}
+
+private val DigitsOnly = InputTransformation {
+    if (!asCharSequence().all(Char::isDigit)) revertAllChanges()
 }
