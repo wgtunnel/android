@@ -187,7 +187,7 @@ fun TunnelSettingsScreen(
                     DescriptionText(text = stringResource(R.string.ddns_auto_update_description))
                 },
                 trailing = {
-                    ThemedSwitch(isDDNSTunnel, onClick = { viewModel.onDDNSTunnel(it) })
+                    ThemedSwitch(checked = isDDNSTunnel, onClick = { viewModel.onDDNSTunnel(it) })
                 },
                 onClick = { viewModel.onDDNSTunnel(!isDDNSTunnel) },
             )
