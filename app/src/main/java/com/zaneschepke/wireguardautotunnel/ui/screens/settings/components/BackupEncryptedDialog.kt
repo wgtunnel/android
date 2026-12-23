@@ -18,7 +18,6 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.textbox.CustomTextField
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun BackupEncryptionDialog(
@@ -80,7 +79,7 @@ fun BackupEncryptionDialog(
                             password = it
                             showPasswordError = false
                         },
-                        containerColor = MaterialTheme.colorScheme.raisedSurface,
+                        containerColor = MaterialTheme.colorScheme.surface,
                         label = { Text(stringResource(R.string.password)) },
                         textObfuscationMode =
                             if (passwordVisible) TextObfuscationMode.Visible
@@ -126,7 +125,7 @@ fun BackupEncryptionDialog(
                                     )
                                 }
                             },
-                            containerColor = MaterialTheme.colorScheme.raisedSurface,
+                            containerColor = MaterialTheme.colorScheme.surface,
                             modifier = Modifier.fillMaxWidth(),
                             isError = showPasswordError,
                         )

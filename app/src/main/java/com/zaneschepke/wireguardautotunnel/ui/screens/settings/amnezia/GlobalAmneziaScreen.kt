@@ -32,7 +32,6 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.AmneziaSection
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.AmneziaToolMenuItems
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 import com.zaneschepke.wireguardautotunnel.viewmodel.GlobalAmneziaViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import org.koin.compose.viewmodel.koinActivityViewModel
@@ -85,7 +84,7 @@ fun GlobalAmneziaScreen(
                     DropdownMenu(
                         expanded = menuExpanded && !LocalAppLocked.current,
                         onDismissRequest = { menuExpanded = false },
-                        containerColor = MaterialTheme.colorScheme.raisedSurface.copy(alpha = 0.8f),
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
                     ) {
                         AmneziaToolMenuItems(
                             compatibilitySet =

@@ -25,7 +25,6 @@ import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
-import com.zaneschepke.wireguardautotunnel.ui.theme.RaisedSurfaceTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,52 +43,51 @@ fun CustomBottomSheet(
                 if (isTv) setOf(SheetValue.Hidden, SheetValue.Expanded)
                 else setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
         )
-    RaisedSurfaceTheme {
-        ModalBottomSheet(
-            containerColor = MaterialTheme.colorScheme.surface,
-            onDismissRequest = onDismiss,
-            sheetState = sheetState,
-        ) {
-            if (title != null || description != null) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    title?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
-                    description?.let { DescriptionText(it) }
-                }
-                HorizontalDivider()
+    ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+    ) {
+        if (title != null || description != null) {
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                title?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+                description?.let { DescriptionText(it) }
             }
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                options.forEachIndexed {
-                    index,
-                    (
-                        val leadingIcon,
-                        val label,
-                        val onClick,
-                        val selected,
-                        val description1 = description,
-                        val enabled,
-                        val inactiveReason) ->
-                    SurfaceRow(
-                        title = label,
-                        onClick = onClick,
-                        enabled = enabled,
-                        inactiveReason = inactiveReason,
-                        leading = { Icon(imageVector = leadingIcon, contentDescription = null) },
-                        trailing =
-                            if (selected) {
-                                {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Check,
-                                        contentDescription = stringResource(R.string.selected),
-                                    )
-                                }
-                            } else null,
-                        description = description1?.let { { DescriptionText(it) } },
-                    )
-                    if (index != options.size - 1) HorizontalDivider()
-                }
+            HorizontalDivider()
+        }
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            options.forEachIndexed {
+                index,
+                (
+                    val leadingIcon,
+                    val label,
+                    val onClick,
+                    val selected,
+                    val description1 = description,
+                    val enabled,
+                    val inactiveReason) ->
+                SurfaceRow(
+                    title = label,
+                    onClick = onClick,
+                    enabled = enabled,
+                    inactiveReason = inactiveReason,
+                    leading = { Icon(imageVector = leadingIcon, contentDescription = null) },
+                    trailing =
+                        if (selected) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Outlined.Check,
+                                    contentDescription = stringResource(R.string.selected),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        } else null,
+                    description = description1?.let { { DescriptionText(it) } },
+                )
+                if (index != options.size - 1) HorizontalDivider()
             }
         }
     }

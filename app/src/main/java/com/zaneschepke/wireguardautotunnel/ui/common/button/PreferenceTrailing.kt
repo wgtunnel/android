@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -25,6 +26,19 @@ fun PreferenceTrailing(content: @Composable RowScope.() -> Unit) {
             modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp),
             color = MaterialTheme.colorScheme.outline,
         )
-        content()
+        TrailingSlot(content)
     }
+}
+
+/**
+ * Centers [content] in a switch-wide slot, so dividers and trailing controls line up across rows
+ */
+@Composable
+fun TrailingSlot(content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.widthIn(min = ThemedSwitchWidth),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        content = content,
+    )
 }

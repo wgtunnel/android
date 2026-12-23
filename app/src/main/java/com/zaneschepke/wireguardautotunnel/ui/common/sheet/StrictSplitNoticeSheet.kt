@@ -27,7 +27,6 @@ import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.enums.StrictSplitNotice
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
-import com.zaneschepke.wireguardautotunnel.ui.theme.RaisedSurfaceTheme
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,64 +50,60 @@ fun StrictSplitNoticeSheet(
     }
     val enabled = notice == StrictSplitNotice.ENABLED
 
-    RaisedSurfaceTheme {
-        ModalBottomSheet(
-            containerColor = MaterialTheme.colorScheme.surface,
-            onDismissRequest = onDismiss,
-            sheetState = sheetState,
+    ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(
-                modifier =
-                    Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            Icon(
+                Icons.Outlined.Shield,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(32.dp),
+            )
+            Text(
+                stringResource(
+                    if (enabled) R.string.strict_split_notice_title
+                    else R.string.strict_split_suggest_title,
+                ),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                stringResource(
+                    if (enabled) R.string.strict_split_notice_body
+                    else R.string.strict_split_suggest_body,
+                ),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            DescriptionText(
+                stringResource(
+                    if (enabled) R.string.strict_split_notice_limits
+                    else R.string.strict_split_suggest_limits,
+                ),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    Icons.Outlined.Shield,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(32.dp),
-                )
-                Text(
-                    stringResource(
-                        if (enabled) R.string.strict_split_notice_title
-                        else R.string.strict_split_suggest_title,
-                    ),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                Text(
-                    stringResource(
-                        if (enabled) R.string.strict_split_notice_body
-                        else R.string.strict_split_suggest_body,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                DescriptionText(
-                    stringResource(
-                        if (enabled) R.string.strict_split_notice_limits
-                        else R.string.strict_split_suggest_limits,
-                    ),
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    TextButton(onClick = { close(onSecondary) }) {
-                        Text(
-                            stringResource(
-                                if (enabled) R.string.strict_split_notice_settings
-                                else R.string.no_thanks,
-                            ),
-                        )
-                    }
-                    Button(onClick = { close(onConfirm) }) {
-                        Text(
-                            stringResource(
-                                if (enabled) R.string.okay
-                                else R.string.strict_split_suggest_enable,
-                            ),
-                        )
-                    }
+                TextButton(onClick = { close(onSecondary) }) {
+                    Text(
+                        stringResource(
+                            if (enabled) R.string.strict_split_notice_settings
+                            else R.string.no_thanks,
+                        ),
+                    )
+                }
+                Button(onClick = { close(onConfirm) }) {
+                    Text(
+                        stringResource(
+                            if (enabled) R.string.okay else R.string.strict_split_suggest_enable,
+                        ),
+                    )
                 }
             }
         }

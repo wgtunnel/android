@@ -22,11 +22,11 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.materialkolor.dynamicColorScheme
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
-import androidx.core.graphics.drawable.toDrawable
 
 enum class Theme {
     SYSTEM,
@@ -109,7 +109,7 @@ internal fun accentColorScheme(config: ThemeConfig, isDark: Boolean): ColorSchem
         }
 }
 
-/** Sets the background, surface and the lighter container shades sheets and dialogs use */
+/** Sets the background, surface and the container shades Material's own components use */
 private fun ColorScheme.withDarkBackground(shade: DarkBackground): ColorScheme {
     val background = shade.color
     // The default dark keeps its lighter surface for rows
@@ -155,25 +155,6 @@ internal fun contrast(a: Color, b: Color): Float {
 fun contentColorFor(background: Color): Color =
     if (contrast(background, BalticSea) >= contrast(background, Color.White)) BalticSea
     else Color.White
-
-/**
- * The surface for sheets, dialogs and menus. Where rows already sit on the background color, as on
- * the darker backgrounds and system colors, it's a step lighter so they stand out.
- */
-val ColorScheme.raisedSurface: Color
-    get() = if (surface == background) surfaceContainer else surface
-
-/** Lifts [content]'s surface to [raisedSurface], so rows inside a sheet match the sheet */
-@Composable
-fun RaisedSurfaceTheme(content: @Composable () -> Unit) {
-    val colorScheme = MaterialTheme.colorScheme
-    MaterialTheme(
-        colorScheme = colorScheme.copy(surface = colorScheme.raisedSurface),
-        shapes = MaterialTheme.shapes,
-        typography = MaterialTheme.typography,
-        content = content,
-    )
-}
 
 /** Darkest and Black, where faint highlights disappear. Screens are drawn in the surface color. */
 val ColorScheme.isNearBlack: Boolean

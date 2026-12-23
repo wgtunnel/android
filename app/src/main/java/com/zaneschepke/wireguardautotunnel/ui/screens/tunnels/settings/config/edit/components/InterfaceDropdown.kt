@@ -16,7 +16,6 @@ import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun InterfaceDropdown(
@@ -37,7 +36,7 @@ fun InterfaceDropdown(
         DropdownMenu(
             expanded = uiState.ui.isInterfaceDropdownExpanded && !LocalAppLocked.current,
             onDismissRequest = { onToggleDropdown(false) },
-            containerColor = MaterialTheme.colorScheme.raisedSurface.copy(alpha = 0.8f),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
             tonalElevation = 4.dp,
             shadowElevation = 4.dp,
         ) {

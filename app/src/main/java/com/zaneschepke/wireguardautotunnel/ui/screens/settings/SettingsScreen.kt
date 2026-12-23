@@ -50,6 +50,7 @@ import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.PreferenceTrailing
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
+import com.zaneschepke.wireguardautotunnel.ui.common.button.TrailingSlot
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberFileImportLauncherForResult
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
@@ -254,7 +255,7 @@ fun SettingsScreen(
                             }
                         }
                     when (uiState.settings.tunnelMode) {
-                        TunnelMode.VPN -> expand()
+                        TunnelMode.VPN -> TrailingSlot { expand() }
                         TunnelMode.PROXY -> PreferenceTrailing { expand() }
                     }
                 },

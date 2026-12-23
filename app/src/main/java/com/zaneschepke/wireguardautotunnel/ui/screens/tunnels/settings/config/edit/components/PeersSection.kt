@@ -24,7 +24,6 @@ import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
 import com.zaneschepke.wireguardautotunnel.ui.state.EditablePeer
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun PeersSection(
@@ -68,8 +67,7 @@ fun PeersSection(
                             onDismissRequest = {
                                 onPeerDropdownExpanded(!uiState.ui.isPeerDropdownExpanded)
                             },
-                            containerColor =
-                                MaterialTheme.colorScheme.raisedSurface.copy(alpha = 0.8f),
+                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
                             tonalElevation = 4.dp,
                             shadowElevation = 4.dp,
                         ) {

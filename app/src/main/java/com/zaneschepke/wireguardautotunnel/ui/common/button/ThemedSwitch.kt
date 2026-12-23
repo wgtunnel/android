@@ -9,6 +9,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
@@ -19,10 +20,10 @@ import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
 
 @Composable
 fun ThemedSwitch(
+    modifier: Modifier = Modifier,
     checked: Boolean,
     onClick: (checked: Boolean) -> Unit,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     // Material's ring is drawn over the track's own border, where it can't be seen
@@ -59,6 +60,11 @@ fun ThemedSwitch(
         )
     }
 }
+
+/** The width a [ThemedSwitch] takes, so other trailing controls can line up with switches */
+val ThemedSwitchWidth: Dp
+    @Composable
+    get() = TRACK_SIZE.width + if (LocalIsAndroidTV.current) OutsideFocusRingExtent * 2 else 0.dp
 
 // Material's switch track
 private val TRACK_SIZE = DpSize(52.dp, 32.dp)

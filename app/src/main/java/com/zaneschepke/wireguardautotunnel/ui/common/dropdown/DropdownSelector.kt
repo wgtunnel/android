@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun <T> DropdownSelector(
@@ -58,7 +57,7 @@ fun <T> DropdownSelector(
         DropdownMenu(
             modifier = modifier.heightIn(max = 250.dp),
             scrollState = rememberScrollState(),
-            containerColor = MaterialTheme.colorScheme.raisedSurface.copy(alpha = 0.8f),
+            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
             tonalElevation = 4.dp,
             shadowElevation = 4.dp,
             expanded = isExpanded && !LocalAppLocked.current,

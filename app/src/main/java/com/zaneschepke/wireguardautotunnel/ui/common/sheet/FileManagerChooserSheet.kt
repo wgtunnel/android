@@ -37,7 +37,6 @@ import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.FileImportTarget
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
-import com.zaneschepke.wireguardautotunnel.ui.theme.RaisedSurfaceTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,45 +61,43 @@ fun FileManagerChooserSheet(
             ): Offset = available
         }
     }
-    RaisedSurfaceTheme {
-        ModalBottomSheet(
-            containerColor = MaterialTheme.colorScheme.surface,
-            onDismissRequest = onDismiss,
-            sheetState = sheetState,
-            sheetGesturesEnabled = !isTv,
+    ModalBottomSheet(
+        containerColor = MaterialTheme.colorScheme.surface,
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        sheetGesturesEnabled = !isTv,
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(
-                    stringResource(R.string.choose_file_manager),
-                    style = MaterialTheme.typography.titleMedium,
+            Text(
+                stringResource(R.string.choose_file_manager),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+        HorizontalDivider()
+        val maxListHeight =
+            with(LocalDensity.current) {
+                (LocalWindowInfo.current.containerSize.height.toDp() - 128.dp).coerceAtLeast(
+                    160.dp,
                 )
             }
-            HorizontalDivider()
-            val maxListHeight =
-                with(LocalDensity.current) {
-                    (LocalWindowInfo.current.containerSize.height.toDp() - 128.dp).coerceAtLeast(
-                        160.dp,
-                    )
-                }
-            Column(
-                modifier =
-                    Modifier.fillMaxWidth()
-                        .heightIn(max = maxListHeight)
-                        .nestedScroll(listNestedScrollConnection)
-                        .verticalScroll(rememberScrollState()),
-            ) {
-                for (index in targets.indices) {
-                    val target = targets[index]
-                    FileManagerChooserRow(
-                        target = target,
-                        requestInitialFocus = index == 0,
-                        onChoose = onChoose,
-                    )
-                    if (index != targets.lastIndex) HorizontalDivider()
-                }
+        Column(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .heightIn(max = maxListHeight)
+                    .nestedScroll(listNestedScrollConnection)
+                    .verticalScroll(rememberScrollState()),
+        ) {
+            for (index in targets.indices) {
+                val target = targets[index]
+                FileManagerChooserRow(
+                    target = target,
+                    requestInitialFocus = index == 0,
+                    onChoose = onChoose,
+                )
+                if (index != targets.lastIndex) HorizontalDivider()
             }
         }
     }

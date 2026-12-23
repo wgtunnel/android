@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import com.github.skydoves.colorpicker.compose.HsvColorPicker
 import com.github.skydoves.colorpicker.compose.rememberColorPickerController
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.ui.theme.raisedSurface
 
 @Composable
 fun AccentColorPickerDialog(
@@ -46,7 +45,7 @@ fun AccentColorPickerDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
         },
-        containerColor = MaterialTheme.colorScheme.raisedSurface,
+        containerColor = MaterialTheme.colorScheme.surface,
         title = { Text(text = stringResource(R.string.choose_accent_color)) },
         text = {
             Column(
