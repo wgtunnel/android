@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Yerel kill switch</string>
     <string name="allow_lan_traffic">LAN trafiğine izin ver</string>
     <string name="bypass_lan_for_kill_switch">Kill switch için LAN’ı atla</string>
-    <string name="vpn_channel_description">VPN durum bildirimleri için bir kanal</string>
-    <string name="auto_tunnel_channel_description">Otomatik tünel durum bildirimleri için bir kanal</string>
     <string name="stop">durdur</string>
     <string name="splt_tunneling">Bölünmüş tünelleme</string>
     <string name="show_scripts">Komut dosyalarını göster</string>

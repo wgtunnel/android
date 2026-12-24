@@ -100,7 +100,6 @@
     <string name="add_from_clipboard">اضافه کردن از کلیپ بورد </string>
     <string name="stop_on_no_internet">توقف در صورت عدم اتصال به شبکه </string>
     <string name="bypass_lan_for_kill_switch">دور زدن LAN برای کیل سوئیچ</string>
-    <string name="vpn_channel_description">اعلان‌ها برای تونل‌های VPN.</string>
     <string name="stop">توقف</string>
     <string name="splt_tunneling">تونل کردن با تقسیم برنامه </string>
     <string name="show_scripts">نمایش اسکریپت‌ها </string>

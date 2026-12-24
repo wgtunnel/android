@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.service.tile
 
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
@@ -88,6 +89,11 @@ class TunnelControlTile : TileService() {
         val context = this
         qsTile?.apply {
             state = Tile.STATE_ACTIVE
+            val failing = activeConfigs.any {
+                DisplayTunnelState.from(active.getValue(it.id)) ==
+                    DisplayTunnelState.HandshakeFailure
+            }
+            setIconRes(if (failing) R.drawable.qs_logo_down else R.drawable.qs_logo)
 
             when (activeConfigs.size) {
                 1 -> {
@@ -128,6 +134,7 @@ class TunnelControlTile : TileService() {
     private fun setInactive(next: List<TunnelConfig>) {
         qsTile?.apply {
             state = Tile.STATE_INACTIVE
+            setIconRes(R.drawable.qs_logo)
             label =
                 when (next.size) {
                     0 -> getString(R.string.tunnel_control)
@@ -149,6 +156,7 @@ class TunnelControlTile : TileService() {
         qsTile?.apply {
             label = getString(R.string.tunnel_control)
             state = Tile.STATE_UNAVAILABLE
+            setIconRes(R.drawable.qs_logo)
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 subtitle = ""
@@ -157,5 +165,9 @@ class TunnelControlTile : TileService() {
 
             updateTile()
         }
+    }
+
+    private fun Tile.setIconRes(res: Int) {
+        icon = Icon.createWithResource(this@TunnelControlTile, res)
     }
 }

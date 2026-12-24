@@ -106,8 +106,6 @@
     <string name="native_kill_switch">Nativer Notschalter</string>
     <string name="allow_lan_traffic">LAN Verkehr erlauben</string>
     <string name="bypass_lan_for_kill_switch">LAN umgehen für Notschalter</string>
-    <string name="vpn_channel_description">Ein Kanal für VPN-Statusbenachrichtigungen</string>
-    <string name="auto_tunnel_channel_description">Ein Kanal für Auto-Tunnel Statusbenachrichtigungen</string>
     <string name="splt_tunneling">Tunneling aufteilen</string>
     <string name="show_scripts">Skripte anzeigen</string>
     <string name="pre_up">Vor Aktivierung</string>
@@ -286,7 +284,6 @@
     <string name="import_url_description">Die URL muss sicher sein und eine .conf Datei liefern.</string>
     <string name="export_unsupported">Der Export wird auf diesem Gerät nicht unterstützt</string>
     <string name="export_canceled">Export abgebrochen</string>
-    <string name="proxy_channel_description">Ein Kanal für Proxy-Statusbenachrichtigungen</string>
     <string name="initializing">Initialisiere…</string>
     <string name="network">Netzwerk</string>
     <string name="view_configuration">Konfiguration anzeigen</string>
@@ -363,10 +360,7 @@
     <string name="error_http_port_unavailable">Der Port %1$d für den HTTP-Listener wird bereits verwendet.\nBitte wähle einen anderen Port.</string>
     <string name="errors">Fehler</string>
     <string name="events">Ereignisse</string>
-    <string name="errors_channel_description">Ein Kanal für Anwendungs- und Tunnelfehler</string>
-    <string name="events_channel_description">Ein Kanal für App-Ereignisse, wie Automatisierungs-Ereignis</string>
     <string name="app">Anwendung</string>
-    <string name="app_channel_description">Ein Kanal für allgemeine Anwendungsbenachrichtigungen, wie Versionsupdates</string>
     <string name="stop_all">Alle anhalten</string>
     <string name="tunnel_state_establishing_connection">Verbindung wird hergestellt</string>
     <string name="peer_endpoints">Peer Endpunkte</string>

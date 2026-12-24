@@ -115,8 +115,6 @@
     <string name="native_kill_switch">Kill switch nativo</string>
     <string name="allow_lan_traffic">Abilita traffico LAN</string>
     <string name="bypass_lan_for_kill_switch">Bypass LAN per kill switch</string>
-    <string name="vpn_channel_description">Un canale per le notifiche di stato della VPN</string>
-    <string name="auto_tunnel_channel_description">Un canale per le notifiche di stato del tunnel automatico</string>
     <string name="stop">Ferma</string>
     <string name="splt_tunneling">Split tunneling</string>
     <string name="show_scripts">Mostra gli script</string>
@@ -362,7 +360,6 @@
     <string name="import_url_description">L\'URL deve essere sicuro e fornire un file .conf.</string>
     <string name="export_unsupported">Esportazione non supportata su questo dispositivo</string>
     <string name="export_canceled">Esportazione annullata</string>
-    <string name="proxy_channel_description">Notifiche per i tunnel proxy.</string>
     <string name="initializing">Inizializzazione…</string>
     <string name="network">Rete</string>
     <string name="view_configuration">Visualizza configurazione</string>
@@ -452,10 +449,7 @@
     <string name="error_http_port_unavailable">La porta di ascolto HTTP %1$d è già in uso.\nScegli un\'altra porta.</string>
     <string name="errors">Errori</string>
     <string name="events">Eventi</string>
-    <string name="errors_channel_description">Un canale per gli errori dell\'app e dei tunnel</string>
-    <string name="events_channel_description">Un canale per gli eventi dell\'app, come quelli dell\'automazione</string>
     <string name="app">App</string>
-    <string name="app_channel_description">Un canale per le notifiche generali dell\'app, come gli aggiornamenti di versione</string>
     <string name="stop_all">Ferma tutti</string>
     <string name="tunnel_state_establishing_connection">Connessione in corso</string>
     <string name="peer_endpoints">Endpoint dei peer</string>

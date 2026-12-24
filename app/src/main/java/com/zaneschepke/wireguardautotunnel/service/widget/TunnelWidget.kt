@@ -61,7 +61,8 @@ class TunnelWidgetReceiver : GlanceAppWidgetReceiver() {
 
 class TunnelWidget : GlanceAppWidget() {
 
-    override val sizeMode = SizeMode.Responsive(setOf(COMPACT, ROW, CARD, CARD_WITH_LIST))
+    override val sizeMode =
+        SizeMode.Responsive(setOf(COMPACT, ROW, CARD, CARD_WIDE, CARD_WITH_LIST))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val initial = TunnelWidgetStateSource.flow.first()
@@ -76,6 +77,7 @@ class TunnelWidget : GlanceAppWidget() {
         private val COMPACT = DpSize(48.dp, 48.dp)
         private val ROW = DpSize(150.dp, 48.dp)
         private val CARD = DpSize(110.dp, 110.dp)
+        private val CARD_WIDE = DpSize(150.dp, 110.dp)
         private val CARD_WITH_LIST = DpSize(150.dp, 220.dp)
 
         fun isCompact(size: DpSize) = size.width < CARD.width || size.height < CARD.height
@@ -83,6 +85,9 @@ class TunnelWidget : GlanceAppWidget() {
         fun isRow(size: DpSize) = size.height < CARD.height && size.width >= ROW.width
 
         fun hasList(size: DpSize) = size.height >= CARD_WITH_LIST.height
+
+        /** Room for the auto-tunnel and kill switch buttons beside power */
+        fun hasToggles(size: DpSize) = size.width >= CARD_WIDE.width
     }
 }
 
@@ -145,7 +150,7 @@ private fun WidgetContent(state: TunnelWidgetState) {
                     Spacer(GlanceModifier.defaultWeight())
                 }
                 Spacer(GlanceModifier.height(10.dp))
-                ConnectButton(state)
+                ControlRow(state, showToggles = TunnelWidget.hasToggles(size))
             }
     }
 }
@@ -260,30 +265,73 @@ private fun TunnelList(state: TunnelWidgetState, modifier: GlanceModifier) {
 }
 
 @Composable
-private fun ConnectButton(state: TunnelWidgetState) {
-    val connected = state.active.isNotEmpty()
+private fun ControlRow(state: TunnelWidgetState, showToggles: Boolean) {
+    val context = LocalContext.current
+    Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        ControlButton(
+            icon = if (state.overall != null) R.drawable.vpn_on else R.drawable.vpn_off,
+            label = primaryLabel(state),
+            on = state.overall != null,
+            onColor = state.overall?.let { ColorProvider(it.asColor()) },
+            action = primaryAction(state),
+            modifier = GlanceModifier.defaultWeight(),
+        )
+        if (!showToggles) return@Row
+        Spacer(GlanceModifier.width(8.dp))
+        ControlButton(
+            icon = R.drawable.ic_widget_bolt,
+            label =
+                context.getString(
+                    if (state.autoTunnelActive) R.string.stop_auto else R.string.start_auto,
+                ),
+            on = state.autoTunnelActive,
+            action = WidgetAction.ToggleAutoTunnel.toGlanceAction(context, state.lockEnabled),
+            modifier = GlanceModifier.defaultWeight(),
+        )
+        Spacer(GlanceModifier.width(8.dp))
+        ControlButton(
+            icon = R.drawable.ic_widget_lock,
+            label = context.getString(R.string.widget_kill_switch),
+            on = state.killSwitchEnabled,
+            action = killSwitchAction(context, state.lockEnabled),
+            modifier = GlanceModifier.defaultWeight(),
+        )
+    }
+}
+
+/** A round button, filled while what it controls is on */
+@Composable
+private fun ControlButton(
+    icon: Int,
+    label: String,
+    on: Boolean,
+    action: Action,
+    modifier: GlanceModifier,
+    onColor: ColorProvider? = null,
+) {
     Box(
-        GlanceModifier.fillMaxWidth()
+        modifier
             .height(44.dp)
             .cornerRadius(22.dp)
             .background(
-                if (connected) GlanceTheme.colors.secondaryContainer
-                else GlanceTheme.colors.primary,
+                if (on) onColor ?: GlanceTheme.colors.primary
+                else GlanceTheme.colors.secondaryContainer,
             )
-            .clickable(primaryAction(state)),
+            .clickable(action),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = primaryLabel(state),
-            maxLines = 1,
-            style =
-                TextStyle(
-                    color =
-                        if (connected) GlanceTheme.colors.onSecondaryContainer
-                        else GlanceTheme.colors.onPrimary,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium,
+        Image(
+            provider = ImageProvider(icon),
+            contentDescription = label,
+            colorFilter =
+                ColorFilter.tint(
+                    when {
+                        !on -> GlanceTheme.colors.onSecondaryContainer
+                        onColor != null -> ColorProvider(BalticSea)
+                        else -> GlanceTheme.colors.onPrimary
+                    },
                 ),
+            modifier = GlanceModifier.size(22.dp),
         )
     }
 }
@@ -312,6 +360,16 @@ private fun primaryAction(state: TunnelWidgetState): Action {
 }
 
 private fun openApp(): Action = actionStartActivity<MainActivity>()
+
+/** Opens the kill switch question, behind the app lock when that is on */
+private fun killSwitchAction(context: Context, lockEnabled: Boolean): Action =
+    actionStartActivity(
+        if (lockEnabled) {
+            PinGateActivity.intent(context, PinGateActivity.Action.WIDGET_KILL_SWITCH)
+        } else {
+            WidgetKillSwitchActivity.intent(context)
+        },
+    )
 
 /**
  * With app lock on, the action goes through the PIN screen first, like the tile. Never use lambda

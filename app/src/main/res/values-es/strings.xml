@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Interruptor de apagado nativo</string>
     <string name="allow_lan_traffic">Permitir tráfico LAN</string>
     <string name="bypass_lan_for_kill_switch">Excluir LAN del interruptor de apagado</string>
-    <string name="vpn_channel_description">Canal para notificaciones de estado de VPN</string>
-    <string name="auto_tunnel_channel_description">Canal para notificaciones de estado del túnel automático</string>
     <string name="stop">Detener</string>
     <string name="splt_tunneling">Túnel dividido</string>
     <string name="show_scripts">Mostrar scripts</string>
@@ -309,7 +307,6 @@
     <string name="import_url_description">La URL debe ser segura y estar en un archivo .conf.</string>
     <string name="export_unsupported">En este dispositivo no se admite la exportación</string>
     <string name="export_canceled">Exportación cancelada</string>
-    <string name="proxy_channel_description">Notificaciones para túneles de proxy.</string>
     <string name="initializing">Iniciando…</string>
     <string name="network">Red</string>
     <string name="view_configuration">Ver configuración </string>
@@ -386,10 +383,7 @@
     <string name="error_http_port_unavailable">HTTP listener port %1$d está en uso.\nPor favor, elija un puerto diferente.</string>
     <string name="errors">Errores</string>
     <string name="events">Eventos</string>
-    <string name="errors_channel_description">Un canal para errores de aplicación y túnel</string>
-    <string name="events_channel_description">Un canal para eventos de la aplicación, como eventos de automatización</string>
     <string name="app">Aplicación</string>
-    <string name="app_channel_description">Un canal para notificaciones generales de la aplicación, como actualizaciones de versión</string>
     <string name="stop_all">Detener todo</string>
     <string name="tunnel_state_establishing_connection">Estableciendo conexión</string>
     <string name="peer_endpoints">Peer endpoints</string>

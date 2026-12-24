@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Kill switch bawaan</string>
     <string name="allow_lan_traffic">Izinkan lalu lintas LAN</string>
     <string name="bypass_lan_for_kill_switch">Lewati LAN untuk kill switch</string>
-    <string name="vpn_channel_description">Saluran untuk notifikasi status VPN</string>
-    <string name="auto_tunnel_channel_description">Saluran untuk notifikasi status terowongan otomatis</string>
     <string name="stop">Hentikan</string>
     <string name="splt_tunneling">Terowongan terpisah</string>
     <string name="show_scripts">Tampilkan skrip</string>

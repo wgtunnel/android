@@ -3,7 +3,9 @@ package com.zaneschepke.wireguardautotunnel.service.widget
 import com.zaneschepke.wireguardautotunnel.core.lock.AppLockManager
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.domain.repository.LockdownSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
+import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
 import com.zaneschepke.wireguardautotunnel.ui.theme.ThemeConfig
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,6 +28,8 @@ data class TunnelWidgetState(
     val quickStartNames: List<String>,
     val lockEnabled: Boolean,
     val themeConfig: ThemeConfig,
+    val autoTunnelActive: Boolean = false,
+    val killSwitchEnabled: Boolean = false,
 ) {
     val active: List<WidgetTunnel> = tunnels.filter { it.isActive }
 
@@ -50,6 +54,18 @@ object TunnelWidgetStateSource : KoinComponent {
     private val tunnelCoordinator: TunnelCoordinator by inject()
     private val appLockManager: AppLockManager by inject()
     private val displaySettingsRepository: DisplaySettingsRepository by inject()
+    private val autoTunnelStateHolder: AutoTunnelStateHolder by inject()
+    private val lockdownRepository: LockdownSettingsRepository by inject()
+
+    /** Auto-tunnel and kill switch, which the toggles show */
+    val toggles: Flow<Pair<Boolean, Boolean>>
+        get() =
+            combine(
+                    autoTunnelStateHolder.active,
+                    lockdownRepository.flow.map { it.enabled },
+                    ::Pair,
+                )
+                .distinctUntilChanged()
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val flow: Flow<TunnelWidgetState>
@@ -68,6 +84,9 @@ object TunnelWidgetStateSource : KoinComponent {
                         )
                     }
                     TunnelWidgetState(widgetTunnels, emptyList(), lockEnabled, themeConfig)
+                }
+                .combine(toggles) { state, (autoTunnel, killSwitch) ->
+                    state.copy(autoTunnelActive = autoTunnel, killSwitchEnabled = killSwitch)
                 }
                 .mapLatest { state ->
                     if (state.active.isNotEmpty() || state.tunnels.isEmpty()) state

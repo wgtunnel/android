@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Штатне екстрене відключення</string>
     <string name="allow_lan_traffic">Обхід LAN</string>
     <string name="bypass_lan_for_kill_switch">Дозволяти трафік LAN при екстреному вимкненні</string>
-    <string name="vpn_channel_description">Канал сповіщень про стан VPN</string>
-    <string name="auto_tunnel_channel_description">Канал сповіщень про стан автотунелю</string>
     <string name="stop">Зупинити</string>
     <string name="splt_tunneling">Роздільне тунелювання</string>
     <string name="show_scripts">Показати сценарії</string>

@@ -83,7 +83,13 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
                 else -> null
             }
 
-        val shortCriticalText = if (promote) kind else null
+        val shortCriticalText =
+            when {
+                !promote -> null
+                options.autoTunnelActive && !lockdown ->
+                    context.getString(R.string.auto_tunnel_chip)
+                else -> kind
+            }
 
         val chronometerBaseMillis =
             if (options.liveUpdatesEnabled && singleTunnel) {
@@ -92,13 +98,13 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
                 null
             }
 
+        val anyFailing =
+            tunnelNotificationLines.values.any {
+                it.displayState == DisplayTunnelState.HandshakeFailure
+            }
+
         val color =
-            if (
-                options.showFailureTint &&
-                    tunnelNotificationLines.values.any {
-                        it.displayState == DisplayTunnelState.HandshakeFailure
-                    }
-            ) {
+            if (options.showFailureTint && anyFailing) {
                 DisplayTunnelState.HandshakeFailure.asColor().toArgb()
             } else {
                 null
@@ -117,6 +123,8 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
             shortCriticalText = shortCriticalText,
             chronometerBaseMillis = chronometerBaseMillis,
             color = color,
+            // The status bar shows only the icon's shape, so a failing tunnel needs its own
+            smallIcon = if (anyFailing) R.drawable.qs_logo_down else null,
         )
     }
 

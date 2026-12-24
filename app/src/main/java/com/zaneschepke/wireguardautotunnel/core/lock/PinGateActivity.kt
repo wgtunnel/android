@@ -29,6 +29,7 @@ import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.service.widget.WidgetAction
 import com.zaneschepke.wireguardautotunnel.service.widget.WidgetActions
+import com.zaneschepke.wireguardautotunnel.service.widget.WidgetKillSwitchActivity
 import com.zaneschepke.wireguardautotunnel.ui.theme.WireguardAutoTunnelTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -46,6 +47,7 @@ class PinGateActivity : FragmentActivity() {
         SHORTCUT,
         NOTIFICATION,
         WIDGET,
+        WIDGET_KILL_SWITCH,
     }
 
     private val appLockManager: AppLockManager by inject()
@@ -141,6 +143,12 @@ class PinGateActivity : FragmentActivity() {
     }
 
     private fun runAndFinish(action: Action) {
+        if (action == Action.WIDGET_KILL_SWITCH) {
+            // Asks its own question, so it needs a window of its own
+            startActivity(WidgetKillSwitchActivity.intent(this))
+            finish()
+            return
+        }
         val forwarded = IntentCompat.getParcelableExtra(intent, EXTRA_FORWARDED, Intent::class.java)
         // Outlives this activity, which closes right away
         applicationScope.launch {
@@ -150,6 +158,7 @@ class PinGateActivity : FragmentActivity() {
                 Action.SHORTCUT -> forwarded?.let { shortcutCoordinator.handle(it) }
                 Action.NOTIFICATION -> forwarded?.let { notificationActionCoordinator.handle(it) }
                 Action.WIDGET -> forwarded?.let(WidgetAction::from)?.let { WidgetActions.run(it) }
+                Action.WIDGET_KILL_SWITCH -> Unit
             }
         }
         finish()

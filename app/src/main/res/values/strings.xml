@@ -147,9 +147,7 @@
     <string name="native_kill_switch">Native kill switch</string>
     <string name="allow_lan_traffic">Allow LAN traffic</string>
     <string name="bypass_lan_for_kill_switch">Bypass LAN for kill switch</string>
-    <string name="vpn_channel_description">Notifications for VPN tunnels.</string>
     <string name="auto_tunnel_channel_id" translatable="false">Auto-tunnel Channel</string>
-    <string name="auto_tunnel_channel_description">Notifications for auto-tunnel events.</string>
     <string name="stop">Stop</string>
     <string name="splt_tunneling">App split tunneling</string>
     <string name="show_scripts">Show scripts</string>
@@ -490,7 +488,6 @@
     <string name="import_url_description">The URL must be secure and serve a .conf file.</string>
     <string name="export_unsupported">Export is not supported on this device</string>
     <string name="export_canceled">Export canceled</string>
-    <string name="proxy_channel_description">Notifications for proxy tunnels.</string>
     <string name="initializing">Initializing…</string>
     <string name="network">Network</string>
     <string name="view_configuration">View configuration</string>
@@ -676,11 +673,8 @@
     <string name="errors_channel_id" translatable="false">Errors Channel</string>
     <string name="errors">Errors</string>
     <string name="events">Events</string>
-    <string name="errors_channel_description">A channel for application and tunnel errors</string>
-    <string name="events_channel_description">A channel for app events, like automation event</string>
     <string name="app_channel_id" translatable="false">App Channel</string>
     <string name="app">App</string>
-    <string name="app_channel_description">A channel for general application notifications, like version updates</string>
     <string name="stop_all">Stop all</string>
     <string name="tunnel_state_establishing_connection">Establishing connection</string>
     <string name="peer_endpoints">Peer endpoints</string>
@@ -888,6 +882,19 @@
     <string name="notification_recovery_format">Recovery attempts: %1$d</string>
     <string name="notification_failure_tint">Handshake warning</string>
     <string name="notification_failure_tint_desc">Tint the notification icon when a tunnel has a handshake failure</string>
+    <string name="vpn_channel_name">VPN tunnel status</string>
+    <string name="vpn_channel_desc">Shown while a tunnel is running in VPN mode</string>
+    <string name="proxy_channel_name">Proxy tunnel status</string>
+    <string name="proxy_channel_desc">Shown while a tunnel is running in proxy mode</string>
+    <string name="auto_tunnel_channel_name">Auto-tunnel status</string>
+    <string name="auto_tunnel_channel_desc">Shown while auto-tunnel is running</string>
+    <string name="events_channel_name">Tunnel events</string>
+    <string name="events_channel_desc">Tunnels restored, failover and other automation</string>
+    <string name="errors_channel_name">Errors</string>
+    <string name="errors_channel_desc">Application and tunnel errors</string>
+    <string name="app_channel_name">App updates</string>
+    <string name="app_channel_desc">New versions and other app notices</string>
+    <string name="auto_tunnel_chip">Auto</string>
     <string name="add_group">Add group</string>
     <string name="group_name">Group name</string>
     <string name="rename_group">Rename group</string>
@@ -928,6 +935,7 @@
     <string name="http" translatable="false">HTTP</string>
     <string name="widget_connect">Connect</string>
     <string name="widget_disconnect">Disconnect</string>
+    <string name="widget_kill_switch">Kill switch</string>
     <string name="widget_description">Connect and disconnect tunnels from your home screen</string>
     <string name="theme">Theme</string>
     <string name="dark_background">Dark background</string>

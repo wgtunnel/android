@@ -115,8 +115,6 @@
     <string name="native_kill_switch">Natywny wyłącznik awaryjny</string>
     <string name="allow_lan_traffic">Zezwól na ruch LAN</string>
     <string name="bypass_lan_for_kill_switch">Omiń LAN dla wyłącznika awaryjnego</string>
-    <string name="vpn_channel_description">Powiadomienia dotyczące tuneli VPN.</string>
-    <string name="auto_tunnel_channel_description">Powiadomienia o zdarzeniach autotunelowania.</string>
     <string name="stop">Zatrzymaj</string>
     <string name="splt_tunneling">Tunelowanie dzielone</string>
     <string name="show_scripts">Pokaż skrypty</string>
@@ -362,7 +360,6 @@
     <string name="import_url_description">Adres URL musi być bezpieczny i obsługiwać plik .conf.</string>
     <string name="export_unsupported">Eksport nie jest obsługiwany na tym urządzeniu</string>
     <string name="export_canceled">Eksport anulowano</string>
-    <string name="proxy_channel_description">Powiadomienia dotyczące tuneli proxy.</string>
     <string name="initializing">Inicjalizacja…</string>
     <string name="network">Sieć</string>
     <string name="view_configuration">Wyświetl konfigurację</string>
@@ -456,10 +453,7 @@
     <string name="error_http_port_unavailable">Port nasłuchiwania HTTP %1$d jest już używany.\nWybierz inny port.</string>
     <string name="errors">Błędy</string>
     <string name="events">Zdarzenia</string>
-    <string name="errors_channel_description">Kanał dla błędów aplikacji i tuneli</string>
-    <string name="events_channel_description">Kanał dla zdarzeń aplikacji, takich jak zdarzenia automatyzacji</string>
     <string name="app">Aplikacja</string>
-    <string name="app_channel_description">Kanał powiadomień ogólnych aplikacji, takich jak aktualizacje wersji</string>
     <string name="stop_all">Zatrzymaj wszystko</string>
     <string name="tunnel_state_establishing_connection">Nawiązywanie połączenia</string>
     <string name="peer_endpoints">Punkty końcowe peerów</string>

@@ -114,8 +114,6 @@
     <string name="native_kill_switch">Настройки в системе</string>
     <string name="allow_lan_traffic">Обход LAN</string>
     <string name="bypass_lan_for_kill_switch">Разрешать трафик LAN при экстренном отключении</string>
-    <string name="vpn_channel_description">Канал уведомлений туннелей VPN</string>
-    <string name="auto_tunnel_channel_description">Канал уведомлений о событиях автотуннеля</string>
     <string name="stop">Отключить</string>
     <string name="splt_tunneling">Раздельное туннелирование</string>
     <string name="show_scripts">Показать сценарии</string>
@@ -351,7 +349,6 @@
     <string name="import_url_description">URL должен быть безопасным и ссылаться на файл .conf.</string>
     <string name="export_unsupported">Экспорт не поддерживается на данном устройстве</string>
     <string name="export_canceled">Экспорт отменён</string>
-    <string name="proxy_channel_description">Канал уведомлений прокси-туннелей</string>
     <string name="initializing">Инициализация…</string>
     <string name="network">Сеть</string>
     <string name="view_configuration">Просмотр конфигурации</string>
@@ -427,10 +424,7 @@
     <string name="error_http_port_unavailable">Порт прослушивания HTTP %1$d уже используется.\nВыберите другой порт.</string>
     <string name="errors">Ошибки</string>
     <string name="events">События</string>
-    <string name="errors_channel_description">Канал ошибок приложения и туннеля</string>
-    <string name="events_channel_description">Канал событий приложения (например, автоматизации)</string>
     <string name="app">Приложение</string>
-    <string name="app_channel_description">Канал общих уведомлений приложения, таких как обновления версии</string>
     <string name="stop_all">Остановить все</string>
     <string name="tunnel_state_establishing_connection">установка соединения</string>
     <string name="peer_endpoints">Точки подключения узлов</string>

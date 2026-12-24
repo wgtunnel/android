@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Arrêt d\'urgence natif</string>
     <string name="allow_lan_traffic">Autoriser le trafic LAN</string>
     <string name="bypass_lan_for_kill_switch">Contourner le LAN en cas d\'arrêt d\'urgence</string>
-    <string name="vpn_channel_description">Un canal pour les notifications d\'état des VPN</string>
-    <string name="auto_tunnel_channel_description">Un canal pour les notifications de l\'état du tunnel automatique</string>
     <string name="stop">Arrête</string>
     <string name="splt_tunneling">Tunneling sélectif</string>
     <string name="show_scripts">Voir les scripts</string>
@@ -312,7 +310,6 @@
     <string name="import_url_description">L\'URL doit être sécurisée et servir un fichier .conf.</string>
     <string name="export_unsupported">L\'exportation n\'est pas prise en charge sur cet appareil</string>
     <string name="export_canceled">Exportation annulée</string>
-    <string name="proxy_channel_description">Notifications pour les tunnels proxy.</string>
     <string name="initializing">Initialisation…</string>
     <string name="network">Réseau</string>
     <string name="view_configuration">Voir la configuration</string>
@@ -393,10 +390,7 @@
     <string name="error_http_port_unavailable">Le port d\'écoute HTTP %1$d est déjà utilisé.\nVeuillez choisir un autre port.</string>
     <string name="errors">Erreurs</string>
     <string name="events">Événements</string>
-    <string name="errors_channel_description">Un canal pour les erreurs de l\'application et des tunnels</string>
-    <string name="events_channel_description">Un canal pour les événements de l\'application, comme les événements d\'automatisation</string>
     <string name="app">Application</string>
-    <string name="app_channel_description">Un canal pour les notifications générales de l\'application, comme les mises à jour de version</string>
     <string name="stop_all">Tout arrêter</string>
     <string name="tunnel_state_establishing_connection">Établissement de la connexion</string>
     <string name="peer_endpoints">Points de terminaison des pairs</string>

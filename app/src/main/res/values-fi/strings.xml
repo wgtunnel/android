@@ -82,7 +82,6 @@
     <string name="donate">Lahjoita projektille</string>
     <string name="add_from_clipboard">Lisää leikepöydältä</string>
     <string name="allow_lan_traffic">Salli LAN-tietoliikenne</string>
-    <string name="vpn_channel_description">Kanava VPN-tilan ilmoituksille</string>
     <string name="stop">pysäytä</string>
     <string name="show_scripts">Näytä skriptit</string>
     <string name="quick_actions">Pikatoiminnot</string>

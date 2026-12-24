@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Jatorrizko kill switch-a</string>
     <string name="allow_lan_traffic">Baimendu LAN trafikoa</string>
     <string name="bypass_lan_for_kill_switch">Saihestu LANa kill switch-arentzat</string>
-    <string name="vpn_channel_description">VPN tunelentzako jakinarazpenak.</string>
-    <string name="auto_tunnel_channel_description">Tunel automatikoaren gertaeretarako jakinarazpenak.</string>
     <string name="stop">Gelditu</string>
     <string name="splt_tunneling">Aplikazioen tunel zatiketa</string>
     <string name="show_scripts">Erakutsi script-ak</string>
@@ -316,7 +314,6 @@
     <string name="import_url_description">URLak seguru izan behar du eta .conf fitxategi bat eskaini behar du.</string>
     <string name="export_unsupported">Esportazioa ez da onartzen gailu honetan</string>
     <string name="export_canceled">Esportazioa bertan behera utzi da</string>
-    <string name="proxy_channel_description">Proxy tunelentzako jakinarazpenak.</string>
     <string name="initializing">Hasieratzen…</string>
     <string name="network">Sarea</string>
     <string name="view_configuration">Ikusi konfigurazioa</string>
@@ -393,10 +390,7 @@
     <string name="error_http_port_unavailable">HTTP entzute-ataka %1$d jadanik erabilita dago.\nAukeratu beste ataka bat.</string>
     <string name="errors">Erroreak</string>
     <string name="events">Gertaerak</string>
-    <string name="errors_channel_description">Aplikazioaren eta tunelen erroreetarako kanala</string>
-    <string name="events_channel_description">Aplikazioaren gertaeretarako kanala, automatizazio-gertaerak esaterako</string>
     <string name="app">Aplikazioa</string>
-    <string name="app_channel_description">Aplikazioaren jakinarazpen orokorretarako kanala, bertsio-eguneraketak esaterako</string>
     <string name="stop_all">Gelditu guztiak</string>
     <string name="tunnel_state_establishing_connection">Konexioa ezartzen</string>
     <string name="peer_endpoints">Parekideen amaiera-puntuak</string>

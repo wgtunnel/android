@@ -106,8 +106,6 @@
     <string name="add_from_clipboard">從剪貼簿新增</string>
     <string name="stop_on_no_internet">沒有連上網路時停止</string>
     <string name="allow_lan_traffic">允許 LAN 流量</string>
-    <string name="vpn_channel_description">VPN 狀態通知頻道</string>
-    <string name="auto_tunnel_channel_description">自動隧道管理服務狀態通知頻道</string>
     <string name="stop">停止</string>
     <string name="splt_tunneling">隧道拆分</string>
     <string name="show_scripts">顯示指令碼</string>

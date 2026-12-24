@@ -107,8 +107,6 @@
     <string name="native_kill_switch">Natív kill switch</string>
     <string name="allow_lan_traffic">LAN forgalom engedélyezése</string>
     <string name="bypass_lan_for_kill_switch">LAN megkerülése a kill switch-nél</string>
-    <string name="vpn_channel_description">Csatorna a VPN állapotértesítésekhez</string>
-    <string name="auto_tunnel_channel_description">Csatorna az auto-alagút állapotértesítésekhez</string>
     <string name="stop">Leállítás</string>
     <string name="splt_tunneling">Megosztott alagút</string>
     <string name="show_scripts">Szkriptek megjelenítése</string>

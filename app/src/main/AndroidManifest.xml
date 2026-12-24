@@ -157,6 +157,12 @@
             android:theme="@style/Theme.WireguardAutoTunnel.PinGate" />
 
 		<activity
+			android:name=".service.widget.WidgetKillSwitchActivity"
+			android:exported="false"
+			android:excludeFromRecents="true"
+			android:taskAffinity=""
+			android:theme="@style/Theme.WireguardAutoTunnel.PinGate" />
+		<activity
 			android:name=".core.lock.PinGateActivity"
 			android:exported="false"
 			android:excludeFromRecents="true"
@@ -203,7 +209,7 @@
         <service
             android:name=".service.tile.AutoTunnelControlTile"
             android:exported="true"
-            android:icon="@drawable/qs_logo"
+            android:icon="@drawable/qs_logo_auto"
             android:label="@string/auto_tunnel"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <meta-data

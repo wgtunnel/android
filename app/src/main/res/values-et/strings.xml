@@ -108,8 +108,6 @@
     <string name="native_kill_switch">Rakenduse avariinupp</string>
     <string name="allow_lan_traffic">Luba kohtvõrgu liiklus</string>
     <string name="bypass_lan_for_kill_switch">Avariinupu kasutamisel luba kohtvõrgu liiklus</string>
-    <string name="vpn_channel_description">Kanal VPN-i olekukohaste teavituste jaoks</string>
-    <string name="auto_tunnel_channel_description">Kanal automaatse tunnelduse olekuteadete jaoks</string>
     <string name="stop">Peata</string>
     <string name="splt_tunneling">Jagatud tunneldus</string>
     <string name="show_scripts">Näita skripte</string>

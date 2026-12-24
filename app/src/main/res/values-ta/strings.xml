@@ -108,8 +108,6 @@
     <string name="native_kill_switch">சொந்த கொலை சுவிட்ச்</string>
     <string name="allow_lan_traffic">லேன் போக்குவரத்தை அனுமதிக்கவும்</string>
     <string name="bypass_lan_for_kill_switch">கொலை சுவிட்சுக்கு பைபாச் லேன்</string>
-    <string name="vpn_channel_description">VPN மாநில அறிவிப்புகளுக்கான சேனல்</string>
-    <string name="auto_tunnel_channel_description">ஆட்டோ-டன்னல் மாநில அறிவிப்புகளுக்கான சேனல்</string>
     <string name="stop">நிறுத்து</string>
     <string name="splt_tunneling">பிளவு சுரங்கப்பாதை</string>
     <string name="show_scripts">ச்கிரிப்ட்களைக் காட்டு</string>

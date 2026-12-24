@@ -94,8 +94,6 @@
     <string name="native_kill_switch">Ingebouwde onversleuteld verkeer stop</string>
     <string name="allow_lan_traffic">LAN trafiek toestaan</string>
     <string name="bypass_lan_for_kill_switch">Laat LAN verkeer doorgaan door de onversleutelde verkeer stop</string>
-    <string name="vpn_channel_description">Een kanaal voor VPN status notificaties</string>
-    <string name="auto_tunnel_channel_description">Een kanaal voor auto-tunnel status notificaties</string>
     <string name="splt_tunneling">Gesplitste tunneling</string>
     <string name="show_scripts">Toon scripts</string>
     <string name="pre_up">Vooraleer op</string>

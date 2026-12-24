@@ -53,6 +53,7 @@ class AndroidNotificationService(
         shortCriticalText: String?,
         chronometerBaseMillis: Long?,
         color: Int?,
+        smallIcon: Int?,
     ): Notification {
         notificationManager.createNotificationChannel(channel.asChannel())
         return channel
@@ -74,7 +75,7 @@ class AndroidNotificationService(
                 setOnlyAlertOnce(onlyAlertOnce)
                 setOngoing(onGoing)
                 setShowWhen(showTimestamp)
-                setSmallIcon(R.drawable.qs_logo)
+                setSmallIcon(smallIcon ?: channel.defaultSmallIcon)
                 if (color != null) {
                     setColor(color)
                 }
@@ -282,21 +283,27 @@ class AndroidNotificationService(
         }
     }
 
+    private val NotificationChannels.defaultSmallIcon: Int
+        get() =
+            when (this) {
+                NotificationChannels.AutoTunnel -> R.drawable.qs_logo_auto
+                else -> R.drawable.qs_logo
+            }
+
     fun NotificationChannels.asChannel(): NotificationChannel {
-        val (nameResId, descriptionResId) =
+        val [nameResId, descriptionResId] =
             when (this) {
                 is NotificationChannels.Tunnel.VPN ->
-                    R.string.vpn to R.string.vpn_channel_description
+                    R.string.vpn_channel_name to R.string.vpn_channel_desc
                 is NotificationChannels.Tunnel.Proxy ->
-                    R.string.proxy to R.string.proxy_channel_description
+                    R.string.proxy_channel_name to R.string.proxy_channel_desc
                 NotificationChannels.AutoTunnel ->
-                    R.string.auto_tunnel to R.string.auto_tunnel_channel_description
-
+                    R.string.auto_tunnel_channel_name to R.string.auto_tunnel_channel_desc
                 NotificationChannels.Errors ->
-                    R.string.errors to R.string.errors_channel_description
+                    R.string.errors_channel_name to R.string.errors_channel_desc
                 NotificationChannels.Events ->
-                    R.string.events to R.string.events_channel_description
-                NotificationChannels.App -> R.string.app to R.string.app_channel_description
+                    R.string.events_channel_name to R.string.events_channel_desc
+                NotificationChannels.App -> R.string.app_channel_name to R.string.app_channel_desc
             }
 
         return NotificationChannel(
@@ -308,8 +315,47 @@ class AndroidNotificationService(
     }
 
     override fun createAllChannels() {
+        // Clean old channels, and  a missing id is a no-op. The system refuses a channel with a running
+        // foreground service, which no legacy id can have.
+        LEGACY_CHANNEL_IDS.forEach {
+            runCatching { notificationManager.deleteNotificationChannel(it) }
+        }
         NotificationChannels.all.forEach { channel ->
             notificationManager.createNotificationChannel(channel.asChannel())
         }
+    }
+
+    private companion object {
+        // Legacy channels that were improperly localized
+        val LEGACY_CHANNEL_IDS =
+            listOf(
+                "Watcher Channel",
+                "Beobachter Kanal",
+                "Wächterkanal",
+                "Watcher Kanaal",
+                "Canal del obvervador",
+                "Canal de surveillance",
+                "Canal de vigia",
+                "Canale d'osservazione",
+                "İzleyici Kanalı",
+                "Kanał strażnika",
+                "Saluran Pengamat",
+                "Канал наблюдателя",
+                "守护者频道",
+                "Canal de VPN",
+                "Canale VPN",
+                "Canal VPN",
+                "Kanał VPN",
+                "Saluran VPN",
+                "VPN Kanaal",
+                "VPN Kanal",
+                "VPN Kanál",
+                "VPN Kanalı",
+                "VPN-канал",
+                "VPNチャンネル",
+                "VPN频道",
+                "VPN 频道",
+                "Канал VPN",
+            )
     }
 }

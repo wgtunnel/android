@@ -108,8 +108,6 @@
     <string name="native_kill_switch">مقامی کِل سوئچ</string>
     <string name="allow_lan_traffic">لین ٹریفک کی اجازت دیں</string>
     <string name="bypass_lan_for_kill_switch">کِل سوئچ کے لیے لین کو بائی پاس کریں</string>
-    <string name="vpn_channel_description">وی پی این ریاستی اطلاعات کے لیے ایک چینل</string>
-    <string name="auto_tunnel_channel_description">خودکار ٹنل اسٹیٹ کی اطلاعات کے لیے ایک چینل</string>
     <string name="stop">روکیں</string>
     <string name="splt_tunneling">سپلٹ ٹنلنگ</string>
     <string name="show_scripts">اسکرپٹس دکھائیں</string>
