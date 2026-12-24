@@ -22,7 +22,6 @@
     <string name="endpoint">Кінцева точка</string>
     <string name="name">Ім\'я</string>
     <string name="always_on_vpn_support">Дозволили Always-ON VPN</string>
-    <string name="location_services_not_detected">Сервіси геолокації не знайдено</string>
     <string name="vpn_on">VPN увімк.</string>
     <string name="vpn_off">VPN вимк.</string>
     <string name="create_import">Створити з нуля</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Додати мережу Wi-Fi</string>
     <string name="primary_tunnel">Основний тунель</string>
     <string name="skip">Пропустити</string>
-    <string name="launch_app_settings">Налаштування запуску програми</string>
     <string name="use_wildcards">Використовувати підстановочні знаки в імені</string>
     <string name="learn_more">Дізнатись більше</string>
     <string name="wildcards_active">Підстановочні знаки використовуються</string>
@@ -184,10 +182,7 @@
     <string name="move_down">Перемістити вниз</string>
     <string name="tunnel">тунель</string>
     <string name="warning">Попередження</string>
-    <string name="location_permissions">Дозволи на доступ до геолокації</string>
-    <string name="location_justification">Для зчитування назв мереж Wi-Fi у фоновому режимі за поточного методу виявлення, Android вимагає надання дозволів «Дозволяти завжди» та «Точне» (на старіших пристроях — «Доступ до геолокації у фоновому режимі»). Будь ласка, увімкніть ці дозволи в налаштуваннях застосунку.</string>
     <string name="open_settings">Відкрити Параметри</string>
-    <string name="location_permissions_missing">Відсутні дозволи на доступ до геолокації</string>
     <string name="fix">Виправлення</string>
     <string name="start">Запустити</string>
     <string name="auto_tunnel_running">Автоматичний тунель запущений</string>
@@ -263,9 +258,6 @@
     <string name="mobile_data">Мобільні дані</string>
     <string name="unknown">Невідомо</string>
     <string name="no_network">Відсутнє з’єднання</string>
-    <string name="active_network">Активна мережа:</string>
-    <string name="security_type">Безпека:</string>
-    <string name="network_name">Мережа:</string>
     <string name="text_too_large_for_qr">Текст завеликий для відображення QR-коду.</string>
     <string name="all_services_disabled">Вимкніть автотунель та тунелі, щоб виконати цю дію.</string>
     <string name="ddns_success_message">Кінцева точка динамічного DNS успішно оновлена.</string>

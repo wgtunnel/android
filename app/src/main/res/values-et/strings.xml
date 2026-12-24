@@ -22,7 +22,6 @@
     <string name="endpoint">Otspunkt</string>
     <string name="name">Nimi</string>
     <string name="always_on_vpn_support">Luba alaliselt sisse lülitatud VPN</string>
-    <string name="location_services_not_detected">Asukohateenuseid ei tuvastatud</string>
     <string name="vpn_on">VPN on kasutusel</string>
     <string name="vpn_off">VPN pole kasutusel</string>
     <string name="create_import">Loo algusest</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Lisa WiFi võrgunimi</string>
     <string name="primary_tunnel">Vaikimisi tunnel</string>
     <string name="skip">Jäta vahele</string>
-    <string name="launch_app_settings">Käivita rakenduse seadistused</string>
     <string name="use_wildcards">Kasuta nimedes metamärke</string>
     <string name="learn_more">Lisateave</string>
     <string name="wildcards_active">Metamärgid on kasutusel</string>
@@ -180,10 +178,7 @@
     <string name="move_up">Liiguta ülespoole</string>
     <string name="move_down">Liiguta allapoole</string>
     <string name="warning">Hoiatus</string>
-    <string name="location_permissions">Õigused asukoha tuvastamiseks</string>
-    <string name="location_justification">Android eeldab, et WiFi-võrkude nimede taustal identifitseerimine toimiks sinu praeguse tuvastusmeetodi puhul, peavad rakendusel olema õigused „Luba alati“ ja „Täpne“ (vanemates nutiseadmetes „Asukoha tuvastamine taustal“). Palun luba need õigused Androidi seadistustest.</string>
     <string name="open_settings">Ava seadistused</string>
-    <string name="location_permissions_missing">Puuduvad õigused asukoha tuvastamiseks</string>
     <string name="fix">Paranda</string>
     <string name="start">Käivita</string>
     <string name="auto_tunnel_running">Tunneli automaatne käivitamine on kasutusel</string>
@@ -258,9 +253,6 @@
     <string name="mobile_data">Mobiilne andmeside</string>
     <string name="unknown">Pole teada</string>
     <string name="no_network">Võrguühendus puudub</string>
-    <string name="active_network">Aktiivne võrk:</string>
-    <string name="security_type">Turvalisus:</string>
-    <string name="network_name">Võrk:</string>
     <string name="wifi">WiFi</string>
     <string name="text_too_large_for_qr">Tekst on liiga mahukas QR-koodi kuvamiseks.</string>
     <string name="all_services_disabled">Selle tegevuse jaoks peab automaatne tunneldus ja tunnelid olema lülitatud välja.</string>

@@ -22,7 +22,6 @@
     <string name="endpoint">endpoint</string>
     <string name="name">Nombre</string>
     <string name="always_on_vpn_support">Permitir VPN siempre activa</string>
-    <string name="location_services_not_detected">Servicios de ubicación no detectados</string>
     <string name="vpn_on">VPN habilitada</string>
     <string name="vpn_off">VPN deshabilitada</string>
     <string name="create_import">Crear desde cero</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Añadir nombre de Wi-Fi</string>
     <string name="primary_tunnel">Túnel predeterminado</string>
     <string name="skip">Saltar</string>
-    <string name="launch_app_settings">Iniciar la configuración de la aplicación</string>
     <string name="use_wildcards">Usar comodines de nombre</string>
     <string name="learn_more">Saber más</string>
     <string name="wildcards_active">Comodines activos</string>
@@ -187,10 +185,7 @@
     <string name="move_down">Mover hacia abajo</string>
     <string name="tunnel">túnel</string>
     <string name="warning">Aviso</string>
-    <string name="location_permissions">Permisos de ubicación</string>
-    <string name="location_justification">Para leer los nombres de las redes Wi-Fi en segundo plano con el método de detección actual, Android necesita que las apps dispongan del permiso de ubicación «Permitir todo el tiempo» y «Precisa» («Ubicación en segundo plano» en dispositivos antiguos). Por favor, habilita estos permisos en los ajustes de la app de Android.</string>
     <string name="open_settings">Abrir configuración</string>
-    <string name="location_permissions_missing">Faltan los permisos de ubicación</string>
     <string name="fix">Solucionar</string>
     <string name="start">Iniciar</string>
     <string name="auto_tunnel_running">El túnel automático está activo</string>
@@ -270,9 +265,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Desconocido</string>
     <string name="no_network">No hay conexión de red</string>
-    <string name="active_network">Red activa:</string>
-    <string name="security_type">Seguridad:</string>
-    <string name="network_name">Red:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">El texto es demasiado grande para mostrar el QR.</string>
     <string name="all_services_disabled">El túnel automático y el resto de túneles deben ser desactivados para realizar esta operación.</string>
@@ -366,7 +358,6 @@
     <string name="excluded_apps">
         %1$s aplicaciones excluidas
     </string>
-    <string name="error"></string>
     <string name="tunnel_globals">Globales de túnel</string>
     <string name="screen_recording_protection">Protección de grabación de pantalla</string>
     <string name="security">Seguridad</string>

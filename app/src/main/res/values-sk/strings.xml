@@ -19,7 +19,6 @@
     <string name="endpoint">Koncový bod</string>
     <string name="name">Meno</string>
     <string name="always_on_vpn_support">Povoliť vždy zapnuté VPN</string>
-    <string name="location_services_not_detected">Služby určovania polohy neboli zistené</string>
     <string name="vpn_on">VPN zapnuté</string>
     <string name="vpn_off">VPN vypnuté</string>
     <string name="create_import">Vytvoriť od začiatku</string>

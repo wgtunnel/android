@@ -11,26 +11,29 @@ import com.wgtunnel.backend.autotunnel.AutoTunnelReconciler
 import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.backend.state.BackendStatus
 import com.zaneschepke.networkmonitor.ActiveNetwork
-import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
 import com.zaneschepke.networkmonitor.StableNetworkEngine
 import com.zaneschepke.networkmonitor.VpnState
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.core.detection.WifiDetectionAccess
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Dispatcher
 import com.zaneschepke.wireguardautotunnel.domain.enums.NotificationAction
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.AutoTunnelSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
+import com.zaneschepke.wireguardautotunnel.domain.model.hasWifiRules
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.state.AutoTunnelState
+import com.zaneschepke.wireguardautotunnel.domain.state.WifiDetectionIssue
 import com.zaneschepke.wireguardautotunnel.domain.state.toDomain
 import com.zaneschepke.wireguardautotunnel.notification.AndroidNotificationService
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService
 import com.zaneschepke.wireguardautotunnel.service.tile.AutoTunnelTileRefresher
 import com.zaneschepke.wireguardautotunnel.util.Constants
 import com.zaneschepke.wireguardautotunnel.util.extensions.debounceFalling
+import com.zaneschepke.wireguardautotunnel.util.extensions.labelRes
 import com.zaneschepke.wireguardautotunnel.util.extensions.settle
 import com.zaneschepke.wireguardautotunnel.util.extensions.to
 import kotlin.time.Duration.Companion.milliseconds
@@ -71,6 +74,7 @@ class AutoTunnelService : LifecycleService() {
     private val tunnelCoordinator: TunnelCoordinator by inject()
     private val backend: Backend by inject()
     private val autoTunnelEvents: AutoTunnelEvents by inject()
+    private val detectionAccess: WifiDetectionAccess by inject()
 
     // Kept out of the network flow, so a VPN change never restarts its settle. Shared, as the auto
     // tunnel state has more than one collector.
@@ -96,13 +100,6 @@ class AutoTunnelService : LifecycleService() {
             startupSettle = STARTUP_SETTLE_MS.milliseconds,
         )
     }
-
-    private data class PermissionWarningState(
-        val detectionMethod: AndroidNetworkMonitor.WifiDetectionMethod,
-        val locationServicesEnabled: Boolean,
-        val locationPermissionsEnabled: Boolean,
-        val ssidReadRequired: Boolean,
-    )
 
     private val androidAutoProjecting: Flow<Boolean> by lazy {
         AndroidAutoConnection.projecting(this)
@@ -278,76 +275,40 @@ class AutoTunnelService : LifecycleService() {
             .distinctUntilChanged()
     }
 
+    /** Warns when Wi-Fi rules are set but the detection method can't read Wi-Fi details */
     private suspend fun runLocationPermissionsNotificationJob() {
-        autoTunnelStateFlow
-            .map { (val networkState, val settings, val tunnels) ->
-                PermissionWarningState(
-                    detectionMethod = settings.wifiDetectionMethod.to(),
-                    locationServicesEnabled = networkState.locationServicesEnabled,
-                    locationPermissionsEnabled = networkState.locationPermissionGranted,
-                    ssidReadRequired =
-                        tunnels.any { it.tunnelNetworks.isNotEmpty() } ||
-                            settings.trustedNetworkSSIDs.isNotEmpty(),
-                )
+        combine(
+                autoTunnelStateFlow,
+                detectionAccess.shizuku,
+                detectionAccess.rootGranted,
+            ) { (val networkState, val settings, val tunnels), shizuku, rootGranted ->
+                WifiDetectionIssue.of(
+                        method = settings.wifiDetectionMethod,
+                        locationPermissionGranted = networkState.locationPermissionGranted,
+                        locationServicesEnabled = networkState.locationServicesEnabled,
+                        shizuku = shizuku,
+                        rootGranted = rootGranted,
+                    )
+                    .takeIf { settings.hasWifiRules(tunnels) }
             }
             .distinctUntilChanged()
-            .collect {
-                (
-                    val wifiMode = detectionMethod,
-                    val locationServicesEnabled,
-                    val locationPermissionsEnabled,
-                    val ssidReadRequired) ->
-                if (
-                    wifiMode == AndroidNetworkMonitor.WifiDetectionMethod.DEFAULT ||
-                        wifiMode == AndroidNetworkMonitor.WifiDetectionMethod.LEGACY
-                ) {
-
-                    if (!ssidReadRequired) {
-                        notificationService.remove(
-                            NotificationService.AUTO_TUNNEL_LOCATION_SERVICES_ID,
-                        )
-                        notificationService.remove(
-                            NotificationService.AUTO_TUNNEL_LOCATION_PERMISSION_ID,
-                        )
-                        return@collect
-                    }
-
-                    if (!locationPermissionsEnabled) {
-                        val notification =
-                            notificationService.createNotification(
-                                AndroidNotificationService.NotificationChannels.AutoTunnel,
-                                title = getString(R.string.warning),
-                                description = getString(R.string.location_permissions_missing),
-                            )
-
-                        notificationService.show(
-                            NotificationService.AUTO_TUNNEL_LOCATION_PERMISSION_ID,
-                            notification,
-                        )
-                    } else {
-                        notificationService.remove(
-                            NotificationService.AUTO_TUNNEL_LOCATION_PERMISSION_ID,
-                        )
-                    }
-
-                    if (!locationServicesEnabled) {
-                        val notification =
-                            notificationService.createNotification(
-                                AndroidNotificationService.NotificationChannels.AutoTunnel,
-                                title = getString(R.string.warning),
-                                description = getString(R.string.location_services_not_detected),
-                            )
-
-                        notificationService.show(
-                            NotificationService.AUTO_TUNNEL_LOCATION_SERVICES_ID,
-                            notification,
-                        )
-                    } else {
-                        notificationService.remove(
-                            NotificationService.AUTO_TUNNEL_LOCATION_SERVICES_ID,
-                        )
-                    }
+            .collect { issue ->
+                // Older versions showed location services under its own id
+                notificationService.remove(NotificationService.AUTO_TUNNEL_LOCATION_SERVICES_ID)
+                if (issue == null) {
+                    notificationService.remove(
+                        NotificationService.AUTO_TUNNEL_LOCATION_PERMISSION_ID,
+                    )
+                    return@collect
                 }
+                notificationService.show(
+                    NotificationService.AUTO_TUNNEL_LOCATION_PERMISSION_ID,
+                    notificationService.createNotification(
+                        AndroidNotificationService.NotificationChannels.AutoTunnel,
+                        title = getString(R.string.wifi_detection_not_set_up),
+                        description = getString(issue.labelRes),
+                    ),
+                )
             }
     }
 

@@ -315,10 +315,11 @@ class AndroidNotificationService(
     }
 
     override fun createAllChannels() {
-        // Clean old channels, and  a missing id is a no-op. The system refuses a channel with a running
+        // Clean old channels, and  a missing id is a no-op. The system refuses a channel with a
+        // running
         // foreground service, which no legacy id can have.
         LEGACY_CHANNEL_IDS.forEach {
-            runCatching { notificationManager.deleteNotificationChannel(it) }
+            val _ = runCatching { notificationManager.deleteNotificationChannel(it) }
         }
         NotificationChannels.all.forEach { channel ->
             notificationManager.createNotificationChannel(channel.asChannel())

@@ -23,8 +23,11 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="okay">Okay</string>
     <string name="tunnel_on_ethernet">Tunnel on ethernet</string>
-    <string name="prominent_background_location_message">This feature requires background location permission to enable Wi-Fi SSID monitoring even while the application is closed. For more details, please see the Privacy Policy linked on the Support screen.</string>
-    <string name="prominent_background_location_title">Background Location Disclosure</string>
+    <string name="prominent_background_location_message">Android treats Wi-Fi details, like the network name and access point, as precise location, so reading them requires location permission. Auto-tunnel also needs it in the background to keep working while the app is closed. This is only used to decide which tunnel to use.</string>
+    <string name="location_hint_precise_background">When asked, choose &lt;b>Precise&lt;/b>, then &lt;b>Allow all the time&lt;/b>.</string>
+    <string name="location_hint_background">When asked, allow location, then choose &lt;b>Allow all the time&lt;/b>.</string>
+    <string name="location_hint_foreground">When asked, choose &lt;b>Allow&lt;/b>.</string>
+    <string name="prominent_background_location_title">Background location</string>
     <string name="thank_you">Thank you for using WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Submit SSID</string>
     <string name="add_tunnels_text">Add from file or zip</string>
@@ -43,7 +46,6 @@
     <string name="endpoint">Endpoint</string>
     <string name="name">Name</string>
     <string name="always_on_vpn_support">Allow Always-On VPN </string>
-    <string name="location_services_not_detected">Location services not detected</string>
     <string name="db_name" translatable="false">wg-tunnel-db</string>
     <string name="vpn_on">VPN on</string>
     <string name="vpn_off">VPN off</string>
@@ -132,7 +134,6 @@
     <string name="multihop_no_apps_left_error">Can\'t start %1$s: its entry tunnel bypasses every app it tunnels.</string>
     <string name="via_entry">via %1$s</string>
     <string name="skip">Skip</string>
-    <string name="launch_app_settings">Launch app settings</string>
     <string name="use_wildcards">Use rule wildcards</string>
     <string name="learn_more">Learn more</string>
     <string name="wildcards_active">Wildcards active</string>
@@ -255,13 +256,21 @@
     <string name="move_down">Move Down</string>
     <string name="tunnel">tunnel</string>
     <string name="warning">Warning</string>
-    <string name="location_permissions">Location Permissions</string>
-    <string name="location_justification">In order to read Wi-Fi names in the background with your current detection
-        method, Android requires apps to be given \'Allow all the time\' and \'Precise\' (Background Location on older
-        devices) permission. Please enable these permissions in your Android app settings.
-    </string>
     <string name="open_settings">Open Settings</string>
-    <string name="location_permissions_missing">Location permissions missing</string>
+    <string name="wifi_detection_not_set_up">Wi-Fi detection isn\'t set up</string>
+    <string name="set_up">Set up</string>
+    <string name="copy_network_name">Copy network name</string>
+    <string name="copy_bssid">Copy BSSID</string>
+    <string name="copied_value">Copied %1$s</string>
+    <string name="wifi_detection_issue_location_permission">Location permission is needed to read Wi-Fi details</string>
+    <string name="wifi_detection_issue_location_services">Location is turned off</string>
+    <string name="wifi_detection_issue_shizuku_not_running">Shizuku isn\'t running</string>
+    <string name="wifi_detection_issue_shizuku_permission">Shizuku access isn\'t granted</string>
+    <string name="wifi_detection_issue_root">Root access was denied</string>
+    <string name="wifi_detection_working">Working</string>
+    <string name="wifi_detection_available">Available</string>
+    <string name="wifi_detection_use_other_method">Use Shizuku or root instead</string>
+    <string name="shizuku_permission_denied">Shizuku access denied</string>
     <string name="fix">Fix</string>
     <string name="start">Start</string>
     <string name="auto_tunnel_running">Auto-tunnel is running</string>
@@ -388,10 +397,10 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Unknown</string>
     <string name="no_network">No network connected</string>
-    <string name="active_network">Active Network: </string>
-    <string name="security_type">Security: </string>
-    <string name="network_name">Network: </string>
     <string name="wifi">Wi-Fi</string>
+    <string name="active_network_label">Active network</string>
+    <string name="wifi_name_unavailable">Name unavailable</string>
+    <string name="network_security_label">Security</string>
     <string name="text_too_large_for_qr">Text is too large to display QR.</string>
     <string name="all_services_disabled">Auto-tunnel and tunnels must be disabled to perform this action.</string>
     <string name="ddns_success_message">Dynamic DNS endpoint successfully updated.</string>

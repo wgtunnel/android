@@ -22,7 +22,6 @@
     <string name="endpoint">Punkt końcowy</string>
     <string name="name">Nazwa</string>
     <string name="always_on_vpn_support">Zezwalaj na stały VPN</string>
-    <string name="location_services_not_detected">Nie wykryto usług lokalizacyjnych</string>
     <string name="vpn_on">Włącz VPN</string>
     <string name="vpn_off">Wyłącz VPN</string>
     <string name="create_import">Utwórz od nowa</string>
@@ -100,7 +99,6 @@
     <string name="entry_tunnel_add_another">Dodaj kolejny tunel, aby użyć go jako wpisu.</string>
     <string name="via_entry">poprzez %1$s</string>
     <string name="skip">Pomiń</string>
-    <string name="launch_app_settings">Uruchom ustawienia aplikacji</string>
     <string name="use_wildcards">Użyj symboli wieloznacznych nazw</string>
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="wildcards_active">Symbole wieloznaczne aktywne</string>
@@ -212,10 +210,7 @@
     <string name="move_down">Przesuń w dół</string>
     <string name="tunnel">Tunel</string>
     <string name="warning">Ostrzeżenie</string>
-    <string name="location_permissions">Uprawnienia dotyczące lokalizacji</string>
-    <string name="location_justification">Aby móc odczytywać nazwy sieci Wi-Fi w tle za pomocą obecnej metody wykrywania, system Android wymaga od aplikacji uprawnień „Zawsze zezwalaj” i „Używaj dokładnej lokalizacji” („Lokalizacja w tle” na starszych urządzeniach). Włącz te uprawnienia w ustawieniach aplikacji systemu Android.</string>
     <string name="open_settings">Otwórz ustawienia</string>
-    <string name="location_permissions_missing">Brak uprawnień do lokalizacji</string>
     <string name="fix">Napraw</string>
     <string name="start">Uruchom</string>
     <string name="auto_tunnel_running">Autotunel jest uruchomiony</string>
@@ -300,9 +295,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Nieznane</string>
     <string name="no_network">Brak połączenia z siecią</string>
-    <string name="active_network">Aktywna sieć:</string>
-    <string name="security_type">Zabezpieczenia:</string>
-    <string name="network_name">Sieć:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Tekst jest za duży, aby wyświetlić kod QR.</string>
     <string name="all_services_disabled">Należy wyłączyć autotunelowanie i tunele, aby wykonać tę czynność.</string>

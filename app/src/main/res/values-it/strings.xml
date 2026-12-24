@@ -22,7 +22,6 @@
     <string name="endpoint">Endpoint</string>
     <string name="name">Nome</string>
     <string name="always_on_vpn_support">Permetti VPN sempre attiva</string>
-    <string name="location_services_not_detected">Servizi di localizzazione non rilevati</string>
     <string name="vpn_on">VPN attiva</string>
     <string name="vpn_off">VPN disattivata</string>
     <string name="create_import">Crea da zero</string>
@@ -100,7 +99,6 @@
     <string name="entry_tunnel_add_another">Aggiungi un altro tunnel da usare come ingresso.</string>
     <string name="via_entry">tramite %1$s</string>
     <string name="skip">Salta</string>
-    <string name="launch_app_settings">Opzioni di avvio della app</string>
     <string name="use_wildcards">Abilita caratteri jolly</string>
     <string name="learn_more">Approfondisci</string>
     <string name="wildcards_active">Caratteri jolly attivi</string>
@@ -212,10 +210,7 @@
     <string name="move_down">Sposta giù</string>
     <string name="tunnel">tunnel</string>
     <string name="warning">Attenzione</string>
-    <string name="location_permissions">Permesso di geolocalizzazione</string>
-    <string name="location_justification">Per poter rilevare i nomi delle reti Wi-Fi in background nella modalità corrente, Android richiede che le app dispongano dell\'autorizzazione di accesso alla posizione con le opzioni \"Consenti sempre\" e \"Usa posizione esatta\" (accesso alla posizione in background nei dispositivi meno recenti). Concedi le autorizzazioni richieste all\'interno delle impostazioni dell\'app.</string>
     <string name="open_settings">Apri impostazioni</string>
-    <string name="location_permissions_missing">Permesso di geolocalizzazone mancante</string>
     <string name="fix">Correggi</string>
     <string name="start">Avvia</string>
     <string name="auto_tunnel_running">Auto-tunnel attivo</string>
@@ -300,9 +295,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Sconosciuto</string>
     <string name="no_network">Nessuna rete collegata</string>
-    <string name="active_network">Rete attiva:</string>
-    <string name="security_type">Sicurezza:</string>
-    <string name="network_name">Rete:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Il testo è troppo grande per visualizzare il QR.</string>
     <string name="all_services_disabled">Per eseguire questa operazione è necessario disattivare Auto-tunnel e tunnel.</string>

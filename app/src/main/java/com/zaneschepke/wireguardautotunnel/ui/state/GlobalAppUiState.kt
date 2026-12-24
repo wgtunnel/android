@@ -14,7 +14,6 @@ data class GlobalAppUiState(
     val killSwitchEnabled: Boolean = false,
     val shouldShowDonationSnackbar: Boolean = false,
     val isDesktopPromptShown: Boolean = false,
-    val isLocationDisclosureShown: Boolean = false,
     val isBatteryOptimizationShown: Boolean = false,
     val isAutoTunnelActive: Boolean = false,
     val tunnelNames: Map<Int, String> = emptyMap(),

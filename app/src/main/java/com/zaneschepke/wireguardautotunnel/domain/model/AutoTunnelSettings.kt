@@ -23,3 +23,10 @@ data class AutoTunnelSettings(
     val isRespectOtherVpnEnabled: Boolean = false,
     val isTunnelFallbackEnabled: Boolean = true,
 )
+
+fun AutoTunnelSettings.hasWifiRules(tunnels: List<TunnelConfig>): Boolean =
+    trustedNetworkSSIDs.isNotEmpty() ||
+        trustedNetworkBSSIDs.isNotEmpty() ||
+        tunnels.any { (val tunnelNetworks, val tunnelBSSIDs) ->
+            tunnelNetworks.isNotEmpty() || tunnelBSSIDs.isNotEmpty()
+        }

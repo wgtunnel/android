@@ -21,7 +21,6 @@
     <string name="allowed_ips">Erlaubte IPs</string>
     <string name="endpoint">Endpunkt</string>
     <string name="always_on_vpn_support">Always-On VPN erlauben</string>
-    <string name="location_services_not_detected">Standortdienste nicht erkannt</string>
     <string name="vpn_on">VPN an</string>
     <string name="vpn_off">VPN aus</string>
     <string name="create_import">Von Grund auf neu erstellen</string>
@@ -91,7 +90,6 @@
     <string name="add_wifi_name">WLAN Namen hinzufügen</string>
     <string name="primary_tunnel">Standard-Tunnel</string>
     <string name="skip">Überspringen</string>
-    <string name="launch_app_settings">App Einstellungen aufrufen</string>
     <string name="use_wildcards">Wildcards für Namen verwenden</string>
     <string name="learn_more">Mehr erfahren</string>
     <string name="wildcards_active">Wildcards verfügbar</string>
@@ -178,10 +176,7 @@
     <string name="move_down">Nach unten verschieben</string>
     <string name="tunnel">Tunnel</string>
     <string name="warning">Warnung</string>
-    <string name="location_permissions">Standortberechtigungen</string>
-    <string name="location_justification">Um Wi-Fi-Namen im Hintergrund mit deiner aktuellen Erkennungsmethode lesen zu können, benötigt Android, dass Apps die Berechtigung \'Immer zulassen\' und \'Genauen Standort verwenden\' (Background Location auf älteren Geräten) erhalten. Bitte aktiviere diese Berechtigungen in deinen Android-App-Einstellungen.</string>
     <string name="open_settings">Einstellungen öffnen</string>
-    <string name="location_permissions_missing">Standortberechtigungen fehlen</string>
     <string name="fix">Beheben</string>
     <string name="auto_tunnel_running">Auto-Tunnel läuft</string>
     <string name="auto_tunnel_not_running">Auto-Tunnel läuft nicht</string>
@@ -249,9 +244,6 @@
     <string name="mobile_data">Mobile Daten</string>
     <string name="unknown">Unbekannt</string>
     <string name="no_network">Keine Netzwerkverbindung</string>
-    <string name="active_network">Aktives Netzwerk:</string>
-    <string name="security_type">Sicherheit:</string>
-    <string name="network_name">Netzwerk:</string>
     <string name="wifi">WLAN</string>
     <string name="text_too_large_for_qr">Der Text ist zu groß, um den QR-Code anzuzeigen.</string>
     <string name="all_services_disabled">Auto-Tunnel und Tunnel müssen deaktiviert sein, um diese Aktion ausführen zu können.</string>

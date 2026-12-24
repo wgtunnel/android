@@ -271,7 +271,6 @@ class SharedAppViewModel(
                             val canReorder,
                             val hasActiveTunnel),
                         (
-                            val isLocationDisclosureShown,
                             val isBatteryOptimizationDisableShown,
                             val shouldShowDonationSnackbar,
                             val isDesktopPromptShown) ->
@@ -282,7 +281,6 @@ class SharedAppViewModel(
                             anyTunnelStopsWhenUnreachable = anyStopsWhenUnreachable,
                             alreadyDonated = settings.display.alreadyDonated,
                             isAutoTunnelActive = autoTunnelActive,
-                            isLocationDisclosureShown = isLocationDisclosureShown,
                             isBatteryOptimizationShown = isBatteryOptimizationDisableShown,
                             shouldShowDonationSnackbar = shouldShowDonationSnackbar,
                             isDesktopPromptShown = isDesktopPromptShown,
@@ -343,10 +341,6 @@ class SharedAppViewModel(
 
     fun postSideEffect(localSideEffect: LocalSideEffect) = intent {
         postSideEffect(localSideEffect)
-    }
-
-    fun setLocationDisclosureShown() = intent {
-        appStateRepository.setLocationDisclosureShown(true)
     }
 
     fun setTheme(theme: Theme) = intent { displayRepository.updateTheme(theme) }

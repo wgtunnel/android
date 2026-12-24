@@ -18,7 +18,6 @@
     <string name="peer">Peer (extern systeem)</string>
     <string name="name">Naam</string>
     <string name="always_on_vpn_support">Altijd-aan VPN toestaan</string>
-    <string name="location_services_not_detected">Locatieservices niet gevonden</string>
     <string name="vpn_on">VPN aan</string>
     <string name="vpn_off">VPN uit</string>
     <string name="create_import">Nieuw beginnen</string>
@@ -81,7 +80,6 @@
     <string name="add_wifi_name">Wi-Fi naam toevoegen</string>
     <string name="primary_tunnel">Standaard tunnel</string>
     <string name="skip">Overslaan</string>
-    <string name="launch_app_settings">Open applicatie-instellingen</string>
     <string name="use_wildcards">Gebruik wildcards in naam</string>
     <string name="learn_more">Lees meer</string>
     <string name="wildcards_active">Wildcards actief</string>
@@ -161,10 +159,7 @@
     <string name="move_up">Naar Boven</string>
     <string name="move_down">Naar Beneden</string>
     <string name="warning">Waarschuwing</string>
-    <string name="location_permissions">Locatie toestemmingen</string>
-    <string name="location_justification">Om Wi-Fi namen te kunnen uitlezen in de achtergrond met jouw huidige detectie methode, is het nodig in Android om de toestemmingen \'Laat altijd toe\' en \'Precies\' (Achtergrond locatie op oudere toestellen) te geven. Geef aub deze toestemmingen in je Android app instellingen.</string>
     <string name="open_settings">Open Instellingen</string>
-    <string name="location_permissions_missing">Locatie toestemming ontbreekt</string>
     <string name="fix">Herstel</string>
     <string name="auto_tunnel_running">Auto-tunnel is actief</string>
     <string name="auto_tunnel_not_running">Auto-tunnel is niet actief</string>
@@ -226,9 +221,6 @@
     <string name="mobile_data">Mobiele data</string>
     <string name="unknown">Onbekend</string>
     <string name="no_network">Geen netwerk verbonden</string>
-    <string name="active_network">Actief Netwerk:</string>
-    <string name="security_type">Beveiliging:</string>
-    <string name="network_name">Netwerk:</string>
     <string name="text_too_large_for_qr">Tekst is te lang om een QR te tonen.</string>
     <string name="all_services_disabled">Auto-tunnel and tunnels moeten uitgeschakeld zijn om deze actie uit te voeren.</string>
     <string name="ddns_success_message">Het Dynamic DNS endpoint is succesvol bijgewerkt.</string>

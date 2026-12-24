@@ -37,6 +37,7 @@ import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
+import com.zaneschepke.wireguardautotunnel.domain.state.WifiDetectionIssue
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import java.time.Instant
@@ -253,3 +254,17 @@ fun List<TunnelConfig>.asFileExportName(): Pair<String, String> {
 // Always a zip, even with a single tunnel inside, and named for the group rather than the tunnel
 fun TunnelGroup.asExportFileName(): Pair<String, String> =
     "$name.zip" to FileUtils.ZIP_FILE_MIME_TYPE
+
+/** Why Wi-Fi detection isn't working, as shown in notices and notifications */
+val WifiDetectionIssue.labelRes: Int
+    get() =
+        when (this) {
+            WifiDetectionIssue.LOCATION_PERMISSION ->
+                R.string.wifi_detection_issue_location_permission
+            WifiDetectionIssue.LOCATION_SERVICES -> R.string.wifi_detection_issue_location_services
+            WifiDetectionIssue.SHIZUKU_NOT_RUNNING ->
+                R.string.wifi_detection_issue_shizuku_not_running
+            WifiDetectionIssue.SHIZUKU_PERMISSION ->
+                R.string.wifi_detection_issue_shizuku_permission
+            WifiDetectionIssue.ROOT_DENIED -> R.string.wifi_detection_issue_root
+        }

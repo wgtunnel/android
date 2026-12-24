@@ -22,7 +22,6 @@
     <string name="endpoint">端点</string>
     <string name="name">名称</string>
     <string name="always_on_vpn_support">允许 VPN 始终在线</string>
-    <string name="location_services_not_detected">未检测到定位服务</string>
     <string name="vpn_on">VPN 已连接</string>
     <string name="vpn_off">VPN 已关闭</string>
     <string name="create_import">手动创建</string>
@@ -92,7 +91,6 @@
     <string name="add_wifi_name">添加 WiFi 名称</string>
     <string name="primary_tunnel">默认隧道</string>
     <string name="skip">取消</string>
-    <string name="launch_app_settings">打开应用设置</string>
     <string name="use_wildcards">使用名称通配符</string>
     <string name="learn_more">了解更多</string>
     <string name="wildcards_active">启用通配符</string>
@@ -182,10 +180,7 @@
     <string name="move_down">下移</string>
     <string name="tunnel">隧道</string>
     <string name="warning">警告</string>
-    <string name="location_permissions">位置权限</string>
-    <string name="location_justification">为了用当前检测方法在后台读取 Wi-Fi 名称，Android 要求应用被给予“始终允许”和“精确定位”（在较老设备上叫“后台位置”）权限。请在系统的应用设置中启用这些权限。</string>
     <string name="open_settings">打开设置</string>
-    <string name="location_permissions_missing">缺少定位权限</string>
     <string name="fix">修复</string>
     <string name="start">启动</string>
     <string name="auto_tunnel_running">自动隧道运行中</string>
@@ -261,9 +256,6 @@
     <string name="ethernet">以太网</string>
     <string name="unknown">未知</string>
     <string name="no_network">未连接网络</string>
-    <string name="active_network">活跃网络：</string>
-    <string name="security_type">安全性：</string>
-    <string name="network_name">网络：</string>
     <string name="text_too_large_for_qr">文本过大无法显示二维码。</string>
     <string name="all_services_disabled">要执行此操作必须禁用自动隧道和隧道。</string>
     <string name="ddns_success_message">成功更新了动态 DNS 端点。</string>

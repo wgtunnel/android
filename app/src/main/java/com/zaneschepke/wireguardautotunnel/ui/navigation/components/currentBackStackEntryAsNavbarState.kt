@@ -19,11 +19,9 @@ import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.NetworkCheck
 import androidx.compose.material.icons.rounded.Reorder
 import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -35,9 +33,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.ui.common.dropdown.AppDropdownMenu
 import com.zaneschepke.wireguardautotunnel.ui.navigation.NavController
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Addresses
@@ -74,7 +72,6 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.TunnelSettings
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.Tunnels
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route.WifiPreferences
-import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.GlobalAppUiState
 import com.zaneschepke.wireguardautotunnel.ui.state.NavbarState
@@ -103,11 +100,7 @@ fun currentRouteAsNavbarState(
                 AutoTunnel -> {
                     NavbarState(
                         showBottomItems = true,
-                        topTitle =
-                            if (!globalState.isLocationDisclosureShown) null
-                            else {
-                                resources.getString(R.string.auto_tunnel)
-                            },
+                        topTitle = resources.getString(R.string.auto_tunnel),
                     )
                 }
                 Display -> {
@@ -180,7 +173,10 @@ fun currentRouteAsNavbarState(
                     )
                 }
                 LocationDisclosure -> {
-                    NavbarState(showBottomItems = true)
+                    NavbarState(
+                        topLeading = { TvBackButton { navController.pop() } },
+                        showBottomItems = true,
+                    )
                 }
                 Lock -> {
                     NavbarState(showBottomItems = false)
@@ -313,13 +309,9 @@ fun currentRouteAsNavbarState(
                                         contentDescription = stringResource(R.string.more_options),
                                     )
                                 }
-                                DropdownMenu(
-                                    expanded = showOverflowMenu && !LocalAppLocked.current,
+                                AppDropdownMenu(
+                                    expanded = showOverflowMenu,
                                     onDismissRequest = { showOverflowMenu = false },
-                                    containerColor =
-                                        MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-                                    tonalElevation = 4.dp,
-                                    shadowElevation = 4.dp,
                                 ) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.copy_from)) },
@@ -539,16 +531,9 @@ fun currentRouteAsNavbarState(
                                                         stringResource(R.string.more_options),
                                                 )
                                             }
-                                            DropdownMenu(
-                                                expanded =
-                                                    showOverflowMenu && !LocalAppLocked.current,
+                                            AppDropdownMenu(
+                                                expanded = showOverflowMenu,
                                                 onDismissRequest = { showOverflowMenu = false },
-                                                containerColor =
-                                                    MaterialTheme.colorScheme.surface.copy(
-                                                        alpha = 0.8f,
-                                                    ),
-                                                tonalElevation = 4.dp,
-                                                shadowElevation = 4.dp,
                                             ) {
                                                 DropdownMenuItem(
                                                     text = {
@@ -672,13 +657,9 @@ fun currentRouteAsNavbarState(
                                     )
                                 }
 
-                                DropdownMenu(
-                                    expanded = showOverflowMenu && !LocalAppLocked.current,
+                                AppDropdownMenu(
+                                    expanded = showOverflowMenu,
                                     onDismissRequest = { showOverflowMenu = false },
-                                    containerColor =
-                                        MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-                                    tonalElevation = 4.dp,
-                                    shadowElevation = 4.dp,
                                 ) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.show_qr)) },

@@ -21,7 +21,6 @@
     <string name="allowed_ips">IPs Permitidos</string>
     <string name="name">Nome</string>
     <string name="always_on_vpn_support">Permitir VPN sempre ligada</string>
-    <string name="location_services_not_detected">Serviço de localização não foi detetado</string>
     <string name="vpn_on">VPN ligada</string>
     <string name="vpn_off">VPN desligada</string>
     <string name="create_import">Criar do zero</string>

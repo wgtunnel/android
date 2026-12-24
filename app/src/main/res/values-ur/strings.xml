@@ -22,7 +22,6 @@
     <string name="endpoint">اختتامی نقطہ</string>
     <string name="name">نام</string>
     <string name="always_on_vpn_support">ہمیشہ آن وی پی این کی اجازت دیں</string>
-    <string name="location_services_not_detected">مقام کی سروسز کا پتہ نہیں چلا</string>
     <string name="vpn_on">وی پی این آن</string>
     <string name="vpn_off">وی پی این آف</string>
     <string name="create_import">شروع سے تخلیق کریں</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">وائی فائی کا نام شامل کریں</string>
     <string name="primary_tunnel">بنیادی ٹنل</string>
     <string name="skip">نظر انداز</string>
-    <string name="launch_app_settings">ایپ ترتیبات لانچ کریں</string>
     <string name="use_wildcards">نام وائلڈ کارڈ استعمال کریں</string>
     <string name="learn_more">مزید جانیں</string>
     <string name="wildcards_active">وائلڈ کارڈز فعال</string>
@@ -181,10 +179,7 @@
     <string name="move_down">نیچے منتقل کریں</string>
     <string name="tunnel">ٹنل</string>
     <string name="warning">وارننگ</string>
-    <string name="location_permissions">مقام کی اجازت</string>
-    <string name="location_justification">آپ کے موجودہ پتہ لگانے کے طریقے کے ساتھ پس منظر میں وائی فائی کے ناموں کو پڑھنے کے لیے، اینڈرائیڈ کو ایپس کو \'ہر وقت اجازت دیں\' اور \'عین مطابق\' (پرانے آلات پر پس منظر کی جگہ) کی اجازت دینے کی ضرورت ہے۔ براہ کرم اپنی اینڈرائیڈ ایپ کی ترتیبات میں ان اجازتوں کو فعال کریں۔</string>
     <string name="open_settings">ترتیبات کھولیں</string>
-    <string name="location_permissions_missing">مقام کی اجازتیں غائب ہیں</string>
     <string name="fix">ٹھیک کریں</string>
     <string name="start">شروع کریں</string>
     <string name="auto_tunnel_running">آٹو ٹنل چل رہا ہے</string>

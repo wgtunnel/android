@@ -22,7 +22,6 @@
     <string name="endpoint">Amaiera-puntua</string>
     <string name="name">Izena</string>
     <string name="always_on_vpn_support">Baimendu beti-aktibo VPNa </string>
-    <string name="location_services_not_detected">Kokapen-zerbitzuak ez dira detektatu</string>
     <string name="vpn_on">VPNa aktibo</string>
     <string name="vpn_off">VPNa itzalita</string>
     <string name="create_import">Sortu hutsetik</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Gehitu Wi-Fi izena</string>
     <string name="primary_tunnel">Tunel lehenetsia</string>
     <string name="skip">Saltatu</string>
-    <string name="launch_app_settings">Ireki aplikazioaren ezarpenak</string>
     <string name="use_wildcards">Erabili komodinak arauetan</string>
     <string name="learn_more">Ikasi gehiago</string>
     <string name="wildcards_active">Komodinak aktibo</string>
@@ -190,11 +188,7 @@
     <string name="move_down">Eraman behera</string>
     <string name="tunnel">tunela</string>
     <string name="warning">Abisua</string>
-    <string name="location_permissions">Kokapen-baimenak</string>
-    <string name="location_justification">Wi-Fi izenak atzeko planoan irakurri ahal izateko uneko detekzio-metodoarekin, Androidek eskatzen du aplikazioei \'Beti baimendu\' eta \'Zehatza\' (gailu zaharragoetan Atzeko planoko kokapena) baimena ematea. Gaitu baimen horiek zure Androiden aplikazio-ezarpenetan.
-    </string>
     <string name="open_settings">Ireki ezarpenak</string>
-    <string name="location_permissions_missing">Kokapen-baimenak falta dira</string>
     <string name="fix">Konpondu</string>
     <string name="start">Hasi</string>
     <string name="auto_tunnel_running">Tunel automatikoa martxan dago</string>
@@ -277,9 +271,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Ezezaguna</string>
     <string name="no_network">Ez dago sarerik konektatuta</string>
-    <string name="active_network">Sare aktiboa: </string>
-    <string name="security_type">Segurtasuna: </string>
-    <string name="network_name">Sarea: </string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Testua handiegia da QR gisa bistaratzeko.</string>
     <string name="all_services_disabled">Tunel automatikoa eta tunelak desgaituta egon behar dute ekintza hau gauzatzeko.</string>

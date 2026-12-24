@@ -17,12 +17,10 @@
     <string name="public_key">Veřejný klíč</string>
     <string name="addresses">Adresy</string>
     <string name="dns_servers">DNS servery</string>
-    <string name="peer"></string>
     <string name="allowed_ips">Povolené IP adresy</string>
     <string name="endpoint">Koncový bod</string>
     <string name="name">Název</string>
     <string name="always_on_vpn_support">Povolit trvalé připojení VPN</string>
-    <string name="location_services_not_detected">Polohové služby nebyly detekovány</string>
     <string name="vpn_on">VPN zapnuto</string>
     <string name="vpn_off">VPN vypnuto</string>
     <string name="create_import">Vytvořit od základu</string>
@@ -93,7 +91,6 @@
     <string name="add_wifi_name">Přidat název Wi-Fi</string>
     <string name="primary_tunnel">Výchozí tunel</string>
     <string name="skip">Přeskočit</string>
-    <string name="launch_app_settings">Spustit nastavení aplikace</string>
     <string name="use_wildcards">Použít zástupné znaky(wildcards) pro názvy</string>
     <string name="learn_more">Zjistit více</string>
     <string name="wildcards_active">Zástupné znaky (wildcards) aktivní</string>
@@ -185,10 +182,7 @@
     <string name="move_down">Přesunout dolů</string>
     <string name="tunnel">tunel</string>
     <string name="warning">Varování</string>
-    <string name="location_permissions">Oprávnění k přístupu k poloze</string>
-    <string name="location_justification">Aby bylo možné číst názvy Wi-Fi sítí na pozadí pomocí vaší současné metody detekce, Android vyžaduje, aby aplikace měly oprávnění „Povolit vždy“ a „Přesné“ (na starších zařízeních „Poloha na pozadí“). Tyto oprávnění prosím povolte ve vaší aplikaci pro Android nastavení.</string>
     <string name="open_settings">Otevřít nastavení</string>
-    <string name="location_permissions_missing">Chybí oprávnění k přístupu k poloze</string>
     <string name="fix">Opravit</string>
     <string name="start">Spustit</string>
     <string name="auto_tunnel_running">Automatický tunel je spuštěn</string>
@@ -268,9 +262,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Neznámé</string>
     <string name="no_network">Žádné připojení k síti</string>
-    <string name="active_network">Aktivní síť:</string>
-    <string name="security_type">Zabezpečení:</string>
-    <string name="network_name">Síť:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Text je příliš velký na zobrazení QR kódu.</string>
     <string name="all_services_disabled">K provedení této akce je nutné deaktivovat automatické tunelování a tunely.</string>

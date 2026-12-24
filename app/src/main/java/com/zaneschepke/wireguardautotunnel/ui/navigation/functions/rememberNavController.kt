@@ -9,11 +9,10 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.NavController
 @Composable
 fun rememberNavController(
     backStack: NavBackStack<NavKey>,
-    isDisclosureShown: Boolean,
     onChange: (NavKey?) -> Unit = {},
     onExitApp: () -> Unit = {},
 ): NavController {
-    return remember(backStack, isDisclosureShown, onChange, onExitApp) {
-        NavController(backStack, isDisclosureShown, onChange, onExitApp)
+    return remember(backStack, onChange, onExitApp) {
+        NavController(backStack, onChange, onExitApp)
     }
 }

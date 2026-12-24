@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -29,42 +28,34 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import com.zaneschepke.networkmonitor.ActiveNetwork
-import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
-import com.zaneschepke.wireguardautotunnel.ui.common.banner.InfoNotice
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
-import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.components.NetworkStatusCard
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.components.WifiDetectionNotice
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
-import com.zaneschepke.wireguardautotunnel.util.extensions.launchAppSettings
-import com.zaneschepke.wireguardautotunnel.util.extensions.launchLocationServicesSettings
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -86,24 +77,10 @@ fun AutoTunnelScreen(
 
     if (uiState.isLoading) return
 
-    var showLocationDialog by remember { mutableStateOf(false) }
-    val needsLocation = uiState.autoTunnelSettings.wifiDetectionMethod.needsLocationPermissions()
-    val showServicesWarning =
-        needsLocation && uiState.connectivityState?.locationServicesEnabled == false
-    val showPermissionsWarning =
-        needsLocation && uiState.connectivityState?.locationPermissionsGranted == false
-
-    if (showLocationDialog) {
-        InfoDialog(
-            onAttest = {
-                context.launchAppSettings()
-                showLocationDialog = false
-            },
-            onDismiss = { showLocationDialog = false },
-            title = stringResource(R.string.location_permissions),
-            body = { Text(stringResource(R.string.location_justification)) },
-            confirmText = stringResource(R.string.open_settings),
-        )
+    // Permissions change in system settings and Shizuku, outside the app
+    LifecycleResumeEffect(Unit) {
+        viewModel.refreshDetection()
+        onPauseOrDispose {}
     }
 
     val focusRequester = remember { FocusRequester() }
@@ -143,20 +120,7 @@ fun AutoTunnelScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top),
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
     ) {
-        Column {
-            InfoNotice(
-                title = stringResource(R.string.location_services_not_detected),
-                actionLabel = stringResource(R.string.fix),
-                onClick = { context.launchLocationServicesSettings() },
-                visible = showServicesWarning,
-            )
-            InfoNotice(
-                title = stringResource(R.string.location_permissions_missing),
-                actionLabel = stringResource(R.string.fix),
-                onClick = { showLocationDialog = true },
-                visible = showPermissionsWarning,
-            )
-        }
+        WifiDetectionNotice(uiState, visible = uiState.hasWifiRules)
         Column {
             val [title, buttonText, icon] =
                 remember(uiState.autoTunnelActive, resources) {
@@ -207,79 +171,10 @@ fun AutoTunnelScreen(
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
 
-            val localizedNetworkType by
-                remember(uiState.connectivityState, resources) {
-                    derivedStateOf {
-                        when (uiState.connectivityState?.activeNetwork) {
-                            is ActiveNetwork.Wifi -> resources.getString(R.string.wifi)
-                            is ActiveNetwork.Ethernet -> resources.getString(R.string.ethernet)
-                            is ActiveNetwork.Cellular -> resources.getString(R.string.mobile_data)
-                            is ActiveNetwork.Disconnected ->
-                                resources.getString(R.string.no_network)
-                            null -> resources.getString(R.string.no_network)
-                        }
-                    }
-                }
-
-            SurfaceRow(
-                leading = {
-                    Icon(ImageVector.vectorResource(R.drawable.globe), contentDescription = null)
-                },
-                title =
-                    buildAnnotatedString {
-                        append(stringResource(R.string.active_network))
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append(localizedNetworkType)
-                        }
-                    },
-                description =
-                    (uiState.connectivityState?.activeNetwork as? ActiveNetwork.Wifi)?.let {
-                        (val ssid, val bssid, val securityType) ->
-                        {
-                            SelectionContainer {
-                                Column {
-                                    DescriptionText(
-                                        buildAnnotatedString {
-                                            append(stringResource(R.string.security_type))
-                                            withStyle(
-                                                style = SpanStyle(fontWeight = FontWeight.Bold),
-                                            ) {
-                                                append(
-                                                    securityType?.name
-                                                        ?: stringResource(R.string.unknown),
-                                                )
-                                            }
-                                        },
-                                    )
-                                    if (ssid != AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID) {
-                                        DescriptionText(
-                                            buildAnnotatedString {
-                                                append(stringResource(R.string.network_name))
-                                                withStyle(
-                                                    style = SpanStyle(fontWeight = FontWeight.Bold),
-                                                ) {
-                                                    append(ssid)
-                                                }
-                                            },
-                                        )
-                                    }
-                                    if (bssid != AndroidNetworkMonitor.ANDROID_UNKNOWN_BSSID) {
-                                        DescriptionText(
-                                            buildAnnotatedString {
-                                                append(stringResource(R.string.bssid))
-                                                append(": ")
-                                                withStyle(
-                                                    style = SpanStyle(fontWeight = FontWeight.Bold),
-                                                ) {
-                                                    append(bssid)
-                                                }
-                                            },
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    },
+            NetworkStatusCard(
+                activeNetwork = uiState.connectivityState?.activeNetwork,
+                issue = uiState.detectionIssue.takeUnless { uiState.hasWifiRules },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
 
             SurfaceRow(

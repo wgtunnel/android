@@ -22,7 +22,6 @@
     <string name="endpoint">نقطه پایانی </string>
     <string name="name">نام</string>
     <string name="always_on_vpn_support">اجازه دهید VPN همیشه روشن باشد </string>
-    <string name="location_services_not_detected">سرویس‌های موقعیت مکانی شناسایی نشدند</string>
     <string name="vpn_on">وی پی ان روشن </string>
     <string name="vpn_off">وی پی ان خاموش</string>
     <string name="create_import">از ابتدا ایجاد کنید </string>
@@ -89,7 +88,6 @@
     <string name="add_wifi_name">نام وای‌فای را اضافه کنید </string>
     <string name="primary_tunnel">تونل پیش‌فرض</string>
     <string name="skip">پرش</string>
-    <string name="launch_app_settings">تنظیمات برنامه را اجرا کنید </string>
     <string name="use_wildcards">استفاده از کاراکترهای جایگزین قاعده </string>
     <string name="learn_more">بیشتر بدانید </string>
     <string name="use_root_shell_for_wifi">برای دریافت اطلاعات وای‌فای از یک پوسته روت استفاده کنید و از نیاز به مجوزهای موقعیت مکانی جلوگیری کنید</string>
@@ -173,10 +171,7 @@
     <string name="move_down">حرکت به پایین</string>
     <string name="tunnel">تونل </string>
     <string name="warning">هشدار</string>
-    <string name="location_permissions">مجوزهای موقعیت مکانی</string>
-    <string name="location_justification">برای اینکه برنامه‌ها بتوانند با روش تشخیص فعلی شما، نام‌های وای‌فای را در پس‌زمینه بخوانند، اندروید به برنامه‌ها اجازه می‌دهد که «همیشه اجازه داشته باشند» و «دقیق» (موقعیت مکانی پس‌زمینه در دستگاه‌های قدیمی‌تر) را داشته باشند. لطفاً این مجوزها را در تنظیمات برنامه اندروید خود فعال کنید.</string>
     <string name="open_settings">تنظیمات را باز کنید</string>
-    <string name="location_permissions_missing">مجوزهای مکان وجود ندارد</string>
     <string name="fix">تعمیر</string>
     <string name="start">شروع</string>
     <string name="auto_tunnel_running">تونل خودکار در حال اجرا است</string>
@@ -250,9 +245,6 @@
     <string name="ethernet">اترنت </string>
     <string name="unknown">ناشناخته</string>
     <string name="no_network">شبکه‌ای متصل نیست </string>
-    <string name="active_network">شبکه فعال: </string>
-    <string name="security_type">امنیت: </string>
-    <string name="network_name">شبکه: </string>
     <string name="wifi">وای فای</string>
     <string name="text_too_large_for_qr">متن برای نمایش QR خیلی بزرگ است. </string>
     <string name="all_services_disabled">برای انجام این عمل، تونل خودکار و تونل‌ها باید غیرفعال باشند.</string>

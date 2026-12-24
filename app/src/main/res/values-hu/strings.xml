@@ -22,7 +22,6 @@
     <string name="endpoint">Végpont (Endpoint)</string>
     <string name="name">Név</string>
     <string name="always_on_vpn_support">Állandó VPN engedélyezése</string>
-    <string name="location_services_not_detected">Helymeghatározás nem észlelhető</string>
     <string name="vpn_on">VPN be</string>
     <string name="vpn_off">VPN ki</string>
     <string name="create_import">Létrehozás alapoktól</string>
@@ -92,7 +91,6 @@
     <string name="add_wifi_name">Wi-Fi név hozzáadása</string>
     <string name="primary_tunnel">Alapértelmezett alagút</string>
     <string name="skip">Kihagyás</string>
-    <string name="launch_app_settings">Alkalmazás beállítások megnyitása</string>
     <string name="use_wildcards">Helyettesítő karakterek (wildcard) használata</string>
     <string name="learn_more">További információ</string>
     <string name="wildcards_active">Helyettesítő karakterek aktívak</string>
@@ -179,10 +177,7 @@
     <string name="move_down">Mozgatás le</string>
     <string name="tunnel">alagút</string>
     <string name="warning">Figyelmeztetés</string>
-    <string name="location_permissions">Helymeghatározási engedélyek</string>
-    <string name="location_justification">A Wi-Fi nevek háttérben történő olvasásához a jelenlegi módszerrel az Android megköveteli a \'Mindig engedélyezve\' és a \'Pontos\' (régebbi eszközökön Háttérben történő helymeghatározás) engedélyeket. Kérjük, engedélyezze ezeket a beállításokban.</string>
     <string name="open_settings">Beállítások megnyitása</string>
-    <string name="location_permissions_missing">Helymeghatározási engedélyek hiányoznak</string>
     <string name="fix">Javítás</string>
     <string name="start">Indítás</string>
     <string name="auto_tunnel_running">Az auto-alagút fut</string>
@@ -254,9 +249,6 @@
     <string name="mobile_data">Mobiladat</string>
     <string name="unknown">Ismeretlen</string>
     <string name="no_network">Nincs hálózati kapcsolat</string>
-    <string name="active_network">Aktív hálózat:</string>
-    <string name="security_type">Biztonság:</string>
-    <string name="network_name">Hálózat:</string>
     <string name="text_too_large_for_qr">A szöveg túl nagy a QR-kódhoz.</string>
     <string name="all_services_disabled">A művelet végrehajtásához az auto-alagutat és az alagutakat le kell tiltani.</string>
     <string name="ddns_success_message">Dinamikus DNS végpont sikeresen frissítve.</string>

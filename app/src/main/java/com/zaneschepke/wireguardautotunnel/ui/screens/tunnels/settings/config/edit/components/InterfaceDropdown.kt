@@ -3,18 +3,15 @@ package com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.e
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.wgtunnel.parser.AmneziaPresets.Mimic
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
+import com.zaneschepke.wireguardautotunnel.ui.common.dropdown.AppDropdownMenu
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
 
 @Composable
@@ -33,12 +30,9 @@ fun InterfaceDropdown(
                 contentDescription = stringResource(R.string.quick_actions),
             )
         }
-        DropdownMenu(
-            expanded = uiState.ui.isInterfaceDropdownExpanded && !LocalAppLocked.current,
+        AppDropdownMenu(
+            expanded = uiState.ui.isInterfaceDropdownExpanded,
             onDismissRequest = { onToggleDropdown(false) },
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-            tonalElevation = 4.dp,
-            shadowElevation = 4.dp,
         ) {
             DropdownMenuItem(
                 text = {

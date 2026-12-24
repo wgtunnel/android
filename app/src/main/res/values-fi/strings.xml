@@ -17,7 +17,6 @@
     <string name="allowed_ips">Sallitut IP-osoitteet</string>
     <string name="name">Nimi</string>
     <string name="always_on_vpn_support">Sall aina käytössä oleva VPN</string>
-    <string name="location_services_not_detected">Sijaintipalveluita ei havaittu</string>
     <string name="vpn_on">VPN päällä</string>
     <string name="vpn_off">VPN pois päältä</string>
     <string name="create_import">Luo tyhjästä</string>
@@ -73,7 +72,6 @@
     <string name="add_wifi_name">Lisää WIFI:n nimi</string>
     <string name="primary_tunnel">Ensisijainen tunneli</string>
     <string name="skip">Ohita</string>
-    <string name="launch_app_settings">Käynnistä sovelluksen asetukset</string>
     <string name="use_wildcards">Käytä jokerimerkkiä nimissä</string>
     <string name="learn_more">Lue lisää</string>
     <string name="wildcards_active">Jokerimerkit aktivoitu</string>

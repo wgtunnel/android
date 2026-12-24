@@ -18,6 +18,7 @@ import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberRotatingH
 import com.zaneschepke.wireguardautotunnel.ui.common.scroll.appScrollbar
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreenSideEffect
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.components.WifiDetectionNotice
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.components.NetworkRuleInput
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -35,6 +36,7 @@ fun WifiRulesScreen(tunnelId: Int, viewModel: AutoTunnelViewModel = koinViewMode
         when (it) {
             AutoTunnelScreenSideEffect.BSSID_SAVED -> currentBssidText = ""
             AutoTunnelScreenSideEffect.SSID_SAVED -> currentSsidText = ""
+            AutoTunnelScreenSideEffect.LOCATION_NEEDED -> Unit
         }
     }
 
@@ -53,6 +55,7 @@ fun WifiRulesScreen(tunnelId: Int, viewModel: AutoTunnelViewModel = koinViewMode
                 .verticalScroll(scrollState)
                 .appScrollbar(scrollState.scrollIndicatorState, Orientation.Vertical),
     ) {
+        WifiDetectionNotice(uiState)
         NetworkRuleInput(
             inputTitle = stringResource(R.string.add_wifi_name),
             placeholder = ssidHint,
@@ -61,6 +64,7 @@ fun WifiRulesScreen(tunnelId: Int, viewModel: AutoTunnelViewModel = koinViewMode
             currentText = currentSsidText,
             onValueChange = { currentSsidText = it },
             onSave = { ssid -> viewModel.saveTunnelNetwork(tunnel, ssid) },
+            suggestion = uiState.currentSsid,
             supportingContent = {
                 if (wildcardEnabled) DescriptionText(stringResource(R.string.wildcard_wifi_desc))
             },
@@ -73,6 +77,7 @@ fun WifiRulesScreen(tunnelId: Int, viewModel: AutoTunnelViewModel = koinViewMode
             currentText = currentBssidText,
             onValueChange = { currentBssidText = it },
             onSave = { bssid -> viewModel.saveTunnelBSSID(tunnel, bssid) },
+            suggestion = uiState.currentBssid,
             supportingContent = {
                 if (wildcardEnabled) DescriptionText(stringResource(R.string.wildcard_bssid_desc))
             },

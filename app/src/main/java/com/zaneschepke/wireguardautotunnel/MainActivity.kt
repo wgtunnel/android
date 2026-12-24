@@ -386,7 +386,6 @@ class MainActivity : AppCompatActivity() {
             val navController =
                 rememberNavController(
                     backStack,
-                    uiState.isLocationDisclosureShown,
                     onChange = { previousKey -> previousRoute = previousKey as? Route },
                     onExitApp = { finish() },
                 )

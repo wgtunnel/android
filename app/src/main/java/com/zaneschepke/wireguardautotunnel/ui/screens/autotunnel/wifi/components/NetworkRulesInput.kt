@@ -1,10 +1,8 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.components
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -36,7 +34,6 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun NetworkRuleInput(
     inputTitle: String,
@@ -50,6 +47,7 @@ fun NetworkRuleInput(
     supportingContent: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     errorText: String? = null,
+    suggestion: String? = null,
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val coroutineScope = rememberCoroutineScope()
@@ -83,6 +81,8 @@ fun NetworkRuleInput(
             }
         }
 
+        val offered = suggestion?.takeIf { it !in rules }
+
         ConfigurationTextBox(
             value = currentText,
             onValueChange = onValueChange,
@@ -111,7 +111,7 @@ fun NetworkRuleInput(
                     }
                 }
             },
-            hint = placeholder,
+            hint = offered ?: placeholder,
             singleLine = true,
             keyboardOptions =
                 KeyboardOptions(
@@ -120,8 +120,9 @@ fun NetworkRuleInput(
                 ),
             keyboardActions = KeyboardActions(onDone = { onSave(currentText) }),
             trailing = {
-                if (currentText.isNotBlank()) {
-                    IconButton(onClick = { onSave(currentText) }) {
+                val toAdd = currentText.ifBlank { offered.orEmpty() }
+                if (toAdd.isNotBlank()) {
+                    IconButton(onClick = { onSave(toAdd) }) {
                         Icon(
                             imageVector = Icons.Outlined.Add,
                             contentDescription = stringResource(R.string.add),

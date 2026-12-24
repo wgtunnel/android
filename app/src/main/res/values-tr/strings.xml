@@ -22,7 +22,6 @@
     <string name="endpoint">Uç Nokta</string>
     <string name="name">Ad</string>
     <string name="always_on_vpn_support">Her Zaman Açık VPN’e İzin Ver</string>
-    <string name="location_services_not_detected">Konum Servisleri Algılanamadı</string>
     <string name="vpn_on">VPN açık</string>
     <string name="vpn_off">VPN kapalı</string>
     <string name="create_import">Sıfırdan oluştur</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Wifi adı ekle</string>
     <string name="primary_tunnel">Birincil tünel</string>
     <string name="skip">Atla</string>
-    <string name="launch_app_settings">Uygulama ayarlarını başlat</string>
     <string name="use_wildcards">İsim jokerlerini kullan</string>
     <string name="learn_more">Daha fazla bilgi</string>
     <string name="wildcards_active">Jokerler etkin</string>

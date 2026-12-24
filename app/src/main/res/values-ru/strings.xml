@@ -22,7 +22,6 @@
     <string name="endpoint">Точка подключения</string>
     <string name="name">Имя</string>
     <string name="always_on_vpn_support">Постоянный VPN</string>
-    <string name="location_services_not_detected">Служба местоположения не найдена</string>
     <string name="vpn_on">VPN вкл.</string>
     <string name="vpn_off">VPN откл.</string>
     <string name="create_import">Создать с нуля</string>
@@ -99,7 +98,6 @@
     <string name="entry_tunnel_add_another">Добавить другой туннель в качестве входного.</string>
     <string name="via_entry">через %1$s</string>
     <string name="skip">Пропустить</string>
-    <string name="launch_app_settings">Настройки запуска приложения</string>
     <string name="use_wildcards">Использовать подстановочные знаки в имени</string>
     <string name="learn_more">Узнать больше</string>
     <string name="wildcards_active">Используются подстановочные знаки</string>
@@ -209,10 +207,7 @@
     <string name="move_down">Переместить вниз</string>
     <string name="tunnel">туннель</string>
     <string name="warning">Внимание</string>
-    <string name="location_permissions">Разрешения на доступ к местоположению</string>
-    <string name="location_justification">Чтобы получать имена сетей Wi-Fi в фоновом режиме с помощью выбранного метода обнаружения, приложению необходимо предоставить разрешения на доступ к местоположению «Разрешить всегда» и «Точное определение местоположения» («Фоновое определение местоположения» на старых устройствах). Включите эти разрешения в настройках приложения.</string>
     <string name="open_settings">Открыть настройки</string>
-    <string name="location_permissions_missing">Отсутствуют разрешения на доступ к местоположению</string>
     <string name="fix">Исправить</string>
     <string name="start">Пуск</string>
     <string name="auto_tunnel_running">Автотуннелирование запущено</string>
@@ -297,9 +292,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Неизвестно</string>
     <string name="no_network">Нет подключения к сети</string>
-    <string name="active_network">Активная сеть: </string>
-    <string name="security_type">Безопасность: </string>
-    <string name="network_name">Сеть: </string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Текст слишком большой для отображения QR-кода.</string>
     <string name="all_services_disabled">Для выполнения этого действия необходимо отключить автотуннелирование и туннели.</string>

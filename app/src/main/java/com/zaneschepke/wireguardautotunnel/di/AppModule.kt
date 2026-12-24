@@ -6,6 +6,7 @@ import android.os.StrictMode
 import com.zaneschepke.logcatter.LogReader
 import com.zaneschepke.logcatter.LogcatReader
 import com.zaneschepke.wireguardautotunnel.BuildConfig
+import com.zaneschepke.wireguardautotunnel.core.detection.WifiDetectionAccess
 import com.zaneschepke.wireguardautotunnel.core.shortcut.DynamicShortcutManager
 import com.zaneschepke.wireguardautotunnel.core.shortcut.ShortcutManager
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
@@ -71,6 +72,7 @@ val appModule = module {
     }
     singleOf(::AndroidNotificationService) bind NotificationService::class
     single { ServiceManager(androidContext()) }
+    single { WifiDetectionAccess(get(named(Dispatcher.IO))) }
 
     singleOf(::GlobalEffectRepository)
 

@@ -30,6 +30,7 @@ fun IconSurfaceButton(
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     description: String? = null,
+    footer: (@Composable () -> Unit)? = null,
 ) {
     val border: BorderStroke? =
         if (selected) {
@@ -87,6 +88,7 @@ fun IconSurfaceButton(
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                             }
+                            footer?.invoke()
                         }
                     }
                 }

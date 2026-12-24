@@ -21,7 +21,6 @@
     <string name="endpoint">საბოლოო წერტილი/მისამართი</string>
     <string name="name">სახელი</string>
     <string name="always_on_vpn_support">ყოველთვის ჩართული VPN</string>
-    <string name="location_services_not_detected">ადგილმდებარეობის სერვისები ვერ აღმოვაჩინეთ</string>
     <string name="vpn_on">VPN ჩართვა</string>
     <string name="vpn_off">VPN გამორთვა</string>
     <string name="create_import">ნოლიდან შექმნა</string>
@@ -68,7 +67,6 @@
     <string name="add_wifi_name">დაამატე Wi-Fi სახელი</string>
     <string name="primary_tunnel">ნაგულისხმევი ტუნელი</string>
     <string name="skip">გამოტოვება</string>
-    <string name="launch_app_settings">გახსენი აპლიკაციის სეთინგები</string>
     <string name="learn_more">წაიკითხე მეტი</string>
     <string name="start_auto">ჩართე ავტო-ტუნელი</string>
     <!-- AmneziaWG 3.0 -->

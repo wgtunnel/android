@@ -22,7 +22,6 @@
     <string name="endpoint">முனைப்புள்ளி</string>
     <string name="name">பெயர்</string>
     <string name="always_on_vpn_support">எப்போதும் VPN ஐ அனுமதிக்கவும்</string>
-    <string name="location_services_not_detected">இருப்பிட சேவைகள் கண்டறியப்படவில்லை</string>
     <string name="vpn_on">Vpn on</string>
     <string name="vpn_off">Vpn அணை</string>
     <string name="create_import">புதிதாக உருவாக்கவும்</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">வைஃபை பெயரைச் சேர்க்கவும்</string>
     <string name="primary_tunnel">முதன்மை சுரங்கப்பாதை</string>
     <string name="skip">தவிர்</string>
-    <string name="launch_app_settings">பயன்பாட்டு அமைப்புகளைத் தொடங்கவும்</string>
     <string name="use_wildcards">வைல்டு கார்டுகள் என்ற பெயரைப் பயன்படுத்தவும்</string>
     <string name="learn_more">மேலும் அறிக</string>
     <string name="wildcards_active">காடு கார்டுகள் செயலில்</string>

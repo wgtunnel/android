@@ -26,7 +26,6 @@ class DataStoreManager(
     val dataStore = context.dataStore
 
     companion object {
-        val locationDisclosureShown = booleanPreferencesKey("LOCATION_DISCLOSURE_SHOWN")
         val batteryDisableShown = booleanPreferencesKey("BATTERY_OPTIMIZE_DISABLE_SHOWN")
         val notificationPermissionRequested =
             booleanPreferencesKey("NOTIFICATION_PERMISSION_REQUESTED")

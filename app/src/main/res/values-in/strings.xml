@@ -22,7 +22,6 @@
     <string name="endpoint">Titik akhir</string>
     <string name="name">Nama</string>
     <string name="always_on_vpn_support">Izinkan VPN Selalu Aktif</string>
-    <string name="location_services_not_detected">Layanan lokasi tidak terdeteksi</string>
     <string name="vpn_on">VPN aktif</string>
     <string name="vpn_off">VPN nonaktif</string>
     <string name="create_import">Buat dari awal</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Tambah nama Wi-Fi</string>
     <string name="primary_tunnel">Terowongan bawaan</string>
     <string name="skip">Lewati</string>
-    <string name="launch_app_settings">Buka pengaturan aplikasi</string>
     <string name="use_wildcards">Gunakan wildcard nama</string>
     <string name="learn_more">Pelajari lebih lanjut</string>
     <string name="wildcards_active">Wildcard aktif</string>
@@ -175,10 +173,7 @@
     <string name="move_down">Pindah ke Bawah</string>
     <string name="tunnel">terowongan</string>
     <string name="warning">Peringatan</string>
-    <string name="location_permissions">Izin Lokasi</string>
-    <string name="location_justification">Untuk membaca nama Wi-Fi di latar belakang dengan metode deteksi Anda saat ini, Android mengharuskan aplikasi diberikan izin \'Izinkan setiap saat\' dan \'Tepat\' (Lokasi Latar Belakang pada perangkat lama). Harap aktifkan izin ini di pengaturan aplikasi Android Anda.</string>
     <string name="open_settings">Buka Pengaturan</string>
-    <string name="location_permissions_missing">Izin lokasi tidak ada</string>
     <string name="fix">Perbaiki</string>
     <string name="start">Mulai</string>
     <string name="auto_tunnel_running">Terowongan otomatis sedang berjalan</string>
@@ -250,9 +245,6 @@
     <string name="mobile_data">Data seluler</string>
     <string name="unknown">Tidak dikenal</string>
     <string name="no_network">Tidak ada jaringan yang terhubung</string>
-    <string name="active_network">Jaringan Aktif:</string>
-    <string name="security_type">Keamanan:</string>
-    <string name="network_name">Jaringan:</string>
     <string name="text_too_large_for_qr">Teks terlalu besar untuk ditampilkan sebagai QR.</string>
     <string name="all_services_disabled">Terowongan otomatis dan terowongan harus dinonaktifkan untuk melakukan tindakan ini.</string>
     <string name="ddns_success_message">Titik akhir DNS dinamis berhasil diperbarui.</string>

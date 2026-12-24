@@ -36,9 +36,7 @@ import org.koin.core.qualifier.named
 
 private val log = Logger.withTag("WidgetKillSwitchActivity")
 
-/**
- * Toggles the kill switch from the widget.
- */
+/** Toggles the kill switch from the widget. */
 class WidgetKillSwitchActivity : ComponentActivity() {
 
     private val lockdownRepository: LockdownSettingsRepository by inject()

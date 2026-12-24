@@ -22,7 +22,6 @@
     <string name="endpoint">엔드포인트</string>
     <string name="name">이름</string>
     <string name="always_on_vpn_support">VPN 항상 켜기 허용</string>
-    <string name="location_services_not_detected">위치 서비스 감지되지 않음</string>
     <string name="vpn_on">VPN 켬</string>
     <string name="vpn_off">VPN 끔</string>
     <string name="create_import">처음부터 만들기</string>
@@ -93,7 +92,6 @@
     <string name="add_wifi_name">Wi-Fi 이름 추가</string>
     <string name="primary_tunnel">기본 터널</string>
     <string name="skip">건너뛰기</string>
-    <string name="launch_app_settings">앱 설정 실행</string>
     <string name="use_wildcards">이름에 와일드카드 사용</string>
     <string name="learn_more">자세히 알아보기</string>
     <string name="wildcards_active">와일드카드 활성</string>
@@ -187,10 +185,7 @@
     <string name="move_down">아래로 이동</string>
     <string name="tunnel">터널</string>
     <string name="warning">주의</string>
-    <string name="location_permissions">위치 권한</string>
-    <string name="location_justification">현재 탐지 방법으로 백그라운드에서 Wi-Fi 이름을 읽으려면, 앱에 \'항상 허용\' 및 \'정확한 위치\'(구형 기기는 백그라운드 위치) 권한을 부여해야 합니다. Android 앱 설정에서 권한들을 활성화해 주십시오.</string>
     <string name="open_settings">설정 열기</string>
-    <string name="location_permissions_missing">위치 권한 누락</string>
     <string name="fix">수정</string>
     <string name="start">시작</string>
     <string name="auto_tunnel_running">자동 터널 실행 중</string>
@@ -270,9 +265,6 @@
     <string name="ethernet">이더넷</string>
     <string name="unknown">알 수 없음</string>
     <string name="no_network">네트워크 연결 없음</string>
-    <string name="active_network">활성 네트워크:</string>
-    <string name="security_type">보안:</string>
-    <string name="network_name">네트워크:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">QR로 표시하기에 텍스트가 너무 큽니다.</string>
     <string name="all_services_disabled">이 동작을 수행하려면 자동 터널 및 터널을 비활성화해야 합니다.</string>
