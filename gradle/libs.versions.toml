@@ -50,14 +50,14 @@ ktfmt = "0.29.0"
 licensee = "1.14.1"
 lifecycleViewmodelNavigation3 = "2.11.1"
 sonner = "0.6.0"
-core = "1.17.2"
+core = "1.18.1"
 aboutlibraries = "15.3.0"
 
 [bundles]
 # Core AndroidX foundations
 androidx-core-full = ["androidx-core-ktx"]
 
-wgtunnel-core = ["wgtunnel-backend", "wgtunnel-parser", "wgtunnel-hevtunnel", "wgtunnel-backend-android-jni"]
+wgtunnel-core = ["wgtunnel-backend", "wgtunnel-parser", "wgtunnel-backup", "wgtunnel-hevtunnel", "wgtunnel-backend-android-jni"]
 
 # Lifecycle components (merged non-compose ones for common usage)
 androidx-lifecycle-core = ["androidx-lifecycle-runtime-ktx", "androidx-lifecycle-service", "androidx-lifecycle-process"]
@@ -198,6 +198,7 @@ wgtunnel-backend = { module = "com.wgtunnel:backend", version.ref = "core" }
 wgtunnel-backend-android-jni = { module = "com.wgtunnel:backend-android-jni", version.ref = "core" }
 wgtunnel-hevtunnel = { module = "com.wgtunnel:hevtunnel", version.ref = "core" }
 wgtunnel-parser = { module = "com.wgtunnel:parser", version.ref = "core" }
+wgtunnel-backup = { module = "com.wgtunnel:backup", version.ref = "core" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

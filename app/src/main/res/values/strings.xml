@@ -746,6 +746,11 @@
     <string name="restore_failed_wrong_password">Restore failed. Wrong password</string>
     <string name="restore_failed_invalid_file">Restore failed. Select a valid backup file (.zip, .sqlite3, or .sqlite3.aes)</string>
     <string name="restore_failed_newer_version">Restore failed. This backup is from a newer version of the app</string>
+    <string name="restore_failed_password_required">Restore failed. This backup is encrypted.</string>
+    <string name="restore_failed_wrong_platform">Restore failed. This backup is from WG Tunnel for desktop.</string>
+    <string name="backup_in_progress">Creating backup…</string>
+    <string name="restore_in_progress">Checking backup…</string>
+    <string name="backup_password_too_short">Use at least %1$d characters</string>
     <string name="backup_saved_downloads">Backup saved to Downloads as %1$s</string>
     <string name="error_invalid_config_url">This link returned an invalid config file. Make sure you are using a direct download link</string>
 

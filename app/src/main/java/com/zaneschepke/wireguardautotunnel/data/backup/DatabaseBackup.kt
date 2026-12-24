@@ -3,9 +3,13 @@ package com.zaneschepke.wireguardautotunnel.data.backup
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
+import android.provider.DocumentsContract
 import android.provider.OpenableColumns
 import android.util.Log
 import co.touchlab.kermit.Logger
+import com.wgtunnel.backup.BackupArchive
+import com.wgtunnel.backup.BackupManifest
+import com.wgtunnel.backup.DecodedBackup
 import com.zaneschepke.wireguardautotunnel.BuildConfig
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
@@ -42,6 +46,10 @@ sealed interface RestoreResult {
     data object InvalidFile : RestoreResult
 
     data object NewerVersion : RestoreResult
+
+    data object WrongPlatform : RestoreResult
+
+    data object PasswordRequired : RestoreResult
 
     data object Failed : RestoreResult
 }
@@ -84,10 +92,23 @@ class DatabaseBackup(
                         encrypted = !password.isNullOrBlank(),
                     )
                 if (uri != null) {
-                    val stream =
-                        context.contentResolver.openOutputStream(uri)
-                            ?: return@withContext BackupWriteResult.Failed
-                    stream.use { BackupArchive.write(it, bytes, manifest, password) }
+                    // Built before the file is opened, so a slow key derivation or a failure
+                    // can't leave a partial backup behind
+                    val archive =
+                        ByteArrayOutputStream()
+                            .also { BackupArchive.write(it, bytes, manifest, password) }
+                            .toByteArray()
+                    try {
+                        val stream =
+                            context.contentResolver.openOutputStream(uri, "wt")
+                                ?: error("no output stream for the backup")
+                        stream.use { it.write(archive) }
+                    } catch (error: Exception) {
+                        val _ = runCatching {
+                            DocumentsContract.deleteDocument(context.contentResolver, uri)
+                        }
+                        throw error
+                    }
                     BackupWriteResult.Success
                 } else {
                     val name = newBackupFileName()
@@ -117,9 +138,29 @@ class DatabaseBackup(
 
     suspend fun restore(uri: Uri, password: String?): RestoreResult =
         withContext(ioDispatcher) {
-            val bytes = readLimited(uri) ?: return@withContext RestoreResult.InvalidFile
-            val appSchema = database.openHelper.readableDatabase.version
-            when (val decoded = BackupArchive.read(bytes, displayName(uri), password, appSchema)) {
+            val decoded =
+                try {
+                    val bytes = readLimited(uri) ?: return@withContext RestoreResult.InvalidFile
+                    val name = displayName(uri)
+                    val encrypted = BackupArchive.isEncrypted(bytes, name)
+                    if (encrypted && password.isNullOrBlank()) {
+                        return@withContext RestoreResult.PasswordRequired
+                    }
+                    val appSchema = database.openHelper.readableDatabase.version
+                    BackupArchive.read(
+                        bytes,
+                        name,
+                        // A password typed for an unencrypted backup isn't needed
+                        password.takeIf { encrypted },
+                        BackupArchive.PLATFORM_ANDROID,
+                        appSchema,
+                    )
+                } catch (error: Exception) {
+                    ensureActive()
+                    log.e(error) { "Reading the backup failed" }
+                    return@withContext RestoreResult.InvalidFile
+                }
+            when (decoded) {
                 is DecodedBackup.Ok ->
                     try {
                         // Once started it finishes, so leaving the screen can't turn off the kill
@@ -132,8 +173,8 @@ class DatabaseBackup(
                         RestoreResult.Failed
                     }
                 DecodedBackup.WrongPassword -> RestoreResult.WrongPassword
-                DecodedBackup.NewerVersion,
-                DecodedBackup.WrongPlatform -> RestoreResult.NewerVersion
+                DecodedBackup.NewerVersion -> RestoreResult.NewerVersion
+                DecodedBackup.WrongPlatform -> RestoreResult.WrongPlatform
                 DecodedBackup.Invalid -> RestoreResult.InvalidFile
             }
         }
@@ -219,7 +260,7 @@ class DatabaseBackup(
                 val read = stream.read(chunk)
                 if (read < 0) break
                 total += read
-                if (total > MAX_BACKUP_BYTES) return null
+                if (total > BackupArchive.MAX_BACKUP_BYTES) return null
                 out.write(chunk, 0, read)
             }
             out.toByteArray()
@@ -248,8 +289,6 @@ class DatabaseBackup(
     }
 
     companion object {
-        private const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
-
         private fun stagedFile(context: Context): File {
             val dbFile = context.getDatabasePath(context.getString(R.string.db_name))
             return File(dbFile.parentFile, "${dbFile.name}.restore")
