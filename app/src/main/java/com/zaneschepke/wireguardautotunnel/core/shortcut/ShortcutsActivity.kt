@@ -26,7 +26,7 @@ class ShortcutsActivity : ComponentActivity() {
 
         // Stays open while the lock setting is read, so the PIN screen can still be started
         lifecycleScope.launch {
-            if (appLockManager.isLockRequired()) {
+            if (appLockManager.isQuickControlLockRequired()) {
                 startActivity(
                     PinGateActivity.intent(
                         this@ShortcutsActivity,

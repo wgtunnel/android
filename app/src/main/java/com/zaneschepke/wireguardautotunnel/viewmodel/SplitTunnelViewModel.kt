@@ -15,6 +15,8 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.InstalledPackageRep
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.SplitBehavior
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.formatPackageNames
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.parsePackageNames
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.splittunnel.state.splitBehaviorOf
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableConfig
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableInterface
@@ -65,17 +67,34 @@ class SplitTunnelViewModel(
                 ) { lists, settingsAndGlobal, status ->
                     Triple(lists, settingsAndGlobal, status)
                 }
-                .collect { (lists, settingsAndGlobal, status) ->
-                    val (settings, globalTunnel) = settingsAndGlobal
+                .collect { [lists, settingsAndGlobal, status] ->
+                    val [settings, globalTunnel] = settingsAndGlobal
                     reduce {
-                        val (packages, tunnels, incoming) = lists
+                        val [packages, tunnels, incoming] = lists
                         val tunnel = incoming ?: state.tunnel
-                        val restart = needsRestart(tunnel, settings, status)
+                        val restart = needsRestart(tunnel, tunnels, settings, status)
                         val override = globalOverrideSummary(tunnel, settings, globalTunnel)
                         val strict =
                             settings.strictSplitTunnelEnabled.takeIf {
                                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
                                     settings.tunnelMode == TunnelMode.VPN
+                            }
+                        // Global split tunneling replaces both hop lists
+                        val multihopApplies =
+                            tunnel != null &&
+                                !tunnel.isGlobalConfig &&
+                                settings.tunnelMode == TunnelMode.VPN &&
+                                !(settings.isGlobalSplitTunnelEnabled && globalTunnel != null)
+                        val multihopEntry =
+                            tunnel
+                                ?.entryTunnelId
+                                ?.takeIf { multihopApplies }
+                                ?.let { id -> tunnels.firstOrNull { it.id == id } }
+                        val entryFor =
+                            if (multihopApplies) {
+                                tunnels.filter { it.entryTunnelId == tunnel.id }.map { it.name }
+                            } else {
+                                emptyList()
                             }
                         if (!state.initialized && incoming != null) {
                             val config = incoming.getConfig()
@@ -93,6 +112,8 @@ class SplitTunnelViewModel(
                                 needsRestart = restart,
                                 globalOverride = override,
                                 strictSplitEnabled = strict,
+                                multihopEntry = multihopEntry,
+                                entryFor = entryFor,
                             )
                         } else {
                             state.copy(
@@ -103,6 +124,8 @@ class SplitTunnelViewModel(
                                 needsRestart = restart,
                                 globalOverride = override,
                                 strictSplitEnabled = strict,
+                                multihopEntry = multihopEntry,
+                                entryFor = entryFor,
                             )
                         }
                     }
@@ -126,6 +149,7 @@ class SplitTunnelViewModel(
 
     private fun needsRestart(
         tunnel: TunnelConfig?,
+        tunnels: List<TunnelConfig>,
         settings: GeneralSettings,
         status: BackendStatus,
     ): Boolean {
@@ -135,25 +159,34 @@ class SplitTunnelViewModel(
         return if (tunnel.isGlobalConfig) {
             settings.isGlobalSplitTunnelEnabled && activeIds.isNotEmpty()
         } else {
-            !settings.isGlobalSplitTunnelEnabled && tunnel.id in activeIds
+            !settings.isGlobalSplitTunnelEnabled &&
+                (tunnel.id in activeIds ||
+                    runningExitsOf(tunnel.id, tunnels, activeIds).isNotEmpty())
         }
     }
+
+    // Running multihop tunnels that use this one as their entry, and so its bypassed apps
+    private fun runningExitsOf(id: Int, tunnels: List<TunnelConfig>, activeIds: Set<Int>) =
+        tunnels.filter { (val id1 = id, val entryTunnelId) ->
+            entryTunnelId == id && id1 in activeIds
+        }
 
     suspend fun postSideEffect(globalSideEffect: GlobalSideEffect) {
         globalEffectRepository.post(globalSideEffect)
     }
 
     fun save(restart: Boolean = false) = intent {
-        val current = state
-        val tunnel = current.tunnel ?: return@intent
+        (val tunnel1 = tunnel, val activeBehavior, val includedPackages, val excludedPackages) =
+            state
+        val tunnel = tunnel1 ?: return@intent
         val config = tunnel.getConfig()
         val editableConfig = EditableConfig.from(config)
         val editableInterface = EditableInterface.from(config.`interface`)
-        val (included, excluded) =
-            when (current.activeBehavior) {
+        val [included, excluded] =
+            when (activeBehavior) {
                 SplitBehavior.ALL -> emptySet<String>() to emptySet()
-                SplitBehavior.INCLUDE -> current.includedPackages to emptySet()
-                SplitBehavior.EXCLUDE -> emptySet<String>() to current.excludedPackages
+                SplitBehavior.INCLUDE -> includedPackages to emptySet()
+                SplitBehavior.EXCLUDE -> emptySet<String>() to excludedPackages
             }
         val updatedInterface =
             editableInterface.copy(
@@ -169,8 +202,15 @@ class SplitTunnelViewModel(
             if (updatedTunnel.isGlobalConfig) {
                 tunnelCoordinator.restartActiveTunnels()
             } else {
-                tunnelCoordinator.stopTunnel(updatedTunnel.id)
-                tunnelCoordinator.startTunnel(updatedTunnel)
+                val activeIds = tunnelCoordinator.backendStatus.value.activeTunnels.keys
+                if (updatedTunnel.id in activeIds) {
+                    tunnelCoordinator.stopTunnel(updatedTunnel.id)
+                    tunnelCoordinator.startTunnel(updatedTunnel)
+                }
+                runningExitsOf(updatedTunnel.id, tunnelRepository.getAll(), activeIds).forEach {
+                    tunnelCoordinator.stopTunnel(it.id)
+                    tunnelCoordinator.startTunnel(it)
+                }
             }
         }
         postSideEffect(
@@ -208,10 +248,63 @@ class SplitTunnelViewModel(
         }
     }
 
-    fun applyCopySource() = intent {
-        val id = state.selectedCopySourceTunnelId ?: return@intent
+    fun copyAppList(copy: (String) -> Unit) = intent {
+        val packages = state.selectedPackages()
+        if (packages.isEmpty()) return@intent
+        copy(formatPackageNames(packages))
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                StringValue.PluralResource(R.plurals.apps_copied, packages.size, packages.size),
+                ToastType.Success,
+            ),
+        )
+    }
 
-        val tunnel = tunnelRepository.getById(id) ?: return@intent
+    fun pasteAppList(text: String?) = intent {
+        if (state.activeBehavior == SplitBehavior.ALL) return@intent
+        val pasted = parsePackageNames(text.orEmpty())
+        if (pasted.isEmpty()) {
+            postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(R.string.no_app_ids_in_clipboard),
+                    ToastType.Warning,
+                ),
+            )
+            return@intent
+        }
+        val installed = state.installedPackages.mapTo(HashSet()) { it.packageName }
+        // Android rejects a VPN app list with apps that aren't installed
+        val [found, missing] = pasted.partition { it in installed }
+        reduce {
+            when (state.activeBehavior) {
+                SplitBehavior.ALL -> state
+                SplitBehavior.INCLUDE ->
+                    state.copy(includedPackages = state.includedPackages + found)
+                SplitBehavior.EXCLUDE ->
+                    state.copy(excludedPackages = state.excludedPackages + found)
+            }
+        }
+        val message =
+            if (missing.isEmpty()) {
+                StringValue.PluralResource(R.plurals.apps_pasted, found.size, found.size)
+            } else {
+                StringValue.PluralResource(
+                    R.plurals.apps_pasted_some_missing,
+                    found.size,
+                    found.size,
+                    missing.size,
+                )
+            }
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                message,
+                if (found.isEmpty()) ToastType.Warning else ToastType.Success,
+            ),
+        )
+    }
+
+    fun applyCopySource(sourceId: Int) = intent {
+        val tunnel = tunnelRepository.getById(sourceId) ?: return@intent
 
         val config = tunnel.getConfig()
         val included = config.`interface`.allIncludedApps.toSet()
@@ -221,12 +314,7 @@ class SplitTunnelViewModel(
                 activeBehavior = splitBehaviorOf(included, excluded),
                 includedPackages = included,
                 excludedPackages = excluded,
-                selectedCopySourceTunnelId = null,
             )
         }
-    }
-
-    fun selectCopySource(tunnelId: Int?) = intent {
-        reduce { state.copy(selectedCopySourceTunnelId = tunnelId) }
     }
 }

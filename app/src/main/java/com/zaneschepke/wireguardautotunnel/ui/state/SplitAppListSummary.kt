@@ -11,6 +11,7 @@ sealed interface SplitAppListSummary {
 data class AppliedSplitApps(
     val summary: SplitAppListSummary,
     val managedGlobally: Boolean,
+    val multihopNote: MultihopSplitNote? = null,
 )
 
 // An empty pair is labeled only when emptyMeansAllTunneled.

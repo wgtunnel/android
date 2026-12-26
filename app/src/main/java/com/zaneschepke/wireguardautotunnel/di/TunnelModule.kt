@@ -46,7 +46,9 @@ val tunnelBackendProviderModule = module {
     single<TunnelNotificationService> { AndroidTunnelNotificationService(get()) }
     single { AppVisibilityObserver() }
     // Eager, so it sees the app go to the background and starts on the main thread
-    single(createdAtStart = true) { AppLockManager(get(), get(), get(named(Scope.APPLICATION))) }
+    single(createdAtStart = true) {
+        AppLockManager(androidContext(), get(), get(), get(named(Scope.APPLICATION)))
+    }
     singleOf(::TunnelEventDispatcher)
 
     singleOf(::TunnelOriginHolder)
@@ -59,6 +61,7 @@ val tunnelBackendProviderModule = module {
             tunnelRepository = get(),
             notificationRepository = get(),
             tunnelOriginHolder = get(),
+            autoTunnelStateHolder = get(),
         )
     } bind ApplicationProvider::class
 
@@ -105,7 +108,7 @@ val tunnelBackendProviderModule = module {
 
     single<Backend> {
         val scope = get<CoroutineScope>(named(Scope.APPLICATION))
-        val androidMonitor = get<com.zaneschepke.networkmonitor.NetworkMonitor>()
+        val androidMonitor = get<NetworkMonitor>()
 
         val mappedNetworkState: StateFlow<NetworkSnapshot?> =
             androidMonitor.connectivityStateFlow

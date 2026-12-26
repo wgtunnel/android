@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -18,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.IntentCompat
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
@@ -25,9 +25,11 @@ import com.zaneschepke.wireguardautotunnel.core.orchestration.NotificationAction
 import com.zaneschepke.wireguardautotunnel.core.orchestration.ShortcutCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Scope
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
 import com.zaneschepke.wireguardautotunnel.service.widget.WidgetAction
 import com.zaneschepke.wireguardautotunnel.service.widget.WidgetActions
+import com.zaneschepke.wireguardautotunnel.service.widget.WidgetKillSwitchActivity
 import com.zaneschepke.wireguardautotunnel.ui.theme.WireguardAutoTunnelTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -36,8 +38,8 @@ import org.koin.core.qualifier.named
 import xyz.teamgravity.pin_lock_compose.PinLock
 import xyz.teamgravity.pin_lock_compose.PinManager
 
-/** Asks for the app PIN before running a tunnel action that started outside the app */
-class PinGateActivity : ComponentActivity() {
+/** Asks for the app lock before running a tunnel action that started outside the app */
+class PinGateActivity : FragmentActivity() {
 
     enum class Action {
         TOGGLE_TUNNELS,
@@ -45,6 +47,7 @@ class PinGateActivity : ComponentActivity() {
         SHORTCUT,
         NOTIFICATION,
         WIDGET,
+        WIDGET_KILL_SWITCH,
     }
 
     private val appLockManager: AppLockManager by inject()
@@ -54,6 +57,9 @@ class PinGateActivity : ComponentActivity() {
     private val shortcutCoordinator: ShortcutCoordinator by inject()
     private val notificationActionCoordinator: NotificationActionCoordinator by inject()
     private val applicationScope: CoroutineScope by inject(named(Scope.APPLICATION))
+
+    // The device lock's own screen can cover this one, which must not close it
+    private var awaitingDeviceLock = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,17 +73,42 @@ class PinGateActivity : ComponentActivity() {
         }
 
         lifecycleScope.launch {
-            if (!appLockManager.isLockRequired()) {
-                runAndFinish(action)
-                return@launch
+            when (appLockManager.quickControlLockMethod()) {
+                null -> runAndFinish(action)
+                AppLockMethod.DEVICE -> unlockWithDeviceLock(action)
+                AppLockMethod.PIN -> showPinPad(action)
             }
-            val theme = displayRepository.getDisplaySettings().theme
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Like noHistory, but kept open while the device lock asks
+        if (!isChangingConfigurations && !awaitingDeviceLock) finish()
+    }
+
+    private fun unlockWithDeviceLock(action: Action) {
+        awaitingDeviceLock = true
+        DeviceLock.authenticate(this) { success ->
+            awaitingDeviceLock = false
+            if (success) {
+                appLockManager.unlock()
+                runAndFinish(action)
+            } else {
+                finish()
+            }
+        }
+    }
+
+    private fun showPinPad(action: Action) {
+        lifecycleScope.launch {
+            val themeConfig = displayRepository.getDisplaySettings().themeConfig
             // The PIN pad must never show up in screenshots or recordings
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             enableEdgeToEdge()
             PinManager.initialize(context = this@PinGateActivity)
             setContent {
-                WireguardAutoTunnelTheme(theme = theme) {
+                WireguardAutoTunnelTheme(config = themeConfig) {
                     Box(
                         modifier =
                             Modifier.fillMaxSize()
@@ -112,6 +143,12 @@ class PinGateActivity : ComponentActivity() {
     }
 
     private fun runAndFinish(action: Action) {
+        if (action == Action.WIDGET_KILL_SWITCH) {
+            // Asks its own question, so it needs a window of its own
+            startActivity(WidgetKillSwitchActivity.intent(this))
+            finish()
+            return
+        }
         val forwarded = IntentCompat.getParcelableExtra(intent, EXTRA_FORWARDED, Intent::class.java)
         // Outlives this activity, which closes right away
         applicationScope.launch {
@@ -121,6 +158,7 @@ class PinGateActivity : ComponentActivity() {
                 Action.SHORTCUT -> forwarded?.let { shortcutCoordinator.handle(it) }
                 Action.NOTIFICATION -> forwarded?.let { notificationActionCoordinator.handle(it) }
                 Action.WIDGET -> forwarded?.let(WidgetAction::from)?.let { WidgetActions.run(it) }
+                Action.WIDGET_KILL_SWITCH -> Unit
             }
         }
         finish()

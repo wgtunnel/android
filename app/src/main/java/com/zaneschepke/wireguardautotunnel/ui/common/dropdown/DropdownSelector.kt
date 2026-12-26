@@ -4,10 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -18,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
-import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
 
 @Composable
@@ -54,14 +51,10 @@ fun <T> DropdownSelector(
             )
         }
 
-        DropdownMenu(
-            modifier = modifier.heightIn(max = 250.dp),
-            scrollState = rememberScrollState(),
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-            tonalElevation = 4.dp,
-            shadowElevation = 4.dp,
-            expanded = isExpanded && !LocalAppLocked.current,
+        AppDropdownMenu(
+            expanded = isExpanded,
             onDismissRequest = onDismiss,
+            modifier = modifier.heightIn(max = 250.dp),
         ) {
             options.forEach { option ->
                 DropdownMenuItem(

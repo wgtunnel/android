@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -25,8 +24,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.support.donate.crypto.Addr
 
 @Composable
 fun AddressItem(address: Address, onClick: (address: String) -> Unit) {
-    val context = LocalContext.current
-    val walletAddress = context.getString(address.address)
+    val walletAddress = stringResource(address.address)
     var expand by rememberSaveable { mutableStateOf(false) }
     SurfaceRow(
         leading = {

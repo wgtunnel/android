@@ -33,7 +33,6 @@ fun AppModeBottomSheet(
                     when (it) {
                         TunnelMode.VPN -> stringResource(R.string.vpn_desc)
                         TunnelMode.PROXY -> stringResource(R.string.local_proxy_desc)
-                        TunnelMode.LOCK_DOWN -> stringResource(R.string.lockdown_desc)
                     },
                 selected = tunnelMode == it,
             )

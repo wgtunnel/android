@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_system_colors">@android:color/system_neutral1_10</color>
+    <color name="background_system_colors_light">@android:color/system_neutral1_10</color>
+    <color name="background_system_colors_dark">@android:color/system_neutral1_900</color>
+</resources>

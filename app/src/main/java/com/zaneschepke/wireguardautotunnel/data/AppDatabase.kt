@@ -49,7 +49,7 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             SecuritySettings::class,
             IntegrationSettings::class,
         ],
-    version = 48,
+    version = 53,
     autoMigrations =
         [
             AutoMigration(from = 1, to = 2),
@@ -94,7 +94,11 @@ import com.zaneschepke.wireguardautotunnel.data.entity.TunnelGroup
             AutoMigration(from = 43, to = 44),
             AutoMigration(from = 45, to = 46),
             AutoMigration(from = 46, to = 47),
-            AutoMigration(from = 47, to = 48),
+            AutoMigration(from = 47, to = 48, spec = KillSwitchMigration::class),
+            AutoMigration(from = 49, to = 50),
+            AutoMigration(from = 50, to = 51, spec = ThemeSplitMigration::class),
+            AutoMigration(from = 51, to = 52),
+            AutoMigration(from = 52, to = 53),
         ],
     exportSchema = true,
 )
@@ -272,3 +276,59 @@ class SeamlessRecoveryMigration : AutoMigrationSpec
     ),
 )
 class TunnelDnsMigration : AutoMigrationSpec
+
+// Lockdown was an app mode (2). It's now the kill switch, on top of VPN mode.
+class KillSwitchMigration : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "INSERT INTO lockdown_settings (id) SELECT NULL " +
+                "WHERE NOT EXISTS (SELECT 1 FROM lockdown_settings)",
+        )
+        db.execSQL(
+            """
+            UPDATE lockdown_settings SET enabled = 1
+            WHERE EXISTS (SELECT 1 FROM general_settings WHERE app_mode = 2)
+            """
+                .trimIndent(),
+        )
+        db.execSQL("UPDATE general_settings SET app_mode = 0 WHERE app_mode = 2")
+    }
+}
+
+/**
+ * Splits the old single theme into light/dark mode, dark background and colors, keeping each user's
+ * look. AMOLED's accent becomes a custom color, and AMOLED Dynamic keeps it too, since that's what
+ * it fell back to before Android 12.
+ */
+class ThemeSplitMigration : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        // SQLite reads every SET expression from the row as it was, so theme is rewritten last
+        db.execSQL(
+            """
+            UPDATE display_settings SET
+                dark_background = CASE UPPER(theme)
+                    WHEN 'DARKER' THEN 'DARKER'
+                    WHEN 'AMOLED' THEN 'BLACK'
+                    WHEN 'AMOLED_DYNAMIC' THEN 'BLACK'
+                    ELSE 'DEFAULT' END,
+                use_system_colors = CASE WHEN UPPER(theme) IN ('DYNAMIC', 'AMOLED_DYNAMIC')
+                    THEN 1 ELSE 0 END,
+                custom_seed_color = CASE WHEN UPPER(theme) IN ('AMOLED', 'AMOLED_DYNAMIC')
+                    THEN $ELECTRIC_TEAL_ARGB ELSE NULL END,
+                theme = CASE UPPER(theme)
+                    WHEN 'LIGHT' THEN 'LIGHT'
+                    WHEN 'DARK' THEN 'DARK'
+                    WHEN 'DARKER' THEN 'DARK'
+                    WHEN 'AMOLED' THEN 'DARK'
+                    WHEN 'AMOLED_DYNAMIC' THEN 'DARK'
+                    ELSE 'SYSTEM' END
+            """
+                .trimIndent(),
+        )
+    }
+
+    private companion object {
+        // 0xFF4DD0E1 as a signed ARGB int
+        const val ELECTRIC_TEAL_ARGB = -11677471
+    }
+}

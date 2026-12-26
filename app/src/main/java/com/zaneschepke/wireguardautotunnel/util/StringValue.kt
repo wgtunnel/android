@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.util
 
 import android.content.Context
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import co.touchlab.kermit.Logger
 import java.util.IllegalFormatException
@@ -13,6 +14,9 @@ sealed class StringValue {
     data object Empty : StringValue()
 
     class StringResource(@StringRes val resId: Int, vararg val args: Any) : StringValue()
+
+    class PluralResource(@PluralsRes val resId: Int, val quantity: Int, vararg val args: Any) :
+        StringValue()
 
     fun asString(context: Context?): String {
         return when (this) {
@@ -37,6 +41,17 @@ sealed class StringValue {
                         "Bad format arguments for ${context.resources.getResourceName(resId)}"
                     }
                     context.getString(resId)
+                }
+            }
+            is PluralResource -> {
+                context ?: return ""
+                try {
+                    context.resources.getQuantityString(resId, quantity, *args)
+                } catch (e: IllegalFormatException) {
+                    log.e(e) {
+                        "Bad format arguments for ${context.resources.getResourceName(resId)}"
+                    }
+                    context.resources.getQuantityString(resId, quantity)
                 }
             }
         }

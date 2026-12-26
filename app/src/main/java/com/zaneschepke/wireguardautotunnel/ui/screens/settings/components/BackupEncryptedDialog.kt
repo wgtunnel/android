@@ -1,6 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.settings.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -12,9 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.wgtunnel.backup.BackupArchive
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
@@ -30,6 +30,7 @@ fun BackupEncryptionDialog(
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var showPasswordError by remember { mutableStateOf(false) }
+    var showLengthError by remember { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
@@ -47,6 +48,11 @@ fun BackupEncryptionDialog(
                 stringResource(R.string.backup)
             },
         onAttest = {
+            // Restores accept any length, as older backups had no minimum
+            if (!isRestore && encrypt && !BackupArchive.isPasswordLongEnough(password)) {
+                showLengthError = true
+                return@InfoDialog
+            }
             if (!isRestore && encrypt && password != confirmPassword) {
                 showPasswordError = true
                 return@InfoDialog
@@ -79,12 +85,13 @@ fun BackupEncryptionDialog(
                         onValueChange = {
                             password = it
                             showPasswordError = false
+                            showLengthError = false
                         },
                         containerColor = MaterialTheme.colorScheme.surface,
                         label = { Text(stringResource(R.string.password)) },
-                        visualTransformation =
-                            if (passwordVisible) VisualTransformation.None
-                            else PasswordVisualTransformation(),
+                        textObfuscationMode =
+                            if (passwordVisible) TextObfuscationMode.Visible
+                            else TextObfuscationMode.Hidden,
                         trailing = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                 Icon(
@@ -108,9 +115,9 @@ fun BackupEncryptionDialog(
                                 showPasswordError = false
                             },
                             label = { Text(stringResource(R.string.confirm_password)) },
-                            visualTransformation =
-                                if (confirmPasswordVisible) VisualTransformation.None
-                                else PasswordVisualTransformation(),
+                            textObfuscationMode =
+                                if (confirmPasswordVisible) TextObfuscationMode.Visible
+                                else TextObfuscationMode.Hidden,
                             trailing = {
                                 IconButton(
                                     onClick = { confirmPasswordVisible = !confirmPasswordVisible },
@@ -129,6 +136,18 @@ fun BackupEncryptionDialog(
                             containerColor = MaterialTheme.colorScheme.surface,
                             modifier = Modifier.fillMaxWidth(),
                             isError = showPasswordError,
+                        )
+                    }
+
+                    if (showLengthError) {
+                        Text(
+                            text =
+                                stringResource(
+                                    R.string.backup_password_too_short,
+                                    BackupArchive.MIN_PASSWORD_LENGTH,
+                                ),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
                         )
                     }
 

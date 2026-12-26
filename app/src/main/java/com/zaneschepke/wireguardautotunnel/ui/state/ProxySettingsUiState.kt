@@ -14,11 +14,28 @@ data class ProxySettingsUiState(
     val httpBindAddress: String = "",
     val proxyUsername: String = "",
     val proxyPassword: String = "",
+    val loginRequired: Boolean = false,
     val passwordVisible: Boolean = false,
     val backendStatus: BackendStatus = BackendStatus(),
     val isSocks5BindAddressError: Boolean = false,
     val isHttpBindAddressError: Boolean = false,
     val isUserNameError: Boolean = false,
     val isPasswordError: Boolean = false,
+    val adGuardEnabled: Boolean = false,
+    val adGuardPassword: String = "",
+    val isAdGuardPasswordError: Boolean = false,
     val isLoading: Boolean = true,
-)
+) {
+    /**
+     * Running tunnels pick up listener changes only after a restart, AdGuard changes right away.
+     */
+    val listenerChanged: Boolean
+        get() =
+            socks5Enabled != proxySettings.socks5ProxyEnabled ||
+                httpEnabled != proxySettings.httpProxyEnabled ||
+                allowSocks4 != proxySettings.allowSocks4 ||
+                socksBindAddress != (proxySettings.socks5ProxyBindAddress ?: "") ||
+                httpBindAddress != (proxySettings.httpProxyBindAddress ?: "") ||
+                proxyUsername != (proxySettings.proxyUsername ?: "") ||
+                proxyPassword != (proxySettings.proxyPassword ?: "")
+}

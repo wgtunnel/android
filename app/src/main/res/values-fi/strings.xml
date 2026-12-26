@@ -17,7 +17,6 @@
     <string name="allowed_ips">Sallitut IP-osoitteet</string>
     <string name="name">Nimi</string>
     <string name="always_on_vpn_support">Sall aina käytössä oleva VPN</string>
-    <string name="location_services_not_detected">Sijaintipalveluita ei havaittu</string>
     <string name="vpn_on">VPN päällä</string>
     <string name="vpn_off">VPN pois päältä</string>
     <string name="create_import">Luo tyhjästä</string>
@@ -67,14 +66,12 @@
     <string name="automatic">Automaattinen</string>
     <string name="light">Vaalea</string>
     <string name="dark">Tumma</string>
-    <string name="dynamic">Dynaaminen</string>
     <string name="language">Kieli</string>
     <string name="display_theme">Teema</string>
     <string name="trusted_wifi_names">Luotetut WIFI:t</string>
     <string name="add_wifi_name">Lisää WIFI:n nimi</string>
     <string name="primary_tunnel">Ensisijainen tunneli</string>
     <string name="skip">Ohita</string>
-    <string name="launch_app_settings">Käynnistä sovelluksen asetukset</string>
     <string name="use_wildcards">Käytä jokerimerkkiä nimissä</string>
     <string name="learn_more">Lue lisää</string>
     <string name="wildcards_active">Jokerimerkit aktivoitu</string>
@@ -83,7 +80,6 @@
     <string name="donate">Lahjoita projektille</string>
     <string name="add_from_clipboard">Lisää leikepöydältä</string>
     <string name="allow_lan_traffic">Salli LAN-tietoliikenne</string>
-    <string name="vpn_channel_description">Kanava VPN-tilan ilmoituksille</string>
     <string name="stop">pysäytä</string>
     <string name="show_scripts">Näytä skriptit</string>
     <string name="quick_actions">Pikatoiminnot</string>

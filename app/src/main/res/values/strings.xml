@@ -13,6 +13,7 @@
     <string name="privacy_policy_url" translatable="false">https://wgtunnel.com/privacy-policy/</string>
     <string name="docs_wildcards" translatable="false">https://wgtunnel.com/docs/auto-tunneling</string>
     <string name="docs_remote_control" translatable="false">https://wgtunnel.com/docs/android/settings#remote-app-control-with-intents</string>
+    <string name="docs_adguard" translatable="false">https://wgtunnel.com/docs/app-modes#adguard</string>
     <string name="matrix_url" translatable="false">https://matrix.to/#/#wg-tunnel-space:matrix.org</string>
     <string name="telegram_url" translatable="false">https://t.me/wgtunnel</string>
     <string name="desktop_download_url" translatable="false">https://wgtunnel.com/download</string>
@@ -22,8 +23,11 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="okay">Okay</string>
     <string name="tunnel_on_ethernet">Tunnel on ethernet</string>
-    <string name="prominent_background_location_message">This feature requires background location permission to enable Wi-Fi SSID monitoring even while the application is closed. For more details, please see the Privacy Policy linked on the Support screen.</string>
-    <string name="prominent_background_location_title">Background Location Disclosure</string>
+    <string name="prominent_background_location_message">Android treats Wi-Fi details, like the network name and access point, as precise location, so reading them requires location permission. Auto-tunnel also needs it in the background to keep working while the app is closed. This is only used to decide which tunnel to use.</string>
+    <string name="location_hint_precise_background">When asked, choose &lt;b>Precise&lt;/b>, then &lt;b>Allow all the time&lt;/b>.</string>
+    <string name="location_hint_background">When asked, allow location, then choose &lt;b>Allow all the time&lt;/b>.</string>
+    <string name="location_hint_foreground">When asked, choose &lt;b>Allow&lt;/b>.</string>
+    <string name="prominent_background_location_title">Background location</string>
     <string name="thank_you">Thank you for using WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Submit SSID</string>
     <string name="add_tunnels_text">Add from file or zip</string>
@@ -42,7 +46,6 @@
     <string name="endpoint">Endpoint</string>
     <string name="name">Name</string>
     <string name="always_on_vpn_support">Allow Always-On VPN </string>
-    <string name="location_services_not_detected">Location services not detected</string>
     <string name="db_name" translatable="false">wg-tunnel-db</string>
     <string name="vpn_on">VPN on</string>
     <string name="vpn_off">VPN off</string>
@@ -63,7 +66,7 @@
     <string name="cancel">Cancel</string>
     <string name="unknown_error">Unknown error occurred</string>
     <string name="mode_change_failed">Couldn\'t switch app mode, please try again</string>
-    <string name="lockdown_apply_failed">Couldn\'t apply lockdown settings, please try again</string>
+    <string name="lockdown_apply_failed">Couldn\'t apply kill switch settings, please try again</string>
     <string name="tunnel_on_wifi">Tunnel on Wi-Fi</string>
     <string name="my_email" translatable="false">support@wgtunnel.com</string>
     <string name="email_subject">WG Tunnel Support</string>
@@ -113,7 +116,6 @@
     <string name="automatic">Automatic</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
-    <string name="dynamic">Dynamic</string>
     <string name="language">Language</string>
     <string name="display_theme">Display theme</string>
     <string name="trusted_wifi_names">Trusted Wi-Fi</string>
@@ -126,9 +128,12 @@
     <string name="entry_tunnel_none">None</string>
     <string name="entry_tunnel_none_desc">Use this tunnel on its own.</string>
     <string name="entry_tunnel_add_another">Add another tunnel to use as entry.</string>
+    <string name="multihop_entry_includes_ignored">%1$s\'s tunneled apps aren\'t used in multihop</string>
+    <string name="multihop_no_apps_left">%1$s bypasses every app tunneled here, so this tunnel won\'t start</string>
+    <string name="multihop_entry_for_notice">This tunnel is the entry for %1$s. Apps bypassed here bypass it too, and apps tunneled here aren\'t used for it.</string>
+    <string name="multihop_no_apps_left_error">Can\'t start %1$s: its entry tunnel bypasses every app it tunnels.</string>
     <string name="via_entry">via %1$s</string>
     <string name="skip">Skip</string>
-    <string name="launch_app_settings">Launch app settings</string>
     <string name="use_wildcards">Use rule wildcards</string>
     <string name="learn_more">Learn more</string>
     <string name="wildcards_active">Wildcards active</string>
@@ -143,9 +148,7 @@
     <string name="native_kill_switch">Native kill switch</string>
     <string name="allow_lan_traffic">Allow LAN traffic</string>
     <string name="bypass_lan_for_kill_switch">Bypass LAN for kill switch</string>
-    <string name="vpn_channel_description">Notifications for VPN tunnels.</string>
     <string name="auto_tunnel_channel_id" translatable="false">Auto-tunnel Channel</string>
-    <string name="auto_tunnel_channel_description">Notifications for auto-tunnel events.</string>
     <string name="stop">Stop</string>
     <string name="splt_tunneling">App split tunneling</string>
     <string name="show_scripts">Show scripts</string>
@@ -168,6 +171,8 @@
     <string name="wg_url_confirm_message">Are you sure you want to add tunnels from %1$s? Never connect to an untrusted VPN!</string>
     <string name="save">Save</string>
     <string name="search">Search</string>
+    <string name="clear">Clear</string>
+    <string name="no_tunnels_match">No tunnels match</string>
     <string name="select">Select</string>
     <string name="join_telegram">Join Telegram community</string>
     <string name="join_matrix">Join Matrix community</string>
@@ -222,8 +227,6 @@
     <string name="licenses">Licenses</string>
     <string name="update_check_unsupported">Update check is not supported for this build type.</string>
     <string name="darker">Darker</string>
-    <string name="amoled" translatable="false">AMOLED</string>
-    <string name="amoled_dynamic" translatable="false">AMOLED Dynamic</string>
     <string name="show_qr">Show QR</string>
     <string name="done">Done</string>
     <string name="wifi_detection_method">Wi-Fi detection method</string>
@@ -253,13 +256,21 @@
     <string name="move_down">Move Down</string>
     <string name="tunnel">tunnel</string>
     <string name="warning">Warning</string>
-    <string name="location_permissions">Location Permissions</string>
-    <string name="location_justification">In order to read Wi-Fi names in the background with your current detection
-        method, Android requires apps to be given \'Allow all the time\' and \'Precise\' (Background Location on older
-        devices) permission. Please enable these permissions in your Android app settings.
-    </string>
     <string name="open_settings">Open Settings</string>
-    <string name="location_permissions_missing">Location permissions missing</string>
+    <string name="wifi_detection_not_set_up">Wi-Fi detection isn\'t set up</string>
+    <string name="set_up">Set up</string>
+    <string name="copy_network_name">Copy network name</string>
+    <string name="copy_bssid">Copy BSSID</string>
+    <string name="copied_value">Copied %1$s</string>
+    <string name="wifi_detection_issue_location_permission">Location permission is needed to read Wi-Fi details</string>
+    <string name="wifi_detection_issue_location_services">Location is turned off</string>
+    <string name="wifi_detection_issue_shizuku_not_running">Shizuku isn\'t running</string>
+    <string name="wifi_detection_issue_shizuku_permission">Shizuku access isn\'t granted</string>
+    <string name="wifi_detection_issue_root">Root access was denied</string>
+    <string name="wifi_detection_working">Working</string>
+    <string name="wifi_detection_available">Available</string>
+    <string name="wifi_detection_use_other_method">Use Shizuku or root instead</string>
+    <string name="shizuku_permission_denied">Shizuku access denied</string>
     <string name="fix">Fix</string>
     <string name="start">Start</string>
     <string name="auto_tunnel_running">Auto-tunnel is running</string>
@@ -283,6 +294,14 @@
     <string name="password">Password</string>
     <string name="proxy_credentials">Proxy credentials</string>
     <string name="proxy_settings">Proxy settings</string>
+    <string name="adguard_integration">AdGuard integration</string>
+    <string name="adguard_integration_desc">Sets up AdGuard\'s outbound proxy and keeps it on only while a tunnel is running</string>
+    <string name="automation_password">Automation password</string>
+    <string name="setup_steps">Setup steps</string>
+    <string name="not_set">Not set</string>
+    <string name="require_login">Require login</string>
+    <string name="require_login_desc">Apps need this username and password to use the proxies</string>
+    <string name="adguard_credentials_unsupported">AdGuard can\'t use proxy credentials containing &amp; or =</string>
     <string name="vpn" translatable="false">VPN</string>
     <string name="android_integrations">Android integrations</string>
     <string name="show_password">Show password</string>
@@ -290,7 +309,7 @@
     <string name="http_bind_address">HTTP bind address</string>
     <string name="defaults_to_template">(defaults to %1$s)</string>
     <string name="dns_settings">DNS settings</string>
-    <string name="locked_down">Locked down</string>
+    <string name="locked_down">Kill switch on</string>
     <string name="system">System</string>
     <string name="doh">DNS over HTTPS (DoH)</string>
     <string name="doh_desc">Resolve using DNS-over-HTTPS</string>
@@ -314,7 +333,7 @@
         Automatically update the server endpoint when its IP changes
     </string>
     <string name="mode_disabled_template">Feature unavailable in %1$s mode.</string>
-    <string name="lockdown">Lockdown</string>
+    <string name="lockdown">Kill switch</string>
     <string name="donate_title">Donate</string>
     <string name="crypto">Cryptocurrency addresses</string>
     <string name="github_sponsors">GitHub Sponsors</string>
@@ -378,10 +397,10 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Unknown</string>
     <string name="no_network">No network connected</string>
-    <string name="active_network">Active Network: </string>
-    <string name="security_type">Security: </string>
-    <string name="network_name">Network: </string>
     <string name="wifi">Wi-Fi</string>
+    <string name="active_network_label">Active network</string>
+    <string name="wifi_name_unavailable">Name unavailable</string>
+    <string name="network_security_label">Security</string>
     <string name="text_too_large_for_qr">Text is too large to display QR.</string>
     <string name="all_services_disabled">Auto-tunnel and tunnels must be disabled to perform this action.</string>
     <string name="ddns_success_message">Dynamic DNS endpoint successfully updated.</string>
@@ -395,8 +414,16 @@
     <string name="monitoring">Monitoring</string>
     <string name="tunnel_running_name_message">Name unchangeable while tunnel is active.</string>
     <string name="metered_tunnel">Metered tunnel</string>
-    <string name="lockdown_settings">Lockdown settings</string>
-    <string name="unavailable_in_mode">Unavailable in current mode</string>
+    <string name="lockdown_settings">Kill switch</string>
+    <string name="not_applied_in_proxy_mode">Not applied in proxy mode</string>
+    <string name="not_applied_with_kill_switch">Not applied with kill switch on</string>
+    <string name="not_applied_auto_tunnel_off">Not applied with auto-tunnel off</string>
+    <string name="not_applied_fallback_off">Not applied with tunnel fallback off in auto-tunnel settings</string>
+    <string name="not_applied_seamless_recovery_off">Requires seamless recovery</string>
+    <string name="transit_redirect_in_proxy_mode">Always Redirect in proxy mode</string>
+    <string name="transit_redirect_with_kill_switch">Always Redirect with kill switch on</string>
+    <string name="split_not_applied_kill_switch">Your app list is saved and applies again when you turn off the kill switch. Until then, every app uses the tunnel.</string>
+    <string name="split_not_applied_proxy">Your app list is saved and applies again in VPN mode. In proxy mode, only apps set to use the proxy go through the tunnel.</string>
     <string name="dual_stack">Dual-stack</string>
     <string name="dual_stack_description">Tunnels must support IPv4 and IPv6</string>
     <string name="save_changes">Save changes</string>
@@ -446,6 +473,9 @@
     <string name="random_trailers" translatable="false">RandomTrailers</string>
     <string name="disable_cookies" translatable="false">DisableCookies</string>
     <string name="copy_from">Copy from</string>
+    <string name="copy_app_list">Copy app list</string>
+    <string name="paste_app_list">Paste app list</string>
+    <string name="no_app_ids_in_clipboard">No app IDs found in the clipboard</string>
     <string name="show_system_apps">Show system apps</string>
     <string name="hide_system_apps">Hide system apps</string>
     <string name="split_tunneling">Split tunneling</string>
@@ -467,7 +497,6 @@
     <string name="import_url_description">The URL must be secure and serve a .conf file.</string>
     <string name="export_unsupported">Export is not supported on this device</string>
     <string name="export_canceled">Export canceled</string>
-    <string name="proxy_channel_description">Notifications for proxy tunnels.</string>
     <string name="initializing">Initializing…</string>
     <string name="network">Network</string>
     <string name="view_configuration">View configuration</string>
@@ -587,9 +616,29 @@
         %1$s apps excluded
     </string>
 
+    <plurals name="apps_copied">
+        <item quantity="one">Copied %d app</item>
+        <item quantity="other">Copied %d apps</item>
+    </plurals>
+    <plurals name="apps_pasted">
+        <item quantity="one">Selected %d app</item>
+        <item quantity="other">Selected %d apps</item>
+    </plurals>
+    <plurals name="apps_pasted_some_missing">
+        <item quantity="one">Selected %1$d app, %2$d not installed</item>
+        <item quantity="other">Selected %1$d apps, %2$d not installed</item>
+    </plurals>
     <plurals name="apps_tunneled">
         <item quantity="one">%d app tunneled</item>
         <item quantity="other">%d apps tunneled</item>
+    </plurals>
+    <plurals name="multihop_entry_bypasses_more">
+        <item quantity="one">Plus %1$d app bypassed in %2$s</item>
+        <item quantity="other">Plus %1$d apps bypassed in %2$s</item>
+    </plurals>
+    <plurals name="multihop_entry_bypasses_selected">
+        <item quantity="one">%1$d selected app is bypassed in %2$s</item>
+        <item quantity="other">%1$d selected apps are bypassed in %2$s</item>
     </plurals>
     <plurals name="apps_bypassed">
         <item quantity="one">%d app bypassed</item>
@@ -632,7 +681,7 @@
     <string name="amnezia_for_all_tunnels">Amnezia for all tunnels</string>
     <string name="amnezia_for_all_tunnels_desc">Use the same Amnezia options on every tunnel</string>
     <string name="amnezia_options_saved_until_enabled">These options are saved and unused until Amnezia for all tunnels is on.</string>
-    <string name="split_tunneling_for_all_tunnels">App split tunneling for all tunnels</string>
+    <string name="for_all_tunnels">For all tunnels</string>
     <string name="split_tunneling_for_all_tunnels_desc">Use the same app split tunneling on every tunnel</string>
     <string name="scripts">Scripts</string>
     <string name="monitoring_and_recovery">Monitoring and recovery</string>
@@ -660,11 +709,8 @@
     <string name="errors_channel_id" translatable="false">Errors Channel</string>
     <string name="errors">Errors</string>
     <string name="events">Events</string>
-    <string name="errors_channel_description">A channel for application and tunnel errors</string>
-    <string name="events_channel_description">A channel for app events, like automation event</string>
     <string name="app_channel_id" translatable="false">App Channel</string>
     <string name="app">App</string>
-    <string name="app_channel_description">A channel for general application notifications, like version updates</string>
     <string name="stop_all">Stop all</string>
     <string name="tunnel_state_establishing_connection">Establishing connection</string>
     <string name="peer_endpoints">Peer endpoints</string>
@@ -682,7 +728,15 @@
     <string name="metered_tunnel_desc">Mark this tunnel as metered so apps treat it like mobile data</string>
     <string name="local_proxy">Local proxy</string>
     <string name="local_proxy_desc">Expose the tunnel as a local SOCKS5/HTTP proxy</string>
-    <string name="lockdown_desc">Permanent kill switch that blocks all non-tunnel traffic</string>
+    <string name="kill_switch_turn_on">Turn on the kill switch?</string>
+    <string name="kill_switch_turn_off">Turn off the kill switch?</string>
+    <string name="kill_switch_toggle_leak">Your tunnel will restart, and some traffic can briefly leave outside the tunnel while it does. Only continue on a network you trust.</string>
+    <string name="restore_confirm_title">Restore from backup?</string>
+    <string name="restore_confirm_leak">Restoring stops your tunnels and auto-tunnel and turns off the kill switch, then restarts the app with the backup\'s settings. Some traffic can leave outside the tunnel until then. Only continue on a network you trust.</string>
+    <string name="restore_confirm_stop">Restoring stops your tunnels and auto-tunnel, then restarts the app with the backup\'s settings.</string>
+    <string name="kill_switch_permission_lost">The kill switch was turned off because WG Tunnel no longer has VPN permission. Turn it on again to restore it.</string>
+    <string name="kill_switch_limitations">In VPN mode with the kill switch on, every app uses the tunnel, so split tunneling doesn\'t apply. Ping and incoming connections don\'t work through the tunnel.</string>
+    <string name="lockdown_desc">Blocks all traffic outside the tunnel, even while it\'s down</string>
     <string name="vpn_desc">Standard system-wide VPN mode</string>
     <string name="stop_on_no_internet_desc">Stop the tunnel when the device has no network connection</string>
     <string name="start_on_boot_desc">Start auto-tunnel automatically on boot</string>
@@ -690,9 +744,22 @@
     <string name="tunnel_globals_desc">Global configuration overrides for all tunnels</string>
     <string name="tunnel_configuration">Tunnel configuration</string>
     <string name="amnezia_configuration">Amnezia configuration</string>
-    <string name="screen_recording_protection_desc">Block screenshots and recording of screens with keys or server addresses. The main screen is only protected while it shows endpoints</string>
+    <string name="screen_recording_protection_desc">Block screenshots and recording of screens with keys or server addresses</string>
     <string name="app_lock">App lock</string>
-    <string name="app_lock_desc">Require a PIN to access the app</string>
+    <string name="app_lock_desc">Require unlocking to open the app</string>
+    <string name="off">Off</string>
+    <string name="app_lock_off_desc">Anyone with the device can open the app</string>
+    <string name="app_pin">App PIN</string>
+    <string name="app_pin_desc">A PIN just for this app</string>
+    <string name="device_lock">Device lock</string>
+    <string name="device_lock_desc">Your fingerprint, face or screen lock</string>
+    <string name="device_lock_missing">Device lock is off</string>
+    <string name="device_lock_missing_desc">This device no longer has a screen lock, so the app opens without asking. Set a screen lock again or choose an app PIN.</string>
+    <string name="lock_quick_controls">Lock quick controls</string>
+    <string name="lock_quick_controls_desc">Also require unlocking for tiles, the widget, shortcuts and notification actions</string>
+    <string name="unlock_wg_tunnel">Unlock WG Tunnel</string>
+    <string name="app_locked">WG Tunnel is locked</string>
+    <string name="unlock">Unlock</string>
     <string name="app_shortcuts">App shortcuts</string>
     <string name="app_shortcuts_desc">Add quick actions to the app icon</string>
     <string name="remote_control">Remote control</string>
@@ -709,6 +776,11 @@
     <string name="restore_failed_wrong_password">Restore failed. Wrong password</string>
     <string name="restore_failed_invalid_file">Restore failed. Select a valid backup file (.zip, .sqlite3, or .sqlite3.aes)</string>
     <string name="restore_failed_newer_version">Restore failed. This backup is from a newer version of the app</string>
+    <string name="restore_failed_password_required">Restore failed. This backup is encrypted.</string>
+    <string name="restore_failed_wrong_platform">Restore failed. This backup is from WG Tunnel for desktop.</string>
+    <string name="backup_in_progress">Creating backup…</string>
+    <string name="restore_in_progress">Checking backup…</string>
+    <string name="backup_password_too_short">Use at least %1$d characters</string>
     <string name="backup_saved_downloads">Backup saved to Downloads as %1$s</string>
     <string name="error_invalid_config_url">This link returned an invalid config file. Make sure you are using a direct download link</string>
 
@@ -741,6 +813,8 @@
     <string name="wifi_without_internet_as_mobile">Treat unusable Wi-Fi as mobile data</string>
     <string name="android_auto_settle">Delay switching on Android Auto</string>
     <string name="android_auto_settle_desc">Apply a 30-second delay while Android Auto is connected, as some cars flap their Wi-Fi repeatedly</string>
+    <string name="respect_other_vpn">Don\'t take over another VPN</string>
+    <string name="respect_other_vpn_desc">Wait while another VPN app is connected, and start once it disconnects</string>
     <string name="wifi_without_internet_as_mobile_desc">Use mobile data rules when Android switches to mobile data because Wi-Fi has no internet or a weak connection</string>
     <string name="wifi_stop_delay">Wi-Fi stop delay</string>
     <string name="wifi_stop_delay_desc">Stop tunnels only after Wi-Fi has stayed connected this long, ignoring Wi-Fi that keeps dropping</string>
@@ -755,7 +829,42 @@
     <string name="tunnel_recovery">Tunnel recovery</string>
     <string name="recovery_bounce_delay">Seamless recovery delay</string>
     <string name="recovery_bounce_delay_desc">Handshake failure threshold before seamless recovery triggers</string>
+    <string name="tunnel_fallback">Tunnel fallback</string>
+    <string name="tunnel_fallback_toggle_desc">Switch tunnels when a server is unreachable. Set it up in each tunnel\'s settings.</string>
+    <string name="fallback_behavior">Behavior</string>
+    <string name="fallback_behavior_desc">What auto-tunnel does when this tunnel can\'t reach its server</string>
+    <string name="fallback_when">When</string>
+    <string name="fallback_when_desc">When this tunnel counts as unreachable</string>
+    <string name="fallback_to_desc">Where auto-tunnel switches to</string>
+    <string name="fallback_tunnels_desc">Up to 3, tried in order. Tap a tunnel to add or remove it.</string>
+    <string name="fallback_position">Fallback %d</string>
+    <string name="fallback_tunnels_none">None chosen</string>
+    <string name="unreachable_keep_retrying">Keep retrying</string>
+    <string name="unreachable_keep_retrying_desc">Recovery keeps trying to reconnect</string>
+    <string name="unreachable_fall_back">Fall back</string>
+    <string name="unreachable_fall_back_desc">Switch to another tunnel</string>
+    <string name="unreachable_stop">Stop</string>
+    <string name="unreachable_stop_desc">Stop the tunnel until the network changes</string>
+    <string name="unreachable_stop_kill_switch">Not available with the kill switch on. The tunnel keeps retrying.</string>
+    <string name="failover_after_recovery">After one recovery attempt</string>
+    <string name="failover_after_recovery_desc">Recovery tries each of its options once first</string>
+    <string name="failover_right_away">Right away</string>
+    <string name="failover_right_away_desc">Once the tunnel has been failing for the seamless recovery delay</string>
+    <string name="fallback_to">Fall back to</string>
+    <string name="fallback_chosen_tunnels">Tunnels you choose</string>
+    <string name="fallback_chosen_tunnels_desc">Up to 3, tried in order</string>
+    <string name="fallback_group">Any tunnel in %s</string>
+    <string name="fallback_any_group">Any tunnel in a group</string>
+    <string name="fallback_no_groups">Create a tunnel group first</string>
+    <string name="fallback_group_desc">Tried in the group\'s order</string>
+    <string name="fallback_tunnels">Tunnels</string>
+    <string name="fallback_add_another">Add another tunnel to fall back to</string>
+    <string name="fallback_summary">Fall back to %s</string>
+    <string name="fallback_summary_none">Fall back, no tunnels chosen</string>
+    <string name="kill_switch_unreachable_stop">Tunnels set to stop when their server is unreachable keep retrying instead, and traffic stays blocked until they reconnect.</string>
     <string name="now_in_template">Now in %1$s</string>
+    <string name="fallback_switched_message">Switched to %2$s: %1$s is unreachable on this network</string>
+    <string name="fallback_stopped_message">Stopped %1$s: unreachable on this network</string>
     <string name="snackbar_seamless_recovery_attempt">Connection issue detected. Recovering %s…</string>
     <string name="seamless_recovery_attempt_title">Seamless Recovery</string>
     <string name="seamless_recovery_attempt_message">Connection issue detected. Attempting automatic recovery.</string>
@@ -809,6 +918,19 @@
     <string name="notification_recovery_format">Recovery attempts: %1$d</string>
     <string name="notification_failure_tint">Handshake warning</string>
     <string name="notification_failure_tint_desc">Tint the notification icon when a tunnel has a handshake failure</string>
+    <string name="vpn_channel_name">VPN tunnel status</string>
+    <string name="vpn_channel_desc">Shown while a tunnel is running in VPN mode</string>
+    <string name="proxy_channel_name">Proxy tunnel status</string>
+    <string name="proxy_channel_desc">Shown while a tunnel is running in proxy mode</string>
+    <string name="auto_tunnel_channel_name">Auto-tunnel status</string>
+    <string name="auto_tunnel_channel_desc">Shown while auto-tunnel is running</string>
+    <string name="events_channel_name">Tunnel events</string>
+    <string name="events_channel_desc">Tunnels restored, failover and other automation</string>
+    <string name="errors_channel_name">Errors</string>
+    <string name="errors_channel_desc">Application and tunnel errors</string>
+    <string name="app_channel_name">App updates</string>
+    <string name="app_channel_desc">New versions and other app notices</string>
+    <string name="auto_tunnel_chip">Auto</string>
     <string name="add_group">Add group</string>
     <string name="group_name">Group name</string>
     <string name="rename_group">Rename group</string>
@@ -849,5 +971,15 @@
     <string name="http" translatable="false">HTTP</string>
     <string name="widget_connect">Connect</string>
     <string name="widget_disconnect">Disconnect</string>
+    <string name="widget_kill_switch">Kill switch</string>
     <string name="widget_description">Connect and disconnect tunnels from your home screen</string>
+    <string name="theme">Theme</string>
+    <string name="dark_background">Dark background</string>
+    <string name="default_background">Default</string>
+    <string name="darkest">Darkest</string>
+    <string name="black">Black</string>
+    <string name="not_applied_in_light_mode">Not applied in light mode</string>
+    <string name="accent_color">Accent color</string>
+    <string name="use_system_colors">Use system colors</string>
+    <string name="choose_accent_color">Choose accent color</string>
 </resources>

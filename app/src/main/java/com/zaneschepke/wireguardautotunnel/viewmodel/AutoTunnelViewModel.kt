@@ -1,12 +1,11 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
-import androidx.core.content.PermissionChecker.PERMISSION_GRANTED
 import androidx.lifecycle.ViewModel
 import com.dokar.sonner.ToastType
-import com.wgtunnel.backend.shell.ShellExecutor
 import com.zaneschepke.networkmonitor.NetworkMonitor
 import com.zaneschepke.networkmonitor.StableNetworkEngine
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.core.detection.WifiDetectionAccess
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
@@ -17,6 +16,7 @@ import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectReposit
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.NotificationPendingAction
+import com.zaneschepke.wireguardautotunnel.domain.state.ShizukuStatus
 import com.zaneschepke.wireguardautotunnel.service.ServiceManager
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreenSideEffect
@@ -28,18 +28,18 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import rikka.shizuku.Shizuku
 
 class AutoTunnelViewModel(
     private val autoTunnelRepository: AutoTunnelSettingsRepository,
     private val serviceManager: ServiceManager,
     private val stableNetworkEngine: StableNetworkEngine,
-    networkMonitor: NetworkMonitor,
+    private val networkMonitor: NetworkMonitor,
     private val globalEffectRepository: GlobalEffectRepository,
     private val autoTunnelCoordinator: AutoTunnelCoordinator,
     private val tunnelsRepository: TunnelRepository,
     private val autoTunnelStateHolder: AutoTunnelStateHolder,
     private val appStateRepository: AppStateRepository,
+    private val detectionAccess: WifiDetectionAccess,
 ) :
     OrbitContainerHost<AutoTunnelUiState, AutoTunnelUiState, AutoTunnelScreenSideEffect>,
     ViewModel() {
@@ -59,8 +59,11 @@ class AutoTunnelViewModel(
                         autoTunnelRepository.flow,
                         tunnelsRepository.userTunnelsFlow,
                         autoTunnelStateHolder.active,
-                    ) { connectivity, autoTunnel, tunnels, active ->
+                        combine(detectionAccess.shizuku, detectionAccess.rootGranted, ::Pair),
+                    ) { connectivity, autoTunnel, tunnels, active, [shizuku, rootGranted] ->
                         state.copy(
+                            shizukuStatus = shizuku,
+                            rootGranted = rootGranted,
                             autoTunnelActive = active,
                             connectivityState = connectivity,
                             autoTunnelSettings = autoTunnel,
@@ -210,14 +213,6 @@ class AutoTunnelViewModel(
         setTrustedNetworkBSSIDs(current - bssid)
     }
 
-    fun setPreferredMobileDataTunnel(tunnel: TunnelConfig?) = intent {
-        tunnelsRepository.updateMobileDataTunnel(tunnel)
-    }
-
-    fun setPreferredEthernetTunnel(tunnel: TunnelConfig?) = intent {
-        tunnelsRepository.updateEthernetTunnel(tunnel)
-    }
-
     fun saveTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {
         if (ssid.isBlank()) return@intent
 
@@ -291,6 +286,14 @@ class AutoTunnelViewModel(
         autoTunnelRepository.updateAndroidAutoSettle(enabled)
     }
 
+    fun setRespectOtherVpn(enabled: Boolean) = intent {
+        autoTunnelRepository.updateRespectOtherVpn(enabled)
+    }
+
+    fun setTunnelFallback(enabled: Boolean) = intent {
+        autoTunnelRepository.updateTunnelFallback(enabled)
+    }
+
     fun removeTunnelNetwork(tunnel: TunnelConfig, ssid: String) = intent {
         tunnelsRepository.save(
             tunnel.copy(
@@ -308,55 +311,34 @@ class AutoTunnelViewModel(
     fun setWifiDetectionMethod(method: WifiDetectionMethod) = intent {
         when (method) {
             WifiDetectionMethod.ROOT -> {
-                val accepted = ShellExecutor.requestPrivilegedAccess()
-                if (!accepted)
-                    return@intent postSideEffect(
-                        GlobalSideEffect.Snackbar(
-                            StringValue.StringResource(R.string.error_root_denied),
-                            ToastType.Error,
-                        ),
-                    )
-                postSideEffect(
-                    GlobalSideEffect.Snackbar(
-                        StringValue.StringResource(R.string.root_accepted),
-                        ToastType.Success,
-                    ),
-                )
+                if (!detectionAccess.requestRoot()) {
+                    return@intent snackbar(R.string.error_root_denied, ToastType.Error)
+                }
+                snackbar(R.string.root_accepted, ToastType.Success)
             }
             WifiDetectionMethod.SHIZUKU -> {
-                requestShizuku()
-                return@intent
+                if (detectionAccess.shizuku.value == ShizukuStatus.NOT_RUNNING) {
+                    return@intent snackbar(R.string.shizuku_not_detected, ToastType.Error)
+                }
+                if (!detectionAccess.requestShizuku()) {
+                    return@intent snackbar(R.string.shizuku_permission_denied, ToastType.Error)
+                }
             }
-            else -> Unit
+            WifiDetectionMethod.DEFAULT,
+            WifiDetectionMethod.LEGACY -> {
+                if (state.connectivityState?.locationPermissionsGranted == false) {
+                    postSideEffect(AutoTunnelScreenSideEffect.LOCATION_NEEDED)
+                }
+            }
         }
         autoTunnelRepository.upsert(state.autoTunnelSettings.copy(wifiDetectionMethod = method))
     }
 
-    private fun requestShizuku() = intent {
-        Shizuku.addRequestPermissionResultListener(
-            Shizuku.OnRequestPermissionResultListener { _: Int, grantResult: Int ->
-                if (grantResult != PERMISSION_GRANTED) return@OnRequestPermissionResultListener
-                intent {
-                    autoTunnelRepository.upsert(
-                        state.autoTunnelSettings.copy(
-                            wifiDetectionMethod = WifiDetectionMethod.SHIZUKU,
-                        ),
-                    )
-                }
-            },
-        )
-        try {
-            if (Shizuku.checkSelfPermission() != PERMISSION_GRANTED) Shizuku.requestPermission(123)
-            autoTunnelRepository.upsert(
-                state.autoTunnelSettings.copy(wifiDetectionMethod = WifiDetectionMethod.SHIZUKU),
-            )
-        } catch (_: Exception) {
-            postSideEffect(
-                GlobalSideEffect.Snackbar(
-                    StringValue.StringResource(R.string.shizuku_not_detected),
-                    ToastType.Error,
-                ),
-            )
-        }
+    fun refreshDetection() {
+        networkMonitor.checkPermissionsAndUpdateState()
+    }
+
+    private suspend fun snackbar(message: Int, type: ToastType) {
+        postSideEffect(GlobalSideEffect.Snackbar(StringValue.StringResource(message), type))
     }
 }

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -18,8 +17,10 @@ import androidx.compose.material.icons.outlined.DirectionsCar
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PublicOff
 import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.SettingsBackupRestore
 import androidx.compose.material.icons.outlined.SettingsEthernet
 import androidx.compose.material.icons.outlined.SignalCellular4Bar
+import androidx.compose.material.icons.outlined.VpnLock
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -27,55 +28,47 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.zaneschepke.networkmonitor.ActiveNetwork
-import com.zaneschepke.networkmonitor.AndroidNetworkMonitor
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
-import com.zaneschepke.wireguardautotunnel.ui.common.banner.InfoNotice
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SwitchWithDivider
 import com.zaneschepke.wireguardautotunnel.ui.common.button.ThemedSwitch
-import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
-import com.zaneschepke.wireguardautotunnel.ui.navigation.TunnelNetwork
-import com.zaneschepke.wireguardautotunnel.util.extensions.launchAppSettings
-import com.zaneschepke.wireguardautotunnel.util.extensions.launchLocationServicesSettings
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.components.NetworkStatusCard
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.components.WifiDetectionNotice
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectAsState
 
-@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun AutoTunnelScreen(
     viewModel: AutoTunnelViewModel = koinViewModel(),
     sharedViewModel: SharedAppViewModel = koinActivityViewModel(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val navController = LocalNavController.current
     val isTv = LocalIsAndroidTV.current
 
@@ -84,24 +77,10 @@ fun AutoTunnelScreen(
 
     if (uiState.isLoading) return
 
-    var showLocationDialog by remember { mutableStateOf(false) }
-    val needsLocation = uiState.autoTunnelSettings.wifiDetectionMethod.needsLocationPermissions()
-    val showServicesWarning =
-        needsLocation && uiState.connectivityState?.locationServicesEnabled == false
-    val showPermissionsWarning =
-        needsLocation && uiState.connectivityState?.locationPermissionsGranted == false
-
-    if (showLocationDialog) {
-        InfoDialog(
-            onAttest = {
-                context.launchAppSettings()
-                showLocationDialog = false
-            },
-            onDismiss = { showLocationDialog = false },
-            title = stringResource(R.string.location_permissions),
-            body = { Text(stringResource(R.string.location_justification)) },
-            confirmText = stringResource(R.string.open_settings),
-        )
+    // Permissions change in system settings and Shizuku, outside the app
+    LifecycleResumeEffect(Unit) {
+        viewModel.refreshDetection()
+        onPauseOrDispose {}
     }
 
     val focusRequester = remember { FocusRequester() }
@@ -127,7 +106,7 @@ fun AutoTunnelScreen(
         )
     }
 
-    val (ethernetTunnel, mobileDataTunnel, mappedTunnels) =
+    val [ethernetTunnel, mobileDataTunnel, mappedTunnels] =
         remember(uiState.tunnels) {
             Triple(
                 uiState.tunnels.firstOrNull { it.isEthernetTunnel },
@@ -141,34 +120,21 @@ fun AutoTunnelScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.Top),
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
     ) {
+        WifiDetectionNotice(uiState, visible = uiState.hasWifiRules)
         Column {
-            InfoNotice(
-                title = stringResource(R.string.location_services_not_detected),
-                actionLabel = stringResource(R.string.fix),
-                onClick = { context.launchLocationServicesSettings() },
-                visible = showServicesWarning,
-            )
-            InfoNotice(
-                title = stringResource(R.string.location_permissions_missing),
-                actionLabel = stringResource(R.string.fix),
-                onClick = { showLocationDialog = true },
-                visible = showPermissionsWarning,
-            )
-        }
-        Column {
-            val (title, buttonText, icon) =
-                remember(uiState.autoTunnelActive) {
+            val [title, buttonText, icon] =
+                remember(uiState.autoTunnelActive, resources) {
                     when (uiState.autoTunnelActive) {
                         true ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_running),
-                                context.getString(R.string.stop),
+                                resources.getString(R.string.auto_tunnel_running),
+                                resources.getString(R.string.stop),
                                 Icons.Outlined.CheckCircle,
                             )
                         false ->
                             Triple(
-                                context.getString(R.string.auto_tunnel_not_running),
-                                context.getString(R.string.start),
+                                resources.getString(R.string.auto_tunnel_not_running),
+                                resources.getString(R.string.start),
                                 Icons.Outlined.Info,
                             )
                     }
@@ -205,84 +171,10 @@ fun AutoTunnelScreen(
                 modifier = Modifier.padding(horizontal = 16.dp),
             )
 
-            val localizedNetworkType by
-                remember(uiState.connectivityState) {
-                    derivedStateOf {
-                        when (uiState.connectivityState?.activeNetwork) {
-                            is ActiveNetwork.Wifi -> context.getString(R.string.wifi)
-                            is ActiveNetwork.Ethernet -> context.getString(R.string.ethernet)
-                            is ActiveNetwork.Cellular -> context.getString(R.string.mobile_data)
-                            is ActiveNetwork.Disconnected -> context.getString(R.string.no_network)
-                            null -> context.getString(R.string.no_network)
-                        }
-                    }
-                }
-
-            SurfaceRow(
-                leading = {
-                    Icon(ImageVector.vectorResource(R.drawable.globe), contentDescription = null)
-                },
-                title =
-                    buildAnnotatedString {
-                        append(stringResource(R.string.active_network))
-                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append(localizedNetworkType)
-                        }
-                    },
-                description =
-                    (uiState.connectivityState?.activeNetwork as? ActiveNetwork.Wifi)?.let {
-                        activeNetworkWifi ->
-                        {
-                            SelectionContainer {
-                                Column {
-                                    DescriptionText(
-                                        buildAnnotatedString {
-                                            append(stringResource(R.string.security_type))
-                                            withStyle(
-                                                style = SpanStyle(fontWeight = FontWeight.Bold),
-                                            ) {
-                                                append(
-                                                    activeNetworkWifi.securityType?.name
-                                                        ?: stringResource(R.string.unknown),
-                                                )
-                                            }
-                                        },
-                                    )
-                                    if (
-                                        activeNetworkWifi.ssid !=
-                                            AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID
-                                    ) {
-                                        DescriptionText(
-                                            buildAnnotatedString {
-                                                append(stringResource(R.string.network_name))
-                                                withStyle(
-                                                    style = SpanStyle(fontWeight = FontWeight.Bold),
-                                                ) {
-                                                    append(activeNetworkWifi.ssid)
-                                                }
-                                            },
-                                        )
-                                    }
-                                    if (
-                                        activeNetworkWifi.bssid !=
-                                            AndroidNetworkMonitor.ANDROID_UNKNOWN_BSSID
-                                    ) {
-                                        DescriptionText(
-                                            buildAnnotatedString {
-                                                append(stringResource(R.string.bssid))
-                                                append(": ")
-                                                withStyle(
-                                                    style = SpanStyle(fontWeight = FontWeight.Bold),
-                                                ) {
-                                                    append(activeNetworkWifi.bssid)
-                                                }
-                                            },
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    },
+            NetworkStatusCard(
+                activeNetwork = uiState.connectivityState?.activeNetwork,
+                issue = uiState.detectionIssue.takeUnless { uiState.hasWifiRules },
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
 
             SurfaceRow(
@@ -331,7 +223,7 @@ fun AutoTunnelScreen(
                         },
                     )
                 },
-                onClick = { navController.push(Route.PreferredTunnel(TunnelNetwork.MOBILE_DATA)) },
+                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.MOBILE_DATA)) },
             )
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.SettingsEthernet, contentDescription = null) },
@@ -354,7 +246,7 @@ fun AutoTunnelScreen(
                         },
                     )
                 },
-                onClick = { navController.push(Route.PreferredTunnel(TunnelNetwork.ETHERNET)) },
+                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.ETHERNET)) },
             )
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.PublicOff, contentDescription = null) },
@@ -412,6 +304,40 @@ fun AutoTunnelScreen(
                     },
                 )
             }
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.VpnLock, contentDescription = null) },
+                title = stringResource(R.string.respect_other_vpn),
+                trailing = {
+                    ThemedSwitch(
+                        checked = uiState.autoTunnelSettings.isRespectOtherVpnEnabled,
+                        onClick = { viewModel.setRespectOtherVpn(it) },
+                    )
+                },
+                description = { DescriptionText(stringResource(R.string.respect_other_vpn_desc)) },
+                onClick = {
+                    viewModel.setRespectOtherVpn(
+                        !uiState.autoTunnelSettings.isRespectOtherVpnEnabled,
+                    )
+                },
+            )
+            SurfaceRow(
+                leading = { Icon(Icons.Outlined.SettingsBackupRestore, contentDescription = null) },
+                title = stringResource(R.string.tunnel_fallback),
+                trailing = {
+                    ThemedSwitch(
+                        checked = uiState.autoTunnelSettings.isTunnelFallbackEnabled,
+                        onClick = { viewModel.setTunnelFallback(it) },
+                    )
+                },
+                description = {
+                    DescriptionText(stringResource(R.string.tunnel_fallback_toggle_desc))
+                },
+                onClick = {
+                    viewModel.setTunnelFallback(
+                        !uiState.autoTunnelSettings.isTunnelFallbackEnabled,
+                    )
+                },
+            )
         }
     }
 }

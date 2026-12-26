@@ -17,7 +17,6 @@
     <string name="dns_servers">Máy chủ DNS</string>
     <string name="name">Tên</string>
     <string name="always_on_vpn_support">Cho phép VPN luôn bật</string>
-    <string name="location_services_not_detected">Dịch vụ định vị không khả dụng</string>
     <string name="vpn_on">VPN bật</string>
     <!-- AmneziaWG 3.0 -->
     <!-- Tunnel states -->

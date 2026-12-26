@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.Icon
@@ -15,8 +16,6 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
@@ -43,8 +42,8 @@ fun BasicInterfaceFields(
             hint =
                 stringResource(R.string.hint_template, stringResource(R.string.base64_key))
                     .lowercase(locale),
-            visualTransformation =
-                if (showPrivateKey) VisualTransformation.None else PasswordVisualTransformation(),
+            textObfuscationMode =
+                if (showPrivateKey) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
             trailing =
                 if (!LocalIsAndroidTV.current) {
                     {

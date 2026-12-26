@@ -610,3 +610,21 @@ val MIGRATION_44_45 =
             )
         }
     }
+
+val MIGRATION_48_49 =
+    object : Migration(48, 49) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            log.d { "Starting migration from 48 to 49" }
+            val hasColumn =
+                db.query("PRAGMA table_info(`auto_tunnel_settings`)").use { cursor ->
+                    val name = cursor.getColumnIndexOrThrow("name")
+                    generateSequence { cursor.takeIf { it.moveToNext() } }
+                        .any { it.getString(name) == "is_respect_other_vpn_enabled" }
+                }
+            if (!hasColumn) {
+                db.execSQL(
+                    "ALTER TABLE `auto_tunnel_settings` ADD COLUMN `is_respect_other_vpn_enabled` INTEGER NOT NULL DEFAULT 0",
+                )
+            }
+        }
+    }

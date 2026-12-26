@@ -28,7 +28,7 @@ class NotificationActionReceiver : BroadcastReceiver(), KoinComponent {
 
         applicationScope.launch {
             // With app lock on, actions go through PinGateActivity
-            if (appLockManager.isLockRequired()) {
+            if (appLockManager.isQuickControlLockRequired()) {
                 log.w { "Ignoring notification action ${intent.action}, app is locked" }
                 return@launch
             }

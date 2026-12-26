@@ -17,12 +17,10 @@
     <string name="public_key">Veřejný klíč</string>
     <string name="addresses">Adresy</string>
     <string name="dns_servers">DNS servery</string>
-    <string name="peer"></string>
     <string name="allowed_ips">Povolené IP adresy</string>
     <string name="endpoint">Koncový bod</string>
     <string name="name">Název</string>
     <string name="always_on_vpn_support">Povolit trvalé připojení VPN</string>
-    <string name="location_services_not_detected">Polohové služby nebyly detekovány</string>
     <string name="vpn_on">VPN zapnuto</string>
     <string name="vpn_off">VPN vypnuto</string>
     <string name="create_import">Vytvořit od základu</string>
@@ -87,14 +85,12 @@
     <string name="automatic">Automaticky</string>
     <string name="light">Světlé</string>
     <string name="dark">Tmavé</string>
-    <string name="dynamic">Podle systému</string>
     <string name="language">Jazyk</string>
     <string name="display_theme">Téma zobrazení</string>
     <string name="trusted_wifi_names">Důvěryhodné názvy Wi-Fi</string>
     <string name="add_wifi_name">Přidat název Wi-Fi</string>
     <string name="primary_tunnel">Výchozí tunel</string>
     <string name="skip">Přeskočit</string>
-    <string name="launch_app_settings">Spustit nastavení aplikace</string>
     <string name="use_wildcards">Použít zástupné znaky(wildcards) pro názvy</string>
     <string name="learn_more">Zjistit více</string>
     <string name="wildcards_active">Zástupné znaky (wildcards) aktivní</string>
@@ -109,8 +105,6 @@
     <string name="native_kill_switch">Nativní kill switch</string>
     <string name="allow_lan_traffic">Povolit LAN provoz</string>
     <string name="bypass_lan_for_kill_switch">Obejít LAN pro kill switch</string>
-    <string name="vpn_channel_description">Kanál pro oznámení o stavu VPN</string>
-    <string name="auto_tunnel_channel_description">Kanál pro oznámení o stavu auto-tunelu</string>
     <string name="stop">Zastavit</string>
     <string name="splt_tunneling">Dělené tunelování</string>
     <string name="show_scripts">Zobrazit skripty</string>
@@ -188,10 +182,7 @@
     <string name="move_down">Přesunout dolů</string>
     <string name="tunnel">tunel</string>
     <string name="warning">Varování</string>
-    <string name="location_permissions">Oprávnění k přístupu k poloze</string>
-    <string name="location_justification">Aby bylo možné číst názvy Wi-Fi sítí na pozadí pomocí vaší současné metody detekce, Android vyžaduje, aby aplikace měly oprávnění „Povolit vždy“ a „Přesné“ (na starších zařízeních „Poloha na pozadí“). Tyto oprávnění prosím povolte ve vaší aplikaci pro Android nastavení.</string>
     <string name="open_settings">Otevřít nastavení</string>
-    <string name="location_permissions_missing">Chybí oprávnění k přístupu k poloze</string>
     <string name="fix">Opravit</string>
     <string name="start">Spustit</string>
     <string name="auto_tunnel_running">Automatický tunel je spuštěn</string>
@@ -271,9 +262,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Neznámé</string>
     <string name="no_network">Žádné připojení k síti</string>
-    <string name="active_network">Aktivní síť:</string>
-    <string name="security_type">Zabezpečení:</string>
-    <string name="network_name">Síť:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Text je příliš velký na zobrazení QR kódu.</string>
     <string name="all_services_disabled">K provedení této akce je nutné deaktivovat automatické tunelování a tunely.</string>
@@ -286,7 +274,6 @@
     <string name="tunnel_running_name_message">Jméno nelze změnit, dokud je tunel aktivní.</string>
     <string name="metered_tunnel">Měřený tunel</string>
     <string name="lockdown_settings">Nastavení uzamčení</string>
-    <string name="unavailable_in_mode">V aktuálním režimu nedostupné</string>
     <string name="dual_stack">Dual-stack</string>
     <string name="dual_stack_description">Tunely musí podporovat IPv4 a IPv6</string>
     <string name="save_changes">Uložit změny</string>
@@ -309,7 +296,6 @@
     <string name="import_url_description">URL musí být zabezpečené a poskytovat .conf soubor. </string>
     <string name="export_unsupported">Export není na tomto zařízení podporován </string>
     <string name="export_canceled">Export zrušen </string>
-    <string name="proxy_channel_description">Upozornění pro proxy tunely.</string>
     <string name="initializing">Inicializace…</string>
     <string name="network">Síť </string>
     <string name="view_configuration">Zobrazit konfiguraci</string>
@@ -374,10 +360,7 @@
     <string name="error_http_port_unavailable">Port %1$d pro naslouchání HTTP je již obsazen.\nZvolte prosím jiný port.</string>
     <string name="errors">Chyby</string>
     <string name="events">Události </string>
-    <string name="errors_channel_description">Kanál pro chyby tunelů a aplikací </string>
-    <string name="events_channel_description">Kanál pro události aplikace, jako události automatizace </string>
     <string name="app">Aplikace</string>
-    <string name="app_channel_description">Kanál pro obecné oznámení o aplikacích, například o aktualizacích verzí</string>
     <string name="stop_all">Zastavit vše </string>
     <string name="tunnel_state_establishing_connection">Navazování spojení </string>
     <string name="peer_endpoints">Koncové body peer</string>

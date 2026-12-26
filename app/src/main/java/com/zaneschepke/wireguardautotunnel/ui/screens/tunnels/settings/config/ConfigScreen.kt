@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -36,7 +37,9 @@ import com.zaneschepke.wireguardautotunnel.ui.common.scroll.appScrollbar
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.components.QrCodeDialog
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.theme.ConfigHeaderColor
+import com.zaneschepke.wireguardautotunnel.ui.theme.ConfigHeaderColorLight
 import com.zaneschepke.wireguardautotunnel.ui.theme.ConfigKeyColor
+import com.zaneschepke.wireguardautotunnel.ui.theme.ConfigKeyColorLight
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.isTextTooLargeForQr
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
@@ -155,8 +158,11 @@ fun ConfigScreen(
             remember(shownConfig, showKeys) {
                 derivedStateOf { maskSensitive(shownConfig, showKeys) }
             }
+        val lightBackground = MaterialTheme.colorScheme.surface.luminance() > 0.5f
         val annotated by
-            remember(displayText) { derivedStateOf { buildConfigAnnotatedString(displayText) } }
+            remember(displayText, lightBackground) {
+                derivedStateOf { buildConfigAnnotatedString(displayText, lightBackground) }
+            }
 
         SelectionContainer {
             Text(
@@ -174,7 +180,9 @@ private fun commentHeading(title: String): String {
     return "$rule\n# $title\n$rule\n"
 }
 
-fun buildConfigAnnotatedString(text: String): AnnotatedString {
+fun buildConfigAnnotatedString(text: String, lightBackground: Boolean): AnnotatedString {
+    val headerColor = if (lightBackground) ConfigHeaderColorLight else ConfigHeaderColor
+    val keyColor = if (lightBackground) ConfigKeyColorLight else ConfigKeyColor
     val headerRegex = "\\[(Interface|Peer)]".toRegex()
     val keyRegex = "(?m)^[a-zA-Z0-9]+(?=\\s*=)".toRegex()
     val commentRegex = "#.*".toRegex()
@@ -184,7 +192,7 @@ fun buildConfigAnnotatedString(text: String): AnnotatedString {
     // Headers
     headerRegex.findAll(text).forEach {
         builder.addStyle(
-            SpanStyle(color = ConfigHeaderColor, fontWeight = FontWeight.Bold),
+            SpanStyle(color = headerColor, fontWeight = FontWeight.Bold),
             it.range.first,
             it.range.last + 1,
         )
@@ -192,7 +200,7 @@ fun buildConfigAnnotatedString(text: String): AnnotatedString {
 
     // Keys
     keyRegex.findAll(text).forEach {
-        builder.addStyle(SpanStyle(color = ConfigKeyColor), it.range.first, it.range.last + 1)
+        builder.addStyle(SpanStyle(color = keyColor), it.range.first, it.range.last + 1)
     }
 
     // Comments

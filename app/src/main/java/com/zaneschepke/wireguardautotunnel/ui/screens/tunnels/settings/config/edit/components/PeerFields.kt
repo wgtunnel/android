@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,8 +21,6 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.text.DescriptionText
@@ -52,8 +51,8 @@ fun PeerFields(peer: EditablePeer, onPeerChange: (EditablePeer) -> Unit, showKey
             modifier = Modifier.fillMaxWidth(),
         )
         ConfigurationTextBox(
-            visualTransformation =
-                if (showPresharedKey) VisualTransformation.None else PasswordVisualTransformation(),
+            textObfuscationMode =
+                if (showPresharedKey) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
             value = peer.preSharedKey,
             enabled = true,
             hint = stringResource(R.string.optional),

@@ -16,6 +16,12 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -31,15 +37,23 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.zaneschepke.wireguardautotunnel.ui.LocalIsAndroidTV
 import com.zaneschepke.wireguardautotunnel.ui.theme.Disabled
+import com.zaneschepke.wireguardautotunnel.ui.theme.selectedTint
 
 @Composable
 fun SurfaceRow(
@@ -47,6 +61,8 @@ fun SurfaceRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     description: @Composable (() -> Unit)? = null,
+    inactiveReason: String? = null,
+    link: RowLink? = null,
     expandedContent: @Composable (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
@@ -99,7 +115,7 @@ fun SurfaceRow(
                 .indication(interactionSource, ripple())
                 .background(
                     if (!selected) MaterialTheme.colorScheme.surface
-                    else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                    else MaterialTheme.colorScheme.selectedTint,
                 )
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .defaultMinSize(minHeight = 42.dp)
@@ -179,6 +195,18 @@ fun SurfaceRow(
                     if (description != null) {
                         description()
                     }
+                    if (inactiveReason != null) {
+                        RowNote(Icons.Outlined.Info, AnnotatedString(inactiveReason))
+                    }
+                    // The D-pad can't reach text links, and most TVs have no browser to open them
+                    if (link != null && !isTv) {
+                        RowNote(
+                            Icons.AutoMirrored.Outlined.MenuBook,
+                            buildAnnotatedString {
+                                withLink(LinkAnnotation.Url(link.url)) { append(link.text) }
+                            },
+                        )
+                    }
                 }
                 if (trailing != null && !trailingOutsideClickTarget) {
                     trailing(trailingModifier)
@@ -202,6 +230,8 @@ fun SurfaceRow(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     description: @Composable (() -> Unit)? = null,
+    inactiveReason: String? = null,
+    link: RowLink? = null,
     expandedContent: @Composable (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
@@ -215,6 +245,8 @@ fun SurfaceRow(
         title = AnnotatedString(title),
         onClick = onClick,
         description = description,
+        inactiveReason = inactiveReason,
+        link = link,
         expandedContent = expandedContent,
         onLongClick = onLongClick,
         enabled = enabled,
@@ -226,3 +258,28 @@ fun SurfaceRow(
         modifier = modifier,
     )
 }
+
+data class RowLink(val text: String, val url: String)
+
+@Composable
+private fun RowNote(icon: ImageVector, note: AnnotatedString) {
+    // Inline so wrapped lines start under the icon, like the rest of the description
+    val text = buildAnnotatedString {
+        // Blank so screen readers read only the note
+        appendInlineContent(NOTE_ICON_ID, " ")
+        append(" ")
+        append(note)
+    }
+    val iconContent =
+        InlineTextContent(Placeholder(14.sp, 14.sp, PlaceholderVerticalAlign.TextCenter)) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        }
+    Text(
+        text = text,
+        inlineContent = mapOf(NOTE_ICON_ID to iconContent),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+private const val NOTE_ICON_ID = "row_note_icon"

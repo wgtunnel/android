@@ -22,7 +22,6 @@
     <string name="endpoint">முனைப்புள்ளி</string>
     <string name="name">பெயர்</string>
     <string name="always_on_vpn_support">எப்போதும் VPN ஐ அனுமதிக்கவும்</string>
-    <string name="location_services_not_detected">இருப்பிட சேவைகள் கண்டறியப்படவில்லை</string>
     <string name="vpn_on">Vpn on</string>
     <string name="vpn_off">Vpn அணை</string>
     <string name="create_import">புதிதாக உருவாக்கவும்</string>
@@ -87,14 +86,12 @@
     <string name="automatic">தானியங்கி</string>
     <string name="light">ஒளி</string>
     <string name="dark">இருண்ட</string>
-    <string name="dynamic">மாறும்</string>
     <string name="language">மொழி</string>
     <string name="display_theme">கருப்பொருள் காட்சி</string>
     <string name="trusted_wifi_names">நம்பகமான வைஃபை பெயர்கள்</string>
     <string name="add_wifi_name">வைஃபை பெயரைச் சேர்க்கவும்</string>
     <string name="primary_tunnel">முதன்மை சுரங்கப்பாதை</string>
     <string name="skip">தவிர்</string>
-    <string name="launch_app_settings">பயன்பாட்டு அமைப்புகளைத் தொடங்கவும்</string>
     <string name="use_wildcards">வைல்டு கார்டுகள் என்ற பெயரைப் பயன்படுத்தவும்</string>
     <string name="learn_more">மேலும் அறிக</string>
     <string name="wildcards_active">காடு கார்டுகள் செயலில்</string>
@@ -109,8 +106,6 @@
     <string name="native_kill_switch">சொந்த கொலை சுவிட்ச்</string>
     <string name="allow_lan_traffic">லேன் போக்குவரத்தை அனுமதிக்கவும்</string>
     <string name="bypass_lan_for_kill_switch">கொலை சுவிட்சுக்கு பைபாச் லேன்</string>
-    <string name="vpn_channel_description">VPN மாநில அறிவிப்புகளுக்கான சேனல்</string>
-    <string name="auto_tunnel_channel_description">ஆட்டோ-டன்னல் மாநில அறிவிப்புகளுக்கான சேனல்</string>
     <string name="stop">நிறுத்து</string>
     <string name="splt_tunneling">பிளவு சுரங்கப்பாதை</string>
     <string name="show_scripts">ச்கிரிப்ட்களைக் காட்டு</string>

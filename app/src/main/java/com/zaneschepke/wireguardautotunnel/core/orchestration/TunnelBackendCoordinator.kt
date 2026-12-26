@@ -1,5 +1,7 @@
 package com.zaneschepke.wireguardautotunnel.core.orchestration
 
+import com.zaneschepke.wireguardautotunnel.core.integration.AdGuardAutomation
+import com.zaneschepke.wireguardautotunnel.core.integration.hasProxyTunnel
 import com.zaneschepke.wireguardautotunnel.core.tunnel.TunnelProvider
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
@@ -12,6 +14,7 @@ class TunnelBackendCoordinator(
     private val tunnelProvider: TunnelProvider,
     private val settingsRepository: GeneralSettingRepository,
     private val lockdownRepository: LockdownSettingsRepository,
+    private val adGuardAutomation: AdGuardAutomation,
 ) {
 
     suspend fun changeMode(newMode: TunnelMode): Result<Unit> {
@@ -28,34 +31,22 @@ class TunnelBackendCoordinator(
         return withContext(NonCancellable) {
             tunnelCoordinator.exclusively {
                 runCatching {
+                    if (tunnelProvider.backendStatus.value.hasProxyTunnel()) {
+                        adGuardAutomation.beforeProxyStop()
+                    }
+                    // The kill switch stays up through the switch
                     tunnelProvider.stopActiveTunnels().getOrThrow()
-                    exitMode(oldMode)
-                    enterMode(newMode)
-
                     settingsRepository.updateAppMode(newMode)
                 }
             }
         }
     }
 
-    private suspend fun exitMode(oldMode: TunnelMode) {
-        when (oldMode) {
-            TunnelMode.LOCK_DOWN -> {
-                tunnelProvider.disableLockDown().getOrThrow()
+    suspend fun setKillSwitchEnabled(enabled: Boolean): Result<Unit> =
+        withContext(NonCancellable) {
+            val updated = lockdownRepository.getLockdownSettings().copy(enabled = enabled)
+            tunnelCoordinator.applyKillSwitch(updated).onSuccess {
+                lockdownRepository.upsert(updated)
             }
-            else -> Unit
         }
-    }
-
-    private suspend fun enterMode(newMode: TunnelMode) {
-        when (newMode) {
-            TunnelMode.LOCK_DOWN -> {
-                val lockdownSettings = lockdownRepository.getLockdownSettings()
-                tunnelProvider.setLockDown(lockdownSettings).getOrThrow()
-            }
-
-            TunnelMode.VPN,
-            TunnelMode.PROXY -> Unit
-        }
-    }
 }

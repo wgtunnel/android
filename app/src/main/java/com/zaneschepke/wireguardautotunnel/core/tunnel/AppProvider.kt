@@ -20,6 +20,7 @@ import com.zaneschepke.wireguardautotunnel.notification.NotificationService
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationLine
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationOptions
 import com.zaneschepke.wireguardautotunnel.notification.TunnelNotificationService
+import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.service.tile.TunnelTileRefresher
 import com.zaneschepke.wireguardautotunnel.service.widget.TunnelWidgetRefresher
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
@@ -27,9 +28,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class AppProvider(
@@ -38,6 +39,7 @@ class AppProvider(
     private val tunnelRepository: TunnelRepository,
     private val notificationRepository: NotificationSettingsRepository,
     private val tunnelOriginHolder: TunnelOriginHolder,
+    private val autoTunnelStateHolder: AutoTunnelStateHolder,
 ) : AndroidApplicationProvider {
 
     override val context: Context = notificationService.context
@@ -127,13 +129,13 @@ class AppProvider(
         }
         val prefs = notificationOptionsCache
         val extrasKey =
-            status.activeTunnels.mapValues { (_, tunnel) ->
+            status.activeTunnels.mapValues { [_, tunnel] ->
                 listOf(
                     if (prefs.showRecovery) tunnel.recoveryAttempts else 0,
                     if (prefs.showTransfer) tunnel.lastStatsAtMs else 0L,
                     if (prefs.liveUpdatesEnabled) tunnel.uptime else null,
-                    prefs.showFailureTint &&
-                        DisplayTunnelState.from(tunnel) == DisplayTunnelState.HandshakeFailure,
+                    // Drives both the failure tint and the failure icon
+                    DisplayTunnelState.from(tunnel) == DisplayTunnelState.HandshakeFailure,
                 )
             }
         return listOf(status.toNotificationComparisonKey(), extrasKey, prefs)
@@ -142,8 +144,11 @@ class AppProvider(
     fun bind(scope: CoroutineScope) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA) return
         scope.launch {
-            notificationRepository.flow
-                .map { notificationPrefs(it) }
+            combine(notificationRepository.flow, autoTunnelStateHolder.active) {
+                    settings,
+                    autoTunnelActive ->
+                    notificationPrefs(settings, autoTunnelActive)
+                }
                 .distinctUntilChanged()
                 .collect {
                     notificationOptionsCache = it
@@ -154,16 +159,23 @@ class AppProvider(
 
     private suspend fun notificationOptions(): TunnelNotificationOptions {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.BAKLAVA) return TunnelNotificationOptions()
-        return notificationPrefs(notificationRepository.getNotificationSettings())
+        return notificationPrefs(
+            notificationRepository.getNotificationSettings(),
+            autoTunnelStateHolder.active.value,
+        )
     }
 
-    private fun notificationPrefs(settings: NotificationSettings): TunnelNotificationOptions =
+    private fun notificationPrefs(
+        settings: NotificationSettings,
+        autoTunnelActive: Boolean,
+    ): TunnelNotificationOptions =
         TunnelNotificationOptions(
             liveUpdatesEnabled = settings.isLiveUpdatesEnabled,
             showOrigin = settings.showOrigin,
             showTransfer = settings.showTransfer,
             showRecovery = settings.showRecovery,
             showFailureTint = settings.failureTint,
+            autoTunnelActive = autoTunnelActive,
         )
 
     private suspend fun computeVpnNotificationLines(
@@ -172,20 +184,21 @@ class AppProvider(
         val activeTunnels = status.activeTunnels
         val allTunnels = tunnelRepository.userTunnelsFlow.first()
         return activeTunnels
-            .mapNotNull { (id, activeTunnel) ->
+            .mapNotNull { [id, activeTunnel] ->
                 val mode = activeTunnel.mode ?: return@mapNotNull null
-                if (mode !is BackendMode.Vpn && mode !is BackendMode.Proxy.KillSwitchPrimary)
-                    return@mapNotNull null
-                val tunnel = allTunnels.find { it.id == id } ?: return@mapNotNull null
+                // Behind the kill switch, proxy tunnels run under the VPN's service too
+                if (mode !is BackendMode.Vpn && !status.killSwitch.enabled) return@mapNotNull null
+                (val name, val entryTunnelId) =
+                    allTunnels.find { it.id == id } ?: return@mapNotNull null
                 notificationLine(
                     id = id,
-                    name = tunnel.name,
+                    name = name,
                     viaName =
-                        tunnel.entryTunnelId?.let { entryId ->
+                        entryTunnelId?.let { entryId ->
                             allTunnels.firstOrNull { it.id == entryId }?.name
                         },
                     activeTunnel = activeTunnel,
-                    lockdown = mode is BackendMode.Proxy.KillSwitchPrimary,
+                    lockdown = status.killSwitch.enabled,
                 )
             }
             .associateBy { it.id }
@@ -197,15 +210,16 @@ class AppProvider(
         val activeTunnels = status.activeTunnels
         val allTunnels = tunnelRepository.userTunnelsFlow.first()
         return activeTunnels
-            .mapNotNull { (id, activeTunnel) ->
+            .mapNotNull { [id, activeTunnel] ->
                 val mode = activeTunnel.mode ?: return@mapNotNull null
-                if (mode !is BackendMode.Proxy.Standard) return@mapNotNull null
-                val tunnel = allTunnels.find { it.id == id } ?: return@mapNotNull null
+                if (mode !is BackendMode.Proxy || status.killSwitch.enabled) return@mapNotNull null
+                (val name, val entryTunnelId) =
+                    allTunnels.find { it.id == id } ?: return@mapNotNull null
                 notificationLine(
                     id = id,
-                    name = tunnel.name,
+                    name = name,
                     viaName =
-                        tunnel.entryTunnelId?.let { entryId ->
+                        entryTunnelId?.let { entryId ->
                             allTunnels.firstOrNull { it.id == entryId }?.name
                         },
                     activeTunnel = activeTunnel,

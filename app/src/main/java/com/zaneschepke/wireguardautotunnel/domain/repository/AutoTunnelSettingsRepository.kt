@@ -18,5 +18,9 @@ interface AutoTunnelSettingsRepository {
 
     suspend fun updateAndroidAutoSettle(enabled: Boolean)
 
+    suspend fun updateRespectOtherVpn(enabled: Boolean)
+
+    suspend fun updateTunnelFallback(enabled: Boolean)
+
     suspend fun updateWifiStopDelay(seconds: Int)
 }

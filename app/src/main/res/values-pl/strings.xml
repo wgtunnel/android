@@ -22,7 +22,6 @@
     <string name="endpoint">Punkt końcowy</string>
     <string name="name">Nazwa</string>
     <string name="always_on_vpn_support">Zezwalaj na stały VPN</string>
-    <string name="location_services_not_detected">Nie wykryto usług lokalizacyjnych</string>
     <string name="vpn_on">Włącz VPN</string>
     <string name="vpn_off">Wyłącz VPN</string>
     <string name="create_import">Utwórz od nowa</string>
@@ -87,7 +86,6 @@
     <string name="automatic">Automatyczny</string>
     <string name="light">Jasny</string>
     <string name="dark">Ciemny</string>
-    <string name="dynamic">Dynamiczny</string>
     <string name="language">Język</string>
     <string name="display_theme">Motyw wyświetlania</string>
     <string name="trusted_wifi_names">Zaufane nazwy sieci Wi-Fi</string>
@@ -101,7 +99,6 @@
     <string name="entry_tunnel_add_another">Dodaj kolejny tunel, aby użyć go jako wpisu.</string>
     <string name="via_entry">poprzez %1$s</string>
     <string name="skip">Pomiń</string>
-    <string name="launch_app_settings">Uruchom ustawienia aplikacji</string>
     <string name="use_wildcards">Użyj symboli wieloznacznych nazw</string>
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="wildcards_active">Symbole wieloznaczne aktywne</string>
@@ -116,8 +113,6 @@
     <string name="native_kill_switch">Natywny wyłącznik awaryjny</string>
     <string name="allow_lan_traffic">Zezwól na ruch LAN</string>
     <string name="bypass_lan_for_kill_switch">Omiń LAN dla wyłącznika awaryjnego</string>
-    <string name="vpn_channel_description">Powiadomienia dotyczące tuneli VPN.</string>
-    <string name="auto_tunnel_channel_description">Powiadomienia o zdarzeniach autotunelowania.</string>
     <string name="stop">Zatrzymaj</string>
     <string name="splt_tunneling">Tunelowanie dzielone</string>
     <string name="show_scripts">Pokaż skrypty</string>
@@ -215,10 +210,7 @@
     <string name="move_down">Przesuń w dół</string>
     <string name="tunnel">Tunel</string>
     <string name="warning">Ostrzeżenie</string>
-    <string name="location_permissions">Uprawnienia dotyczące lokalizacji</string>
-    <string name="location_justification">Aby móc odczytywać nazwy sieci Wi-Fi w tle za pomocą obecnej metody wykrywania, system Android wymaga od aplikacji uprawnień „Zawsze zezwalaj” i „Używaj dokładnej lokalizacji” („Lokalizacja w tle” na starszych urządzeniach). Włącz te uprawnienia w ustawieniach aplikacji systemu Android.</string>
     <string name="open_settings">Otwórz ustawienia</string>
-    <string name="location_permissions_missing">Brak uprawnień do lokalizacji</string>
     <string name="fix">Napraw</string>
     <string name="start">Uruchom</string>
     <string name="auto_tunnel_running">Autotunel jest uruchomiony</string>
@@ -303,9 +295,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Nieznane</string>
     <string name="no_network">Brak połączenia z siecią</string>
-    <string name="active_network">Aktywna sieć:</string>
-    <string name="security_type">Zabezpieczenia:</string>
-    <string name="network_name">Sieć:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Tekst jest za duży, aby wyświetlić kod QR.</string>
     <string name="all_services_disabled">Należy wyłączyć autotunelowanie i tunele, aby wykonać tę czynność.</string>
@@ -320,7 +309,6 @@
     <string name="tunnel_running_name_message">Nazwy nie można zmienić, gdy tunel jest aktywny.</string>
     <string name="metered_tunnel">Tunel taryfowy</string>
     <string name="lockdown_settings">Ustawienia blokady</string>
-    <string name="unavailable_in_mode">Niedostępne w obecnym trybie</string>
     <string name="dual_stack">Sieć dual-stack</string>
     <string name="dual_stack_description">Tunele muszą obsługiwać protokoły IPv4 i IPv6</string>
     <string name="save_changes">Zapisz zmiany</string>
@@ -364,7 +352,6 @@
     <string name="import_url_description">Adres URL musi być bezpieczny i obsługiwać plik .conf.</string>
     <string name="export_unsupported">Eksport nie jest obsługiwany na tym urządzeniu</string>
     <string name="export_canceled">Eksport anulowano</string>
-    <string name="proxy_channel_description">Powiadomienia dotyczące tuneli proxy.</string>
     <string name="initializing">Inicjalizacja…</string>
     <string name="network">Sieć</string>
     <string name="view_configuration">Wyświetl konfigurację</string>
@@ -458,10 +445,7 @@
     <string name="error_http_port_unavailable">Port nasłuchiwania HTTP %1$d jest już używany.\nWybierz inny port.</string>
     <string name="errors">Błędy</string>
     <string name="events">Zdarzenia</string>
-    <string name="errors_channel_description">Kanał dla błędów aplikacji i tuneli</string>
-    <string name="events_channel_description">Kanał dla zdarzeń aplikacji, takich jak zdarzenia automatyzacji</string>
     <string name="app">Aplikacja</string>
-    <string name="app_channel_description">Kanał powiadomień ogólnych aplikacji, takich jak aktualizacje wersji</string>
     <string name="stop_all">Zatrzymaj wszystko</string>
     <string name="tunnel_state_establishing_connection">Nawiązywanie połączenia</string>
     <string name="peer_endpoints">Punkty końcowe peerów</string>

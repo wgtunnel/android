@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#FF21272A</color>
+    <!-- Splash and window backgrounds, matching the screens' surface color. The system splash
+         can't read app settings, so before Android 13 it follows the system's light or dark mode. -->
+    <color name="background">#FFF2F2F4</color>
+    <color name="background_light">#FFF2F2F4</color>
+    <color name="background_dark">#FF21272A</color>
+    <color name="background_darker">#FF1A1F21</color>
+    <color name="background_darkest">#FF121212</color>
+    <color name="background_black">#FF000000</color>
+    <!-- Theme set to System: light in light mode, the chosen dark background in dark mode -->
+    <color name="background_system_darker">#FFF2F2F4</color>
+    <color name="background_system_darkest">#FFF2F2F4</color>
+    <color name="background_system_black">#FFF2F2F4</color>
+    <!-- Android's own wallpaper colors, set from Android 12 in values-v31 -->
+    <color name="background_system_colors">#FFF2F2F4</color>
+    <color name="background_system_colors_light">#FFF2F2F4</color>
+    <color name="background_system_colors_dark">#FF21272A</color>
 </resources>

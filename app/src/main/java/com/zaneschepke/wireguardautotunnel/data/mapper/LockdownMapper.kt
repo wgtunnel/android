@@ -4,7 +4,19 @@ import com.zaneschepke.wireguardautotunnel.data.entity.LockdownSettings as Entit
 import com.zaneschepke.wireguardautotunnel.domain.model.LockdownSettings as Domain
 
 fun Entity.toDomain(): Domain =
-    Domain(id = id, bypassLan = bypassLan, metered = metered, dualStack = dualStack)
+    Domain(
+        id = id,
+        enabled = enabled,
+        bypassLan = bypassLan,
+        metered = metered,
+        dualStack = dualStack,
+    )
 
 fun Domain.toEntity(): Entity =
-    Entity(id = id, bypassLan = bypassLan, metered = metered, dualStack = dualStack)
+    Entity(
+        id = id,
+        enabled = enabled,
+        bypassLan = bypassLan,
+        metered = metered,
+        dualStack = dualStack,
+    )

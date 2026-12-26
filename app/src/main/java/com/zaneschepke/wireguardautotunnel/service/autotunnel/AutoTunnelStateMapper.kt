@@ -1,11 +1,13 @@
 package com.zaneschepke.wireguardautotunnel.service.autotunnel
 
+import android.net.NetworkCapabilities
 import com.wgtunnel.backend.autotunnel.AutoTunnelNetwork
 import com.wgtunnel.backend.autotunnel.AutoTunnelNetworkType
 import com.wgtunnel.backend.autotunnel.AutoTunnelPolicy
 import com.wgtunnel.backend.autotunnel.AutoTunnelSnapshot
 import com.wgtunnel.backend.autotunnel.AutoTunnelTunnel
 import com.zaneschepke.networkmonitor.ActiveNetwork
+import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.state.AutoTunnelState
 import kotlin.time.Duration.Companion.seconds
@@ -28,6 +30,11 @@ fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
                 // Debounced. Reacts to detected immediately but only cleared once false has
                 // held stable for a duration
                 captivePortal = wifi != null && confirmedCaptivePortal,
+                // Internet confirmed again on the same network clears unreachable tunnels
+                isValidated =
+                    networkState.activeNetwork.capabilities?.hasCapability(
+                        NetworkCapabilities.NET_CAPABILITY_VALIDATED,
+                    ) == true,
             ),
         policy =
             AutoTunnelPolicy(
@@ -40,12 +47,16 @@ fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
                 trustedNetworkSsids = settings.trustedNetworkSSIDs,
                 trustedNetworkBssids = settings.trustedNetworkBSSIDs,
                 wifiStopDelay = settings.wifiStopDelaySec.seconds,
+                respectOtherVpn = settings.isRespectOtherVpnEnabled,
+                isFallbackEnabled = settings.isTunnelFallbackEnabled,
             ),
-        tunnels = tunnels.map { it.toCore() },
+        tunnels = tunnels.map { it.toCore(tunnels) },
+        // Proxy mode doesn't use Android's VPN, so it runs alongside another VPN
+        otherVpnActive = otherVpnActive && tunnelMode == TunnelMode.VPN,
     )
 }
 
-private fun TunnelConfig.toCore(): AutoTunnelTunnel {
+private fun TunnelConfig.toCore(tunnels: List<TunnelConfig>): AutoTunnelTunnel {
     return AutoTunnelTunnel(
         id = id.toLong(),
         name = name,
@@ -54,5 +65,8 @@ private fun TunnelConfig.toCore(): AutoTunnelTunnel {
         isMobileDataTunnel = isMobileDataTunnel,
         tunnelNetworks = tunnelNetworks,
         tunnelBssids = tunnelBSSIDs,
+        onUnreachable = onUnreachable,
+        failoverTiming = failoverTiming,
+        fallbackTunnelIds = resolveFallbacks(tunnels).map { it.id.toLong() },
     )
 }

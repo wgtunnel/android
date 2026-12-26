@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import com.dokar.sonner.ToastType
 import com.wgtunnel.backend.model.isValidProxyBindAddress
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.core.integration.AdGuardController
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
+import com.zaneschepke.wireguardautotunnel.domain.model.ProxySettings
 import com.zaneschepke.wireguardautotunnel.domain.repository.GlobalEffectRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.ProxySettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
@@ -40,6 +42,9 @@ class ProxySettingsViewModel(
                             httpBindAddress = settings.httpProxyBindAddress ?: "",
                             proxyUsername = settings.proxyUsername ?: "",
                             proxyPassword = settings.proxyPassword ?: "",
+                            loginRequired = settings.proxyUsername != null,
+                            adGuardEnabled = settings.adGuardAutomationEnabled,
+                            adGuardPassword = settings.adGuardAutomationPassword ?: "",
                         )
                     } else {
                         state.copy(backendStatus = backendStatus)
@@ -48,21 +53,23 @@ class ProxySettingsViewModel(
                 .collect { reduce { it } }
         }
 
-    fun save(restart: Boolean = false) = intent {
-        val current = state
+    private fun ProxySettingsUiState.formSettings(): ProxySettings =
+        proxySettings
+            .copy(
+                socks5ProxyEnabled = socks5Enabled,
+                httpProxyEnabled = httpEnabled,
+                allowSocks4 = allowSocks4,
+                socks5ProxyBindAddress = socksBindAddress.ifBlank { null },
+                httpProxyBindAddress = httpBindAddress.ifBlank { null },
+                proxyUsername = proxyUsername.takeIf { loginRequired }?.ifBlank { null },
+                proxyPassword = proxyPassword.takeIf { loginRequired }?.ifBlank { null },
+                adGuardAutomationEnabled = adGuardEnabled,
+                adGuardAutomationPassword = adGuardPassword.trim().ifBlank { null },
+            )
+            .let { if (it.canAllowSocks4) it else it.copy(allowSocks4 = false) }
 
-        val updated =
-            current.proxySettings
-                .copy(
-                    socks5ProxyEnabled = current.socks5Enabled,
-                    httpProxyEnabled = current.httpEnabled,
-                    allowSocks4 = current.allowSocks4,
-                    socks5ProxyBindAddress = current.socksBindAddress.ifBlank { null },
-                    httpProxyBindAddress = current.httpBindAddress.ifBlank { null },
-                    proxyUsername = current.proxyUsername.ifBlank { null },
-                    proxyPassword = current.proxyPassword.ifBlank { null },
-                )
-                .let { if (it.canAllowSocks4) it else it.copy(allowSocks4 = false) }
+    fun save(restart: Boolean = false) = intent {
+        val updated = state.formSettings()
 
         val isHttpDefault = updated.httpProxyBindAddress == null
         val isSocks5Default = updated.socks5ProxyBindAddress == null
@@ -85,8 +92,11 @@ class ProxySettingsViewModel(
                 ),
             )
         }
-        // Validate username and password (both null or both not null)
-        if (!areBothNullOrBothNotNull(updated.proxyUsername, updated.proxyPassword)) {
+        // Validate username and password (both set when a login is required)
+        if (
+            !areBothNullOrBothNotNull(updated.proxyUsername, updated.proxyPassword) ||
+                (state.loginRequired && updated.proxyUsername == null)
+        ) {
             return@intent reduce {
                 state.copy(
                     isUserNameError = updated.proxyUsername == null,
@@ -105,6 +115,20 @@ class ProxySettingsViewModel(
             return@intent reduce { state.copy(isPasswordError = true) }
         }
 
+        if (updated.adGuardAutomationEnabled && updated.socks5ProxyEnabled) {
+            if (updated.adGuardAutomationPassword == null) {
+                return@intent reduce { state.copy(isAdGuardPasswordError = true) }
+            }
+            if (config.socks5?.let { AdGuardController.socks5Server(it) } == null) {
+                return@intent postSideEffect(
+                    GlobalSideEffect.Snackbar(
+                        StringValue.StringResource(R.string.adguard_credentials_unsupported),
+                        ToastType.Error,
+                    ),
+                )
+            }
+        }
+
         proxySettingsRepository.upsert(updated)
         if (restart) tunnelCoordinator.restartActiveTunnels()
 
@@ -117,11 +141,33 @@ class ProxySettingsViewModel(
         postSideEffect(GlobalSideEffect.PopBackStack)
     }
 
+    fun onLoginRequiredChanged(required: Boolean) = intent {
+        reduce {
+            state.copy(
+                loginRequired = required,
+                proxyUsername = if (required) state.proxyUsername else "",
+                proxyPassword = if (required) state.proxyPassword else "",
+                isUserNameError = false,
+                isPasswordError = false,
+                // SOCKS4 has no auth, so a login turns it off
+                allowSocks4 = if (required) false else state.allowSocks4,
+            )
+        }
+    }
+
+    fun onAdGuardEnabledChanged(enabled: Boolean) = intent {
+        reduce { state.copy(adGuardEnabled = enabled, isAdGuardPasswordError = false) }
+    }
+
+    fun onAdGuardPasswordChanged(value: String) = intent {
+        reduce { state.copy(adGuardPassword = value, isAdGuardPasswordError = false) }
+    }
+
     fun clearHttpBindError() = intent { reduce { state.copy(isHttpBindAddressError = false) } }
 
     fun clearSocks5BindError() = intent { reduce { state.copy(isSocks5BindAddressError = false) } }
 
-    fun clearUsernameError() = intent { reduce { state.copy(isPasswordError = false) } }
+    fun clearUsernameError() = intent { reduce { state.copy(isUserNameError = false) } }
 
     fun clearPasswordError() = intent { reduce { state.copy(isPasswordError = false) } }
 

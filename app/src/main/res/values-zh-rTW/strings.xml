@@ -22,7 +22,6 @@
     <string name="endpoint">終端點</string>
     <string name="name">名稱</string>
     <string name="always_on_vpn_support">允許永久連線的 VPN</string>
-    <string name="location_services_not_detected">未啟用定位服務</string>
     <string name="vpn_on">VPN 已開啟</string>
     <string name="vpn_off">VPN 已關閉</string>
     <string name="create_import">手動建立</string>
@@ -87,14 +86,12 @@
     <string name="automatic">自動</string>
     <string name="light">亮色</string>
     <string name="dark">灰色</string>
-    <string name="dynamic">動態</string>
     <string name="language">語言</string>
     <string name="display_theme">主題</string>
     <string name="trusted_wifi_names">信任的 WiFi 名稱</string>
     <string name="add_wifi_name">新增 WiFi 名稱</string>
     <string name="primary_tunnel">預設隧道</string>
     <string name="skip">略過</string>
-    <string name="launch_app_settings">打開應用程式設定</string>
     <string name="use_wildcards">SSID 使用萬用字元</string>
     <string name="learn_more">了解更多</string>
     <string name="wildcards_active">啟用萬用字元</string>
@@ -107,8 +104,6 @@
     <string name="add_from_clipboard">從剪貼簿新增</string>
     <string name="stop_on_no_internet">沒有連上網路時停止</string>
     <string name="allow_lan_traffic">允許 LAN 流量</string>
-    <string name="vpn_channel_description">VPN 狀態通知頻道</string>
-    <string name="auto_tunnel_channel_description">自動隧道管理服務狀態通知頻道</string>
     <string name="stop">停止</string>
     <string name="splt_tunneling">隧道拆分</string>
     <string name="show_scripts">顯示指令碼</string>
@@ -180,9 +175,7 @@
     <string name="move_down">向下移動</string>
     <string name="tunnel">隧道</string>
     <string name="warning">警告</string>
-    <string name="location_permissions">位置存取權</string>
     <string name="open_settings">開啟設定</string>
-    <string name="location_permissions_missing">缺少位置存取權</string>
     <string name="fix">修復</string>
     <string name="start">啟動</string>
     <string name="auto_tunnel_running">自動隧道管理正在執行</string>
@@ -256,9 +249,6 @@
     <string name="ethernet">乙太網路</string>
     <string name="unknown">未知</string>
     <string name="no_network">沒有連上網路</string>
-    <string name="active_network">正在使用的網路:</string>
-    <string name="security_type">安全性:</string>
-    <string name="network_name">網路:</string>
     <string name="text_too_large_for_qr">文字大小過大無法顯示 QR code。</string>
     <string name="all_services_disabled">執行此操作必須停用自動隧道管理及所有隧道。</string>
     <string name="ddns_success_message">動態 DNS 終端點已更新成功。</string>
@@ -269,7 +259,6 @@
     <string name="monitoring">監測</string>
     <string name="tunnel_running_name_message">隧道正在使用時無法變更名稱。</string>
     <string name="lockdown_settings">鎖定設定</string>
-    <string name="unavailable_in_mode">當前模式下不可用</string>
     <string name="dual_stack">雙堆疊</string>
     <string name="dual_stack_description">隧道必須支援 IPv4 和 IPv6</string>
     <string name="save_changes">儲存變更</string>

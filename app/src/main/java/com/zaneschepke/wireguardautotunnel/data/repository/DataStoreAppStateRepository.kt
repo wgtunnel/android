@@ -22,14 +22,6 @@ class DataStoreAppStateRepository(
     applicationScope: CoroutineScope,
     ioDispatcher: CoroutineDispatcher,
 ) : AppStateRepository {
-    override suspend fun isLocationDisclosureShown(): Boolean {
-        return dataStoreManager.getFromStore(DataStoreManager.locationDisclosureShown) ?: false
-    }
-
-    override suspend fun setLocationDisclosureShown(shown: Boolean) {
-        dataStoreManager.saveToDataStore(DataStoreManager.locationDisclosureShown, shown)
-    }
-
     override suspend fun isBatteryOptimizationDisableShown(): Boolean {
         return dataStoreManager.getFromStore(DataStoreManager.batteryDisableShown) ?: false
     }
@@ -128,8 +120,6 @@ class DataStoreAppStateRepository(
                 prefs?.let { pref ->
                     try {
                         Entity(
-                            isLocationDisclosureShown =
-                                pref[DataStoreManager.locationDisclosureShown] ?: false,
                             isBatteryOptimizationDisableShown =
                                 pref[DataStoreManager.batteryDisableShown] ?: false,
                             isNotificationPermissionRequested =

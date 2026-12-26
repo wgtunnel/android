@@ -12,6 +12,7 @@ import androidx.compose.material.icons.outlined.QuestionMark
 import androidx.compose.material.icons.outlined.Settings
 import androidx.navigation3.runtime.NavKey
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickerKind
 import kotlinx.serialization.Serializable
 
 @Keep
@@ -64,7 +65,7 @@ sealed class Route : NavKey {
 
     @Keep @Serializable data class IPv6(val id: Int) : Route()
 
-    @Keep @Serializable data class EntryTunnel(val id: Int) : Route()
+    @Keep @Serializable data class Failover(val id: Int) : Route()
 
     @Keep
     @Serializable
@@ -164,7 +165,11 @@ sealed class Route : NavKey {
 
     @Keep
     @Serializable
-    data class PreferredTunnel(val tunnelNetwork: TunnelNetwork) : Route(), SecureRoute {
+    data class TunnelPicker(val kind: TunnelPickerKind, val id: Int? = null) : Route()
+
+    @Keep
+    @Serializable
+    data class WifiRules(val id: Int) : Route(), SecureRoute {
         override val requiresProtection: Boolean
             get() = true
     }
@@ -176,13 +181,6 @@ sealed class Route : NavKey {
     @Keep @Serializable data object TunnelRecovery : Route()
 
     @Keep @Serializable data object MonitoringAndRecovery : Route()
-}
-
-@Serializable
-enum class TunnelNetwork {
-    MOBILE_DATA,
-    ETHERNET,
-    WIFI,
 }
 
 enum class Tab(
@@ -206,18 +204,19 @@ enum class Tab(
     companion object {
         fun fromRoute(route: Route): Tab =
             when (route) {
+                is Route.TunnelPicker -> if (route.kind.isAutoTunnel) AUTOTUNNEL else TUNNELS
                 is Route.Tunnels,
                 is Route.TunnelSettings,
                 is Route.ConfigEdit,
                 is Route.Lock,
                 is Route.Config,
                 is Route.IPv6,
-                is Route.EntryTunnel,
+                is Route.Failover,
                 is Route.SplitTunnel -> TUNNELS
                 is Route.AutoTunnel,
                 Route.WifiDetectionMethod,
                 Route.WifiPreferences,
-                is Route.PreferredTunnel,
+                is Route.WifiRules,
                 Route.LocationDisclosure -> AUTOTUNNEL
                 is Route.Settings,
                 Route.AndroidIntegrations,

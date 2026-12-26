@@ -16,6 +16,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
 import android.system.OsConstants
@@ -38,11 +39,14 @@ import com.zaneschepke.networkmonitor.util.isLocationServicesEnabled
 import com.zaneschepke.networkmonitor.util.looksLikeServedOrLocalEthernet
 import com.zaneschepke.networkmonitor.util.looksLikeServedOrLocalWifi
 import java.net.Inet6Address
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -538,7 +542,7 @@ class AndroidNetworkMonitor(
         if (synchronized(reportedClientWifi) { reportedClientWifi.isEmpty() }) {
             val seeded = findUnderlyingWifi()
             if (seeded != null) {
-                val (network, caps) = seeded
+                val [network, caps] = seeded
                 val snapshot = NetworkCapabilities(caps)
                 synchronized(reportedClientWifi) { reportedClientWifi[network] = snapshot }
                 trySend(TransportEvent.CapabilitiesChanged(network, snapshot))
@@ -690,7 +694,6 @@ class AndroidNetworkMonitor(
     private suspend fun getWifiDetailsByDetectionMethod(
         detectionMethod: WifiDetectionMethod?,
         networkCapabilities: NetworkCapabilities?,
-        network: Network?,
     ): WifiDetails {
         val method = detectionMethod ?: DEFAULT
         return try {
@@ -712,7 +715,7 @@ class AndroidNetworkMonitor(
                             } else {
                                 null
                             }
-                        val (ssid, bssid) =
+                        val [ssid, bssid] =
                             resolved ?: (ANDROID_UNKNOWN_SSID to ANDROID_UNKNOWN_BSSID)
                         WifiDetails(ssid, bssid.uppercase())
                     }
@@ -720,7 +723,7 @@ class AndroidNetworkMonitor(
                         // LEGACY mode intentionally does a fresh location-based query because cache
                         // is now handled in buildWifiNetwork
                         log.d { "Triggering new location ping for SSID and BSSID (LEGACY mode)" }
-                        val (ssid, bssid) =
+                        val [ssid, bssid] =
                             wifiManager?.getWifiSsidAndBssid()
                                 ?: (ANDROID_UNKNOWN_SSID to ANDROID_UNKNOWN_BSSID)
                         WifiDetails(ssid, bssid)
@@ -741,6 +744,11 @@ class AndroidNetworkMonitor(
                         parseWifiStatusOutput(raw)
                     }
                 }
+            } catch (e: CancellationException) {
+                // Only a cancellation from inside a lookup falls back, ours is rethrown
+                currentCoroutineContext().ensureActive()
+                log.e(e) { "Failed to get WiFi details with method: ${method.name}" }
+                WifiDetails(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID)
             } catch (e: Exception) {
                 log.e(e) { "Failed to get WiFi details with method: ${method.name}" }
                 WifiDetails(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID)
@@ -882,6 +890,7 @@ class AndroidNetworkMonitor(
         val cellularEvent: TransportEvent,
         val ethernetEvent: TransportEvent,
         val physicalDefault: PhysicalDefault?,
+        val vpnNetworks: Map<Network, NetworkCapabilities>,
     )
 
     private data class PhysicalDefault(val network: Network, val isCellular: Boolean)
@@ -933,16 +942,104 @@ class AndroidNetworkMonitor(
                 .distinctUntilChanged()
         }
 
+    /**
+     * Every VPN network this app can see. Older Android versions (seen on 8.0) never report a VPN
+     * as the app's default network, so VPNs are tracked here instead of through the default
+     * callback.
+     */
+    private val vpnNetworksFlow: Flow<Map<Network, NetworkCapabilities>> =
+        if (connectivityManager == null) {
+            flowOf(emptyMap())
+        } else {
+            callbackFlow {
+                val vpns = mutableMapOf<Network, NetworkCapabilities>()
+                fun publish() = trySend(synchronized(vpns) { vpns.toMap() })
+
+                val callback =
+                    object : ConnectivityManager.NetworkCallback() {
+                        override fun onCapabilitiesChanged(
+                            network: Network,
+                            caps: NetworkCapabilities,
+                        ) {
+                            synchronized(vpns) { vpns[network] = caps }
+                            publish()
+                        }
+
+                        override fun onLost(network: Network) {
+                            log.d { "VPN onLost: $network" }
+                            synchronized(vpns) { vpns.remove(network) }
+                            publish()
+                        }
+                    }
+                val request =
+                    NetworkRequest.Builder()
+                        .addTransportType(NetworkCapabilities.TRANSPORT_VPN)
+                        .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                        .build()
+                connectivityManager.registerNetworkCallback(request, callback)
+                awaitClose {
+                    runCatching { connectivityManager.unregisterNetworkCallback(callback) }
+                        .onFailure { log.e(it) { "Error unregistering VPN network callback" } }
+                }
+            }
+                .onStart { emit(emptyMap()) }
+        }
+
     // combine our network flows to keep sync
     private val networkFlows: Flow<NetworkData> =
-        combine(defaultNetworkFlow, wifiFlow, cellularFlow, ethernetFlow, physicalDefaultFlow) {
-            defaultEvent,
-            wifiEvent,
-            cellularEvent,
-            ethernetEvent,
-            physicalDefault ->
-            NetworkData(defaultEvent, wifiEvent, cellularEvent, ethernetEvent, physicalDefault)
+        combine(
+            defaultNetworkFlow,
+            wifiFlow,
+            cellularFlow,
+            ethernetFlow,
+            combine(physicalDefaultFlow, vpnNetworksFlow, ::Pair),
+        ) { defaultEvent, wifiEvent, cellularEvent, ethernetEvent, (physicalDefault, vpnNetworks) ->
+            NetworkData(
+                defaultEvent,
+                wifiEvent,
+                cellularEvent,
+                ethernetEvent,
+                physicalDefault,
+                vpnNetworks,
+            )
         }
+
+    /**
+     * Newer Android versions only send callbacks for VPNs that apply to this app, so a VPN that
+     * excludes it is missed by [vpnNetworksFlow]. A full scan still lists it. It runs on each
+     * rebuild, so such a VPN is seen on the next network change, but its disconnect isn't.
+     */
+    private fun scanVpnNetworks(): Map<Network, NetworkCapabilities> {
+        val manager = connectivityManager ?: return emptyMap()
+        return runCatching {
+                @Suppress("DEPRECATION")
+                manager.allNetworks
+                    .mapNotNull { network ->
+                        manager.getNetworkCapabilities(network)?.let { network to it }
+                    }
+                    .filter { [_, caps] -> caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) }
+                    .toMap()
+            }
+            .onFailure { log.e(it) { "Failed to scan for VPN networks" } }
+            .getOrDefault(emptyMap())
+    }
+
+    private fun vpnStateOf(vpnNetworks: Map<Network, NetworkCapabilities>): VpnState {
+        if (vpnNetworks.isEmpty()) return VpnState.Inactive
+        return VpnState.Active(
+            hasInternet =
+                vpnNetworks.values.any {
+                    it.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                },
+            // From Android 11, a VPN's owner is only shown to the owner itself. During a handover
+            // both VPNs can be up for a moment, so any VPN not ours counts.
+            isOtherApp =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    vpnNetworks.values.any { it.ownerUid != Process.myUid() }
+                } else null,
+            networks = vpnNetworks.keys,
+        )
+    }
 
     private fun hasNotSuspended(caps: NetworkCapabilities?): Boolean {
         if (caps == null) return false
@@ -1018,7 +1115,7 @@ class AndroidNetworkMonitor(
                     }
 
                 // determine default network capabilities and network
-                val (defaultCaps, defaultNetwork) =
+                val [defaultCaps, defaultNetwork] =
                     when (defaultEvent) {
                         is TransportEvent.CapabilitiesChanged ->
                             defaultEvent.networkCapabilities to defaultEvent.network
@@ -1036,17 +1133,9 @@ class AndroidNetworkMonitor(
                 val isVpnActive =
                     defaultCaps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
 
-                val vpnState: VpnState =
-                    if (!isVpnActive) {
-                        VpnState.Inactive
-                    } else {
-                        VpnState.Active(
-                            hasInternet =
-                                defaultCaps.hasCapability(
-                                    NetworkCapabilities.NET_CAPABILITY_VALIDATED,
-                                ),
-                        )
-                    }
+                // isVpnActive only says whether the default network is a VPN, which older
+                // Android never reports, so the VPN state comes from the VPN networks themselves
+                val vpnState = vpnStateOf(scanVpnNetworks() + networkData.vpnNetworks)
 
                 fun routedOverMobile(network: Network, caps: NetworkCapabilities): Boolean =
                     wifiWithoutInternetAsMobile &&
@@ -1127,10 +1216,10 @@ class AndroidNetworkMonitor(
                             val oemFallbackWifiNetwork =
                                 if (isVpnActive && needsUnderlyingWifiFallback) {
                                     findUnderlyingWifi()
-                                        ?.takeUnless { (network, caps) ->
+                                        ?.takeUnless { [network, caps] ->
                                             routedOverMobile(network, caps)
                                         }
-                                        ?.let { (network, caps) ->
+                                        ?.let { [network, caps] ->
                                             val method =
                                                 if (detectionMethod == DEFAULT) {
                                                     LEGACY
@@ -1169,7 +1258,7 @@ class AndroidNetworkMonitor(
                                     ) {
                                         cached
                                     } else {
-                                        findUnderlyingWifi()?.let { (network, caps) ->
+                                        findUnderlyingWifi()?.let { [network, caps] ->
                                             buildWifiNetwork(
                                                 network,
                                                 caps,
@@ -1272,7 +1361,7 @@ class AndroidNetworkMonitor(
         }
 
         // No good cached network, fetch fresh details
-        val wifiDetails = getWifiDetailsByDetectionMethod(detectionMethod, caps, network)
+        val wifiDetails = getWifiDetailsByDetectionMethod(detectionMethod, caps)
         val fetchedSecurity =
             if (detectionMethod == DEFAULT && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 caps.getWifiSecurityType()

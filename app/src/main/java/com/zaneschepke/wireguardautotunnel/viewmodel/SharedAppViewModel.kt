@@ -6,15 +6,20 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
+import com.wgtunnel.backend.autotunnel.UnreachableAction
 import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigParseException
 import com.wgtunnel.parser.archive.ConfigArchive
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.core.lock.AppLockChange
 import com.zaneschepke.wireguardautotunnel.core.lock.AppLockManager
+import com.zaneschepke.wireguardautotunnel.core.lock.AppLockState
+import com.zaneschepke.wireguardautotunnel.core.lock.LockConfirmation
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelBackendCoordinator
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.core.tunnel.StrictSplitDefaults
+import com.zaneschepke.wireguardautotunnel.domain.enums.AppLockMethod
 import com.zaneschepke.wireguardautotunnel.domain.enums.MainScreenItem
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
@@ -44,6 +49,7 @@ import com.zaneschepke.wireguardautotunnel.ui.state.sortGroupChildrenByName
 import com.zaneschepke.wireguardautotunnel.ui.state.sortRootByName
 import com.zaneschepke.wireguardautotunnel.ui.state.ungroupKeepingOrder
 import com.zaneschepke.wireguardautotunnel.ui.state.uniqueDisplayName
+import com.zaneschepke.wireguardautotunnel.ui.theme.DarkBackground
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.LocaleUtil
@@ -62,9 +68,12 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -79,8 +88,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import org.orbitmvi.orbit.OrbitContainerHost
+import org.orbitmvi.orbit.syntax.Syntax
 import org.orbitmvi.orbit.viewmodel.orbitContainer
-import xyz.teamgravity.pin_lock_compose.PinManager
 
 private val log = Logger.withTag("SharedAppViewModel")
 
@@ -145,7 +154,16 @@ class SharedAppViewModel(
         if (splitSystemAppsTunnelId == tunnelId) {
             splitSystemAppsTunnelId = null
             _showSplitSystemApps.value = false
+            _splitAppListSize.value = null
         }
+    }
+
+    // How many apps the split tunnel screen has selected, null when it shows no app list
+    private val _splitAppListSize = MutableStateFlow<Int?>(null)
+    val splitAppListSize = _splitAppListSize.asStateFlow()
+
+    fun setSplitAppListSize(size: Int?) {
+        _splitAppListSize.value = size
     }
 
     val strictSplitNotice =
@@ -174,9 +192,14 @@ class SharedAppViewModel(
                     tunnelCoordinator.backendStatus,
                     selectedTunnelsRepository.flow,
                     reorderDraft,
-                ) { tunnels, groups, backendStatus, selection, draft ->
+                ) {
+                    tunnels,
+                    groups,
+                    backendStatus,
+                    (val tunnels1 = tunnels, val groups1 = groups),
+                    draft ->
                     val displayStates =
-                        backendStatus.activeTunnels.mapValues { (_, activeTunnel) ->
+                        backendStatus.activeTunnels.mapValues { [_, activeTunnel] ->
                             DisplayTunnelState.from(activeTunnel)
                         }
 
@@ -185,8 +208,8 @@ class SharedAppViewModel(
                         groups = draft?.groups ?: groups,
                         backendStatus = backendStatus,
                         displayStates = displayStates,
-                        selectedTunnels = selection.tunnels,
-                        selectedGroups = selection.groups,
+                        selectedTunnels = tunnels1,
+                        selectedGroups = groups1,
                         isLoading = false,
                         isReorderMode = draft != null,
                         reorderScopeGroupId = draft?.scopeGroupId,
@@ -212,13 +235,16 @@ class SharedAppViewModel(
             intent {
                 combine(
                         tunnelRepository.userTunnelsFlow
-                            .map { tuns -> tuns.associate { it.id to it.name } }
+                            .map { tuns ->
+                                tuns.associate { (val id, val name) -> id to name } to
+                                    tuns.any { it.onUnreachable == UnreachableAction.Stop }
+                            }
                             .distinctUntilChanged(),
-                        settingsStore.flow,
+                        combine(settingsStore.flow, appLockManager.deviceLockAvailable, ::Pair),
                         autoTunnelStateHolder.active,
                         tunnelsUiState
                             .map {
-                                TunnelsChrome(
+                                TunnelListSummary(
                                     loading = it.isLoading,
                                     selectedTunCount = it.selectedCount,
                                     canMoveToGroup = it.canMoveToGroup,
@@ -231,29 +257,45 @@ class SharedAppViewModel(
                             }
                             .distinctUntilChanged(),
                         appStateRepository.flow,
-                    ) { tunNames, settings, autoTunnelActive, chrome, appState ->
+                    ) {
+                        [tunNames, anyStopsWhenUnreachable],
+                        [settings, deviceLockAvailable],
+                        autoTunnelActive,
+                        (
+                            val loading,
+                            val selectedTunCount,
+                            val canMoveToGroup,
+                            val isReorderMode,
+                            val reorderScopeTitle,
+                            val hasGroups,
+                            val canReorder,
+                            val hasActiveTunnel),
+                        (
+                            val isBatteryOptimizationDisableShown,
+                            val shouldShowDonationSnackbar,
+                            val isDesktopPromptShown) ->
                         state.copy(
-                            theme = settings.display.theme,
                             tunnelMode = settings.general.tunnelMode,
+                            killSwitchEnabled = settings.lockdown.enabled,
                             tunnelNames = tunNames,
+                            anyTunnelStopsWhenUnreachable = anyStopsWhenUnreachable,
                             alreadyDonated = settings.display.alreadyDonated,
                             isAutoTunnelActive = autoTunnelActive,
-                            isLocationDisclosureShown = appState.isLocationDisclosureShown,
-                            isBatteryOptimizationShown = appState.isBatteryOptimizationDisableShown,
-                            shouldShowDonationSnackbar = appState.shouldShowDonationSnackbar,
-                            isDesktopPromptShown = appState.isDesktopPromptShown,
-                            selectedTunnelCount = chrome.selectedTunCount,
-                            canMoveToGroup = chrome.canMoveToGroup,
-                            isReorderMode = chrome.isReorderMode,
-                            reorderScopeTitle = chrome.reorderScopeTitle,
-                            hasGroups = chrome.hasGroups,
-                            canReorder = chrome.canReorder,
-                            hasActiveTunnel = chrome.hasActiveTunnel,
-                            pinLockEnabled = settings.security.isPinLockEnabled,
+                            isBatteryOptimizationShown = isBatteryOptimizationDisableShown,
+                            shouldShowDonationSnackbar = shouldShowDonationSnackbar,
+                            isDesktopPromptShown = isDesktopPromptShown,
+                            selectedTunnelCount = selectedTunCount,
+                            canMoveToGroup = canMoveToGroup,
+                            isReorderMode = isReorderMode,
+                            reorderScopeTitle = reorderScopeTitle,
+                            hasGroups = hasGroups,
+                            canReorder = canReorder,
+                            hasActiveTunnel = hasActiveTunnel,
+                            appLock = AppLockState.from(settings.security, deviceLockAvailable),
                             isScreenRecordingProtectionEnabled =
                                 settings.security.screenRecordingSecurityEnabled,
                             display = settings.display,
-                            isAppLoaded = !chrome.loading,
+                            isAppLoaded = !loading,
                         )
                     }
                     .collect { newState -> reduce { newState } }
@@ -301,11 +343,18 @@ class SharedAppViewModel(
         postSideEffect(localSideEffect)
     }
 
-    fun setLocationDisclosureShown() = intent {
-        appStateRepository.setLocationDisclosureShown(true)
+    fun setTheme(theme: Theme) = intent { displayRepository.updateTheme(theme) }
+
+    fun setDarkBackground(darkBackground: DarkBackground) = intent {
+        displayRepository.updateDarkBackground(darkBackground)
     }
 
-    fun setTheme(theme: Theme) = intent { displayRepository.updateTheme(theme) }
+    fun setUseSystemColors(enabled: Boolean) = intent {
+        displayRepository.updateUseSystemColors(enabled)
+    }
+
+    /** Null resets to the default accent */
+    fun setSeedColor(color: Int?) = intent { displayRepository.updateSeedColor(color) }
 
     fun setMainScreenItem(item: MainScreenItem, visible: Boolean) = intent {
         displayRepository.updateMainScreenItem(item, visible)
@@ -331,9 +380,50 @@ class SharedAppViewModel(
         }
     }
 
-    fun setPinLockEnabled(enabled: Boolean) = intent {
-        if (!enabled) PinManager.clearPin()
-        securityRepository.updatePinLockEnabled(enabled)
+    fun setAppLock(enabled: Boolean, method: AppLockMethod) = intent {
+        // A PIN left behind by device lock would come back if app PIN is chosen again
+        if (!enabled || method == AppLockMethod.DEVICE) appLockManager.clearPin()
+        securityRepository.updateAppLock(enabled, method)
+    }
+
+    fun setLockQuickControls(enabled: Boolean) = intent {
+        securityRepository.updateLockQuickControls(enabled)
+    }
+
+    /** Applies [change] once the user unlocks with the current method */
+    fun requestLockChange(change: AppLockChange) = intent {
+        val method = state.appLock.activeMethod
+        if (method == null) applyLockChange(change, confirmedWith = null)
+        else confirmLockChange(change, method)
+    }
+
+    fun cancelLockChange() = intent { reduce { state.copy(lockConfirmation = null) } }
+
+    private suspend fun Syntax<GlobalAppUiState, LocalSideEffect>.confirmLockChange(
+        change: AppLockChange,
+        method: AppLockMethod,
+    ) {
+        reduce { state.copy(lockConfirmation = LockConfirmation(change, method)) }
+        // The PIN is asked for by the lock overlay, which shows while confirming
+        if (method == AppLockMethod.DEVICE) postSideEffect(GlobalSideEffect.PromptDeviceLock)
+    }
+
+    private suspend fun Syntax<GlobalAppUiState, LocalSideEffect>.applyLockChange(
+        change: AppLockChange,
+        confirmedWith: AppLockMethod?,
+    ) {
+        when (change) {
+            AppLockChange.TURN_OFF -> setAppLock(false, state.appLock.method)
+            AppLockChange.USE_PIN -> postSideEffect(GlobalSideEffect.CreateAppPin)
+            AppLockChange.UNLOCK_QUICK_CONTROLS -> setLockQuickControls(false)
+            // Only saved once device lock itself has worked, so it can't lock the user out
+            AppLockChange.USE_DEVICE_LOCK ->
+                if (confirmedWith == AppLockMethod.DEVICE) {
+                    setAppLock(true, AppLockMethod.DEVICE)
+                } else {
+                    confirmLockChange(change, AppLockMethod.DEVICE)
+                }
+        }
     }
 
     fun stopTunnel(tunnelConfig: TunnelConfig) = intent {
@@ -341,7 +431,7 @@ class SharedAppViewModel(
     }
 
     fun setAppMode(mode: TunnelMode) = intent {
-        if (mode == TunnelMode.VPN || mode == TunnelMode.LOCK_DOWN) {
+        if (mode == TunnelMode.VPN) {
             if (!serviceManager.hasVpnPermission()) {
                 return@intent postSideEffect(GlobalSideEffect.RequestVpnPermission(mode, null))
             }
@@ -352,6 +442,23 @@ class SharedAppViewModel(
             postSideEffect(
                 GlobalSideEffect.Snackbar(
                     StringValue.StringResource(R.string.mode_change_failed),
+                    ToastType.Error,
+                ),
+            )
+        }
+    }
+
+    fun setKillSwitchEnabled(enabled: Boolean) = intent {
+        if (enabled && !serviceManager.hasVpnPermission()) {
+            return@intent postSideEffect(
+                GlobalSideEffect.RequestVpnPermission(null, null, enableKillSwitch = true),
+            )
+        }
+        tunnelBackendCoordinator.setKillSwitchEnabled(enabled).onFailure {
+            log.e(it) { "Failed to turn the kill switch ${if (enabled) "on" else "off"}" }
+            postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(R.string.lockdown_apply_failed),
                     ToastType.Error,
                 ),
             )
@@ -374,7 +481,15 @@ class SharedAppViewModel(
         globalEffectRepository.post(globalSideEffect)
     }
 
-    fun authenticated() = appLockManager.unlock()
+    fun authenticated() {
+        // Unlocked first, so the change below doesn't bring the lock back up
+        appLockManager.unlock()
+        intent {
+            (val change, val method) = state.lockConfirmation ?: return@intent
+            reduce { state.copy(lockConfirmation = null) }
+            applyLockChange(change, method)
+        }
+    }
 
     suspend fun postGlobalSideEffect(sideEffect: GlobalSideEffect) {
         globalEffectRepository.post(sideEffect)
@@ -385,15 +500,15 @@ class SharedAppViewModel(
     }
 
     fun enterReorderMode() = intent {
-        val ui = tunnelsUiState.value
+        (val tunnels, val groups) = tunnelsUiState.value
         clearSelectedTunnels()
         reorderDraft.value =
             ReorderDraft(
-                tunnels = ui.tunnels,
-                groups = ui.groups,
+                tunnels = tunnels,
+                groups = groups,
                 scopeGroupId = null,
-                originalTunnels = ui.tunnels,
-                originalGroups = ui.groups,
+                originalTunnels = tunnels,
+                originalGroups = groups,
             )
     }
 
@@ -412,9 +527,9 @@ class SharedAppViewModel(
     }
 
     fun saveReorder() = intent {
-        val draft = reorderDraft.value ?: return@intent
-        tunnelGroupRepository.saveAll(draft.groups)
-        val changedTunnels = changedFrom(draft.originalTunnels, draft.tunnels)
+        (val tunnels, val groups, val originalTunnels) = reorderDraft.value ?: return@intent
+        tunnelGroupRepository.saveAll(groups)
+        val changedTunnels = changedFrom(originalTunnels, tunnels)
         if (changedTunnels.isNotEmpty()) tunnelRepository.updateAll(changedTunnels)
         reorderDraft.value = null
         postSideEffect(
@@ -442,7 +557,7 @@ class SharedAppViewModel(
                 )
             return@intent
         }
-        val (groups, tunnels) =
+        val [groups, tunnels] =
             if (draft.scopeGroupId != null) {
                 draft.groups to
                     sortGroupChildrenByName(draft.tunnels, draft.scopeGroupId, nextAscending)
@@ -486,7 +601,7 @@ class SharedAppViewModel(
                     }
                     grouped + rewritten
                 }
-            val measured = results.associate { (tunnel, ms) -> tunnel.id to ms }
+            val measured = results.associate { [tunnel, ms] -> tunnel.id to ms }
             reorderDraft.value =
                 draft.copy(
                     tunnels = tunnels,
@@ -494,7 +609,7 @@ class SharedAppViewModel(
                     latencies = draft.latencies + measured,
                 )
             if (tunnelCoordinator.backendStatus.first().activeTunnels.isEmpty()) {
-                pingLatencies.value = pingLatencies.value + measured
+                pingLatencies.value += measured
             }
         } finally {
             pingInFlight.value = false
@@ -514,7 +629,7 @@ class SharedAppViewModel(
         try {
             val results = pingSorted(tunnelRepository.userTunnelsFlow.first())
             if (tunnelCoordinator.backendStatus.first().activeTunnels.isEmpty()) {
-                pingLatencies.value = results.associate { (tunnel, ms) -> tunnel.id to ms }
+                pingLatencies.value = results.associate { [tunnel, ms] -> tunnel.id to ms }
             }
         } finally {
             pingInFlight.value = false
@@ -522,17 +637,16 @@ class SharedAppViewModel(
     }
 
     fun createGroupAndMoveSelected(name: String) = intent {
-        val ui = tunnelsUiState.value
-        val selected = ui.selectedTunnels
+        (val tunnels, val groups, val selected = selectedTunnels) = tunnelsUiState.value
         if (selected.isEmpty()) return@intent
-        val unique = uniqueDisplayName(name, ui.groups.map { it.name }, "Group")
+        val unique = uniqueDisplayName(name, groups.map { it.name }, "Group")
         // New groups land at the top
-        val (shiftedGroups, shiftedTunnels) = shiftRootPositionsBy(ui.groups, ui.tunnels, 1)
+        val [shiftedGroups, shiftedTunnels] = shiftRootPositionsBy(groups, tunnels, 1)
         tunnelGroupRepository.saveAll(shiftedGroups)
         if (shiftedTunnels.isNotEmpty()) tunnelRepository.updateAll(shiftedTunnels)
         val groupId =
             tunnelGroupRepository.save(TunnelGroup(name = unique, position = 0, expanded = true))
-        moveToGroup(groupId, selected, ui.tunnels)
+        moveToGroup(groupId, selected, tunnels)
     }
 
     fun renameGroup(group: TunnelGroup, name: String) = intent {
@@ -550,9 +664,9 @@ class SharedAppViewModel(
     }
 
     fun ungroup(group: TunnelGroup) = intent {
-        val ui = tunnelsUiState.value
-        val (groups, tunnels) = ungroupKeepingOrder(ui.groups, ui.tunnels, group.id)
-        val changedTunnels = changedFrom(ui.tunnels, tunnels)
+        (val tunnels1 = tunnels, val groups1 = groups) = tunnelsUiState.value
+        val [groups, tunnels] = ungroupKeepingOrder(groups1, tunnels1, group.id)
+        val changedTunnels = changedFrom(tunnels1, tunnels)
         if (changedTunnels.isNotEmpty()) tunnelRepository.updateAll(changedTunnels)
         tunnelGroupRepository.saveAll(groups)
         tunnelGroupRepository.delete(group)
@@ -576,9 +690,9 @@ class SharedAppViewModel(
     }
 
     fun moveSelectedToGroup(groupId: Int) = intent {
-        val ui = tunnelsUiState.value
-        if (ui.selectedTunnels.isEmpty()) return@intent
-        moveToGroup(groupId, ui.selectedTunnels, ui.tunnels)
+        (val tunnels, val selectedTunnels) = tunnelsUiState.value
+        if (selectedTunnels.isEmpty()) return@intent
+        moveToGroup(groupId, selectedTunnels, tunnels)
     }
 
     private fun changedFrom(
@@ -586,9 +700,9 @@ class SharedAppViewModel(
         after: List<TunnelConfig>,
     ): List<TunnelConfig> {
         val beforeById = before.associateBy { it.id }
-        return after.filter { tunnel ->
-            val prior = beforeById[tunnel.id]
-            prior == null || prior.position != tunnel.position || prior.groupId != tunnel.groupId
+        return after.filter { (val id, val position, val groupId) ->
+            val prior = beforeById[id]
+            prior == null || prior.position != position || prior.groupId != groupId
         }
     }
 
@@ -628,7 +742,7 @@ class SharedAppViewModel(
             )
             return@intent
         }
-        val (fileName, mimeType) = group.asExportFileName()
+        val [fileName, mimeType] = group.asExportFileName()
         postSideEffect(
             GlobalSideEffect.ExportFile(
                 uri = uri,
@@ -664,9 +778,11 @@ class SharedAppViewModel(
                                     // 3 pings, a single dropped packet on an otherwise reachable
                                     // server would otherwise show as unreachable. Each tunnel is
                                     // pinged concurrently, so this doesn't multiply by tunnel count
-                                    val stats = networkUtils.pingWithStats(endpoint, 3)
-                                    if (stats.isReachable) stats.rttAvg else Double.MAX_VALUE
+                                    (val rttAvg, val isReachable) =
+                                        networkUtils.pingWithStats(endpoint, 3)
+                                    if (isReachable) rttAvg else Double.MAX_VALUE
                                 } catch (_: Exception) {
+                                    ensureActive()
                                     Double.MAX_VALUE
                                 }
                             } else {
@@ -682,21 +798,24 @@ class SharedAppViewModel(
 
     fun importTunnelConfigs(configs: Map<QuickConfig, TunnelName>) = intent {
         try {
-            val ui = tunnelsUiState.value
+            (val tunnels, val groups) = tunnelsUiState.value
             val tunnelConfigs =
-                configs.entries.mapIndexed { index, (quick, name) ->
+                configs.entries.mapIndexed { index, [quick, name] ->
                     val config = Config.parseQuickString(quick)
                     config.validate()
                     // Final positions assigned after validation below, placed at the top.
                     TunnelConfig.fromConfig(config, name).copy(position = index)
                 }
             // New tunnels land at the top
-            val (shiftedGroups, shiftedTunnels) =
-                shiftRootPositionsBy(ui.groups, ui.tunnels, tunnelConfigs.size)
+            val [shiftedGroups, shiftedTunnels] =
+                shiftRootPositionsBy(groups, tunnels, tunnelConfigs.size)
             tunnelGroupRepository.saveAll(shiftedGroups)
             if (shiftedTunnels.isNotEmpty()) tunnelRepository.updateAll(shiftedTunnels)
             tunnelRepository.saveTunnelsUniquely(tunnelConfigs, state.tunnelNames.map { it.value })
         } catch (e: Exception) {
+            if (e is CancellationException) {
+                currentCoroutineContext().ensureActive()
+            }
             if (e is ConfigParseException) {
                 postSideEffect(GlobalSideEffect.Snackbar(e.asStringValue(), ToastType.Error))
             } else {
@@ -751,6 +870,9 @@ class SharedAppViewModel(
                 importFromClipboard(body)
             }
         } catch (e: Exception) {
+            if (e is CancellationException) {
+                currentCoroutineContext().ensureActive()
+            }
             log.e(e) { e.message ?: "Error" }
             postSideEffect(
                 GlobalSideEffect.Snackbar(
@@ -781,14 +903,14 @@ class SharedAppViewModel(
     }
 
     fun toggleSelectAllTunnels() = intent {
-        val ui = tunnelsUiState.value
+        (val tunnels, val selectedTunnels, val selectedGroups) = tunnelsUiState.value
         // Configs only, a folder is selected only by tapping it
-        val allSelected = ui.selectedTunnels.size == ui.tunnels.size
+        val allSelected = selectedTunnels.size == tunnels.size
         if (allSelected) {
             selectedTunnelsRepository.clear()
         } else {
             selectedTunnelsRepository.set(
-                TunnelsSelection(tunnels = ui.tunnels, groups = ui.selectedGroups),
+                TunnelsSelection(tunnels = tunnels, groups = selectedGroups),
             )
         }
     }
@@ -796,26 +918,27 @@ class SharedAppViewModel(
     fun clearSelectedTunnels() = intent { selectedTunnelsRepository.clear() }
 
     fun toggleSelectedTunnel(tunnelId: Int) = intent {
-        val ui = tunnelsUiState.value
+        (val tunnels, val selectedTunnels, val selectedGroups) = tunnelsUiState.value
         val selectedTuns =
-            ui.selectedTunnels.toMutableList().apply {
+            selectedTunnels.toMutableList().apply {
                 val removed = removeIf { it.id == tunnelId }
-                if (!removed) addAll(ui.tunnels.filter { it.id == tunnelId })
+                if (!removed) addAll(tunnels.filter { it.id == tunnelId })
             }
         selectedTunnelsRepository.set(
-            TunnelsSelection(tunnels = selectedTuns, groups = ui.selectedGroups),
+            TunnelsSelection(tunnels = selectedTuns, groups = selectedGroups),
         )
     }
 
     fun toggleSelectedGroup(groupId: Int) = intent {
-        val ui = tunnelsUiState.value
+        (val groups, val selectedTunnels, val selectedGroups1 = selectedGroups) =
+            tunnelsUiState.value
         val selectedGroups =
-            ui.selectedGroups.toMutableList().apply {
+            selectedGroups1.toMutableList().apply {
                 val removed = removeIf { it.id == groupId }
-                if (!removed) addAll(ui.groups.filter { it.id == groupId })
+                if (!removed) addAll(groups.filter { it.id == groupId })
             }
         selectedTunnelsRepository.set(
-            TunnelsSelection(tunnels = ui.selectedTunnels, groups = selectedGroups),
+            TunnelsSelection(tunnels = selectedTunnels, groups = selectedGroups),
         )
     }
 
@@ -836,9 +959,9 @@ class SharedAppViewModel(
         val beforeUngroup = ui.tunnels.filter { tun -> selectedTuns.none { it.id == tun.id } }
         var tunnels = beforeUngroup
         ui.selectedGroups.forEach { group ->
-            val result = ungroupKeepingOrder(groups, tunnels, group.id)
-            groups = result.first
-            tunnels = result.second
+            (val first, val second) = ungroupKeepingOrder(groups, tunnels, group.id)
+            groups = first
+            tunnels = second
             tunnelGroupRepository.delete(group)
         }
         if (ui.selectedGroups.isNotEmpty()) {
@@ -852,11 +975,11 @@ class SharedAppViewModel(
     fun copySelectedTunnel() = intent {
         val selected = tunnelsUiState.value.selectedTunnels.firstOrNull() ?: return@intent
         val config = selected.getConfig()
-        val ui = tunnelsUiState.value
+        (val tunnels, val groups) = tunnelsUiState.value
         // Placed right after the original, not appended to the end - shift everything after it
         // in the same scope (its group, or root) forward by one to open that slot.
-        val (shiftedGroups, shiftedTunnels) =
-            shiftForInsertAfter(ui.groups, ui.tunnels, selected.groupId, selected.position)
+        val [shiftedGroups, shiftedTunnels] =
+            shiftForInsertAfter(groups, tunnels, selected.groupId, selected.position)
         val copy =
             TunnelConfig.fromConfig(config, selected.name)
                 .copy(groupId = selected.groupId, position = selected.position + 1)
@@ -867,16 +990,17 @@ class SharedAppViewModel(
     }
 
     fun exportSelectedTunnels(uri: Uri?) = intent {
-        val ui = tunnelsUiState.value
+        (val tunnels, val selectedTunnels1 = selectedTunnels, val selectedGroups) =
+            tunnelsUiState.value
         val selectedTunnels =
-            (ui.selectedTunnels +
-                    ui.selectedGroups.flatMap { group ->
-                        ui.tunnels.filter { it.groupId == group.id }
+            (selectedTunnels1 +
+                    selectedGroups.flatMap { group ->
+                        tunnels.filter { it.groupId == group.id }
                     })
                 .distinctBy { it.id }
         if (selectedTunnels.isEmpty()) return@intent
 
-        val (fileName, mimeType) = selectedTunnels.asFileExportName()
+        val [fileName, mimeType] = selectedTunnels.asFileExportName()
         postSideEffect(
             GlobalSideEffect.ExportFile(
                 uri = uri,
@@ -912,24 +1036,3 @@ class SharedAppViewModel(
     }
         .map { ConfigArchive.Entry(it.name, it.exportQuickConfig()) }
 }
-
-private data class ReorderDraft(
-    val tunnels: List<TunnelConfig>,
-    val groups: List<TunnelGroup>,
-    val scopeGroupId: Int?,
-    val sortAscending: Boolean? = null,
-    val originalTunnels: List<TunnelConfig>,
-    val originalGroups: List<TunnelGroup>,
-    val latencies: Map<Int, Double> = emptyMap(),
-)
-
-private data class TunnelsChrome(
-    val loading: Boolean,
-    val selectedTunCount: Int,
-    val canMoveToGroup: Boolean,
-    val isReorderMode: Boolean,
-    val reorderScopeTitle: String?,
-    val hasGroups: Boolean,
-    val canReorder: Boolean,
-    val hasActiveTunnel: Boolean,
-)

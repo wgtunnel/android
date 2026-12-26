@@ -38,13 +38,13 @@ configure<ApplicationExtension> {
 
     androidResources { generateLocaleConfig = true }
 
+    // Translations come from Crowdin and fall back to English until they land
+    lint { disable += "MissingTranslation" }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
     }
-
-    // fix okhttp proguard issue
-    packaging { resources { pickFirsts.add("okhttp3/internal/publicsuffix/publicsuffixes.gz") } }
 
     splits {
         abi {
@@ -120,6 +120,10 @@ configure<ApplicationExtension> {
                 "FILE_PROVIDER_AUTHORITY",
                 "\"${Constants.APP_NAME}.provider.debug\"",
             )
+            // LeakCanary stays installed but off unless built with -Pleakcanary=true
+            val leakCanary = providers.gradleProperty("leakcanary").getOrElse("false")
+            buildConfigField("boolean", "LEAK_CANARY", leakCanary)
+            resValue("bool", "leak_canary_add_launcher_icon", leakCanary)
         }
 
         create(Constants.NIGHTLY) {
@@ -216,6 +220,7 @@ dependencies {
     implementation(libs.bundles.androidx.core.full)
     implementation(libs.bundles.androidx.lifecycle.core)
     implementation(libs.bundles.androidx.appcompat)
+    implementation(libs.androidx.biometric)
 
     // Compose setup
     implementation(platform(libs.androidx.compose.bom))
@@ -268,13 +273,13 @@ dependencies {
     testImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(libs.androidx.uiautomator)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test)
     androidTestImplementation(libs.androidx.room.testing)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.manifest)
-// Local dev leak testing
-//    debugImplementation(libs.leakcanary.android)
+    debugImplementation(libs.leakcanary.android)
 
     // DI
     implementation(platform(libs.koin.bom))

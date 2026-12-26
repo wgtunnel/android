@@ -20,4 +20,13 @@ data class AutoTunnelSettings(
     val isWifiWithoutInternetAsMobileEnabled: Boolean = true,
     val isAndroidAutoSettleEnabled: Boolean = true,
     val wifiStopDelaySec: Int = WifiStopDelay.DEFAULT.seconds,
+    val isRespectOtherVpnEnabled: Boolean = false,
+    val isTunnelFallbackEnabled: Boolean = true,
 )
+
+fun AutoTunnelSettings.hasWifiRules(tunnels: List<TunnelConfig>): Boolean =
+    trustedNetworkSSIDs.isNotEmpty() ||
+        trustedNetworkBSSIDs.isNotEmpty() ||
+        tunnels.any { (val tunnelNetworks, val tunnelBSSIDs) ->
+            tunnelNetworks.isNotEmpty() || tunnelBSSIDs.isNotEmpty()
+        }

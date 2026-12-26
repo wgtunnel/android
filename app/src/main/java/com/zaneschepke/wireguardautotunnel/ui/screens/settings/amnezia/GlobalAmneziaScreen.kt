@@ -11,10 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,8 +25,8 @@ import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.ui.common.banner.InfoNotice
 import com.zaneschepke.wireguardautotunnel.ui.common.dialog.rememberRestartToApplyChanges
+import com.zaneschepke.wireguardautotunnel.ui.common.dropdown.AppDropdownMenu
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
-import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.AmneziaSection
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.AmneziaToolMenuItems
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
@@ -81,10 +79,9 @@ fun GlobalAmneziaScreen(
                             contentDescription = stringResource(R.string.quick_actions),
                         )
                     }
-                    DropdownMenu(
-                        expanded = menuExpanded && !LocalAppLocked.current,
+                    AppDropdownMenu(
+                        expanded = menuExpanded,
                         onDismissRequest = { menuExpanded = false },
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
                     ) {
                         AmneziaToolMenuItems(
                             compatibilitySet =

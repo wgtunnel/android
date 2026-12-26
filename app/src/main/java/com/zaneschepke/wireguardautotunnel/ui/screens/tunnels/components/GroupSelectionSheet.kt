@@ -199,20 +199,20 @@ private fun MoveToGroupTab(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
         LazyColumn(modifier = Modifier.weight(1f).nestedScroll(listNestedScrollConnection)) {
-            items(sortedGroups, key = { it.id }) { group ->
-                val count = tunnels.count { it.groupId == group.id }
+            items(sortedGroups, key = { it.id }) { (val id, val name) ->
+                val count = tunnels.count { it.groupId == id }
                 SurfaceRow(
                     leading = { Icon(Icons.Outlined.Folder, contentDescription = null) },
-                    title = group.name,
+                    title = name,
                     description = {
                         DescriptionText(
                             pluralStringResource(R.plurals.group_tunnel_count, count, count),
                         )
                     },
                     trailing = {
-                        RadioButton(selected = selectedGroupId == group.id, onClick = null)
+                        RadioButton(selected = selectedGroupId == id, onClick = null)
                     },
-                    onClick = { selectedGroupId = group.id },
+                    onClick = { selectedGroupId = id },
                 )
             }
         }

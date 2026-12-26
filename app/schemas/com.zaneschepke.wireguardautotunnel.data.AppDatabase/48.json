@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 48,
-    "identityHash": "05ffd1f1dc030947bcaf52d75a82e6cc",
+    "identityHash": "70afe7aa1283d1a6c0fc29ccd7eb5beb",
     "entities": [
       {
         "tableName": "tunnel_config",
@@ -341,7 +341,7 @@
       },
       {
         "tableName": "auto_tunnel_settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_mobile_data_enabled` INTEGER NOT NULL DEFAULT 0, `trusted_network_ssids` TEXT NOT NULL DEFAULT '[]', `is_tunnel_on_ethernet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_wifi_enabled` INTEGER NOT NULL DEFAULT 0, `is_wildcards_enabled` INTEGER NOT NULL DEFAULT 0, `is_stop_on_no_internet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_unsecure_enabled` INTEGER NOT NULL DEFAULT 0, `wifi_detection_method` INTEGER NOT NULL DEFAULT 0, `start_on_boot` INTEGER NOT NULL DEFAULT 0, `disable_on_captive_portal` INTEGER NOT NULL DEFAULT 1, `trusted_network_bssids` TEXT NOT NULL DEFAULT '[]', `is_wifi_without_internet_as_mobile_enabled` INTEGER NOT NULL DEFAULT 1, `is_android_auto_settle_enabled` INTEGER NOT NULL DEFAULT 1, `wifi_stop_delay_sec` INTEGER NOT NULL DEFAULT 10)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_tunnel_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_mobile_data_enabled` INTEGER NOT NULL DEFAULT 0, `trusted_network_ssids` TEXT NOT NULL DEFAULT '[]', `is_tunnel_on_ethernet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_wifi_enabled` INTEGER NOT NULL DEFAULT 0, `is_wildcards_enabled` INTEGER NOT NULL DEFAULT 0, `is_stop_on_no_internet_enabled` INTEGER NOT NULL DEFAULT 0, `is_tunnel_on_unsecure_enabled` INTEGER NOT NULL DEFAULT 0, `wifi_detection_method` INTEGER NOT NULL DEFAULT 0, `start_on_boot` INTEGER NOT NULL DEFAULT 0, `disable_on_captive_portal` INTEGER NOT NULL DEFAULT 1, `trusted_network_bssids` TEXT NOT NULL DEFAULT '[]', `is_wifi_without_internet_as_mobile_enabled` INTEGER NOT NULL DEFAULT 1, `is_android_auto_settle_enabled` INTEGER NOT NULL DEFAULT 1, `wifi_stop_delay_sec` INTEGER NOT NULL DEFAULT 10, `is_respect_other_vpn_enabled` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
@@ -453,6 +453,13 @@
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "10"
+          },
+          {
+            "fieldPath": "isRespectOtherVpnEnabled",
+            "columnName": "is_respect_other_vpn_enabled",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           }
         ],
         "primaryKey": {
@@ -517,7 +524,7 @@
       },
       {
         "tableName": "dns_settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `dns_bootstrap_protocol` INTEGER NOT NULL DEFAULT 0, `dns_bootstrap_endpoint` TEXT, `global_tunnel_config_dns_enabled` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_mode` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_protocol` INTEGER NOT NULL DEFAULT doh, `use_tunnel_dns_split` INTEGER NOT NULL DEFAULT 1, `tunnel_dns_endpoint` TEXT, `tunnel_dns_resolver` TEXT, `tunnel_dns_server_name` TEXT, `local_suffixes` TEXT, `foreign_dns_policy` INTEGER NOT NULL DEFAULT 0, `split_suffix_target` INTEGER NOT NULL DEFAULT 0)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `dns_bootstrap_protocol` INTEGER NOT NULL DEFAULT 0, `dns_bootstrap_endpoint` TEXT, `global_tunnel_config_dns_enabled` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_mode` INTEGER NOT NULL DEFAULT 0, `tunnel_dns_protocol` INTEGER NOT NULL DEFAULT doh, `use_tunnel_dns_split` INTEGER NOT NULL DEFAULT 1, `tunnel_dns_endpoint` TEXT, `local_suffixes` TEXT, `foreign_dns_policy` INTEGER NOT NULL DEFAULT 0, `split_suffix_target` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
@@ -571,22 +578,12 @@
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "tunnelDnsResolver",
-            "columnName": "tunnel_dns_resolver",
-            "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "tunnelDnsServerName",
-            "columnName": "tunnel_dns_server_name",
-            "affinity": "TEXT"
-          },
-          {
             "fieldPath": "localSuffixes",
             "columnName": "local_suffixes",
             "affinity": "TEXT"
           },
           {
-            "fieldPath": "foreignDnsPolicy",
+            "fieldPath": "transitDnsPolicy",
             "columnName": "foreign_dns_policy",
             "affinity": "INTEGER",
             "notNull": true,
@@ -609,13 +606,20 @@
       },
       {
         "tableName": "lockdown_settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bypass_lan` INTEGER NOT NULL DEFAULT 0, `metered` INTEGER NOT NULL DEFAULT 0, `dual_stack` INTEGER NOT NULL DEFAULT 0)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `enabled` INTEGER NOT NULL DEFAULT 0, `bypass_lan` INTEGER NOT NULL DEFAULT 0, `metered` INTEGER NOT NULL DEFAULT 0, `dual_stack` INTEGER NOT NULL DEFAULT 0)",
         "fields": [
           {
             "fieldPath": "id",
             "columnName": "id",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
           },
           {
             "fieldPath": "bypassLan",
@@ -780,7 +784,7 @@
       },
       {
         "tableName": "security_settings",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_pin_lock_enabled` INTEGER NOT NULL DEFAULT 0, `screen_recording_security` INTEGER NOT NULL DEFAULT 1)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `is_pin_lock_enabled` INTEGER NOT NULL DEFAULT 0, `screen_recording_security` INTEGER NOT NULL DEFAULT 1, `app_lock_method` INTEGER NOT NULL DEFAULT 0, `lock_quick_controls` INTEGER NOT NULL DEFAULT 1)",
         "fields": [
           {
             "fieldPath": "id",
@@ -798,6 +802,20 @@
           {
             "fieldPath": "screenRecordingSecurityEnabled",
             "columnName": "screen_recording_security",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "1"
+          },
+          {
+            "fieldPath": "appLockMethod",
+            "columnName": "app_lock_method",
+            "affinity": "INTEGER",
+            "notNull": true,
+            "defaultValue": "0"
+          },
+          {
+            "fieldPath": "lockQuickControls",
+            "columnName": "lock_quick_controls",
             "affinity": "INTEGER",
             "notNull": true,
             "defaultValue": "1"
@@ -864,7 +882,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '05ffd1f1dc030947bcaf52d75a82e6cc')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '70afe7aa1283d1a6c0fc29ccd7eb5beb')"
     ]
   }
 }

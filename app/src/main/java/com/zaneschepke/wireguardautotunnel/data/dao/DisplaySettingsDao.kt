@@ -13,6 +13,15 @@ interface DisplaySettingsDao {
 
     @Query("UPDATE display_settings SET theme = :value") suspend fun updateTheme(value: String)
 
+    @Query("UPDATE display_settings SET dark_background = :value")
+    suspend fun updateDarkBackground(value: String)
+
+    @Query("UPDATE display_settings SET use_system_colors = :value")
+    suspend fun updateUseSystemColors(value: Boolean)
+
+    @Query("UPDATE display_settings SET custom_seed_color = :value")
+    suspend fun updateCustomSeedColor(value: Int?)
+
     @Query("UPDATE display_settings SET locale = :value") suspend fun updateLocale(value: String?)
 
     @Query("UPDATE display_settings SET show_status = :value")

@@ -26,6 +26,8 @@ interface NotificationService {
         shortCriticalText: String? = null,
         chronometerBaseMillis: Long? = null,
         color: Int? = null,
+        /** Defaults to the channel's icon. */
+        smallIcon: Int? = null,
     ): Notification
 
     fun createAllChannels()

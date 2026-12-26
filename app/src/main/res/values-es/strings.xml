@@ -22,7 +22,6 @@
     <string name="endpoint">endpoint</string>
     <string name="name">Nombre</string>
     <string name="always_on_vpn_support">Permitir VPN siempre activa</string>
-    <string name="location_services_not_detected">Servicios de ubicación no detectados</string>
     <string name="vpn_on">VPN habilitada</string>
     <string name="vpn_off">VPN deshabilitada</string>
     <string name="create_import">Crear desde cero</string>
@@ -87,14 +86,12 @@
     <string name="automatic">Automático</string>
     <string name="light">Claro</string>
     <string name="dark">Oscuro</string>
-    <string name="dynamic">Dinámico</string>
     <string name="language">Idioma</string>
     <string name="display_theme">Tema de la pantalla</string>
     <string name="trusted_wifi_names">Nombres de redes Wi-Fi confiables</string>
     <string name="add_wifi_name">Añadir nombre de Wi-Fi</string>
     <string name="primary_tunnel">Túnel predeterminado</string>
     <string name="skip">Saltar</string>
-    <string name="launch_app_settings">Iniciar la configuración de la aplicación</string>
     <string name="use_wildcards">Usar comodines de nombre</string>
     <string name="learn_more">Saber más</string>
     <string name="wildcards_active">Comodines activos</string>
@@ -109,8 +106,6 @@
     <string name="native_kill_switch">Interruptor de apagado nativo</string>
     <string name="allow_lan_traffic">Permitir tráfico LAN</string>
     <string name="bypass_lan_for_kill_switch">Excluir LAN del interruptor de apagado</string>
-    <string name="vpn_channel_description">Canal para notificaciones de estado de VPN</string>
-    <string name="auto_tunnel_channel_description">Canal para notificaciones de estado del túnel automático</string>
     <string name="stop">Detener</string>
     <string name="splt_tunneling">Túnel dividido</string>
     <string name="show_scripts">Mostrar scripts</string>
@@ -190,10 +185,7 @@
     <string name="move_down">Mover hacia abajo</string>
     <string name="tunnel">túnel</string>
     <string name="warning">Aviso</string>
-    <string name="location_permissions">Permisos de ubicación</string>
-    <string name="location_justification">Para leer los nombres de las redes Wi-Fi en segundo plano con el método de detección actual, Android necesita que las apps dispongan del permiso de ubicación «Permitir todo el tiempo» y «Precisa» («Ubicación en segundo plano» en dispositivos antiguos). Por favor, habilita estos permisos en los ajustes de la app de Android.</string>
     <string name="open_settings">Abrir configuración</string>
-    <string name="location_permissions_missing">Faltan los permisos de ubicación</string>
     <string name="fix">Solucionar</string>
     <string name="start">Iniciar</string>
     <string name="auto_tunnel_running">El túnel automático está activo</string>
@@ -273,9 +265,6 @@
     <string name="ethernet">Ethernet</string>
     <string name="unknown">Desconocido</string>
     <string name="no_network">No hay conexión de red</string>
-    <string name="active_network">Red activa:</string>
-    <string name="security_type">Seguridad:</string>
-    <string name="network_name">Red:</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">El texto es demasiado grande para mostrar el QR.</string>
     <string name="all_services_disabled">El túnel automático y el resto de túneles deben ser desactivados para realizar esta operación.</string>
@@ -288,7 +277,6 @@
     <string name="tunnel_running_name_message">El nombre del túnel no se puede cambiar mientras está activo.</string>
     <string name="metered_tunnel">Túnel de uso medido</string>
     <string name="lockdown_settings">Configuración de aislamiento</string>
-    <string name="unavailable_in_mode">No disponible en el modo actual</string>
     <string name="dual_stack">Dual-Stack</string>
     <string name="dual_stack_description">Los túneles deben soportar IPv4 e IPv6</string>
     <string name="save_changes">Guardar cambios</string>
@@ -311,7 +299,6 @@
     <string name="import_url_description">La URL debe ser segura y estar en un archivo .conf.</string>
     <string name="export_unsupported">En este dispositivo no se admite la exportación</string>
     <string name="export_canceled">Exportación cancelada</string>
-    <string name="proxy_channel_description">Notificaciones para túneles de proxy.</string>
     <string name="initializing">Iniciando…</string>
     <string name="network">Red</string>
     <string name="view_configuration">Ver configuración </string>
@@ -371,7 +358,6 @@
     <string name="excluded_apps">
         %1$s aplicaciones excluidas
     </string>
-    <string name="error"></string>
     <string name="tunnel_globals">Globales de túnel</string>
     <string name="screen_recording_protection">Protección de grabación de pantalla</string>
     <string name="security">Seguridad</string>
@@ -388,10 +374,7 @@
     <string name="error_http_port_unavailable">HTTP listener port %1$d está en uso.\nPor favor, elija un puerto diferente.</string>
     <string name="errors">Errores</string>
     <string name="events">Eventos</string>
-    <string name="errors_channel_description">Un canal para errores de aplicación y túnel</string>
-    <string name="events_channel_description">Un canal para eventos de la aplicación, como eventos de automatización</string>
     <string name="app">Aplicación</string>
-    <string name="app_channel_description">Un canal para notificaciones generales de la aplicación, como actualizaciones de versión</string>
     <string name="stop_all">Detener todo</string>
     <string name="tunnel_state_establishing_connection">Estableciendo conexión</string>
     <string name="peer_endpoints">Peer endpoints</string>

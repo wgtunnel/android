@@ -4,19 +4,18 @@ import android.content.ContentProvider
 import android.content.ContentValues
 import android.database.Cursor
 import android.net.Uri
+import com.zaneschepke.wireguardautotunnel.BuildConfig
 import leakcanary.LeakCanary
 import shark.IgnoredReferenceMatcher
 import shark.ReferencePattern.InstanceFieldPattern
 
-/**
- * Ignores framework binder stubs that keep their service alive after onDestroy. LeakCanary reports
- * every stopped tile and VPN service as leaked.
- */
+/** LeakCanary is off unless the build sets -Pleakcanary=true. */
 class LeakCanaryConfigProvider : ContentProvider() {
 
     override fun onCreate(): Boolean {
         LeakCanary.config =
             LeakCanary.config.copy(
+                dumpHeap = BuildConfig.LEAK_CANARY,
                 referenceMatchers =
                     LeakCanary.config.referenceMatchers +
                         listOf(

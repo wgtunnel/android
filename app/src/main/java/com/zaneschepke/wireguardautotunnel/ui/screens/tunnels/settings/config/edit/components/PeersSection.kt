@@ -8,11 +8,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.ui.common.dropdown.AppDropdownMenu
 import com.zaneschepke.wireguardautotunnel.ui.common.label.GroupLabel
-import com.zaneschepke.wireguardautotunnel.ui.screens.pin.LocalAppLocked
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
 import com.zaneschepke.wireguardautotunnel.ui.state.EditablePeer
 
@@ -62,14 +60,11 @@ fun PeersSection(
                                 contentDescription = stringResource(R.string.quick_actions),
                             )
                         }
-                        DropdownMenu(
-                            expanded = uiState.ui.isPeerDropdownExpanded && !LocalAppLocked.current,
+                        AppDropdownMenu(
+                            expanded = uiState.ui.isPeerDropdownExpanded,
                             onDismissRequest = {
                                 onPeerDropdownExpanded(!uiState.ui.isPeerDropdownExpanded)
                             },
-                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-                            tonalElevation = 4.dp,
-                            shadowElevation = 4.dp,
                         ) {
                             DropdownMenuItem(
                                 text = {

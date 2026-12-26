@@ -34,8 +34,7 @@ enum class TunnelDnsProtocol(val value: Int) {
             Doh -> DnsEndpointProtocol.DOH
             Dot -> DnsEndpointProtocol.DOT
             Plain -> DnsEndpointProtocol.UDP
-            // No endpoint is entered, there is nothing to validate
-            Auto -> DnsEndpointProtocol.SYSTEM
+            Auto -> DnsEndpointProtocol.DDR
         }
 
     companion object {

@@ -7,7 +7,12 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "display_settings")
 data class DisplaySettings(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    @ColumnInfo(name = "theme", defaultValue = "AUTOMATIC") val theme: String = "AUTOMATIC",
+    @ColumnInfo(name = "theme", defaultValue = "SYSTEM") val theme: String = "SYSTEM",
+    @ColumnInfo(name = "dark_background", defaultValue = "DEFAULT")
+    val darkBackground: String = "DEFAULT",
+    @ColumnInfo(name = "use_system_colors", defaultValue = "0")
+    val useSystemColors: Boolean = false,
+    @ColumnInfo(name = "custom_seed_color") val customSeedColor: Int? = null,
     @ColumnInfo(name = "locale") val locale: String? = null,
     @ColumnInfo(name = "show_status", defaultValue = "1") val showStatus: Boolean = true,
     @ColumnInfo(name = "show_uptime", defaultValue = "1") val showUptime: Boolean = true,

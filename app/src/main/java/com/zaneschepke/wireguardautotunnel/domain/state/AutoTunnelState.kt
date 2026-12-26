@@ -16,4 +16,6 @@ data class AutoTunnelState(
     // Debounced separately from networkState.hasUsableNetwork. Android's connectivity
     // validation can flap true/false for an extended period during network transitions
     val confirmedHasUsableNetwork: Boolean = false,
+    // Another app's VPN is connected, never our own
+    val otherVpnActive: Boolean = false,
 )

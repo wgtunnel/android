@@ -5,7 +5,6 @@ import androidx.navigation3.runtime.NavKey
 
 class NavController(
     private val backStack: NavBackStack<NavKey>,
-    private val isDisclosureShown: Boolean,
     private val onChange: (previous: NavKey?) -> Unit = {},
     private val onExitApp: () -> Unit = {},
 ) {
@@ -27,15 +26,27 @@ class NavController(
     fun popUpTo(route: NavKey) {
         onChange(currentRoute)
 
-        val targetRoute =
-            if (route is Route.AutoTunnel && !isDisclosureShown) Route.LocationDisclosure else route
         backStack.clear()
-        if (route is Route.Tunnels) backStack.add(targetRoute)
-        else backStack.addAll(setOf(Route.Tunnels, targetRoute))
+        if (route is Route.Tunnels) backStack.add(route)
+        else backStack.addAll(setOf(Route.Tunnels, route))
+    }
+
+    fun backTo(route: NavKey) {
+        onChange(currentRoute)
+        val previous = previousRoute
+        if (previous != null && previous::class == route::class) {
+            backStack.removeLastOrNull()
+            backStack[backStack.lastIndex] = route
+        } else {
+            backStack.add(route)
+        }
     }
 
     val currentRoute: NavKey?
         get() = backStack.lastOrNull()
+
+    val previousRoute: NavKey?
+        get() = backStack.getOrNull(backStack.size - 2)
 
     val canPop: Boolean
         get() = backStack.size > 1

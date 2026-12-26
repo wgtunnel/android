@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -37,8 +38,19 @@ object TunnelWidgetRefresher : KoinComponent {
         }
     }
 
+    // The widget's own collector stops with its session, so we watch the toggles here too
+    private val toggleWatcher by lazy {
+        applicationScope.launch {
+            TunnelWidgetStateSource.toggles.drop(1).collect { appContext?.let(::refresh) }
+        }
+    }
+
+    @Volatile private var appContext: Context? = null
+
     fun refresh(context: Context) {
+        appContext = context.applicationContext
         collector
+        toggleWatcher
         requests.tryEmit(context.applicationContext)
     }
 }

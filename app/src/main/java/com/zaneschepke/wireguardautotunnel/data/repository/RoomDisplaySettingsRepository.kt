@@ -6,6 +6,7 @@ import com.zaneschepke.wireguardautotunnel.data.mapper.toDomain
 import com.zaneschepke.wireguardautotunnel.domain.enums.MainScreenItem
 import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings as Domain
 import com.zaneschepke.wireguardautotunnel.domain.repository.DisplaySettingsRepository
+import com.zaneschepke.wireguardautotunnel.ui.theme.DarkBackground
 import com.zaneschepke.wireguardautotunnel.ui.theme.Theme
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -17,6 +18,14 @@ class RoomDisplaySettingsRepository(private val dao: DisplaySettingsDao) :
     override suspend fun getDisplaySettings(): Domain = (dao.get() ?: Entity()).toDomain()
 
     override suspend fun updateTheme(theme: Theme) = dao.updateTheme(theme.name)
+
+    override suspend fun updateDarkBackground(darkBackground: DarkBackground) =
+        dao.updateDarkBackground(darkBackground.name)
+
+    override suspend fun updateUseSystemColors(enabled: Boolean) =
+        dao.updateUseSystemColors(enabled)
+
+    override suspend fun updateSeedColor(color: Int?) = dao.updateCustomSeedColor(color)
 
     override suspend fun updateLocale(locale: String?) = dao.updateLocale(locale)
 
