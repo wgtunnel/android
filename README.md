@@ -32,10 +32,10 @@ Auto-tunneling, multihop, a tunnel-independent kill switch, encrypted and split 
 ## Screenshots
 
 <p>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/main_screen.png" width="200" alt="Main">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/config_screen.png" width="200" alt="Config">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/settings_screen.png" width="200" alt="Settings">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/auto_screen.png" width="200" alt="Auto-tunnel">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_tunnels.png" width="200" alt="Tunnels">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_tunnel_settings.png" width="200" alt="Tunnel settings">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_settings.png" width="200" alt="Settings">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_auto_tunnel.png" width="200" alt="Auto-tunnel">
 </p>
 
 ## Features

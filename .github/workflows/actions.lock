@@ -43,6 +43,10 @@ workflows:
         - 'requarks/changelog-action@v1.12.0'
         - 'ruby/setup-ruby@v1.349.0'
         - 'softprops/action-gh-release@v3.1.0'
+    '.github/workflows/screenshots.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-java@v6.3.0'
+        - 'actions/upload-artifact@v7.0.2'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
