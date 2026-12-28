@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Atzeko planoko kokapenaren jakinarazpena</string>
     <string name="thank_you">Eskerrik asko WG Tunnel erabiltzeagatik!</string>
     <string name="trusted_ssid_value_description">Bidali SSIDa</string>
-    <string name="add_tunnels_text">Gehitu fitxategitik edo zip-etik</string>
-    <string name="add_from_qr">Gehitu QR kodetik</string>
     <string name="tunnel_name">Tunelaren izena</string>
     <string name="config_changes_saved">Konfigurazio-aldaketak gorde dira.</string>
     <string name="public_key">Gako publikoa</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">Egoera-aldaketak monitorizatzen</string>
     <string name="donate">Egin dohaintza proiektuari</string>
     <string name="local_logging">Erregistro lokala</string>
-    <string name="add_from_clipboard">Gehitu arbeletik</string>
     <string name="stop_on_no_internet">Gelditu sarerik ez badago</string>
     <string name="native_kill_switch">Jatorrizko kill switch-a</string>
     <string name="allow_lan_traffic">Baimendu LAN trafikoa</string>

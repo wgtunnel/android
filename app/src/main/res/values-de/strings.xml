@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Einstellung der Standortberechtigung im Hintergrund</string>
     <string name="thank_you">Danke für die Nutzung von WG Tunnel!</string>
     <string name="trusted_ssid_value_description">SSID übermitteln</string>
-    <string name="add_tunnels_text">Aus Datei oder ZIP hinzufügen</string>
-    <string name="add_from_qr">Über QR-Code hinzufügen</string>
     <string name="tunnel_name">Tunnel-Name</string>
     <string name="config_changes_saved">Konfigurationsänderungen gespeichert.</string>
     <string name="public_key">Öffentlicher Schlüssel</string>
@@ -99,7 +97,6 @@
     <string name="monitoring_state_changes">Überwache Statusänderungen</string>
     <string name="donate">Fürs Projekt spenden</string>
     <string name="local_logging">Lokale Logs Überwachung</string>
-    <string name="add_from_clipboard">Aus Zwischenablage einfügen</string>
     <string name="stop_on_no_internet">Stopp ohne Internet</string>
     <string name="native_kill_switch">Nativer Notschalter</string>
     <string name="allow_lan_traffic">LAN Verkehr erlauben</string>

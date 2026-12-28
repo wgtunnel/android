@@ -19,6 +19,7 @@ import com.zaneschepke.wireguardautotunnel.domain.sideeffect.GlobalSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigDraft
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigEditUiState
 import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUiState
+import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUpdateMode
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableConfig
 import com.zaneschepke.wireguardautotunnel.ui.state.EditableInterface
 import com.zaneschepke.wireguardautotunnel.ui.state.EditablePeer
@@ -288,12 +289,18 @@ class ConfigEditViewModel(
         reduce {
             state.copy(draft = state.draft.copy(config = EditableConfig.from(tunnel.getConfig())))
         }
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                StringValue.StringResource(R.string.config_replaced),
+                ToastType.Success,
+            ),
+        )
     }
 
-    fun updateKeysFromUri(uri: Uri) = intent {
+    fun updateFromUri(uri: Uri, mode: ConfigUpdateMode) = intent {
         fileUtils
             .readConfigsFromUri(uri, allowZip = false)
-            .onSuccess { configs -> updateKeysFrom(configs.keys.single()) }
+            .onSuccess { configs -> updateFrom(configs.keys.single(), mode) }
             .onFailure { error ->
                 val message =
                     when {
@@ -307,14 +314,18 @@ class ConfigEditViewModel(
             }
     }
 
-    fun updateKeysFrom(conf: String?) = intent {
-        val (scanned, update) =
+    fun updateFrom(conf: String?, mode: ConfigUpdateMode) = intent {
+        val scanned =
             try {
-                val scanned = Config.parseQuickString(requireNotNull(conf))
-                scanned to state.draft.config.withKeysFrom(scanned).second
+                Config.parseQuickString(requireNotNull(conf)).also {
+                    when (mode) {
+                        ConfigUpdateMode.Keys -> state.draft.config.withKeysFrom(it)
+                        ConfigUpdateMode.Replace -> EditableConfig.from(it)
+                    }
+                }
             } catch (e: Exception) {
                 if (e is CancellationException) currentCoroutineContext().ensureActive()
-                log.e(e) { "Key update failed" }
+                log.e(e) { "Config update failed" }
                 postSideEffect(
                     GlobalSideEffect.Snackbar(
                         StringValue.StringResource(R.string.config_error),
@@ -324,7 +335,9 @@ class ConfigEditViewModel(
                 return@intent
             }
 
-        if (update.isEmpty) {
+        if (
+            mode == ConfigUpdateMode.Keys && state.draft.config.withKeysFrom(scanned).second.isEmpty
+        ) {
             postSideEffect(
                 GlobalSideEffect.Snackbar(
                     StringValue.StringResource(R.string.no_new_keys),
@@ -334,12 +347,25 @@ class ConfigEditViewModel(
             return@intent
         }
 
-        if (state.draft.config.mayBeOtherTunnel(scanned)) {
-            reduce { state.copy(ui = state.ui.copy(pendingKeyUpdate = scanned)) }
-            return@intent
+        when (mode) {
+            ConfigUpdateMode.Keys ->
+                if (state.draft.config.mayBeOtherTunnel(scanned)) {
+                    reduce { state.copy(ui = state.ui.copy(pendingKeyUpdate = scanned)) }
+                } else {
+                    applyKeys(scanned)
+                }
+            ConfigUpdateMode.Replace -> {
+                reduce {
+                    state.copy(draft = state.draft.copy(config = EditableConfig.from(scanned)))
+                }
+                postSideEffect(
+                    GlobalSideEffect.Snackbar(
+                        StringValue.StringResource(R.string.config_replaced),
+                        ToastType.Success,
+                    ),
+                )
+            }
         }
-
-        applyKeys(scanned)
     }
 
     fun confirmKeyUpdate() = intent {

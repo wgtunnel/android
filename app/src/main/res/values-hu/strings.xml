@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Háttérben történő helymeghatározás tájékoztató</string>
     <string name="thank_you">Köszönjük, hogy a WG Tunnelt használja!</string>
     <string name="trusted_ssid_value_description">SSID beküldése</string>
-    <string name="add_tunnels_text">Hozzáadás fájlból vagy zip-ből</string>
-    <string name="add_from_qr">Hozzáadás QR-kódból</string>
     <string name="tunnel_name">Alagút neve</string>
     <string name="config_changes_saved">Konfigurációs módosítások mentve.</string>
     <string name="public_key">Publikus kulcs</string>
@@ -100,7 +98,6 @@
     <string name="monitoring_state_changes">Állapotváltozások figyelése</string>
     <string name="donate">Támogasd a projektet</string>
     <string name="local_logging">Helyi naplófigyelő</string>
-    <string name="add_from_clipboard">Hozzáadás vágólapról</string>
     <string name="stop_on_no_internet">Leállítás, ha nincs internet</string>
     <string name="native_kill_switch">Natív kill switch</string>
     <string name="allow_lan_traffic">LAN forgalom engedélyezése</string>

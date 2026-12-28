@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material.icons.outlined.QrCode
@@ -45,6 +46,7 @@ import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.ed
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.InterfaceSection
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.settings.config.edit.components.PeersSection
 import com.zaneschepke.wireguardautotunnel.ui.sideeffect.LocalSideEffect
+import com.zaneschepke.wireguardautotunnel.ui.state.ConfigUpdateMode
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.viewmodel.ConfigEditViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
@@ -74,15 +76,16 @@ fun ConfigEditScreen(
 
     val isTv = LocalIsAndroidTV.current
     val clipboard = rememberClipboardHelper()
-    var showUpdateKeys by rememberSaveable { mutableStateOf(false) }
+    var showUpdateSheet by rememberSaveable { mutableStateOf(false) }
+    var updateMode by rememberSaveable { mutableStateOf(ConfigUpdateMode.Keys) }
 
-    val scanKeys =
+    val scanConfig =
         rememberQrScanner(
-            onScan = viewModel::updateKeysFrom,
+            onScan = { viewModel.updateFrom(it, updateMode) },
             onMessage = sharedViewModel::showSnackMessage,
         )
 
-    val pickKeysFile =
+    val pickConfigFile =
         rememberFileImportLauncherForResult(
             onNoFileExplorer = {
                 sharedViewModel.showSnackMessage(
@@ -90,7 +93,7 @@ fun ConfigEditScreen(
                     ToastType.Error,
                 )
             },
-            onData = viewModel::updateKeysFromUri,
+            onData = { viewModel.updateFromUri(it, updateMode) },
         )
 
     val requestApply =
@@ -102,11 +105,14 @@ fun ConfigEditScreen(
     sharedViewModel.collectSideEffect { sideEffect ->
         when (sideEffect) {
             is LocalSideEffect.SaveChanges -> requestApply()
-            is LocalSideEffect.Modal.SelectTunnel ->
-                navController.push(
-                    Route.TunnelPicker(TunnelPickerKind.COPY_CONFIG, viewModel.tunnelId),
-                )
-            is LocalSideEffect.Sheet.UpdateKeys -> showUpdateKeys = true
+            is LocalSideEffect.Sheet.UpdateKeys -> {
+                updateMode = ConfigUpdateMode.Keys
+                showUpdateSheet = true
+            }
+            is LocalSideEffect.Sheet.ReplaceConfig -> {
+                updateMode = ConfigUpdateMode.Replace
+                showUpdateSheet = true
+            }
             is LocalSideEffect.ShowSensitive -> {
                 viewModel.toggleShowSensitiveData()
             }
@@ -124,16 +130,17 @@ fun ConfigEditScreen(
         )
     }
 
-    if (showUpdateKeys) {
+    if (showUpdateSheet) {
+        val replacing = updateMode == ConfigUpdateMode.Replace
         CustomBottomSheet(
             buildList {
                 add(
                     SheetOption(
                         Icons.Outlined.FileOpen,
-                        stringResource(R.string.add_from_conf_file),
+                        stringResource(R.string.source_file),
                         onClick = {
-                            showUpdateKeys = false
-                            pickKeysFile()
+                            showUpdateSheet = false
+                            pickConfigFile()
                         },
                     ),
                 )
@@ -141,28 +148,49 @@ fun ConfigEditScreen(
                     add(
                         SheetOption(
                             Icons.Outlined.QrCode,
-                            stringResource(R.string.add_from_qr),
+                            stringResource(R.string.source_qr),
                             onClick = {
-                                showUpdateKeys = false
-                                scanKeys()
+                                showUpdateSheet = false
+                                scanConfig()
                             },
                         ),
                     )
                 add(
                     SheetOption(
                         Icons.Outlined.ContentPasteGo,
-                        stringResource(R.string.add_from_clipboard),
+                        stringResource(R.string.source_clipboard),
                         onClick = {
-                            showUpdateKeys = false
-                            clipboard.paste(viewModel::updateKeysFrom)
+                            showUpdateSheet = false
+                            clipboard.paste { viewModel.updateFrom(it, updateMode) }
                         },
                     ),
                 )
+                if (replacing && uiState.tunnels.any { it.id != uiState.tunnel?.id })
+                    add(
+                        SheetOption(
+                            Icons.Outlined.ContentCopy,
+                            stringResource(R.string.source_tunnel),
+                            onClick = {
+                                showUpdateSheet = false
+                                navController.push(
+                                    Route.TunnelPicker(
+                                        TunnelPickerKind.COPY_CONFIG,
+                                        viewModel.tunnelId,
+                                    ),
+                                )
+                            },
+                        ),
+                    )
             },
-            title = stringResource(R.string.update_keys),
-            description = stringResource(R.string.update_keys_description),
+            title =
+                stringResource(if (replacing) R.string.replace_config else R.string.update_keys),
+            description =
+                stringResource(
+                    if (replacing) R.string.replace_config_description
+                    else R.string.update_keys_description,
+                ),
         ) {
-            showUpdateKeys = false
+            showUpdateSheet = false
         }
     }
 

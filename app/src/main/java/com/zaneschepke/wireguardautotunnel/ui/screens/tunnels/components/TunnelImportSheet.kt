@@ -31,7 +31,7 @@ fun TunnelImportSheet(
             add(
                 SheetOption(
                     Icons.Outlined.FileOpen,
-                    stringResource(R.string.add_tunnels_text),
+                    stringResource(R.string.source_file),
                     onClick = {
                         onDismiss()
                         onFileClick()
@@ -42,7 +42,7 @@ fun TunnelImportSheet(
                 add(
                     SheetOption(
                         Icons.Outlined.QrCode,
-                        stringResource(R.string.add_from_qr),
+                        stringResource(R.string.source_qr),
                         onClick = {
                             onDismiss()
                             onQrClick()
@@ -52,7 +52,7 @@ fun TunnelImportSheet(
             add(
                 SheetOption(
                     Icons.Outlined.ContentPasteGo,
-                    stringResource(R.string.add_from_clipboard),
+                    stringResource(R.string.source_clipboard),
                     onClick = {
                         onDismiss()
                         onClipboardClick()
@@ -62,7 +62,7 @@ fun TunnelImportSheet(
             add(
                 SheetOption(
                     Icons.Outlined.Link,
-                    stringResource(R.string.add_from_url),
+                    stringResource(R.string.source_url),
                     onClick = {
                         onDismiss()
                         onUrlClick()
@@ -80,6 +80,8 @@ fun TunnelImportSheet(
                 ),
             )
         },
+        title = stringResource(R.string.add_tunnel),
+        description = stringResource(R.string.add_tunnel_description),
     ) {
         onDismiss()
     }

@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Teave taustal asukoha tuvastamise kohta</string>
     <string name="thank_you">Aitäh, et kasutad WG Tunnel rakendust!</string>
     <string name="trusted_ssid_value_description">Saada SSID</string>
-    <string name="add_tunnels_text">Lisa conf- või zip-failist</string>
-    <string name="add_from_qr">Lisa QR-koodist</string>
     <string name="tunnel_name">Tunneli nimi</string>
     <string name="config_changes_saved">Seadistuse muudatused on salvestatud.</string>
     <string name="public_key">Avalik võti</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">Jälgin oleku muudatusi</string>
     <string name="donate">Toeta projekti rahaliselt</string>
     <string name="local_logging">Kohalike logide jälgija</string>
-    <string name="add_from_clipboard">Lisa lõikelaualt</string>
     <string name="stop_on_no_internet">Peata internetiühenduse puudumisel</string>
     <string name="native_kill_switch">Rakenduse avariinupp</string>
     <string name="allow_lan_traffic">Luba kohtvõrgu liiklus</string>

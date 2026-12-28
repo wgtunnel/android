@@ -14,7 +14,7 @@ enum class TunnelPickerKind(@param:StringRes val titleRes: Int) {
     ETHERNET(R.string.preferred_tunnel),
     WIFI(R.string.tunnel_mapping),
     COPY_SPLIT(R.string.copy_from),
-    COPY_CONFIG(R.string.copy_from);
+    COPY_CONFIG(R.string.replace_config);
 
     val isAutoTunnel: Boolean
         get() = this == MOBILE_DATA || this == ETHERNET || this == WIFI

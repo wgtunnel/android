@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Фонова передача геолокації</string>
     <string name="thank_you">Спасибі за використання WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Підтвердити SSID</string>
-    <string name="add_tunnels_text">Додати з файлу або архіву</string>
-    <string name="add_from_qr">Додати з QR коду</string>
     <string name="tunnel_name">Ім\'я тунелю</string>
     <string name="config_changes_saved">Зміни налаштувань збережено.</string>
     <string name="public_key">Публічний ключ</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">Відстеження змін стану</string>
     <string name="donate">Пожертвувати на проект</string>
     <string name="local_logging">Локальне ведення журналу</string>
-    <string name="add_from_clipboard">Додати з буфера обміну</string>
     <string name="stop_on_no_internet">Зупинити без інтернету</string>
     <string name="native_kill_switch">Штатне екстрене відключення</string>
     <string name="allow_lan_traffic">Обхід LAN</string>

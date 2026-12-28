@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Arka Plan Konum Açıklaması</string>
     <string name="thank_you">WG Tunnel’i kullandığınız için teşekkürler!</string>
     <string name="trusted_ssid_value_description">SSID Gönder</string>
-    <string name="add_tunnels_text">Dosyadan veya zip’ten ekle</string>
-    <string name="add_from_qr">QR kodundan ekle</string>
     <string name="tunnel_name">Tünel Adı</string>
     <string name="config_changes_saved">Yapılandırma değişiklikleri kaydedildi.</string>
     <string name="public_key">Genel anahtar</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">Durum değişikliklerini izleme</string>
     <string name="donate">Projeye bağış yap</string>
     <string name="local_logging">Yerel günlüğe kaydetme</string>
-    <string name="add_from_clipboard">Panodan ekle</string>
     <string name="stop_on_no_internet">İnternet olmadığında durdur</string>
     <string name="native_kill_switch">Yerel kill switch</string>
     <string name="allow_lan_traffic">LAN trafiğine izin ver</string>

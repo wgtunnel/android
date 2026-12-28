@@ -7,8 +7,6 @@
     <string name="prominent_background_location_message">Tämä toiminto vaatii taustapaikannusoikeuden, jotta Wi-Fi SSID:n seuranta on mahdollista myös sovelluksen ollessa suljettuna. Lisätietoja löydät Tuki-näkymään linkatusta tietosuojakäytännöstä.</string>
     <string name="thank_you">Kiitos WG Tunnelin käyttämisestä!</string>
     <string name="trusted_ssid_value_description">Tallenna SSID</string>
-    <string name="add_tunnels_text">Lisää tiedostosta tai zip-arkistosta</string>
-    <string name="add_from_qr">Lisää QR-koodilla</string>
     <string name="tunnel_name">Tunnelin nimi</string>
     <string name="config_changes_saved">Asetusten muutokset tallennettu.</string>
     <string name="public_key">Julkinen avain</string>
@@ -78,7 +76,6 @@
     <string name="start_auto">Käynnistä automaattinen tunnelointi</string>
     <string name="stop_auto">Kytke automaattinen tunnelointi pois päältä</string>
     <string name="donate">Lahjoita projektille</string>
-    <string name="add_from_clipboard">Lisää leikepöydältä</string>
     <string name="allow_lan_traffic">Salli LAN-tietoliikenne</string>
     <string name="stop">pysäytä</string>
     <string name="show_scripts">Näytä skriptit</string>

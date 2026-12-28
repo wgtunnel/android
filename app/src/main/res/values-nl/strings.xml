@@ -9,8 +9,6 @@
     <string name="prominent_background_location_title">Achtergrondlocatievrijgave</string>
     <string name="thank_you">Bedankt voor het gebruiken van WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Verstuur SSID</string>
-    <string name="add_tunnels_text">Toevoegen uit bestand of zip</string>
-    <string name="add_from_qr">Toevoegen met QR code</string>
     <string name="tunnel_name">Tunnelnaam</string>
     <string name="config_changes_saved">Configuratiewijzigingen opgeslagen.</string>
     <string name="public_key">Publieke sleutel</string>
@@ -87,7 +85,6 @@
     <string name="monitoring_state_changes">Monitor statuswijzigingen</string>
     <string name="donate">Doneer aan project</string>
     <string name="local_logging">Lokale logboeken bekijken</string>
-    <string name="add_from_clipboard">Toevoegen van klembord</string>
     <string name="stop_on_no_internet">Stoppen wanneer geen internet</string>
     <string name="native_kill_switch">Ingebouwde onversleuteld verkeer stop</string>
     <string name="allow_lan_traffic">LAN trafiek toestaan</string>

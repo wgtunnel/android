@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Zpřístupnění stávající polohy na pozadí</string>
     <string name="thank_you">Děkujeme za používání WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Odeslat SSID</string>
-    <string name="add_tunnels_text">Přidat ze souboru nebo zipu</string>
-    <string name="add_from_qr">Přidat z QR kódu</string>
     <string name="tunnel_name">Název tunelu</string>
     <string name="config_changes_saved">Změny v konfiguraci uloženy.</string>
     <string name="public_key">Veřejný klíč</string>
@@ -100,7 +98,6 @@
     <string name="monitoring_state_changes">Monitorování změn stavu</string>
     <string name="donate">Přispět na projekt</string>
     <string name="local_logging">Monitor lokálních protokolů</string>
-    <string name="add_from_clipboard">Přidat ze schránky</string>
     <string name="stop_on_no_internet">Zastavit při ztrátě internetu</string>
     <string name="native_kill_switch">Nativní kill switch</string>
     <string name="allow_lan_traffic">Povolit LAN provoz</string>

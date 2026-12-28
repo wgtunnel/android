@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Pengungkapan Lokasi Latar Belakang</string>
     <string name="thank_you">Terima kasih telah menggunakan WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Kirim SSID</string>
-    <string name="add_tunnels_text">Tambah dari file atau zip</string>
-    <string name="add_from_qr">Tambah dari kode QR</string>
     <string name="tunnel_name">Nama Terowongan</string>
     <string name="config_changes_saved">Perubahan konfigurasi disimpan.</string>
     <string name="public_key">Kunci publik</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">Memantau perubahan status</string>
     <string name="donate">Donasi ke proyek</string>
     <string name="local_logging">Monitor log lokal</string>
-    <string name="add_from_clipboard">Tambah dari clipboard</string>
     <string name="stop_on_no_internet">Hentikan saat tidak ada internet</string>
     <string name="native_kill_switch">Kill switch bawaan</string>
     <string name="allow_lan_traffic">Izinkan lalu lintas LAN</string>

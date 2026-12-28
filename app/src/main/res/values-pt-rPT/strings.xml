@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">Revelar a localização em segundo plano</string>
     <string name="thank_you">Obrigado por usar o WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Envie o SSID</string>
-    <string name="add_tunnels_text">Adicionar a partir de ficheiro ou zip</string>
-    <string name="add_from_qr">Adicionar a partir de código QR</string>
     <string name="tunnel_name">Nome do Túnel</string>
     <string name="config_changes_saved">Mudanças nas configurações gravadas.</string>
     <string name="public_key">Chave pública</string>
@@ -93,7 +91,6 @@
     <string name="monitoring_state_changes">Monitorar estado de alterações</string>
     <string name="donate">Contribua com projeto</string>
     <string name="local_logging">Registo local</string>
-    <string name="add_from_clipboard">Adicionar da área de transferência</string>
     <string name="stop_on_no_internet">Interromper quando não há internet</string>
     <string name="native_kill_switch">Interruptor de desligamento padrão</string>
     <string name="allow_lan_traffic">Permitir tráfego LAN</string>

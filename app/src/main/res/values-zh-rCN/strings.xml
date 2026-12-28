@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">后台定位披露</string>
     <string name="thank_you">感谢您使用 WG Tunnel!</string>
     <string name="trusted_ssid_value_description">确认修改 SSID</string>
-    <string name="add_tunnels_text">从文件或 zip 添加</string>
-    <string name="add_from_qr">从二维码添加</string>
     <string name="tunnel_name">隧道名称</string>
     <string name="config_changes_saved">配置更改已保存。</string>
     <string name="public_key">公钥</string>
@@ -100,7 +98,6 @@
     <string name="monitoring_state_changes">监控状态变化</string>
     <string name="donate">捐赠</string>
     <string name="local_logging">本地日志监控器</string>
-    <string name="add_from_clipboard">从剪贴板添加</string>
     <string name="stop_on_no_internet">无网络时停用</string>
     <string name="native_kill_switch">系统 VPN 开关</string>
     <string name="allow_lan_traffic">允许局域网流量</string>

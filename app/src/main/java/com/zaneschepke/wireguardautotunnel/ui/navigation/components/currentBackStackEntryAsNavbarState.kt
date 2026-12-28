@@ -11,6 +11,7 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.RemoveRedEye
+import androidx.compose.material.icons.outlined.SyncAlt
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.Add
@@ -248,51 +249,44 @@ fun currentRouteAsNavbarState(
                                     stringResource(R.string.show_password),
                                 )
                             }
-                            val canUpdateKeys = route.id != null
-                            val canCopy = globalState.tunnelNames.isNotEmpty()
-                            if (canUpdateKeys || canCopy) {
-                                var showOverflowMenu by remember { mutableStateOf(false) }
-                                IconButton(onClick = { showOverflowMenu = true }) {
-                                    Icon(
-                                        Icons.Outlined.MoreVert,
-                                        contentDescription = stringResource(R.string.more_options),
+                            var showOverflowMenu by remember { mutableStateOf(false) }
+                            IconButton(onClick = { showOverflowMenu = true }) {
+                                Icon(
+                                    Icons.Outlined.MoreVert,
+                                    contentDescription = stringResource(R.string.more_options),
+                                )
+                            }
+                            AppDropdownMenu(
+                                expanded = showOverflowMenu,
+                                onDismissRequest = { showOverflowMenu = false },
+                            ) {
+                                if (route.id != null)
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.update_keys)) },
+                                        leadingIcon = {
+                                            Icon(Icons.Outlined.Key, contentDescription = null)
+                                        },
+                                        onClick = {
+                                            showOverflowMenu = false
+                                            keyboardController?.hide()
+                                            sharedViewModel.postSideEffect(
+                                                LocalSideEffect.Sheet.UpdateKeys,
+                                            )
+                                        },
                                     )
-                                }
-                                AppDropdownMenu(
-                                    expanded = showOverflowMenu,
-                                    onDismissRequest = { showOverflowMenu = false },
-                                ) {
-                                    if (canUpdateKeys)
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.update_keys)) },
-                                            leadingIcon = {
-                                                Icon(Icons.Outlined.Key, contentDescription = null)
-                                            },
-                                            onClick = {
-                                                showOverflowMenu = false
-                                                keyboardController?.hide()
-                                                sharedViewModel.postSideEffect(
-                                                    LocalSideEffect.Sheet.UpdateKeys,
-                                                )
-                                            },
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.replace_config)) },
+                                    leadingIcon = {
+                                        Icon(Icons.Outlined.SyncAlt, contentDescription = null)
+                                    },
+                                    onClick = {
+                                        showOverflowMenu = false
+                                        keyboardController?.hide()
+                                        sharedViewModel.postSideEffect(
+                                            LocalSideEffect.Sheet.ReplaceConfig,
                                         )
-                                    if (canCopy)
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.copy_from)) },
-                                            leadingIcon = {
-                                                Icon(
-                                                    Icons.Outlined.ContentPasteGo,
-                                                    contentDescription = null,
-                                                )
-                                            },
-                                            onClick = {
-                                                showOverflowMenu = false
-                                                sharedViewModel.postSideEffect(
-                                                    LocalSideEffect.Modal.SelectTunnel,
-                                                )
-                                            },
-                                        )
-                                }
+                                    },
+                                )
                             }
                         },
                     )

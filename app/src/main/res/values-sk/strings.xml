@@ -8,8 +8,6 @@
     <string name="prominent_background_location_title">Zverejnenie informácií o polohe</string>
     <string name="thank_you">Ďakujeme, že používate WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Potvrdiť SSID</string>
-    <string name="add_tunnels_text">Pridať zo súboru alebo zip</string>
-    <string name="add_from_qr">Pridať z QR kódu</string>
     <string name="tunnel_name">Názov tunela</string>
     <string name="config_changes_saved">Zmeny konfigurácie boli uložené.</string>
     <string name="public_key">Verejný kľúč</string>

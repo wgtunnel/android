@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">பின்னணி இருப்பிட வெளிப்பாடு</string>
     <string name="thank_you">WG சுரங்கப்பாதையைப் பயன்படுத்தியதற்கு நன்றி!</string>
     <string name="trusted_ssid_value_description">SSID ஐ சமர்ப்பிக்கவும்</string>
-    <string name="add_tunnels_text">கோப்பு அல்லது சிப்பிலிருந்து சேர்க்கவும்</string>
-    <string name="add_from_qr">QR குறியீட்டிலிருந்து சேர்க்கவும்</string>
     <string name="tunnel_name">சுரங்கப்பாதை பெயர்</string>
     <string name="config_changes_saved">உள்ளமைவு மாற்றங்கள் சேமிக்கப்பட்டன.</string>
     <string name="public_key">பொது விசை</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">மாநில மாற்றங்களை கண்காணித்தல்</string>
     <string name="donate">திட்டத்திற்கு நன்கொடை</string>
     <string name="local_logging">உள்ளூர்வாசிகள்</string>
-    <string name="add_from_clipboard">கிளிப்போர்டில் இருந்து சேர்க்கவும்</string>
     <string name="stop_on_no_internet">இணையத்தில் நிறுத்துங்கள்</string>
     <string name="native_kill_switch">சொந்த கொலை சுவிட்ச்</string>
     <string name="allow_lan_traffic">லேன் போக்குவரத்தை அனுமதிக்கவும்</string>

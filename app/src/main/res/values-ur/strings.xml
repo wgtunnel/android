@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">پس منظر لوکیشن کا انکشاف</string>
     <string name="thank_you">ڈبلیو جی ٹنل استعمال کرنے کا شکریہ!</string>
     <string name="trusted_ssid_value_description">ایس ایس آی ڈی جمع کروائیں</string>
-    <string name="add_tunnels_text">فائل یا زپ سے شامل کریں</string>
-    <string name="add_from_qr">کیو آر کوڈ سے شامل کریں</string>
     <string name="tunnel_name">ٹنل کا نام</string>
     <string name="config_changes_saved">کنفیگریشن تبدیلیاں محفوظ ہو گئیں۔</string>
     <string name="public_key">عوامی کلید</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">ریاستی تبدیلیوں کی نگرانی</string>
     <string name="donate">پروجیکٹ کے لیے عطیہ کریں</string>
     <string name="local_logging">مقامی لاگنگ</string>
-    <string name="add_from_clipboard">کلپ بورڈ سے شامل کریں</string>
     <string name="stop_on_no_internet">بغیر انٹرنیٹ پر روکیں</string>
     <string name="native_kill_switch">مقامی کِل سوئچ</string>
     <string name="allow_lan_traffic">لین ٹریفک کی اجازت دیں</string>

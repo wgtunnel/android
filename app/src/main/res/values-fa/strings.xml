@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">افشای موقعیت مکانی پس‌زمینه</string>
     <string name="thank_you">از استفاده شما از تونل WG متشکریم!</string>
     <string name="trusted_ssid_value_description">ارسال SSID</string>
-    <string name="add_tunnels_text">از فایل یا زیپ اضافه کنید</string>
-    <string name="add_from_qr">از کد QR اضافه کنید</string>
     <string name="tunnel_name">نام تونل</string>
     <string name="config_changes_saved">تغییرات پیکربندی ذخیره شد.</string>
     <string name="public_key">کلید عمومی </string>
@@ -95,7 +93,6 @@
     <string name="monitoring_state_changes">نظارت بر تغییرات وضعیت </string>
     <string name="donate">به پروژه کمک مالی کنید </string>
     <string name="local_logging">ثبت وقایع محلی </string>
-    <string name="add_from_clipboard">اضافه کردن از کلیپ بورد </string>
     <string name="stop_on_no_internet">توقف در صورت عدم اتصال به شبکه </string>
     <string name="bypass_lan_for_kill_switch">دور زدن LAN برای کیل سوئیچ</string>
     <string name="stop">توقف</string>

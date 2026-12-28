@@ -8,8 +8,6 @@
     <string name="prominent_background_location_title">Tiết lộ quyền truy cập vị trí nền</string>
     <string name="thank_you">Cảm ơn vì đã sử dụng WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Gửi SSID</string>
-    <string name="add_tunnels_text">Thêm từ tệp hoặc tệp zip</string>
-    <string name="add_from_qr">Thêm từ mã QR</string>
     <string name="tunnel_name">Tên tunnel</string>
     <string name="config_changes_saved">Các thay đổi cấu hình đã được lưu.</string>
     <string name="public_key">Khóa công khai</string>

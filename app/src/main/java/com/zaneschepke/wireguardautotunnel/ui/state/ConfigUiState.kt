@@ -39,6 +39,11 @@ data class ConfigEditUiState(
     val pendingKeyUpdate: Config? = null,
 )
 
+enum class ConfigUpdateMode {
+    Keys,
+    Replace,
+}
+
 data class GlobalSettingsState(val dnsEnabled: Boolean = false, val amneziaEnabled: Boolean = false)
 
 data class ConfigDraft(val tunnelName: String = "", val config: EditableConfig = EditableConfig())

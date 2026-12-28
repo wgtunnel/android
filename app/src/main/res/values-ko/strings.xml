@@ -10,8 +10,6 @@
     <string name="prominent_background_location_title">백그라운드 위치 접근</string>
     <string name="thank_you">WG Tunnel을 이용해주셔서 감사드립니다!</string>
     <string name="trusted_ssid_value_description">SSID 제출</string>
-    <string name="add_tunnels_text">파일이나 압축 파일에서 추가하기</string>
-    <string name="add_from_qr">QR 코드에서 추가하기</string>
     <string name="tunnel_name">터널 이름</string>
     <string name="config_changes_saved">변경한 설정이 저장되었습니다.</string>
     <string name="public_key">공개 키</string>
@@ -101,7 +99,6 @@
     <string name="monitoring_state_changes">상태 변화 모니터링</string>
     <string name="donate">프로젝트에 후원</string>
     <string name="local_logging">로컬 로그 모니터</string>
-    <string name="add_from_clipboard">클립보드에서 추가</string>
     <string name="stop_on_no_internet">인터넷 없을 때 중지</string>
     <string name="native_kill_switch">내장 킬 스위치</string>
     <string name="allow_lan_traffic">LAN 트래픽 허용</string>

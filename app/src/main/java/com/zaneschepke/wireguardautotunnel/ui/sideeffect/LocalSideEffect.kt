@@ -22,6 +22,8 @@ sealed class LocalSideEffect {
         data object LoggerActions : Sheet()
 
         data object UpdateKeys : Sheet()
+
+        data object ReplaceConfig : Sheet()
     }
 
     data object LaunchExportPicker : LocalSideEffect()
