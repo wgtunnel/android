@@ -54,6 +54,17 @@
     <string name="interface_">Interface</string>
     <string name="rotate_keys">Rotate keys</string>
     <string name="rotate_keys_confirm">Generate a new private key? The tunnel stops connecting until the server has the new public key.</string>
+    <string name="update_keys">Update keys</string>
+    <string name="update_keys_description">Updates the private key and peer keys from a new config. Peers are matched in order and everything else stays the same.</string>
+    <string name="key_mismatch_title">Update keys anyway?</string>
+    <string name="key_mismatch_message">This config may be for a different tunnel.</string>
+    <string name="add_from_conf_file">Add from .conf file</string>
+    <string name="error_not_conf_file">File is not a .conf</string>
+    <string name="keys_updated">Updated %1$s</string>
+    <string name="keys_updated_private_key">private key</string>
+    <string name="keys_updated_peer_public_key">peer %1$s public key</string>
+    <string name="keys_updated_peer_preshared_key">peer %1$s pre-shared key</string>
+    <string name="no_new_keys">No new keys found</string>
     <string name="private_key">Private key</string>
     <string name="copy_public_key">Copy public key</string>
     <string name="base64_key">Base64 key</string>

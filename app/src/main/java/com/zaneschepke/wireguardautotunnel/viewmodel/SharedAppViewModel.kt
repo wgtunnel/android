@@ -894,6 +894,8 @@ class SharedAppViewModel(
                         // grant
                         error.isFileAccessDenied() ->
                             StringValue.StringResource(R.string.error_no_file_explorer)
+                        error is FileUtils.UnsupportedFileTypeException ->
+                            StringValue.StringResource(R.string.error_file_extension)
                         error is IOException ->
                             StringValue.StringResource(R.string.error_download_failed)
                         else -> StringValue.StringResource(R.string.error_file_extension)

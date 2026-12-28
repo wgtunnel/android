@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.RemoveRedEye
 import androidx.compose.material.icons.outlined.Visibility
@@ -247,19 +248,52 @@ fun currentRouteAsNavbarState(
                                     stringResource(R.string.show_password),
                                 )
                             }
-                            if (globalState.tunnelNames.isNotEmpty())
-                                IconButton(
-                                    onClick = {
-                                        sharedViewModel.postSideEffect(
-                                            LocalSideEffect.Modal.SelectTunnel,
-                                        )
-                                    },
-                                ) {
+                            val canUpdateKeys = route.id != null
+                            val canCopy = globalState.tunnelNames.isNotEmpty()
+                            if (canUpdateKeys || canCopy) {
+                                var showOverflowMenu by remember { mutableStateOf(false) }
+                                IconButton(onClick = { showOverflowMenu = true }) {
                                     Icon(
-                                        Icons.Outlined.ContentPasteGo,
-                                        stringResource(R.string.copy_from),
+                                        Icons.Outlined.MoreVert,
+                                        contentDescription = stringResource(R.string.more_options),
                                     )
                                 }
+                                AppDropdownMenu(
+                                    expanded = showOverflowMenu,
+                                    onDismissRequest = { showOverflowMenu = false },
+                                ) {
+                                    if (canUpdateKeys)
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.update_keys)) },
+                                            leadingIcon = {
+                                                Icon(Icons.Outlined.Key, contentDescription = null)
+                                            },
+                                            onClick = {
+                                                showOverflowMenu = false
+                                                keyboardController?.hide()
+                                                sharedViewModel.postSideEffect(
+                                                    LocalSideEffect.Sheet.UpdateKeys,
+                                                )
+                                            },
+                                        )
+                                    if (canCopy)
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.copy_from)) },
+                                            leadingIcon = {
+                                                Icon(
+                                                    Icons.Outlined.ContentPasteGo,
+                                                    contentDescription = null,
+                                                )
+                                            },
+                                            onClick = {
+                                                showOverflowMenu = false
+                                                sharedViewModel.postSideEffect(
+                                                    LocalSideEffect.Modal.SelectTunnel,
+                                                )
+                                            },
+                                        )
+                                }
+                            }
                         },
                     )
                 }

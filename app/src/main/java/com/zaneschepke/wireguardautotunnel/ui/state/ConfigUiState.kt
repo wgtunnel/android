@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.ui.state
 
+import com.wgtunnel.parser.Config
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 
 data class ConfigUiState(
@@ -35,6 +36,7 @@ data class ConfigEditUiState(
     val showAmneziaValues: Boolean = false,
     val isInterfaceDropdownExpanded: Boolean = false,
     val isPeerDropdownExpanded: Boolean = false,
+    val pendingKeyUpdate: Config? = null,
 )
 
 data class GlobalSettingsState(val dnsEnabled: Boolean = false, val amneziaEnabled: Boolean = false)

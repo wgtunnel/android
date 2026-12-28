@@ -18,7 +18,6 @@ import com.zaneschepke.wireguardautotunnel.util.extensions.getInputStreamFromUri
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -207,11 +206,15 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
      * files.
      *
      * @param uri The URI to the file or archive.
+     * @param allowZip When false, a .zip fails like any other unsupported file.
      * @return Result.success with a Map where keys are config names (without .conf extension) and
      *   values are the raw string contents, or Result.failure with an exception (e.g.,
-     *   FileNotFoundException, IOException).
+     *   UnsupportedFileTypeException, IOException).
      */
-    suspend fun readConfigsFromUri(uri: Uri): Result<Map<QuickConfig, TunnelName>> =
+    suspend fun readConfigsFromUri(
+        uri: Uri,
+        allowZip: Boolean = true,
+    ): Result<Map<QuickConfig, TunnelName>> =
         withContext(ioDispatcher) {
             runCatching {
                 val fileName = getFileName(uri)
@@ -228,14 +231,20 @@ class FileUtils(private val context: Context, private val ioDispatcher: Coroutin
                             mapOf(content to name)
                         }
                     }
-                    ZIP_FILE_EXTENSION.lowercase() -> {
+                    ZIP_FILE_EXTENSION.lowercase() if allowZip -> {
                         ConfigArchive.read(inputStream).associate { it.quickConfig to it.name }
                     }
-                    else -> throw FileNotFoundException("Unsupported file extension: $extension")
+                    else -> {
+                        inputStream.close()
+                        throw UnsupportedFileTypeException(extension)
+                    }
                 }
             }
                 .onFailure { error -> log.e(error) { "Error reading configs from URI: $uri" } }
         }
+
+    class UnsupportedFileTypeException(extension: String?) :
+        IOException("Unsupported file extension: $extension")
 
     @RequiresApi(Build.VERSION_CODES.Q)
     suspend fun saveToDownloadsWithMediaStore(file: File, mimeType: String): Uri? =

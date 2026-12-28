@@ -20,6 +20,8 @@ sealed class LocalSideEffect {
         data object ReorderActions : Sheet()
 
         data object LoggerActions : Sheet()
+
+        data object UpdateKeys : Sheet()
     }
 
     data object LaunchExportPicker : LocalSideEffect()

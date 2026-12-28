@@ -1,8 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.tunnels
 
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.NetworkCheck
@@ -18,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelGroup
@@ -28,6 +25,7 @@ import com.zaneschepke.wireguardautotunnel.ui.common.dialog.InfoDialog
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberClipboardHelper
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberFileExportLauncherForResult
 import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberFileImportLauncherForResult
+import com.zaneschepke.wireguardautotunnel.ui.common.functions.rememberQrScanner
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.CustomBottomSheet
 import com.zaneschepke.wireguardautotunnel.ui.common.sheet.SheetOption
 import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
@@ -44,12 +42,8 @@ import com.zaneschepke.wireguardautotunnel.util.extensions.asExportFileName
 import com.zaneschepke.wireguardautotunnel.util.extensions.asFileExportName
 import com.zaneschepke.wireguardautotunnel.util.extensions.hasSAFSupport
 import com.zaneschepke.wireguardautotunnel.viewmodel.SharedAppViewModel
-import io.github.g00fy2.quickie.QRResult
-import io.github.g00fy2.quickie.ScanQRCode
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.orbitmvi.orbit.compose.collectSideEffect
-
-private val log = Logger.withTag("TunnelsScreen")
 
 @Composable
 fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel()) {
@@ -146,41 +140,11 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
             onData = { data -> sharedViewModel.importFromUri(data) },
         )
 
-    val scanQrCodeLauncher =
-        rememberLauncherForActivityResult(ScanQRCode()) { result ->
-            when (result) {
-                is QRResult.QRError -> {
-                    log.e(result.exception) { "QR Code" }
-                }
-                QRResult.QRMissingPermission -> {
-                    sharedViewModel.showSnackMessage(
-                        StringValue.StringResource(R.string.camera_permission_required),
-                        ToastType.Warning,
-                    )
-                }
-                is QRResult.QRSuccess -> {
-                    result.content.rawValue?.let { sharedViewModel.importFromQr(it) }
-                        ?: sharedViewModel.showSnackMessage(
-                            StringValue.StringResource(R.string.config_error),
-                            ToastType.Error,
-                        )
-                }
-                QRResult.QRUserCanceled -> Unit
-            }
-        }
-
-    val requestPermissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted
-            ->
-            if (!isGranted) {
-                sharedViewModel.showSnackMessage(
-                    StringValue.StringResource(R.string.camera_permission_required),
-                    ToastType.Warning,
-                )
-                return@rememberLauncherForActivityResult
-            }
-            scanQrCodeLauncher.launch(null)
-        }
+    val scanQrCode =
+        rememberQrScanner(
+            onScan = sharedViewModel::importFromQr,
+            onMessage = sharedViewModel::showSnackMessage,
+        )
 
     if (showDeleteModal) {
         InfoDialog(
@@ -216,7 +180,7 @@ fun TunnelsScreen(sharedViewModel: SharedAppViewModel = koinActivityViewModel())
         TunnelImportSheet(
             onDismiss = { showImportSheet = false },
             onFileClick = { tunnelFileImportResultLauncher() },
-            onQrClick = { requestPermissionLauncher.launch(android.Manifest.permission.CAMERA) },
+            onQrClick = scanQrCode,
             onClipboardClick = {
                 clipboard.paste { result ->
                     if (result != null) sharedViewModel.importFromClipboard(result)

@@ -1,9 +1,11 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.wgtunnel.parser.AmneziaPresets.Mimic
+import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigParseException
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
@@ -22,15 +24,20 @@ import com.zaneschepke.wireguardautotunnel.ui.state.EditableInterface
 import com.zaneschepke.wireguardautotunnel.ui.state.EditablePeer
 import com.zaneschepke.wireguardautotunnel.ui.state.GlobalSettingsState
 import com.zaneschepke.wireguardautotunnel.ui.state.TunnelSummary
+import com.zaneschepke.wireguardautotunnel.ui.state.mayBeOtherTunnel
 import com.zaneschepke.wireguardautotunnel.ui.state.shiftRootPositionsBy
+import com.zaneschepke.wireguardautotunnel.ui.state.withKeysFrom
+import com.zaneschepke.wireguardautotunnel.util.FileUtils
 import com.zaneschepke.wireguardautotunnel.util.StringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.asStringValue
+import com.zaneschepke.wireguardautotunnel.util.extensions.isFileAccessDenied
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import org.orbitmvi.orbit.OrbitContainerHost
+import org.orbitmvi.orbit.syntax.Syntax
 import org.orbitmvi.orbit.viewmodel.orbitContainer
 
 private val log = Logger.withTag("ConfigEditViewModel")
@@ -42,6 +49,7 @@ class ConfigEditViewModel(
     private val settingsRepository: GeneralSettingRepository,
     private val globalEffectRepository: GlobalEffectRepository,
     private val tunnelCoordinator: TunnelCoordinator,
+    private val fileUtils: FileUtils,
     val tunnelId: Int?,
 ) : OrbitContainerHost<ConfigUiState, ConfigUiState, Nothing>, ViewModel() {
 
@@ -280,6 +288,98 @@ class ConfigEditViewModel(
         reduce {
             state.copy(draft = state.draft.copy(config = EditableConfig.from(tunnel.getConfig())))
         }
+    }
+
+    fun updateKeysFromUri(uri: Uri) = intent {
+        fileUtils
+            .readConfigsFromUri(uri, allowZip = false)
+            .onSuccess { configs -> updateKeysFrom(configs.keys.single()) }
+            .onFailure { error ->
+                val message =
+                    when {
+                        error.isFileAccessDenied() ->
+                            StringValue.StringResource(R.string.error_no_file_explorer)
+                        error is FileUtils.UnsupportedFileTypeException ->
+                            StringValue.StringResource(R.string.error_not_conf_file)
+                        else -> StringValue.StringResource(R.string.unknown_error)
+                    }
+                postSideEffect(GlobalSideEffect.Snackbar(message, ToastType.Error))
+            }
+    }
+
+    fun updateKeysFrom(conf: String?) = intent {
+        val (scanned, update) =
+            try {
+                val scanned = Config.parseQuickString(requireNotNull(conf))
+                scanned to state.draft.config.withKeysFrom(scanned).second
+            } catch (e: Exception) {
+                if (e is CancellationException) currentCoroutineContext().ensureActive()
+                log.e(e) { "Key update failed" }
+                postSideEffect(
+                    GlobalSideEffect.Snackbar(
+                        StringValue.StringResource(R.string.config_error),
+                        ToastType.Error,
+                    ),
+                )
+                return@intent
+            }
+
+        if (update.isEmpty) {
+            postSideEffect(
+                GlobalSideEffect.Snackbar(
+                    StringValue.StringResource(R.string.no_new_keys),
+                    ToastType.Info,
+                ),
+            )
+            return@intent
+        }
+
+        if (state.draft.config.mayBeOtherTunnel(scanned)) {
+            reduce { state.copy(ui = state.ui.copy(pendingKeyUpdate = scanned)) }
+            return@intent
+        }
+
+        applyKeys(scanned)
+    }
+
+    fun confirmKeyUpdate() = intent {
+        val pending = state.ui.pendingKeyUpdate ?: return@intent
+        reduce { state.copy(ui = state.ui.copy(pendingKeyUpdate = null)) }
+        applyKeys(pending)
+    }
+
+    fun dismissKeyUpdate() = intent {
+        reduce { state.copy(ui = state.ui.copy(pendingKeyUpdate = null)) }
+    }
+
+    private suspend fun Syntax<ConfigUiState, Nothing>.applyKeys(scanned: Config) {
+        val (updated, update) = state.draft.config.withKeysFrom(scanned)
+        reduce { state.copy(draft = state.draft.copy(config = updated)) }
+
+        val parts = buildList {
+            if (update.privateKey)
+                add(StringValue.StringResource(R.string.keys_updated_private_key))
+            update.peers.forEach { peer ->
+                val number = (peer.index + 1).toString()
+                if (peer.publicKey) {
+                    add(StringValue.StringResource(R.string.keys_updated_peer_public_key, number))
+                }
+                if (peer.presharedKey) {
+                    add(
+                        StringValue.StringResource(
+                            R.string.keys_updated_peer_preshared_key,
+                            number,
+                        ),
+                    )
+                }
+            }
+        }
+        postSideEffect(
+            GlobalSideEffect.Snackbar(
+                StringValue.StringResource(R.string.keys_updated, StringValue.Joined(parts)),
+                ToastType.Success,
+            ),
+        )
     }
 
     fun onMimicChange(mimic: Mimic) = intent {
