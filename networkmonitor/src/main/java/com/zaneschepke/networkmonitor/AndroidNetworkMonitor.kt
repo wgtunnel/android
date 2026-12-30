@@ -389,7 +389,7 @@ class AndroidNetworkMonitor(
         if (reading == lastIpv6Reading && now - lastIpv6LogAt < IPV6_RELOG_MS) return
         lastIpv6Reading = reading
         lastIpv6LogAt = now
-        log.i { "IPv6 reading ${reading}" }
+        log.i { "IPv6 reading $reading" }
     }
 
     private fun Inet6Address.isUniqueLocal(): Boolean = (address[0].toInt() and 0xfe) == 0xfc
@@ -494,7 +494,7 @@ class AndroidNetworkMonitor(
             if (associatedWifi == network) associatedWifi = null
             val wasClient = synchronized(reportedClientWifi) { reportedClientWifi.remove(network) }
             if (wasClient == null) {
-                log.i { "Ignoring lost served/local Wi-Fi ${network}" }
+                log.i { "Ignoring lost served/local Wi-Fi $network" }
             } else {
                 log.i { "WiFi onLost: $network" }
                 if (airplaneModeState.value) invalidateRadiosExceptEthernet()
@@ -507,7 +507,7 @@ class AndroidNetworkMonitor(
                     val wasClient =
                         synchronized(reportedClientWifi) { reportedClientWifi.remove(network) }
                     log.i {
-                        "Ignoring served/local Wi-Fi ${network} internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasClient=${wasClient != null} caps=${caps}"
+                        "Ignoring served/local Wi-Fi $network internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasClient=${wasClient != null} caps=${caps}"
                     }
                     if (wasClient != null) trySend(TransportEvent.Lost(network))
                 } else {
@@ -670,7 +670,7 @@ class AndroidNetworkMonitor(
         val onLost: (Network) -> Unit = { network ->
             val wasReported = synchronized(reportedEthernet) { reportedEthernet.remove(network) }
             if (wasReported == null) {
-                log.i { "Ignoring lost served/local Ethernet ${network}" }
+                log.i { "Ignoring lost served/local Ethernet $network" }
             } else {
                 log.i { "Ethernet onLost: $network" }
                 trySend(TransportEvent.Lost(network))
@@ -681,7 +681,7 @@ class AndroidNetworkMonitor(
                 val wasReported =
                     synchronized(reportedEthernet) { reportedEthernet.remove(network) }
                 log.i {
-                    "Ignoring served/local Ethernet ${network} internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasReported=${wasReported != null} caps=${caps}"
+                    "Ignoring served/local Ethernet $network internet=${caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)} wasReported=${wasReported != null} caps=${caps}"
                 }
                 if (wasReported != null) trySend(TransportEvent.Lost(network))
             } else {
@@ -750,7 +750,7 @@ class AndroidNetworkMonitor(
                                 fromCaps
                             } else if (appContext.hasRequiredLocationPermissions()) {
                                 log.i { "Reading Wi-Fi details from WifiManager (location access)" }
-                                wifiManager.readWifiInfo().let { it.ssid to it.bssid }
+                                wifiManager.readWifiInfo().let { (val ssid, val bssid) -> ssid to bssid }
                             } else {
                                 null
                             }
@@ -762,8 +762,8 @@ class AndroidNetworkMonitor(
                         // LEGACY mode intentionally does a fresh location-based query because cache
                         // is now handled in buildWifiNetwork
                         log.i { "Reading Wi-Fi details via LEGACY (location access)" }
-                        val reading = wifiManager.readWifiInfo()
-                        WifiDetails(reading.ssid, reading.bssid, reading.securityType)
+                        (val ssid, val bssid, val securityType) = wifiManager.readWifiInfo()
+                        WifiDetails(ssid, bssid, securityType)
                     }
                     ROOT,
                     SHIZUKU -> {
@@ -790,13 +790,13 @@ class AndroidNetworkMonitor(
                 log.e(e) { "Failed to get WiFi details with method: ${method.name}" }
                 WifiDetails(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID)
             }
-            .also {
+            .also { (val ssid, val bssid) ->
                 log.i {
-                    "Wi-Fi details via ${method.name}: ssidKnown=${it.ssid != ANDROID_UNKNOWN_SSID}, " +
-                        "bssidKnown=${it.bssid != ANDROID_UNKNOWN_BSSID}"
+                    "Wi-Fi details via ${method.name}: ssidKnown=${ssid != ANDROID_UNKNOWN_SSID}, " +
+                        "bssidKnown=${bssid != ANDROID_UNKNOWN_BSSID}"
                 }
                 log.d {
-                    "Current WiFi details via ${method.name}: ssid=${it.ssid}, bssid=${it.bssid}"
+                    "Current WiFi details via ${method.name}: ssid=$ssid, bssid=$bssid"
                 }
             }
     }
@@ -1126,7 +1126,7 @@ class AndroidNetworkMonitor(
         val networksMap = activeCellularNetworks.value
         if (networksMap.isEmpty()) return null
 
-        return networksMap.entries.maxByOrNull { (_, caps) ->
+        return networksMap.entries.maxByOrNull { [_, caps] ->
             // Network is an internal carrier MMS network
             if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED)) {
                 return@maxByOrNull -1000
@@ -1167,21 +1167,19 @@ class AndroidNetworkMonitor(
                 privateDnsFlow,
                 configurationListener.wifiWithoutInternetAsMobile,
             ) {
-                networkData,
+                (val defaultEvent = defaultNetworkEvent, val wifiEvent = wifiNetworkEvent, val ethernetEvent, val physicalDefault, val vpnNetworks),
                 isAirplaneOn,
                 detectionMethod,
-                privateDnsSettings,
+                (val mode, val hostname),
                 wifiWithoutInternetAsMobile ->
-                val defaultEvent = networkData.defaultNetworkEvent
-                val permissions =
-                    when (defaultEvent) {
-                        is TransportEvent.Permissions -> defaultEvent.permissions
-                        else ->
-                            Permissions(
-                                locationManager?.isLocationServicesEnabled() ?: false,
-                                appContext.hasRequiredLocationPermissions(),
-                            )
-                    }
+                (val locationServicesEnabled, val locationPermissionGranted) = when (defaultEvent) {
+                is TransportEvent.Permissions -> defaultEvent.permissions
+                else ->
+                    Permissions(
+                        locationManager?.isLocationServicesEnabled() ?: false,
+                        appContext.hasRequiredLocationPermissions(),
+                    )
+            }
 
                 // determine default network capabilities and network
                 val [defaultCaps, defaultNetwork] =
@@ -1204,7 +1202,7 @@ class AndroidNetworkMonitor(
 
                 // isVpnActive only says whether the default network is a VPN, which older
                 // Android never reports, so the VPN state comes from the VPN networks themselves
-                val vpnState = vpnStateOf(scanVpnNetworks() + networkData.vpnNetworks)
+                val vpnState = vpnStateOf(scanVpnNetworks() + vpnNetworks)
 
                 fun routedOverMobile(network: Network, caps: NetworkCapabilities): Boolean =
                     wifiWithoutInternetAsMobile &&
@@ -1213,7 +1211,7 @@ class AndroidNetworkMonitor(
                             caps,
                             defaultNetwork,
                             defaultCaps,
-                            networkData.physicalDefault,
+                            physicalDefault,
                             isVpnActive,
                         )
 
@@ -1221,34 +1219,33 @@ class AndroidNetworkMonitor(
                 var source = NetworkSource.NONE
                 val physicalNetwork: ActiveNetwork =
                     when {
-                        networkData.ethernetEvent is TransportEvent.CapabilitiesChanged &&
-                            networkData.ethernetEvent.networkCapabilities.hasTransport(
+                        ethernetEvent is TransportEvent.CapabilitiesChanged &&
+                            ethernetEvent.networkCapabilities.hasTransport(
                                 NetworkCapabilities.TRANSPORT_ETHERNET,
                             ) &&
                             (!defaultMissing ||
-                                networkPresent(networkData.ethernetEvent.network)) -> {
+                                networkPresent(ethernetEvent.network)) -> {
                             source = NetworkSource.ETHERNET_CALLBACK
                             ActiveNetwork.Ethernet(
-                                networkData.ethernetEvent.network,
-                                networkData.ethernetEvent.networkCapabilities,
+                                ethernetEvent.network,
+                                ethernetEvent.networkCapabilities,
                             )
                         }
 
-                        networkData.wifiNetworkEvent is TransportEvent.CapabilitiesChanged &&
-                            networkData.wifiNetworkEvent.networkCapabilities.hasTransport(
+                        wifiEvent is TransportEvent.CapabilitiesChanged &&
+                            wifiEvent.networkCapabilities.hasTransport(
                                 NetworkCapabilities.TRANSPORT_WIFI,
                             ) &&
                             !isServedOrLocalWifi(
-                                networkData.wifiNetworkEvent.network,
-                                networkData.wifiNetworkEvent.networkCapabilities,
+                                wifiEvent.network,
+                                wifiEvent.networkCapabilities,
                             ) &&
                             (!defaultMissing ||
-                                networkPresent(networkData.wifiNetworkEvent.network)) &&
+                                networkPresent(wifiEvent.network)) &&
                             !routedOverMobile(
-                                networkData.wifiNetworkEvent.network,
-                                networkData.wifiNetworkEvent.networkCapabilities,
+                                wifiEvent.network,
+                                wifiEvent.networkCapabilities,
                             ) -> {
-                            val wifiEvent = networkData.wifiNetworkEvent
                             source = NetworkSource.WIFI_CALLBACK
                             buildWifiNetwork(
                                 network = wifiEvent.network,
@@ -1376,21 +1373,21 @@ class AndroidNetworkMonitor(
                 val effectiveDns =
                     DnsInfo(
                         servers = getDnsServers(defaultNetwork),
-                        privateDnsMode = privateDnsSettings.mode,
-                        privateDnsHostname = privateDnsSettings.hostname,
+                        privateDnsMode = mode,
+                        privateDnsHostname = hostname,
                     )
                 val underlyingDns =
                     DnsInfo(
                         servers = getDnsServers(underlyingNetwork),
-                        privateDnsMode = privateDnsSettings.mode,
-                        privateDnsHostname = privateDnsSettings.hostname,
+                        privateDnsMode = mode,
+                        privateDnsHostname = hostname,
                     )
 
                 ConnectivityState(
                         activeNetwork = physicalNetwork,
                         cellularNetworks = activeCellularNetworks.value,
-                        locationPermissionsGranted = permissions.locationPermissionGranted,
-                        locationServicesEnabled = permissions.locationServicesEnabled,
+                        locationPermissionsGranted = locationPermissionGranted,
+                        locationServicesEnabled = locationServicesEnabled,
                         vpnState = vpnState,
                         airplaneModeOn = isAirplaneOn,
                         effectiveDnsInfo = effectiveDns,
@@ -1487,14 +1484,14 @@ class AndroidNetworkMonitor(
         }
 
         // No good cached network, fetch fresh details
-        val wifiDetails = getWifiDetailsByDetectionMethod(detectionMethod, caps)
+        (val ssid, val bssid, val securityType) = getWifiDetailsByDetectionMethod(detectionMethod, caps)
         val fetchedSecurity =
-            when {
-                detectionMethod == DEFAULT && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+            when (detectionMethod) {
+                DEFAULT if Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
                     caps.getWifiSecurityType()
                 // Already read with the SSID, a second WifiInfo read would be another location
                 // access
-                detectionMethod == LEGACY -> wifiDetails.securityType
+                LEGACY -> securityType
                 else -> wifiManager?.getLegacySecurityType()
             }
 
@@ -1502,9 +1499,9 @@ class AndroidNetworkMonitor(
             LinkPropertiesSnapshot.from(connectivityManager?.getLinkProperties(network))
 
         return ActiveNetwork.Wifi(
-            ssid = wifiDetails.ssid,
+            ssid = ssid,
             // normalize to uppercase
-            bssid = wifiDetails.bssid.uppercase(),
+            bssid = bssid.uppercase(),
             securityType = fetchedSecurity,
             networkId = currentNetworkId,
             network = network,
