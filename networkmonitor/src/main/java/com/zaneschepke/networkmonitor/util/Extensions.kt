@@ -53,17 +53,27 @@ suspend fun WifiManager?.getWifiSsid(): String {
     }
 }
 
+data class WifiReading(val ssid: String, val bssid: String, val securityType: WifiSecurityType?)
+
+/**
+ * One WifiInfo read for the SSID, BSSID and security type. Android counts each read as a location
+ * access.
+ */
 @Suppress("DEPRECATION")
-suspend fun WifiManager?.getWifiSsidAndBssid(): Pair<String, String> {
+suspend fun WifiManager?.readWifiInfo(): WifiReading {
     return withContext(Dispatchers.IO) {
         try {
-            val info = this@getWifiSsidAndBssid?.connectionInfo
+            val info = this@readWifiInfo?.connectionInfo
             val ssid = info?.ssid?.trim('"')?.takeIf { it.isNotEmpty() } ?: ANDROID_UNKNOWN_SSID
             val bssid = info?.bssid?.takeIf { it.isNotEmpty() } ?: ANDROID_UNKNOWN_BSSID
-            ssid to bssid
+            val security =
+                if (info != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    WifiSecurityType.from(info.currentSecurityType)
+                } else null
+            WifiReading(ssid, bssid, security)
         } catch (e: Exception) {
             log.e(e) { e.message ?: "Error" }
-            ANDROID_UNKNOWN_SSID to ANDROID_UNKNOWN_BSSID
+            WifiReading(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID, null)
         }
     }
 }

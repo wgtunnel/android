@@ -69,11 +69,8 @@ data class ConnectivityState(
                 is ActiveNetwork.Ethernet -> "Ethernet"
                 is ActiveNetwork.Cellular -> "Cellular"
                 is ActiveNetwork.Wifi -> {
-                    val ssidDisplay =
-                        if (activeNetwork.ssid == AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID)
-                            activeNetwork.ssid
-                        else activeNetwork.ssid.first() + "..."
-                    "Wifi(ssid=$ssidDisplay, securityType=${activeNetwork.securityType})"
+                    val ssidKnown = activeNetwork.ssid != AndroidNetworkMonitor.ANDROID_UNKNOWN_SSID
+                    "Wifi(ssidKnown=$ssidKnown, securityType=${activeNetwork.securityType})"
                 }
             }
         return "activeNetwork=$networkInfo, locationPermissionsGranted=$locationPermissionsGranted, locationServicesEnabled=$locationServicesEnabled"
