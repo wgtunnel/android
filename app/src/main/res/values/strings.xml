@@ -557,7 +557,7 @@
     <string name="detail_uptime">Uptime</string>
     <string name="detail_uptime_desc">How long the tunnel has been running</string>
     <string name="detail_recovery_attempts">Recovery attempts</string>
-    <string name="detail_recovery_attempts_desc">How many times seamless recovery has restarted the tunnel. Shown after the first</string>
+    <string name="detail_recovery_attempts_desc">How many times seamless recovery has restarted the tunnel. Shown after the first restart</string>
     <string name="detail_peer">Peer details</string>
     <string name="detail_peer_desc">Each peer\'s shortened public key, data transferred and last handshake</string>
     <string name="detail_endpoint_desc">The server address each peer connects to</string>
