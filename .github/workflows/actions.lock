@@ -23,7 +23,7 @@ workflows:
         - 'clementtsang/delete-tag-and-release@v0.4.0'
         - 'peter-evans/repository-dispatch@v4.0.1'
         - 'requarks/changelog-action@v1.12.0'
-        - 'softprops/action-gh-release@v3.1.0'
+        - 'softprops/action-gh-release@v3.1.1'
     '.github/workflows/notifications.yml': []
     '.github/workflows/pr.yml':
         - 'actions/checkout@v7.0.1'
@@ -42,7 +42,7 @@ workflows:
         - 'peter-evans/repository-dispatch@v4.0.1'
         - 'requarks/changelog-action@v1.12.0'
         - 'ruby/setup-ruby@v1.351.0'
-        - 'softprops/action-gh-release@v3.1.0'
+        - 'softprops/action-gh-release@v3.1.1'
     '.github/workflows/screenshots.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -118,8 +118,8 @@ dependencies:
         commit: 'sha1-c04864c8440636611d91260c6d4f607989d5d39e'
         owner_id: 210414
         repo_id: 231208785
-    'softprops/action-gh-release@v3.1.0':
-        ref: 'v3.1.0'
-        commit: 'sha1-b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
+    'softprops/action-gh-release@v3.1.1':
+        ref: 'v3.1.1'
+        commit: 'sha1-4b16ca36ffa01f3b44351ceb81325d21f48602d5'
         owner_id: 2242
         repo_id: 204253808
