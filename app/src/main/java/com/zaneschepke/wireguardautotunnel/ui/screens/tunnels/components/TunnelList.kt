@@ -2,7 +2,6 @@ package com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.components
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.ScrollableDefaults
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +40,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
@@ -144,21 +142,8 @@ fun TunnelList(
 
     LazyColumn(
         horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.Top),
         modifier =
             modifier
-                .then(
-                    if (uiState.isReorderMode) Modifier
-                    else
-                        Modifier.pointerInput(Unit) {
-                            detectTapGestures {
-                                if (uiState.tunnels.isEmpty() && uiState.groups.isEmpty()) {
-                                    return@detectTapGestures
-                                }
-                                viewModel.clearSelectedTunnels()
-                            }
-                        },
-                )
                 .overscroll(rememberOverscrollEffect())
                 .appScrollbar(
                     state = lazyListState.scrollIndicatorState,
