@@ -327,7 +327,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Connecté</string>
     <string name="tunnel_state_resolving_dns">Résolution DNS</string>
-    <string name="tunnel_state_handshake_failure">Échec de la négociation</string>
     <string name="tunnel_state_disconnected">Déconnecté</string>
     <string name="tunnel_state_starting">Démarrage</string>
     <string name="status_template">statut : %1$s</string>

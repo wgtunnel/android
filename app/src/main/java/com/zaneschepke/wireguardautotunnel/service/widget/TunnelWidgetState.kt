@@ -40,8 +40,7 @@ data class TunnelWidgetState(
             .let { states ->
                 when {
                     states.isEmpty() -> null
-                    DisplayTunnelState.HandshakeFailure in states ->
-                        DisplayTunnelState.HandshakeFailure
+                    DisplayTunnelState.Failing in states -> DisplayTunnelState.Failing
                     else ->
                         states.firstOrNull { it != DisplayTunnelState.Connected }
                             ?: DisplayTunnelState.Connected

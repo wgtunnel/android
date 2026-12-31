@@ -324,7 +324,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">연결됨</string>
     <string name="tunnel_state_resolving_dns">DNS 리졸브 중</string>
-    <string name="tunnel_state_handshake_failure">핸드셰이크 실패</string>
     <string name="tunnel_state_disconnected">연결 끊김</string>
     <string name="tunnel_state_starting">시작 중</string>
     <string name="status_template">상태: %1$s</string>

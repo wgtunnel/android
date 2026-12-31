@@ -380,7 +380,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Połączono</string>
     <string name="tunnel_state_resolving_dns">Rozwiązywanie DNS</string>
-    <string name="tunnel_state_handshake_failure">Niepowodzenie wymiany potwierdzeń</string>
     <string name="tunnel_state_disconnected">Rozłączono</string>
     <string name="tunnel_state_starting">Uruchamianie</string>
     <string name="status_template">stan: %1$s</string>

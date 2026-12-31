@@ -135,7 +135,7 @@ class AppProvider(
                     if (prefs.showTransfer) tunnel.lastStatsAtMs else 0L,
                     if (prefs.liveUpdatesEnabled) tunnel.uptime else null,
                     // Drives both the failure tint and the failure icon
-                    DisplayTunnelState.from(tunnel) == DisplayTunnelState.HandshakeFailure,
+                    DisplayTunnelState.from(tunnel) == DisplayTunnelState.Failing,
                 )
             }
         return listOf(status.toNotificationComparisonKey(), extrasKey, prefs)

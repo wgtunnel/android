@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import com.dokar.sonner.ToastType
 import com.wgtunnel.backend.autotunnel.UnreachableAction
+import com.wgtunnel.backend.ping.Pinger
 import com.wgtunnel.parser.Config
 import com.wgtunnel.parser.ConfigParseException
 import com.wgtunnel.parser.archive.ConfigArchive
@@ -61,7 +62,6 @@ import com.zaneschepke.wireguardautotunnel.util.extensions.asFileExportName
 import com.zaneschepke.wireguardautotunnel.util.extensions.asStringValue
 import com.zaneschepke.wireguardautotunnel.util.extensions.isFileAccessDenied
 import com.zaneschepke.wireguardautotunnel.util.extensions.saveTunnelsUniquely
-import com.zaneschepke.wireguardautotunnel.util.network.NetworkUtils
 import io.ktor.client.HttpClient
 import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.bodyAsText
@@ -109,7 +109,6 @@ class SharedAppViewModel(
     private val tunnelBackendCoordinator: TunnelBackendCoordinator,
     private val httpClient: HttpClient,
     private val fileUtils: FileUtils,
-    private val networkUtils: NetworkUtils,
     private val appLockManager: AppLockManager,
     private val strictSplitDefaults: StrictSplitDefaults,
 ) : OrbitContainerHost<GlobalAppUiState, GlobalAppUiState, LocalSideEffect>, ViewModel() {
@@ -774,17 +773,11 @@ class SharedAppViewModel(
                         val endpoint = config?.peers?.firstOrNull()?.host
                         val latency =
                             if (endpoint != null) {
-                                try {
-                                    // 3 pings, a single dropped packet on an otherwise reachable
-                                    // server would otherwise show as unreachable. Each tunnel is
-                                    // pinged concurrently, so this doesn't multiply by tunnel count
-                                    (val rttAvg, val isReachable) =
-                                        networkUtils.pingWithStats(endpoint, 3)
-                                    if (isReachable) rttAvg else Double.MAX_VALUE
-                                } catch (_: Exception) {
-                                    ensureActive()
-                                    Double.MAX_VALUE
-                                }
+                                // 3 pings, a single dropped packet on an otherwise reachable
+                                // server would otherwise show as unreachable. Each tunnel is
+                                // pinged concurrently, so this doesn't multiply by tunnel count
+                                val stats = Pinger.ping(endpoint, 3)
+                                if (stats.isReachable) stats.rttAvg else Double.MAX_VALUE
                             } else {
                                 Double.MAX_VALUE
                             }

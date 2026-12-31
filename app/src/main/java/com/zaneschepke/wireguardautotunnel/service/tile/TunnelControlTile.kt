@@ -90,8 +90,7 @@ class TunnelControlTile : TileService() {
         qsTile?.apply {
             state = Tile.STATE_ACTIVE
             val failing = activeConfigs.any {
-                DisplayTunnelState.from(active.getValue(it.id)) ==
-                    DisplayTunnelState.HandshakeFailure
+                DisplayTunnelState.from(active.getValue(it.id)) == DisplayTunnelState.Failing
             }
             setIconRes(if (failing) R.drawable.qs_logo_down else R.drawable.qs_logo)
 

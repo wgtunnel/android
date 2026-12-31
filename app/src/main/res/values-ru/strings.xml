@@ -369,7 +369,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">подключён</string>
     <string name="tunnel_state_resolving_dns">сопоставление DNS</string>
-    <string name="tunnel_state_handshake_failure">ошибка подключения</string>
     <string name="tunnel_state_disconnected">отключён</string>
     <string name="tunnel_state_starting">запуск</string>
     <string name="status_template">статус: %1$s</string>

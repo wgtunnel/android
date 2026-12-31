@@ -313,7 +313,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">已连接</string>
     <string name="tunnel_state_resolving_dns">正在解析 DNS</string>
-    <string name="tunnel_state_handshake_failure">握手失败</string>
     <string name="tunnel_state_disconnected">已断开连接</string>
     <string name="tunnel_state_starting">正在启动</string>
     <string name="status_template">状态：%1$s</string>

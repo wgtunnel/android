@@ -21,7 +21,7 @@ sealed class DisplayTunnelState {
 
     data object Connected : DisplayTunnelState()
 
-    data object HandshakeFailure : DisplayTunnelState()
+    data object Failing : DisplayTunnelState()
 
     data object Disconnecting : DisplayTunnelState()
 
@@ -32,7 +32,7 @@ sealed class DisplayTunnelState {
             EstablishingConnection -> R.string.tunnel_state_establishing_connection
             ResolvingDns -> R.string.tunnel_state_resolving_dns
             Connected -> R.string.tunnel_state_connected
-            HandshakeFailure -> R.string.tunnel_state_handshake_failure
+            Failing -> R.string.tunnel_state_failing
             Disconnecting -> R.string.tunnel_state_disconnecting
         }
 
@@ -43,7 +43,7 @@ sealed class DisplayTunnelState {
             ResolvingDns,
             EstablishingConnection -> Straw
             Connected -> SilverTree
-            HandshakeFailure -> AlertRed
+            Failing -> AlertRed
         }
 
     fun asLocalizedString(context: Context): String {
@@ -58,14 +58,14 @@ sealed class DisplayTunnelState {
             return when {
                 transport is Tunnel.State.Down -> Disconnected
                 transport is Tunnel.State.Stopping -> Disconnecting
-                bootstrap is BootstrapState.Failed -> HandshakeFailure
+                bootstrap is BootstrapState.Failed -> Failing
 
                 bootstrap is BootstrapState.ResolvingDns ||
                     bootstrap is BootstrapState.UpdatingPeers -> ResolvingDns
 
                 transport is Tunnel.State.Up.Healthy -> Connected
 
-                transport is Tunnel.State.Up.HandshakeFailure -> HandshakeFailure
+                transport is Tunnel.State.Up.Unhealthy -> Failing
 
                 else -> EstablishingConnection
             }

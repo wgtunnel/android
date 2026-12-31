@@ -301,7 +301,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Verbunden</string>
     <string name="tunnel_state_resolving_dns">DNS auflösen</string>
-    <string name="tunnel_state_handshake_failure">Handshake Fehler</string>
     <string name="tunnel_state_disconnected">Getrennt</string>
     <string name="tunnel_state_starting">Wird gestartet</string>
     <string name="status_template">Status: %1$s</string>

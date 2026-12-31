@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.wgtunnel.parser.ActivePeer
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
+import com.zaneschepke.wireguardautotunnel.ui.theme.AlertRed
 import com.zaneschepke.wireguardautotunnel.util.extensions.abbreviateKey
 import com.zaneschepke.wireguardautotunnel.util.extensions.toAgoDisplay
 
@@ -55,8 +56,34 @@ fun PeerStatisticsSection(peer: ActivePeer, now: Long, display: DisplaySettings)
                     stringResource(R.string.endpoint_template, it),
                     style = style,
                     color = color,
+                    singleLine = true,
                 )
             }
         }
+
+        if (display.showPeerDetails && peer.health == ActivePeer.Health.UNHEALTHY) {
+            StatText(
+                text = stringResource(R.string.peer_status_template, peer.failingLabel()),
+                style = style,
+                color = AlertRed,
+            )
+        }
     }
+}
+
+@Composable
+private fun ActivePeer.failingLabel(): String {
+    val reason =
+        when (val raw = healthReason) {
+            null -> return stringResource(R.string.tunnel_state_failing)
+            "no_response" -> stringResource(R.string.peer_reason_no_response)
+            "send_unreachable" -> stringResource(R.string.peer_reason_unreachable)
+            "send_address_family" -> stringResource(R.string.peer_reason_address_family)
+            "send_blocked" -> stringResource(R.string.peer_reason_blocked)
+            "send_failed" -> stringResource(R.string.peer_reason_send_failed)
+            "rejected" -> stringResource(R.string.peer_reason_rejected)
+            "busy" -> stringResource(R.string.peer_reason_busy)
+            else -> raw
+        }
+    return stringResource(R.string.peer_failing_reason, reason)
 }

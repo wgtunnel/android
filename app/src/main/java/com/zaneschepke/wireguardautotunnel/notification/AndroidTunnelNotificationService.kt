@@ -100,12 +100,12 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
 
         val anyFailing =
             tunnelNotificationLines.values.any {
-                it.displayState == DisplayTunnelState.HandshakeFailure
+                it.displayState == DisplayTunnelState.Failing
             }
 
         val color =
             if (options.showFailureTint && anyFailing) {
-                DisplayTunnelState.HandshakeFailure.asColor().toArgb()
+                DisplayTunnelState.Failing.asColor().toArgb()
             } else {
                 null
             }

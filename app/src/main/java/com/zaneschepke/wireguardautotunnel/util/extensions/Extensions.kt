@@ -3,8 +3,6 @@ package com.zaneschepke.wireguardautotunnel.util.extensions
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import kotlin.math.pow
-import kotlin.math.roundToInt
 
 fun <T> List<T>.update(index: Int, item: T): List<T> = toMutableList().apply { this[index] = item }
 
@@ -14,11 +12,6 @@ typealias QuickConfig = String
 
 fun <T, R : Comparable<R>> List<T>.isSortedBy(selector: (T) -> R): Boolean {
     return zipWithNext().all { (a, b) -> selector(a) <= selector(b) }
-}
-
-fun Double.round(decimals: Int): Double {
-    val factor = 10.0.pow(decimals)
-    return (this * factor).roundToInt() / factor
 }
 
 fun Instant.toUserFriendlyTimestamp(): String =

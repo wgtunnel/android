@@ -18,7 +18,6 @@ import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelEvents
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.picker.TunnelPickResults
 import com.zaneschepke.wireguardautotunnel.util.FileUtils
-import com.zaneschepke.wireguardautotunnel.util.network.NetworkUtils
 import com.zaneschepke.wireguardautotunnel.viewmodel.AutoTunnelViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.ConfigEditViewModel
 import com.zaneschepke.wireguardautotunnel.viewmodel.DnsViewModel
@@ -79,8 +78,6 @@ val appModule = module {
     single { FileUtils(androidContext(), get(named(Dispatcher.IO))) }
     single<ShortcutManager> { DynamicShortcutManager(androidContext(), get(named(Dispatcher.IO))) }
     singleOf(::SelectedTunnelsRepository)
-
-    single { NetworkUtils(get(named(Dispatcher.IO))) }
 
     viewModelOf(::AutoTunnelViewModel)
     viewModel { [id: Int?] ->

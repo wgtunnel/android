@@ -544,7 +544,7 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Connected</string>
     <string name="tunnel_state_resolving_dns">Resolving DNS</string>
-    <string name="tunnel_state_handshake_failure">Handshake failure</string>
+    <string name="tunnel_state_failing">Failing</string>
     <string name="tunnel_state_disconnected">Disconnected</string>
     <string name="tunnel_state_disconnecting">Disconnecting</string>
     <string name="tunnel_state_starting">Starting</string>
@@ -571,6 +571,15 @@
     <string name="http_proxy_protected_template">http proxy: %1$s (password protected)</string>
     <string name="peer_template">peer: %1$s</string>
     <string name="handshake_template">handshake: %1$s</string>
+    <string name="peer_status_template">status: %1$s</string>
+    <string name="peer_failing_reason">failing (%1$s)</string>
+    <string name="peer_reason_no_response">no response</string>
+    <string name="peer_reason_unreachable">unreachable</string>
+    <string name="peer_reason_address_family">address family not supported</string>
+    <string name="peer_reason_blocked">blocked</string>
+    <string name="peer_reason_send_failed">send failed</string>
+    <string name="peer_reason_rejected">rejected</string>
+    <string name="peer_reason_busy">server busy</string>
 
     <!-- Notification formatting -->
     <string name="notification_tunnel_status_format" translatable="false">%1$s • %2$s</string>

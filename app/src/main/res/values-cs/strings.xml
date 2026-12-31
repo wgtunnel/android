@@ -321,7 +321,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Pripojeno</string>
     <string name="tunnel_state_resolving_dns">Rozpoznávání DNS</string>
-    <string name="tunnel_state_handshake_failure">Selhání handshake </string>
     <string name="tunnel_state_disconnected">Odpojeno</string>
     <string name="tunnel_state_starting">Spouštění </string>
     <string name="status_template">Stav: %1$s</string>

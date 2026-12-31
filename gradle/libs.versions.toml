@@ -10,7 +10,6 @@ jdk = "21"
 accompanist = "0.37.3"
 activityCompose = "1.13.1"
 androidx-junit = "1.3.0"
-icmp4a = "1.0.0"
 koinBom = "4.2.2"
 leakcanaryAndroid = "3.0-alpha-9"
 orbitCompose = "12.0.1"
@@ -51,7 +50,7 @@ ktfmt = "0.29.0"
 licensee = "1.14.1"
 lifecycleViewmodelNavigation3 = "2.11.1"
 sonner = "0.6.0"
-core = "2.0.0"
+core = "2.2.1"
 aboutlibraries = "15.3.0"
 
 [bundles]
@@ -100,7 +99,7 @@ glance = ["androidx-glance-appwidget", "androidx-glance-material3"]
 ui-utilities = ["pin-lock-compose", "qrose", "reorderable", "quickie-foss", "androidx-core-splashscreen", "material-kolor", "colorpicker-compose"]
 
 # Misc utilities
-misc-utilities = ["semver4j", "icmp4a", "kermit"]
+misc-utilities = ["semver4j", "kermit"]
 
 # Appcompat and storage
 androidx-appcompat = ["androidx-appcompat"]
@@ -127,7 +126,6 @@ androidx-compose-manifest = { module = "androidx.compose.ui:ui-test-manifest", v
 androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref = "compose" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
-icmp4a = { module = "com.marsounjan:icmp4a", version.ref = "icmp4a" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }

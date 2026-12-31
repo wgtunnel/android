@@ -330,7 +330,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Konektatuta</string>
     <string name="tunnel_state_resolving_dns">DNSa ebazten</string>
-    <string name="tunnel_state_handshake_failure">Eskuemate-hutsegitea</string>
     <string name="tunnel_state_disconnected">Deskonektatuta</string>
     <string name="tunnel_state_starting">Hasten</string>
     <string name="status_template">egoera: %1$s</string>

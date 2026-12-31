@@ -380,7 +380,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Connesso</string>
     <string name="tunnel_state_resolving_dns">Risoluzione DNS</string>
-    <string name="tunnel_state_handshake_failure">Handshake non riuscito</string>
     <string name="tunnel_state_disconnected">Disconnesso</string>
     <string name="tunnel_state_starting">Avvio in corso</string>
     <string name="status_template">stato: %1$s</string>

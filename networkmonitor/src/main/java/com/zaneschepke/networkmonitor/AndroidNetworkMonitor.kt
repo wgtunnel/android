@@ -750,7 +750,9 @@ class AndroidNetworkMonitor(
                                 fromCaps
                             } else if (appContext.hasRequiredLocationPermissions()) {
                                 log.i { "Reading Wi-Fi details from WifiManager (location access)" }
-                                wifiManager.readWifiInfo().let { (val ssid, val bssid) -> ssid to bssid }
+                                wifiManager.readWifiInfo().let { (val ssid, val bssid) ->
+                                    ssid to bssid
+                                }
                             } else {
                                 null
                             }
@@ -1167,19 +1169,25 @@ class AndroidNetworkMonitor(
                 privateDnsFlow,
                 configurationListener.wifiWithoutInternetAsMobile,
             ) {
-                (val defaultEvent = defaultNetworkEvent, val wifiEvent = wifiNetworkEvent, val ethernetEvent, val physicalDefault, val vpnNetworks),
+                (
+                    val defaultEvent = defaultNetworkEvent,
+                    val wifiEvent = wifiNetworkEvent,
+                    val ethernetEvent,
+                    val physicalDefault,
+                    val vpnNetworks),
                 isAirplaneOn,
                 detectionMethod,
                 (val mode, val hostname),
                 wifiWithoutInternetAsMobile ->
-                (val locationServicesEnabled, val locationPermissionGranted) = when (defaultEvent) {
-                is TransportEvent.Permissions -> defaultEvent.permissions
-                else ->
-                    Permissions(
-                        locationManager?.isLocationServicesEnabled() ?: false,
-                        appContext.hasRequiredLocationPermissions(),
-                    )
-            }
+                (val locationServicesEnabled, val locationPermissionGranted) =
+                    when (defaultEvent) {
+                        is TransportEvent.Permissions -> defaultEvent.permissions
+                        else ->
+                            Permissions(
+                                locationManager?.isLocationServicesEnabled() ?: false,
+                                appContext.hasRequiredLocationPermissions(),
+                            )
+                    }
 
                 // determine default network capabilities and network
                 val [defaultCaps, defaultNetwork] =
@@ -1223,8 +1231,7 @@ class AndroidNetworkMonitor(
                             ethernetEvent.networkCapabilities.hasTransport(
                                 NetworkCapabilities.TRANSPORT_ETHERNET,
                             ) &&
-                            (!defaultMissing ||
-                                networkPresent(ethernetEvent.network)) -> {
+                            (!defaultMissing || networkPresent(ethernetEvent.network)) -> {
                             source = NetworkSource.ETHERNET_CALLBACK
                             ActiveNetwork.Ethernet(
                                 ethernetEvent.network,
@@ -1240,8 +1247,7 @@ class AndroidNetworkMonitor(
                                 wifiEvent.network,
                                 wifiEvent.networkCapabilities,
                             ) &&
-                            (!defaultMissing ||
-                                networkPresent(wifiEvent.network)) &&
+                            (!defaultMissing || networkPresent(wifiEvent.network)) &&
                             !routedOverMobile(
                                 wifiEvent.network,
                                 wifiEvent.networkCapabilities,
@@ -1484,7 +1490,8 @@ class AndroidNetworkMonitor(
         }
 
         // No good cached network, fetch fresh details
-        (val ssid, val bssid, val securityType) = getWifiDetailsByDetectionMethod(detectionMethod, caps)
+        (val ssid, val bssid, val securityType) =
+            getWifiDetailsByDetectionMethod(detectionMethod, caps)
         val fetchedSecurity =
             when (detectionMethod) {
                 DEFAULT if Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
