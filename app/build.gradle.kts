@@ -262,9 +262,6 @@ dependencies {
     implementation(libs.bundles.misc.utilities)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    // Accompanist
-    implementation(libs.bundles.accompanist)
-
     // Lifecycle Compose
     implementation(libs.lifecycle.runtime.compose)
 
