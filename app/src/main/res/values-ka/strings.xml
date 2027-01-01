@@ -6,7 +6,6 @@
     <string name="privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
     <string name="okay">კარგი</string>
     <string name="tunnel_on_ethernet">ტუნელი ეზერნეტისას</string>
-    <string name="prominent_background_location_message">ამ ფუნქციას Wi-Fi SSID მონიტორინგის ჩასართავად ფონური მდებარეობის ნებართვა სჭირდება, მაშინაც კი, როცა აპლიკაცია დახურულია. დამატებითი ინფორმაციისთვის იხილეთ კონფიდენციალურობის პოლიტიკა, რომელიც ბმულზეა მითითებული მხარდაჭერის ეკრანზე.</string>
     <string name="thank_you">მადლობა რომ იყენებთ ვგ ტუნელს!</string>
     <string name="trusted_ssid_value_description">შეიყვანეთ SSID</string>
     <string name="tunnel_name">ტუნელის სახელი</string>
@@ -72,8 +71,5 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">ცოცხალი განახლებები</string>
-    <string name="live_updates_desc">აჩვენებს აქტიური ტუნელის კავშირის მიმდინარეობასა და სტატუსს სტატუსის ზოლზე და ჩაკეტილ ეკრანზე. მოქმედებს, როცა მხოლოდ ერთი ტუნელი მუშაობს</string>
-    <string name="notification_connection_manual">ხელით დაკავშირება</string>
-    <string name="notification_connection_auto">ავტომატური ტუნელი</string>
+    <string name="fallback_tunnels">ტუნელები</string>
 </resources>
