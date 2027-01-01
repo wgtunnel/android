@@ -4,8 +4,6 @@
     <string name="tunnels">Các đường nối</string>
     <string name="tunnel_mobile_data">Tunnel trên dữ liệu di động</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
-    <string name="prominent_background_location_message">Tính năng này yêu cầu quyền truy cập vị trí nền (background location permission) để có thể giám sát SSID Wi-Fi ngay cả khi ứng dụng đang đóng. Để biết thêm chi tiết, vui lòng xem Chính sách quyền riêng tư được liên kết trên màn hình Hỗ trợ.</string>
-    <string name="prominent_background_location_title">Tiết lộ quyền truy cập vị trí nền</string>
     <string name="thank_you">Cảm ơn vì đã sử dụng WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Gửi SSID</string>
     <string name="tunnel_name">Tên tunnel</string>
@@ -21,8 +19,5 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Cập nhật trực tiếp</string>
-    <string name="live_updates_desc">Hiển thị tiến trình và trạng thái kết nối của đường nối đang hoạt động trên thanh trạng thái và màn hình khóa. Áp dụng khi chỉ có một đường nối đang chạy</string>
-    <string name="notification_connection_manual">Kết nối thủ công</string>
-    <string name="notification_connection_auto">Đường nối tự động</string>
+    <string name="fallback_tunnels">Các đường nối</string>
 </resources>
