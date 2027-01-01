@@ -17,7 +17,6 @@
     <string name="allowed_ips">Povolené IP adresy</string>
     <string name="endpoint">Koncový bod</string>
     <string name="name">Název</string>
-    <string name="always_on_vpn_support">Povolit trvalé připojení VPN</string>
     <string name="vpn_on">VPN zapnuto</string>
     <string name="vpn_off">VPN vypnuto</string>
     <string name="create_import">Vytvořit od základu</string>
@@ -42,7 +41,6 @@
     <string name="email_chooser">Poslat email…</string>
     <string name="docs_description">Přečíst si dokumentaci</string>
     <string name="email_description">Poslat mi email</string>
-    <string name="error_ssid_exists">SSID již existuje</string>
     <string name="error_root_denied">Oprávnění root zamítnuto</string>
     <string name="error_no_file_explorer">Není nainstalován žádný průzkumník souborů</string>
     <string name="auto_tunnel_title">Služba automatického tunelování</string>
@@ -100,7 +98,6 @@
     <string name="skip">Přeskočit</string>
     <string name="use_wildcards">Použít zástupné znaky(wildcards) pro názvy</string>
     <string name="learn_more">Zjistit více</string>
-    <string name="wildcards_active">Zástupné znaky (wildcards) aktivní</string>
     <string name="use_root_shell_for_wifi">Použít root shell pro získání Wi-Fi informací, zabrání potřebě oprávnění k poloze</string>
     <string name="start_auto">Spustit auto-tunel</string>
     <string name="stop_auto">Zastavit auto-tunel</string>
@@ -197,7 +194,6 @@
     <string name="use_android_recommended">Použije metodu doporučenou systémem Android pro získání informací o síti Wi-Fi v závislosti na verzi systému Android</string>
     <string name="release_notes">Poznámky k vydání</string>
     <string name="shizuku_not_detected">Shizuku nebyl detekován</string>
-    <string name="sort">Třídit</string>
     <string name="sort_by_name">Seřadit podle názvu</string>
     <string name="sort_by_latency">Seřadit podle latence </string>
     <string name="ping_servers">Ověřit dostupnost serverů</string>
@@ -207,16 +203,12 @@
     <string name="move_up">Posunout nahoru</string>
     <string name="move_down">Přesunout dolů</string>
     <string name="tunnel">tunel</string>
-    <string name="warning">Varování</string>
-    <string name="open_settings">Otevřít nastavení</string>
     <string name="fix">Opravit</string>
     <string name="start">Spustit</string>
     <string name="auto_tunnel_running">Automatický tunel je spuštěn</string>
     <string name="auto_tunnel_not_running">Automatický tunel není spuštěn</string>
     <string name="tunnel_monitoring">Monitorování tunelu</string>
     <string name="backup_success">Úspěšně zazálohováno. %1$s</string>
-    <string name="restore_success">Úspěšně obnoveno. %1$s</string>
-    <string name="restarting_app">Restartování aplikace pro použití změn…</string>
     <string name="restore_failed">Obnovení ze zálohy se nepodařilo.</string>
     <string name="backup_failed">Nepodařilo se vytvořit zálohu.</string>
     <string name="backup_application">Zálohovat data aplikace</string>
@@ -245,7 +237,6 @@
     <string name="comma_separated">Oddělené čárkami</string>
     <string name="server_port">Server:Port</string>
     <string name="new_tunnel">Nový tunel</string>
-    <string name="read_failed">Nepodařilo se přečíst data.</string>
     <string name="config_error_template">Špatná konfigurace. %1$s v umístění: %2$s.</string>
     <string name="ports_must_differ">Selhalo. Proxy servery musí mít různé porty.</string>
     <string name="password_no_spaces">Heslo nesmí obsahovat mezery.</string>
@@ -296,7 +287,6 @@
     <string name="wifi">Wi-Fi</string>
     <string name="network_security_label">Bezpečnost </string>
     <string name="text_too_large_for_qr">Text je příliš velký na zobrazení QR kódu.</string>
-    <string name="all_services_disabled">K provedení této akce je nutné deaktivovat automatické tunelování a tunely.</string>
     <string name="ddns_success_message">Dynamický koncový bod DNS byl úspěšně aktualizován.</string>
     <string name="aovpn_description">Umožnit Android systému spouštět tunely</string>
     <string name="tunnel_boot_description">Spustit výchozí tunel při startu systému</string>
@@ -319,7 +309,6 @@
     <string name="kill_switch">Kill switch</string>
     <string name="translation">Překlad</string>
     <string name="help_translate">Pomozte s překladem aplikace</string>
-    <string name="info">Informace</string>
     <string name="already_donated">Již darováno</string>
     <string name="already_donated_description">Zakáže budoucí výzvy k darování</string>
     <string name="donation_prompt_prefix">Děkujeme, že používáte WG Tunnel! Pokud je to možné, zvažte prosím</string>
@@ -334,7 +323,6 @@
     <string name="copy_from">Zkopírovat z</string>
     <string name="show_system_apps">Zobrazit systémové aplikace</string>
     <string name="hide_system_apps">Skrýt systémové aplikace</string>
-    <string name="split_tunneling_desc">Směrovat vybrané aplikace přes tento tunel nebo mimo něj</string>
     <string name="split_tunnel_all_label">Tunelovat vše</string>
     <string name="split_tunnel_all_desc">Všechny aplikace používají tento tunel</string>
     <string name="split_tunnel_include_label">Tunelovat</string>
@@ -345,10 +333,7 @@
     <string name="select_apps_to_exclude">Vyberte aplikace, které chcete vyloučit</string>
     <string name="split_mode">Režim dělení</string>
     <string name="split_mode_desc">Tunelovat všechny aplikace, nebo vybrat, které aplikace tunelovat či vynechat</string>
-    <string name="global_split_off">Každý tunel používá svůj vlastní seznam aplikací</string>
-    <string name="global_split_applies">Platí pro všechny tunely</string>
     <string name="import_url_description">URL musí být zabezpečené a poskytovat .conf soubor. </string>
-    <string name="export_unsupported">Export není na tomto zařízení podporován </string>
     <string name="export_canceled">Export zrušen </string>
     <string name="initializing">Inicializace…</string>
     <string name="network">Síť </string>
@@ -382,7 +367,6 @@
     <string name="tunnel_state_connected">Pripojeno</string>
     <string name="tunnel_state_resolving_dns">Rozpoznávání DNS</string>
     <string name="tunnel_state_disconnected">Odpojeno</string>
-    <string name="tunnel_state_starting">Spouštění </string>
     <string name="status_template">Stav: %1$s</string>
     <string name="tunnel_details">Podrobnosti tunelu</string>
     <string name="tunnel_details_desc">Vyberte, co se zobrazuje pod běžícím tunelem na hlavní obrazovce</string>
@@ -415,8 +399,6 @@
     <string name="notification_dynamic_dns_message">Tunel %1$s byl aktualizován po změně dynamického DNS </string>
     <!-- Errors -->
     <string name="vpn_permission_required">Vyžadováno oprávnění k VPN </string>
-    <string name="included_apps">%1$s aplikací zahrnuto</string>
-    <string name="excluded_apps">%1$s aplikací vyloučeno </string>
     <plurals name="apps_tunneled">
         <item quantity="one">%d tunelovaná aplikace</item>
         <item quantity="few">%d tunelované aplikace</item>
@@ -469,9 +451,6 @@
     <string name="more_options">Více možností </string>
     <string name="error_socks5_port_unavailable">SOCKS5 port %1$d se už používá.\nProsim vyberte jiný port. </string>
     <string name="error_http_port_unavailable">Port %1$d pro naslouchání HTTP je již obsazen.\nZvolte prosím jiný port.</string>
-    <string name="errors">Chyby</string>
-    <string name="events">Události </string>
-    <string name="app">Aplikace</string>
     <string name="stop_all">Zastavit vše </string>
     <string name="tunnel_state_establishing_connection">Navazování spojení </string>
     <string name="peer_endpoints">Koncové body peer</string>
@@ -492,9 +471,6 @@
     <string name="stop_on_no_internet_desc">Zastavit tunel, pokud zařízení nemá připojení k síti</string>
     <string name="start_on_boot_desc">Zapnout automatický tunel při spuštění zařízení </string>
     <string name="local_logging_desc">Lokální úložiště protokolů s prohlížečem v reálném čase</string>
-    <string name="tunnel_globals_desc">Globální konfigurace má přednost pro všechny tunely</string>
-    <string name="tunnel_configuration">Nastavení tunelu</string>
-    <string name="amnezia_configuration">Nastavení Amnezie</string>
     <string name="app_lock">Zámek aplikace </string>
     <string name="app_shortcuts">Zkratka aplikace</string>
     <string name="app_shortcuts_desc">Přidat rychlou akci k ikoně aplikace</string>
@@ -545,11 +521,8 @@
     <string name="recovery_bounce_delay_desc">Práh selhání handshaku před spuštěním plynulé obnovy</string>
     <string name="unreachable_stop">Zastavit</string>
     <string name="fallback_tunnels">Tunely</string>
-    <string name="now_in_template">Teď i v %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Zjištěn problém s připojením. Obnovování %s…</string>
-    <string name="seamless_recovery_attempt_title">Plynulé obnovení </string>
     <string name="seamless_recovery_attempt_message">Byla zjištěna chyba připojení. Probíhá pokus o automatické obnovení.</string>
-    <string name="local_domain_suffixes">Přípony místních domén</string>
     <string name="domain_suffixes">Doménové přípony</string>
     <string name="encrypted_dns">Šifrované DNS</string>
     <string name="split_dns">Rozdělené DNS</string>
@@ -557,7 +530,6 @@
     <string name="default_dns_desc">Standardní běžné DNS přes tunel s využitím tunelových DNS serverů</string>
     <string name="encrypted_dns_desc">Šifrované DNS skrze tunel pomocí vlastního serveru</string>
     <string name="split_dns_desc">Domény s místní předponou jsou směřovány do systémového DNS, zatímco vše ostatní je tunelováno přes přizpůsobitelné volby</string>
-    <string name="system_dns_only_desc">Všechny DNS dotazy jsou odesílány na systémové DNS servery a obcházejí tunel</string>
     <string name="protocol">Protokol</string>
     <string name="protocol_desc">Přenosový protokol používaný pro DNS požadavky přes tunel</string>
     <string name="tunnel_dns_mode">Režim DNS tunelu</string>
@@ -570,10 +542,8 @@
     <string name="split_suffix_target_tunnel">Tunelové DNS</string>
     <string name="split_suffix_target_desc_system">Doménové přípony směřované do systémového DNS. Všechny ostatní dotazy používají tunelové DNS.</string>
     <string name="split_suffix_target_desc_tunnel">Doménové přípony směřované do tunelového DNS. Všechny ostatní dotazy používají systémové DNS.</string>
-    <string name="split_suffix_target_with_search_domains">%1$s a vyhledávací domény tunelu</string>
     <string name="private_dns_enabled_warning">Soukromé DNS je zapnuté. Pro správné fungování DNS tunelu ho vypněte</string>
     <string name="transit_dns_policy">Tranzitní DNS požadavky</string>
-    <string name="transit_dns_policy_desc">Jak naložit s nešifrovaným DNS požadavkem odeslaným na jiný server než na DNS servery tunelu</string>
     <string name="transit_dns_redirect">Přesměrovat</string>
     <string name="transit_dns_redirect_desc">Zachytí a přesměruje tyto požadavky na nastavené DNS servery a protokol tunelu</string>
     <string name="transit_dns_block">Blokovat</string>
@@ -650,4 +620,5 @@
     <string name="accent_color">Barva zvýraznění</string>
     <string name="use_system_colors">Použít systémové barvy</string>
     <string name="choose_accent_color">Vybrat barvu zvýraznění</string>
+    <string name="split_suffix_target_with_search_domains">%1$s a vyhledávací domény tunelu</string>
 </resources>
