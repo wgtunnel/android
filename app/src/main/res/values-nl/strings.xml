@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="error_file_extension">Bestand is geen .conf of .zip</string>
+    <string name="tunnels">tunnels</string>
     <string name="tunnel_mobile_data">Tunnel bij mobiele data</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="okay">Oke</string>
     <string name="tunnel_on_ethernet">Tunnel bij ethernet</string>
-    <string name="prominent_background_location_message">Deze functie vereist locatierechten om het WiFi SSID te kunnen bepalen. Ook als de applicatie is gesloten. Lees het privacybeleid op het scherm Ondersteuning voor meer informatie.</string>
-    <string name="prominent_background_location_title">Achtergrondlocatievrijgave</string>
     <string name="thank_you">Bedankt voor het gebruiken van WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Verstuur SSID</string>
     <string name="tunnel_name">Tunnelnaam</string>
     <string name="config_changes_saved">Configuratiewijzigingen opgeslagen.</string>
     <string name="public_key">Publieke sleutel</string>
     <string name="addresses">Adres</string>
+    <string name="dns_servers">DNS Servers</string>
     <string name="peer">Peer (extern systeem)</string>
+    <string name="allowed_ips">Toegestane IPs</string>
+    <string name="endpoint">Eindpunt</string>
     <string name="name">Naam</string>
     <string name="always_on_vpn_support">Altijd-aan VPN toestaan</string>
     <string name="vpn_on">VPN aan</string>
     <string name="vpn_off">VPN uit</string>
     <string name="create_import">Nieuw beginnen</string>
     <string name="add_peer">Peer toevoegen</string>
+    <string name="interface_">Interface</string>
     <string name="rotate_keys">Sleutels roteren</string>
     <string name="private_key">Prive sleutel</string>
     <string name="copy_public_key">Publieke sleutel kopiëren</string>
@@ -27,6 +30,7 @@
     <string name="listen_port">Luisterpoort</string>
     <string name="random">(willekeurig)</string>
     <string name="optional">(optioneel)</string>
+    <string name="preshared_key">Pre-shared key</string>
     <string name="seconds">Seconden</string>
     <string name="cancel">Annuleren</string>
     <string name="unknown_error">Onbekende fout opgetreden</string>
@@ -89,6 +93,7 @@
     <string name="native_kill_switch">Ingebouwde onversleuteld verkeer stop</string>
     <string name="allow_lan_traffic">LAN trafiek toestaan</string>
     <string name="bypass_lan_for_kill_switch">Laat LAN verkeer doorgaan door de onversleutelde verkeer stop</string>
+    <string name="stop">Stop</string>
     <string name="splt_tunneling">Gesplitste tunneling</string>
     <string name="show_scripts">Toon scripts</string>
     <string name="pre_up">Vooraleer op</string>
@@ -129,6 +134,7 @@
     <string name="service_running_error">Service niet actief</string>
     <string name="select_all">Selecteer alles</string>
     <string name="export_success">Export gelukt</string>
+    <string name="export_success_downloads">Succesvol geëxporteerd naar Downloads</string>
     <string name="check_for_update">Controleer op update</string>
     <string name="update_check_failed">Controleer op update niet gelukt.</string>
     <string name="checking_for_update">Controleren op updates</string>
@@ -161,8 +167,8 @@
     <string name="auto_tunnel_running">Auto-tunnel is actief</string>
     <string name="auto_tunnel_not_running">Auto-tunnel is niet actief</string>
     <string name="tunnel_monitoring">Tunnel bekijken</string>
-    <string name="backup_success">Backup succesvol.</string>
-    <string name="restore_success">Herstel succesvol.</string>
+    <string name="backup_success">Backup succesvol. %1$s</string>
+    <string name="restore_success">Herstel succesvol. %1$s</string>
     <string name="restarting_app">App wordt herstart om veranderingen in te voeren…</string>
     <string name="restore_failed">Herstel van backup mislukt.</string>
     <string name="backup_failed">Backup maken mislukt.</string>
@@ -180,7 +186,6 @@
     <string name="http_bind_address">HTTP bind adres</string>
     <string name="defaults_to_template">(Standaard is %1$s)</string>
     <string name="dns_settings">DNS instellingen</string>
-    <string name="locked_down">Onveranderbaar</string>
     <string name="system">Systeem</string>
     <string name="comma_separated">Komma gescheiden</string>
     <string name="new_tunnel">Nieuwe tunnel</string>
@@ -203,6 +208,7 @@
     <string name="delete_active_message">Actieve tunnel kan niet worden verwijderd.</string>
     <string name="back">Terug</string>
     <string name="configuration">Configuratie</string>
+    <string name="kernel_wireguard_unsupported">Kernel heeft geen WireGuard ondersteuning (Mist een module of niet in de Kernel gebouwd)</string>
     <string name="about">Over</string>
     <string name="resources">Bronnen</string>
     <string name="review">Beoordeel de app</string>
@@ -218,6 +224,7 @@
     <string name="mobile_data">Mobiele data</string>
     <string name="unknown">Onbekend</string>
     <string name="no_network">Geen netwerk verbonden</string>
+    <string name="network_security_label">Beveiliging</string>
     <string name="text_too_large_for_qr">Tekst is te lang om een QR te tonen.</string>
     <string name="all_services_disabled">Auto-tunnel and tunnels moeten uitgeschakeld zijn om deze actie uit te voeren.</string>
     <string name="ddns_success_message">Het Dynamic DNS endpoint is succesvol bijgewerkt.</string>
@@ -226,7 +233,6 @@
     <string name="tunnel_mapping_description">Tunnels toewijzen op basis van de gewenste Wi-Fi naam</string>
     <string name="monitoring">Opvolging</string>
     <string name="tunnel_running_name_message">Naam kan niet veranderd worden wanneer de tunnel actief is.</string>
-    <string name="lockdown_settings">Lockdown instellingen</string>
     <string name="dual_stack_description">Tunnels moeten IPv4 and IPv6 ondersteunen</string>
     <string name="save_changes">Wijzigingen opslaan</string>
     <string name="restart_message_template">Als u de wijzigingen opslaat, wordt %1$s opnieuw opgestart. Wilt u doorgaan?</string>
@@ -239,12 +245,38 @@
     <string name="donation_prompt_link">het project ondersteunen</string>
     <string name="donation_prompt_suffix">om het gratis te houden en te blijven verbeteren.</string>
     <!-- AmneziaWG 3.0 -->
+    <string name="copy_from">Kopieer van</string>
+    <string name="plain_dns">Normale DNS (port 53)</string>
+    <string name="current_system_dns">Huidige Systeem DNS</string>
+    <string name="dns_error_invalid_url">Ongeldige URL-notatie</string>
+    <string name="dns_error_invalid_scheme">DoH moet HTTPS gebruiken</string>
+    <string name="dns_error_invalid_host">Host mag niet leeg zijn</string>
+    <string name="dns_error_invalid_port">Poort moet tussen 1 en 65535 liggen</string>
+    <string name="dns_error_invalid_ip_or_host">Ongeldig IP-adres of hostnaam</string>
+    <string name="no_system_dns_information">Geen systeem DNS-informatie</string>
+    <string name="private_dns_automatic">Privé DNS: automatisch</string>
+    <string name="no_system_dns_detected">Geen systeem DNS gedetecteerd</string>
     <!-- Tunnel states -->
+    <string name="tunnel_state_connected">Verbonden</string>
+    <string name="tunnel_state_disconnected">Verbinding verbroken</string>
+    <string name="tunnel_state_starting">Starten</string>
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Live-updates</string>
-    <string name="live_updates_desc">Toont de verbindingsvoortgang en status van de actieve tunnel in de statusbalk en op het vergrendelscherm. Geldt wanneer er één tunnel actief is</string>
-    <string name="notification_connection_manual">Handmatige verbinding</string>
-    <string name="notification_connection_auto">Automatische tunnel</string>
+    <string name="vpn_permission_required">
+        VPN-machtiging vereist
+    </string>
+    <string name="strict_split_notice_settings">Instellingen</string>
+    <string name="screen_recording_protection">Schermopname beveiliging</string>
+    <string name="security">Beveiliging</string>
+    <string name="stop_all">Alle stoppen</string>
+    <string name="tunnel_state_establishing_connection">Verbinding tot stand brengen</string>
+    <string name="prefer_ipv6">Voorkeur voor IPv6</string>
+    <string name="restore_ipv6">IPv6 herstellen</string>
+    <string name="no_tunnels_yet">Nog niets te zien hier.</string>
+    <string name="local_proxy">Lokale proxy</string>
+    <string name="unreachable_stop">Stop</string>
+    <string name="fallback_tunnels">tunnels</string>
+    <string name="transit_dns_allow">Sta toe</string>
+    <string name="default_background">Standaard</string>
 </resources>
