@@ -17,7 +17,6 @@
     <string name="allowed_ips">IP yang Diizinkan</string>
     <string name="endpoint">Titik akhir</string>
     <string name="name">Nama</string>
-    <string name="always_on_vpn_support">Izinkan VPN Selalu Aktif</string>
     <string name="vpn_on">VPN aktif</string>
     <string name="vpn_off">VPN nonaktif</string>
     <string name="create_import">Buat dari awal</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Kirim email…</string>
     <string name="docs_description">Baca dokumentasi</string>
     <string name="email_description">Kirim email kepada saya</string>
-    <string name="error_ssid_exists">SSID sudah ada</string>
     <string name="error_root_denied">Shell root ditolak</string>
     <string name="error_no_file_explorer">Tidak ada pengelola file yang terpasang</string>
     <string name="auto_tunnel_title">Layanan terowongan otomatis</string>
@@ -90,7 +88,6 @@
     <string name="skip">Lewati</string>
     <string name="use_wildcards">Gunakan wildcard nama</string>
     <string name="learn_more">Pelajari lebih lanjut</string>
-    <string name="wildcards_active">Wildcard aktif</string>
     <string name="use_root_shell_for_wifi">Gunakan shell root untuk mendapatkan informasi Wi-Fi, sehingga tidak memerlukan izin lokasi</string>
     <string name="start_auto">Mulai terowongan otomatis</string>
     <string name="stop_auto">Hentikan terowongan otomatis</string>
@@ -162,21 +159,16 @@
     <string name="use_android_recommended">Gunakan metode yang direkomendasikan Android untuk mendapatkan informasi Wi-Fi, berdasarkan versi Android</string>
     <string name="release_notes">Catatan rilis</string>
     <string name="shizuku_not_detected">Shizuku tidak terdeteksi</string>
-    <string name="sort">Urutkan</string>
     <string name="drag_handle">Pegangan Seret</string>
     <string name="move_up">Pindah ke Atas</string>
     <string name="move_down">Pindah ke Bawah</string>
     <string name="tunnel">terowongan</string>
-    <string name="warning">Peringatan</string>
-    <string name="open_settings">Buka Pengaturan</string>
     <string name="fix">Perbaiki</string>
     <string name="start">Mulai</string>
     <string name="auto_tunnel_running">Terowongan otomatis sedang berjalan</string>
     <string name="auto_tunnel_not_running">Terowongan otomatis tidak berjalan</string>
     <string name="tunnel_monitoring">Pemantauan terowongan</string>
     <string name="backup_success">Pencadangan berhasil. %1$s</string>
-    <string name="restore_success">Pemulihan berhasil. %1$s</string>
-    <string name="restarting_app">Memulai ulang aplikasi untuk menerapkan perubahan…</string>
     <string name="restore_failed">Gagal memulihkan dari cadangan.</string>
     <string name="backup_failed">Gagal membuat cadangan.</string>
     <string name="backup_application">Cadangkan data aplikasi</string>
@@ -199,7 +191,6 @@
     <string name="system">Sistem</string>
     <string name="comma_separated">Dipisahkan dengan koma</string>
     <string name="new_tunnel">Terowongan baru</string>
-    <string name="read_failed">Gagal membaca data.</string>
     <string name="config_error_template">Konfigurasi buruk. %1$s pada lokasi: %2$s.</string>
     <string name="ports_must_differ">Gagal. Proksi harus memiliki port yang berbeda.</string>
     <string name="password_no_spaces">Kata sandi tidak boleh mengandung spasi.</string>
@@ -240,7 +231,6 @@
     <string name="unknown">Tidak dikenal</string>
     <string name="no_network">Tidak ada jaringan yang terhubung</string>
     <string name="text_too_large_for_qr">Teks terlalu besar untuk ditampilkan sebagai QR.</string>
-    <string name="all_services_disabled">Terowongan otomatis dan terowongan harus dinonaktifkan untuk melakukan tindakan ini.</string>
     <string name="ddns_success_message">Titik akhir DNS dinamis berhasil diperbarui.</string>
     <string name="aovpn_description">Mengizinkan Android memulai terowongan</string>
     <string name="tunnel_boot_description">Mulai terowongan bawaan saat booting</string>
