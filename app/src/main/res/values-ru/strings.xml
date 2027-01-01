@@ -6,8 +6,6 @@
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="okay">Хорошо</string>
     <string name="tunnel_on_ethernet">Туннелирование через Ethernet</string>
-    <string name="prominent_background_location_message">Эта функция требует фоновый доступ к местоположению для отслеживания имён сетей Wi-Fi, даже когда приложение закрыто. Для получения дополнительной информации, прочтите политику конфиденциальности на экране поддержки.</string>
-    <string name="prominent_background_location_title">Фоновое отслеживание местоположения</string>
     <string name="thank_you">Благодарим вас за использование WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Отправить SSID</string>
     <string name="tunnel_name">Имя туннеля</string>
@@ -23,9 +21,11 @@
     <string name="vpn_on">VPN вкл.</string>
     <string name="vpn_off">VPN откл.</string>
     <string name="create_import">Создать с нуля</string>
+    <string name="source_clipboard">Буфер обмена</string>
     <string name="add_peer">Добавить узел</string>
     <string name="interface_">Интерфейс</string>
     <string name="rotate_keys">Обновить ключи</string>
+    <string name="rotate_keys_confirm">Сгенерировать новый приватный ключ? Туннель перестает подключаться, пока сервер не получит новый открытый ключ.</string>
     <string name="private_key">Закрытый ключ</string>
     <string name="copy_public_key">Копировать открытый ключ</string>
     <string name="base64_key">Ключ в base64</string>
@@ -87,9 +87,11 @@
     <string name="language">Язык</string>
     <string name="display_theme">Тема</string>
     <string name="trusted_wifi_names">Доверенные сети Wi-Fi</string>
+    <string name="trusted_wifi_desc">Имена сетей Wi-Fi, отключающие туннель</string>
     <string name="add_wifi_name">Добавить сеть Wi-Fi</string>
     <string name="primary_tunnel">Основной туннель</string>
     <string name="entry_tunnel">Входной туннель</string>
+    <string name="exit_tunnel">Выйти из туннеля</string>
     <string name="entry_tunnel_desc">Направлять этот туннель через другой туннель.</string>
     <string name="entry_tunnel_none">Нет</string>
     <string name="entry_tunnel_none_desc">Использовать этот туннель самостоятельно.</string>
@@ -196,7 +198,9 @@
     <string name="release_notes">Примечания к выпуску</string>
     <string name="shizuku_not_detected">Shizuku не найден</string>
     <string name="sort">Сортировка</string>
+    <string name="sort_by_name">Сортировка по имени</string>
     <string name="sort_by_latency">Сортировка по задержке</string>
+    <string name="ping_servers">Проверка отклика серверов</string>
     <string name="pinging_servers">Проверка отклика серверов…</string>
     <string name="ping_unreachable">недоступен</string>
     <string name="drag_handle">Перетаскивание</string>
@@ -234,7 +238,6 @@
     <string name="http_bind_address">Адрес привязки HTTP</string>
     <string name="defaults_to_template">(по умолчанию к %1$s)</string>
     <string name="dns_settings">Настройки DNS</string>
-    <string name="locked_down">Заблокировано</string>
     <string name="system">Системный</string>
     <string name="doh">DNS через HTTPS (DoH)</string>
     <string name="doh_desc">Получить через DNS-over-HTTPS</string>
@@ -250,11 +253,12 @@
     <string name="mimic_quic">Имитировать QUIC</string>
     <string name="mimic_dns">Имитировать DNS</string>
     <string name="mimic_sip">Имитировать SIP</string>
+    <string name="mimic_stun">Имитация STUN</string>
     <string name="active_tunnel_update_failed">Невозможно обновить активный туннель</string>
     <string name="ddns_auto_update">Динамический DNS</string>
     <string name="ddns_auto_update_description">Автоматически обновлять IP-адрес сервера при его изменении</string>
     <string name="mode_disabled_template">Функция недоступна в режиме %1$s.</string>
-    <string name="lockdown">Блокировка</string>
+    <string name="lockdown">Экстренное отключение</string>
     <string name="donate_title">Сделать пожертвование</string>
     <string name="crypto">Криптовалютные адреса</string>
     <string name="github_sponsors">Спонсоры GitHub</string>
@@ -277,7 +281,7 @@
     <string name="other">Другое</string>
     <string name="options">Параметры</string>
     <string name="general">Общие</string>
-    <string name="multihop">Каскад</string>
+    <string name="multihop">Цепочка</string>
     <string name="networks">Сети</string>
     <string name="preferred_tunnel_label">Предпочтительный туннель: </string>
     <string name="preferred_tunnel">Предпочтительный туннель</string>
@@ -290,17 +294,20 @@
     <string name="unknown">Неизвестно</string>
     <string name="no_network">Нет подключения к сети</string>
     <string name="wifi">Wi-Fi</string>
+    <string name="network_security_label">Безопасность</string>
     <string name="text_too_large_for_qr">Текст слишком большой для отображения QR-кода.</string>
     <string name="all_services_disabled">Для выполнения этого действия необходимо отключить автотуннелирование и туннели.</string>
     <string name="ddns_success_message">Точка подключения динамического DNS успешно обновлена.</string>
     <string name="aovpn_description">Разрешить Android запускать туннели</string>
     <string name="tunnel_boot_description">Запускать основной туннель при загрузке</string>
     <string name="remote_key">Ключ доступа</string>
+    <string name="rotate_remote_key">Обновить ключ</string>
+    <string name="remote_key_rotated">Удалённый ключ обновлён</string>
     <string name="tunnel_mapping_description">Сопоставлять туннели по имени сети Wi-Fi</string>
     <string name="monitoring">Отслеживание</string>
     <string name="tunnel_running_name_message">Невозможно изменить имя, пока туннель активен.</string>
     <string name="metered_tunnel">Тарифицируемый туннель</string>
-    <string name="lockdown_settings">Настройки блокировки</string>
+    <string name="lockdown_settings">Экстренное отключение</string>
     <string name="dual_stack">Двухуровневое</string>
     <string name="dual_stack_description">Туннели должны поддерживать IPv4 и IPv6</string>
     <string name="save_changes">Сохранить изменения</string>
@@ -325,8 +332,11 @@
     <string name="special_junk_packet">Специальный «мусорный» пакет</string>
     <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Копировать из…</string>
-    <string name="split_tunneling">Раздельное туннелирование</string>
+    <string name="show_system_apps">Показать системные приложения</string>
+    <string name="hide_system_apps">Скрыть системные приложения</string>
     <string name="split_tunneling_desc">Перенаправление трафика определённых приложений через туннель или в обход него</string>
+    <string name="split_tunnel_all_label">Все в туннель</string>
+    <string name="split_tunnel_all_desc">Все приложения направляются в туннель</string>
     <string name="split_tunnel_include_label">Туннель</string>
     <string name="split_tunnel_include_desc">Выбранные приложения будут перенаправлены в туннель, а все остальные не будут перенаправляться</string>
     <string name="split_tunnel_exclude_label">Обход</string>
@@ -334,7 +344,9 @@
     <string name="select_apps_to_include">Выбор включаемых приложений</string>
     <string name="select_apps_to_exclude">Выбор исключаемых приложений</string>
     <string name="split_mode">Режим разделения</string>
-    <string name="split_mode_desc">Выбранные приложения используют туннель или обходят его</string>
+    <string name="split_mode_desc">Направлять в туннель все приложения или выбрать, для каких приложений использовать туннель, а для каких — нет</string>
+    <string name="global_split_off">Свой список приложений для каждого туннеля</string>
+    <string name="global_split_applies">Применяется ко всем туннелям</string>
     <string name="import_url_description">URL должен быть безопасным и ссылаться на файл .conf.</string>
     <string name="export_unsupported">Экспорт не поддерживается на данном устройстве</string>
     <string name="export_canceled">Экспорт отменён</string>
@@ -360,7 +372,7 @@
     <string name="dns_error_invalid_port">Номер порта должен быть в диапазоне от 1 до 65535</string>
     <string name="dns_error_invalid_ip_or_host">Неправильный IP-адрес или имя хоста</string>
     <string name="dns_endpoint_label">DNS-сервер туннеля</string>
-    <string name="dns_endpoint_hint">IP, имя хоста или URL DoH</string>
+    <string name="dns_endpoint_hint">IP, имя хоста или URL DoH (user:pass@ для авторизации)</string>
     <string name="no_system_dns_information">Нет информации о системном DNS</string>
     <string name="private_dns_automatic">Частный DNS: автовыбор</string>
     <string name="private_dns_hostname">Частный DNS: имя хоста (%1$s)</string>
@@ -372,6 +384,17 @@
     <string name="tunnel_state_disconnected">отключён</string>
     <string name="tunnel_state_starting">запуск</string>
     <string name="status_template">статус: %1$s</string>
+    <string name="tunnel_details">Подробности туннеля</string>
+    <string name="tunnel_details_desc">Что показывать под запущенным туннелем на главном экране</string>
+    <string name="detail_status">Статус</string>
+    <string name="detail_status_desc">Подключён ли туннель, выполняется ли подключение или возникли проблемы</string>
+    <string name="detail_uptime">Время работы</string>
+    <string name="detail_uptime_desc">Время работы туннеля</string>
+    <string name="detail_recovery_attempts">Попытки восстановления</string>
+    <string name="detail_peer_desc">Сокращённый открытый ключ каждого пира, объём переданных данных и время последнего рукопожатия</string>
+    <string name="detail_proxy">Адреса прокси</string>
+    <string name="detail_proxy_desc">Локальные SOCKS5 и HTTP адреса в прокси-режиме</string>
+    <string name="recovery_attempts_template">попытки восстановления: %1$d</string>
     <string name="uptime_template">работает: %1$s</string>
     <string name="socks5_proxy_template">socks5-прокси: %1$s</string>
     <string name="socks5_proxy_protected_template">socks5-прокси: %1$s (с паролем)</string>
@@ -379,6 +402,8 @@
     <string name="http_proxy_protected_template">http-прокси: %1$s (с паролем)</string>
     <string name="peer_template">узел: %1$s</string>
     <string name="handshake_template">подключение: %1$s</string>
+    <string name="peer_status_template">статус: %1$s</string>
+    <string name="peer_reason_unreachable">недоступен</string>
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <string name="ipv4_fallback">Возврат на IPv4</string>
@@ -391,8 +416,37 @@
     <string name="vpn_permission_required">Требуется разрешение VPN</string>
     <string name="included_apps">Включено приложений: %1$s</string>
     <string name="excluded_apps">Исключено приложений: %1$s</string>
-    <string name="error">Ошибка</string>
+    <plurals name="apps_tunneled">
+        <item quantity="one">%d приложение направляется в туннель</item>
+        <item quantity="few">%d приложения направляются в туннель</item>
+        <item quantity="many">%d приложений направляются в туннель</item>
+        <item quantity="other">%d приложений направляются в туннель</item>
+    </plurals>
+    <plurals name="apps_bypassed">
+        <item quantity="one">%d приложение обходит туннель</item>
+        <item quantity="few">%d приложения обходят туннель</item>
+        <item quantity="many">%d приложений обходят туннель</item>
+        <item quantity="other">%d приложений обходят туннель</item>
+    </plurals>
+    <string name="all_apps_tunneled">Все приложения направляются в туннель</string>
+    <string name="managed_globally_detail">%1$s · Общее управление</string>
+    <string name="managed_globally">Общее управление</string>
+    <string name="split_override_notice">Список хранит записи, не использующиеся, пока включено общее раздельное туннелирование.</string>
+    <string name="global_override_notice">Список хранит записи, не использующиеся, пока включены соответствующие общие настройки.</string>
+    <string name="none">Нет</string>
     <string name="tunnel_globals">Общие настройки туннелей</string>
+    <string name="privacy_and_censorship">Конфиденциальность и цензура</string>
+    <string name="packet_ttl_desc">Скрывает раздачу по hotspot. Значение 65 подходит большинству операторов</string>
+    <string name="packet_ttl_custom">Пользовательский</string>
+    <string name="packet_ttl_custom_value">Пользовательский (%1$d)</string>
+    <string name="system_default">Системный</string>
+    <string name="strict_split_notice_settings">Настройки</string>
+    <string name="amnezia_for_all_tunnels">Amnezia для всех туннелей</string>
+    <string name="amnezia_for_all_tunnels_desc">Использовать одни и те же параметры Amnezia на каждом туннеле</string>
+    <string name="amnezia_options_saved_until_enabled">Эти параметры сохранены, но не используются, пока не включена функция «Amnezia для всех туннелей»</string>
+    <string name="monitoring_and_recovery">Мониторинг и восстановление</string>
+    <string name="global_tunnel_dns">DNS серверы для всех туннелей</string>
+    <string name="global_tunnel_dns_desc">Заменить DNS-серверы каждого туннеля на этот список</string>
     <string name="screen_recording_protection">Защита от записи</string>
     <string name="security">Безопасность</string>
     <string name="statistics">Статистика</string>
@@ -421,10 +475,14 @@
     <string name="restore_ipv6">Восстановить IPv6</string>
     <string name="restore_ipv6_desc">Пытаться восстановить подключение по IPv6, если туннель исправен и подключён к сети с поддержкой IPv6</string>
     <string name="no_tunnels_yet">Здесь пока ничего нет…</string>
+    <string name="no_logs_yet">Журналов пока нет</string>
+    <string name="logs_empty_hint">Журналы появляются здесь, пока включено локальное ведение журналов</string>
+    <string name="no_tunnels_title">Пока нет туннелей</string>
+    <string name="getting_started_client_hint">WG Tunnel не предоставляет VPN-серверы. Добавьте конфиг WireGuard от VPN-провайдера или от собственного сервера.</string>
+    <string name="getting_started_guide">Руководство для начинающих</string>
     <string name="metered_tunnel_desc">Отметить туннель как тарифицируемый, чтобы приложения работали с ним как в сотовой сети</string>
     <string name="local_proxy">Локальный прокси</string>
     <string name="local_proxy_desc">Открыть туннель как локальный прокси-сервер SOCKS5/HTTP</string>
-    <string name="lockdown_desc">Блокировать весь трафик, не проходящий через туннель</string>
     <string name="vpn_desc">Стандартный системный режим VPN</string>
     <string name="stop_on_no_internet_desc">Останавливать туннель, когда устройство не подключено к сети</string>
     <string name="start_on_boot_desc">Запускать автоматический туннель автоматически при загрузке</string>
@@ -432,9 +490,7 @@
     <string name="tunnel_globals_desc">Глобальные изменения конфигурации для всех туннелей</string>
     <string name="tunnel_configuration">Конфигурация туннеля</string>
     <string name="amnezia_configuration">Настройки Amnezia</string>
-    <string name="screen_recording_protection_desc">Блокировать запись экрана, содержащего приватные данные</string>
     <string name="app_lock">Защита приложения</string>
-    <string name="app_lock_desc">Использовать PIN-код для доступа к приложению</string>
     <string name="app_shortcuts">Ярлыки приложения</string>
     <string name="app_shortcuts_desc">Добавить быстрые действия к значку приложения</string>
     <string name="remote_control">Внешнее управление</string>
@@ -447,7 +503,9 @@
     <string name="restore">Восстановление</string>
     <string name="hide_password">Скрыть пароль</string>
     <string name="restore_failed_wrong_password">Восстановление не выполнено: неправильный пароль</string>
-    <string name="restore_failed_invalid_file">Восстановление не выполнено: выберите правильный файл резервной копии (.sqlite3 или .sqlite3.aes)</string>
+    <string name="restore_failed_invalid_file">Восстановление не выполнено: выберите правильный файл резервной копии (.zip, .sqlite3 или .sqlite3.aes)</string>
+    <string name="restore_failed_newer_version">Восстановление не выполнено: резервная копия создана в более новой версии приложения</string>
+    <string name="backup_saved_downloads">Резервная копия сохранена в папке «Download» под именем %1$s</string>
     <string name="error_invalid_config_url">Ссылка вернула неправильный файл конфигурации. Убедитесь, что используете прямой URL для скачивания.</string>
     <string name="local_network_permission_title">Требуется доступ к локальной сети</string>
     <string name="local_network_permission_intro">WG Tunnel требуется доступ к локальной сети, чтобы некоторые функции работали должным образом.</string>
@@ -466,6 +524,7 @@
     <string name="wildcard_wifi_desc">Поддержка *, ? и ! для чёрного списка</string>
     <string name="invalid_bssid_format">Неправильный формат BSSID</string>
     <string name="trusted_bssid">Доверенный BSSID</string>
+    <string name="trusted_bssid_desc">Точки доступа, отключающие туннель</string>
     <string name="wildcard_bssid_desc">Поддержка * и ! для чёрного списка</string>
     <string name="captive_portal_desc">Туннели остаются отключёнными до прохождения портала авторизации</string>
     <string name="add_bssid">Добавить BSSID</string>
@@ -479,6 +538,8 @@
     <string name="tunnel_recovery">Восстановление туннеля</string>
     <string name="recovery_bounce_delay">Задержка восстановления</string>
     <string name="recovery_bounce_delay_desc">Время ожидания ответа перед автоматическим восстановлением</string>
+    <string name="unreachable_stop">Отключить</string>
+    <string name="fallback_tunnels">Туннели</string>
     <string name="now_in_template">Теперь в разделе «%1$s»</string>
     <string name="snackbar_seamless_recovery_attempt">Обнаружена проблема соединения. Восстановление %s…</string>
     <string name="seamless_recovery_attempt_title">Восстановление туннеля</string>
@@ -504,6 +565,7 @@
     <string name="split_suffix_target_tunnel">Туннельный DNS</string>
     <string name="split_suffix_target_desc_system">Доменные суффиксы маршрутизируются через системный DNS. Все остальные запросы используют туннельный DNS.</string>
     <string name="split_suffix_target_desc_tunnel">Доменные суффиксы маршрутизируются через туннельный DNS. Все остальные запросы используют системный DNS.</string>
+    <string name="split_suffix_target_with_search_domains">%1$s и домены поиска туннеля</string>
     <string name="private_dns_enabled_warning">Включён частный DNS. Отключите его, чтобы туннельный DNS работал правильно.</string>
     <string name="transit_dns_policy">Транзитные DNS-запросы</string>
     <string name="transit_dns_policy_desc">Обработка обычных DNS-запросов, отправленные на сервер, отличный туннельного DNS</string>
@@ -532,6 +594,7 @@
     <string name="notification_recovery_format">Попытки восстановления: %1$d</string>
     <string name="notification_failure_tint">Предупреждение подключения</string>
     <string name="notification_failure_tint_desc">Окрашивать значок уведомления, когда в туннеле происходит сбой подключения</string>
+    <string name="errors_channel_name">Ошибки</string>
     <string name="add_group">Добавить группу</string>
     <string name="group_name">Имя группы</string>
     <string name="rename_group">Переименовать группу</string>
@@ -576,20 +639,10 @@
         <item quantity="many">Переместить %d туннелей</item>
         <item quantity="other">Переместить %d туннелей</item>
     </plurals>
-    <string name="advanced">Дополнительно</string>
-    <string name="privacy_and_censorship">Конфиденциальность и обход блокировок</string>
-    <string name="strict_split_tunnel">Строгое раздельное туннелирование</string>
-    <string name="strict_split_tunnel_desc">Не позволять приложениям, работающим в обход VPN, использовать туннель и узнавать IP-адрес вашего сервера</string>
-    <string name="strict_split_notice_title">Строгое раздельное туннелирование включено</string>
-    <string name="strict_split_notice_body">Приложения, работающие в обход VPN, больше не могут отправлять трафик через туннель, чтобы узнать IP-адрес вашего VPN-сервера. По этому адресу VPN можно обнаружить и заблокировать.</string>
-    <string name="strict_split_notice_limits">Пинг через туннель работать не будет, а трафик неопознанных приложений будет блокироваться. Отключить функцию можно в настройках, в разделе «Дополнительно».</string>
-    <string name="strict_split_notice_settings">Настройки</string>
-    <string name="strict_split_suggest_title">Включить строгое раздельное туннелирование?</string>
-    <string name="strict_split_suggest_body">Приложения, работающие в обход VPN, могут отправлять трафик через туннель, чтобы узнать IP-адрес вашего VPN-сервера. По этому адресу VPN можно обнаружить и заблокировать. Строгое раздельное туннелирование это предотвращает.</string>
-    <string name="strict_split_suggest_limits">Пинг через туннель работать не будет, а трафик неопознанных приложений будет блокироваться. Активные туннели переподключатся, чтобы применить настройку.</string>
-    <string name="strict_split_suggest_enable">Включить</string>
-    <string name="no_thanks">Нет, спасибо</string>
-    <string name="sections_and_more">%1$s и другое</string>
-    <string name="state_on">Вкл.</string>
-    <string name="state_off">Выкл.</string>
+    <string name="widget_kill_switch">Экстренное отключение</string>
+    <string name="theme">Тема</string>
+    <string name="default_background">По умолчанию</string>
+    <string name="accent_color">Акцентный цвет</string>
+    <string name="use_system_colors">Использовать системные цвета</string>
+    <string name="choose_accent_color">Выбрать цвет акцента</string>
 </resources>
