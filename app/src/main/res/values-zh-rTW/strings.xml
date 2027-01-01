@@ -17,7 +17,6 @@
     <string name="allowed_ips">允許的 IP</string>
     <string name="endpoint">終端點</string>
     <string name="name">名稱</string>
-    <string name="always_on_vpn_support">允許永久連線的 VPN</string>
     <string name="vpn_on">VPN 已開啟</string>
     <string name="vpn_off">VPN 已關閉</string>
     <string name="create_import">手動建立</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">發送電子郵件…</string>
     <string name="docs_description">閱讀文件</string>
     <string name="email_description">給作者寄電子郵件</string>
-    <string name="error_ssid_exists">SSID 已經存在</string>
     <string name="error_root_denied">無法取得 root 權限</string>
     <string name="error_no_file_explorer">未安裝任何檔案管理器</string>
     <string name="auto_tunnel_title">自動隧道管理服務</string>
@@ -90,7 +88,6 @@
     <string name="skip">略過</string>
     <string name="use_wildcards">SSID 使用萬用字元</string>
     <string name="learn_more">了解更多</string>
-    <string name="wildcards_active">啟用萬用字元</string>
     <string name="use_root_shell_for_wifi">透過 root 權限取得 Wi-Fi 資訊，避免需要位置存取權</string>
     <string name="start_auto">開始自動隧道管理</string>
     <string name="stop_auto">停止自動隧道管理</string>
@@ -164,21 +161,16 @@
     <string name="use_android_recommended">使用基於 Android 版本而不同的推薦方法取得 Wi-Fi 資訊</string>
     <string name="release_notes">發行說明</string>
     <string name="shizuku_not_detected">偵測不到 Shizuku</string>
-    <string name="sort">排序</string>
     <string name="drag_handle">拖曳操作</string>
     <string name="move_up">向上移動</string>
     <string name="move_down">向下移動</string>
     <string name="tunnel">隧道</string>
-    <string name="warning">警告</string>
-    <string name="open_settings">開啟設定</string>
     <string name="fix">修復</string>
     <string name="start">啟動</string>
     <string name="auto_tunnel_running">自動隧道管理正在執行</string>
     <string name="auto_tunnel_not_running">自動隧道管理未執行</string>
     <string name="tunnel_monitoring">隧道監測</string>
     <string name="backup_success">備份成功。%1$s</string>
-    <string name="restore_success">還原成功。 %1$s</string>
-    <string name="restarting_app">正在重啟應用程式以應用變更…</string>
     <string name="restore_failed">還原備份失敗。</string>
     <string name="backup_failed">建立備份失敗。</string>
     <string name="backup_application">備份應用程式資料</string>
@@ -202,7 +194,6 @@
     <string name="comma_separated">以逗號分隔</string>
     <string name="server_port">伺服器:連接埠</string>
     <string name="new_tunnel">新隧道</string>
-    <string name="read_failed">讀取資料失敗。</string>
     <string name="config_error_template">錯誤組態。%2$s 的 %1$s。</string>
     <string name="ports_must_differ">失敗。代理必須具有不同連接埠。</string>
     <string name="password_no_spaces">密碼不能含有空格。</string>
@@ -243,7 +234,6 @@
     <string name="unknown">未知</string>
     <string name="no_network">沒有連上網路</string>
     <string name="text_too_large_for_qr">文字大小過大無法顯示 QR code。</string>
-    <string name="all_services_disabled">執行此操作必須停用自動隧道管理及所有隧道。</string>
     <string name="ddns_success_message">動態 DNS 終端點已更新成功。</string>
     <string name="aovpn_description">允許 Android 系統啟動隧道</string>
     <string name="tunnel_boot_description">開機時啟動預設隧道</string>
@@ -258,7 +248,6 @@
     <string name="_continue">繼續</string>
     <string name="translation">翻譯</string>
     <string name="help_translate">協助翻譯此應用程式</string>
-    <string name="info">資訊</string>
     <string name="already_donated">已捐款</string>
     <string name="already_donated_description">停用未來的捐款提示</string>
     <string name="donation_prompt_prefix">感謝使用 WG Tunnel！如果您可以，請考慮</string>
