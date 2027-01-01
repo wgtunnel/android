@@ -16,7 +16,6 @@
     <string name="peer">Par</string>
     <string name="allowed_ips">IPs Permitidos</string>
     <string name="name">Nome</string>
-    <string name="always_on_vpn_support">Permitir VPN sempre ligada</string>
     <string name="vpn_on">VPN ligada</string>
     <string name="vpn_off">VPN desligada</string>
     <string name="create_import">Criar do zero</string>
@@ -38,7 +37,6 @@
     <string name="email_chooser">Enviar um email…</string>
     <string name="docs_description">Ler a documentação</string>
     <string name="email_description">Me envie um email</string>
-    <string name="error_ssid_exists">SSID já existe</string>
     <string name="error_root_denied">Shell Root negado</string>
     <string name="error_no_file_explorer">Nenhum explorador de ficheiros instalado</string>
     <string name="auto_tunnel_title">Serviço de Auto-túnel</string>
@@ -82,7 +80,6 @@
     <string name="skip">Pular</string>
     <string name="use_wildcards">Usar nomes coringas</string>
     <string name="learn_more">Saber mais</string>
-    <string name="wildcards_active">Wildcards ativos</string>
     <string name="use_root_shell_for_wifi">Obter o nome do Wi-Fi através do shell root</string>
     <string name="start_auto">Iniciar túnel automático</string>
     <string name="stop_auto">Pausar túnel automático</string>
