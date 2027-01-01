@@ -1,17 +1,20 @@
-WG Tunnel 是一款兼顾简洁易用与功能强大的 WireGuard VPN 客户端，既适合普通用户，也能满足高级用户的需求。
-无论您只是想自动管理 VPN 连接，还是作为高级用户有更复杂的隐私需求，WG Tunnel 都能满足您的需求。
+WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
 
-功能：
+WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
 
-- **自动隧道：** 根据设备当前连接的网络信息自动启用隧道。
-- **延迟端点初始化：** 在隧道建立后再安全地解析端点并更新节点，以提高启动时的可靠性并增强防泄漏保护。
-- **握手监测：** 实时监测握手状态，及时反馈隧道健康状况。
-- **AmneziaWG 支持：** 完整支持 AmneziaWG 2.0，提供强大的抗审查能力。
-- **分流：** 灵活支持仅让特定应用或网络流量通过 VPN。
-- **本地代理模式：** 通过本地 SOCKS5 或 HTTP 代理将 WireGuard 隧道提供给浏览器或防火墙应用（如 AdGuard）使用。
-- **锁定模式：** 高级应用内 Kill Switch 功能，在隧道关闭时阻止所有流量。
-- **快捷控制：** 提供快速设置磁贴和主屏幕快捷方式，方便快速切换。
-- **远程控制支持：** 支持基于 Intent 的自动化，通过自动化应用（如 Tasker）控制隧道和自动隧道功能。
-- **动态 DNS 处理：** 在服务器 IP 地址发生变化时自动检测并更新端点，无需重启。
-- **IPv6 端点：** 根据网络状况自动升级到 IPv6 端点或回退到 IPv4，无需重启。
-- **Android TV 支持：** 在 Android TV 上完整支持几乎所有功能。
+Features
+
+• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
+• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
+• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
+• Multihop: Send a tunnel through another tunnel, on your device.
+• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
+• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
+• Split tunneling: Choose which apps use the tunnel.
+• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+
+Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+
+See every feature at wgtunnel.com/docs/features
+
+WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.

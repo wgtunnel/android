@@ -6,8 +6,6 @@
     <string name="privacy_policy">Kebijakan privasi</string>
     <string name="okay">Oke</string>
     <string name="tunnel_on_ethernet">Terowongan pada ethernet</string>
-    <string name="prominent_background_location_message">Fitur ini memerlukan izin lokasi latar belakang untuk mengaktifkan pemantauan SSID Wi-Fi bahkan saat aplikasi ditutup. Untuk detail selengkapnya, silakan lihat Kebijakan Privasi yang tertaut di layar Dukungan.</string>
-    <string name="prominent_background_location_title">Pengungkapan Lokasi Latar Belakang</string>
     <string name="thank_you">Terima kasih telah menggunakan WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Kirim SSID</string>
     <string name="tunnel_name">Nama Terowongan</string>
@@ -176,8 +174,8 @@
     <string name="auto_tunnel_running">Terowongan otomatis sedang berjalan</string>
     <string name="auto_tunnel_not_running">Terowongan otomatis tidak berjalan</string>
     <string name="tunnel_monitoring">Pemantauan terowongan</string>
-    <string name="backup_success">Pencadangan berhasil.</string>
-    <string name="restore_success">Pemulihan berhasil.</string>
+    <string name="backup_success">Pencadangan berhasil. %1$s</string>
+    <string name="restore_success">Pemulihan berhasil. %1$s</string>
     <string name="restarting_app">Memulai ulang aplikasi untuk menerapkan perubahan…</string>
     <string name="restore_failed">Gagal memulihkan dari cadangan.</string>
     <string name="backup_failed">Gagal membuat cadangan.</string>
@@ -198,7 +196,6 @@
     <string name="http_bind_address">Alamat bind HTTP</string>
     <string name="defaults_to_template">(default ke %1$s)</string>
     <string name="dns_settings">Pengaturan DNS</string>
-    <string name="locked_down">Terkunci</string>
     <string name="system">Sistem</string>
     <string name="comma_separated">Dipisahkan dengan koma</string>
     <string name="new_tunnel">Terowongan baru</string>
@@ -252,7 +249,6 @@
     <string name="monitoring">Pemantauan</string>
     <string name="tunnel_running_name_message">Nama tidak dapat diubah saat terowongan aktif.</string>
     <string name="metered_tunnel">Terowongan terukur</string>
-    <string name="lockdown_settings">Pengaturan lockdown</string>
     <string name="dual_stack_description">Terowongan harus mendukung IPv4 dan IPv6</string>
     <string name="save_changes">Simpan perubahan</string>
     <string name="restart_message_template">Menyimpan perubahan akan menyebabkan %1$s dimulai ulang, apakah Anda ingin melanjutkan?</string>
@@ -271,8 +267,10 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Pembaruan langsung</string>
-    <string name="live_updates_desc">Menampilkan progres dan status koneksi terowongan aktif di bilah status dan layar kunci. Berlaku saat hanya satu terowongan yang berjalan</string>
-    <string name="notification_connection_manual">Koneksi manual</string>
+    <string name="strict_split_notice_settings">Pengaturan</string>
+    <string name="unreachable_stop">Hentikan</string>
+    <string name="fallback_tunnels">Terowongan</string>
+    <string name="transit_dns_allow">Izinkan</string>
     <string name="notification_connection_auto">Terowongan otomatis</string>
+    <string name="default_background">Bawaan</string>
 </resources>

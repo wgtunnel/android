@@ -6,8 +6,6 @@
     <string name="privacy_policy">Gizlilik politikasını görüntüle</string>
     <string name="okay">Tamam</string>
     <string name="tunnel_on_ethernet">Ethernet üzerinde tünel</string>
-    <string name="prominent_background_location_message">Bu özellik, uygulamanın kapalı olduğu durumlarda bile Wi-Fi SSID izlemesini etkinleştirmek için arka planda konum izni gerektirir. Daha fazla ayrıntı için lütfen Destek ekranında bağlantısı verilen Gizlilik Politikasına bakın.</string>
-    <string name="prominent_background_location_title">Arka Plan Konum Açıklaması</string>
     <string name="thank_you">WG Tunnel’i kullandığınız için teşekkürler!</string>
     <string name="trusted_ssid_value_description">SSID Gönder</string>
     <string name="tunnel_name">Tünel Adı</string>
@@ -87,8 +85,15 @@
     <string name="language">Dil</string>
     <string name="display_theme">Ekran teması</string>
     <string name="trusted_wifi_names">Güvenilir wifi adları</string>
+    <string name="trusted_wifi_desc">Tüneli devre dışı bırakan Wi-Fi ağları</string>
     <string name="add_wifi_name">Wifi adı ekle</string>
     <string name="primary_tunnel">Birincil tünel</string>
+    <string name="entry_tunnel">Giriş tüneli</string>
+    <string name="entry_tunnel_desc">Bu tüneli başka bir tünelin içinden geçirin.</string>
+    <string name="entry_tunnel_none">Hiçbiri</string>
+    <string name="entry_tunnel_none_desc">Bu tüneli tek başına kullanın.</string>
+    <string name="entry_tunnel_add_another">Giriş tüneli olarak kullanmak üzere başka bir tünel ekleyin.</string>
+    <string name="via_entry">%1$s aracılığıyla</string>
     <string name="skip">Atla</string>
     <string name="use_wildcards">İsim jokerlerini kullan</string>
     <string name="learn_more">Daha fazla bilgi</string>
@@ -119,13 +124,57 @@
     <string name="include_lan">LAN’ı dahil et</string>
     <string name="tunnel_control">Tünel kontrolü</string>
     <string name="auto_tunnel">Otomatik tünel</string>
+    <string name="add_from_url">URL\'den Ekle</string>
+    <string name="enter_config_url">Yapılandırma URL\'sini girin</string>
+    <string name="error_download_failed">Yapılandırma indirme başarısız oldu</string>
+    <string name="wg_url_confirm_message">%1$s\'den tünel eklemek istediğinizden emin misiniz? Güvenilmeyen bir VPN\'e asla bağlanmayın!</string>
+    <string name="save">Kaydet</string>
+    <string name="search">Ara</string>
+    <string name="select">Seç</string>
+    <string name="join_telegram">Telegram topluluğuna katıl</string>
+    <string name="join_matrix">Matrix topluluğuna katıl</string>
+    <string name="dropdown">Seçim</string>
+    <string name="add_tunnel">Tünel ekle</string>
+    <string name="export_logs">Kaydedilen logları dışa aktar</string>
+    <string name="delete_logs">Günlükleri sil ve temizle</string>
+    <string name="copy">Kopyala</string>
+    <string name="delete">Sil</string>
+    <string name="camera_permission_required">Kamera izni gerekli</string>
+    <string name="export_failed">Dışa aktarma başarısız</string>
+    <string name="version_template">Versiyon: %1$s</string>
+    <string name="root_required_template">%1$s (root gerekli)</string>
+    <string name="recommended_template">%1$s (önerilen)</string>
+    <string name="config_error">Hatalı yapılandırma</string>
+    <string name="dns_resolve_error">DNS çözümleme başarısız</string>
+    <string name="auth_error">Yetki yok</string>
+    <string name="service_running_error">Servis çalışmıyor</string>
+    <string name="select_all">Tümünü seç</string>
+    <string name="export_success">Dışa aktarma başarılı</string>
+    <string name="export_success_downloads">Başarıyla indirilenler klasörüne aktarıldı</string>
+    <string name="download">İndir</string>
+    <string name="check_for_update">Güncellemeleri kontrol et</string>
+    <string name="update_check_failed">Güncelleme kontrolü başarısız</string>
+    <string name="checking_for_update">Güncellemeler kontrol ediliyor</string>
+    <string name="latest_installed">En son sürümü kullanıyorsunuz</string>
+    <string name="update_download_failed">Güncelleme indirilemedi </string>
+    <string name="update_available">Güncelleme mevcut!</string>
+    <string name="update">Güncelle</string>
+    <string name="update_notification_message">%1$s versiyonu hazır.</string>
+    <string name="download_and_install">İndir ve Kur</string>
+    <string name="downloading">İndiriliyor...</string>
+    <string name="install">Kur</string>
+    <string name="cancel_download">İndirmeyi iptal et</string>
+    <string name="update_waiting_for_network">Ağ bağlantısı bekleniyor...</string>
+    <string name="update_waiting_for_wifi">Wi-Fi bekleniyor, bu indirme mobil veri için çok büyük.</string>
+    <string name="update_download_retrying">İndirme kesintiye uğradı, tekrar deneniyor...</string>
     <!-- AmneziaWG 3.0 -->
     <!-- Tunnel states -->
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Canlı güncellemeler</string>
-    <string name="live_updates_desc">Etkin tünelin bağlantı ilerlemesini ve durumunu durum çubuğunda ve kilit ekranında gösterir. Yalnızca tek bir tünel çalışırken geçerlidir</string>
-    <string name="notification_connection_manual">Manuel bağlantı</string>
+    <string name="none">Hiçbiri</string>
+    <string name="strict_split_notice_settings">Ayarlar</string>
+    <string name="unreachable_stop">durdur</string>
+    <string name="fallback_tunnels">Tüneller</string>
     <string name="notification_connection_auto">Otomatik tünel</string>
 </resources>

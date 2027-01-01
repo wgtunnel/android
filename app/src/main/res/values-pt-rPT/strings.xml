@@ -6,8 +6,6 @@
     <string name="privacy_policy">Ver a Política de Privacidade</string>
     <string name="okay">OK</string>
     <string name="tunnel_on_ethernet">Túnel na ethernet</string>
-    <string name="prominent_background_location_message">Este recurso precisa de permissões de localização em segundo plano para ativar o monitoramento do SSID da rede Wi-Fi mesmo quando a aplicação está fechado. Para mais pormenores, por favor veja a Política de Privacidade no ecrã de Suporte.</string>
-    <string name="prominent_background_location_title">Revelar a localização em segundo plano</string>
     <string name="thank_you">Obrigado por usar o WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Envie o SSID</string>
     <string name="tunnel_name">Nome do Túnel</string>
@@ -110,8 +108,7 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Atualizações em direto</string>
-    <string name="live_updates_desc">Mostra o progresso e o estado da ligação do túnel ativo na barra de estado e no ecrã de bloqueio. Aplica-se quando apenas um túnel está em execução</string>
-    <string name="notification_connection_manual">Ligação manual</string>
-    <string name="notification_connection_auto">Túnel automático</string>
+    <string name="strict_split_notice_settings">Configurações</string>
+    <string name="unreachable_stop">pausar</string>
+    <string name="fallback_tunnels">Túneis</string>
 </resources>

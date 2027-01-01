@@ -4,8 +4,6 @@
     <string name="tunnels">Tunely</string>
     <string name="privacy_policy">Zobraziť zásady ochrany osobných údajov</string>
     <string name="okay">Dobre</string>
-    <string name="prominent_background_location_message">Táto funkcia vyžaduje povolenie na sledovanie polohy na pozadí, aby bolo možné monitorovať Wi-Fi SSID aj v prípade, že je aplikácia zatvorená. Ďalšie informácie nájdete v zásadách ochrany osobných údajov, na ktoré odkazuje obrazovka podpory.</string>
-    <string name="prominent_background_location_title">Zverejnenie informácií o polohe</string>
     <string name="thank_you">Ďakujeme, že používate WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Potvrdiť SSID</string>
     <string name="tunnel_name">Názov tunela</string>
@@ -77,8 +75,5 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Živé aktualizácie</string>
-    <string name="live_updates_desc">Zobrazuje priebeh a stav pripojenia aktívneho tunela v stavovom riadku a na uzamknutej obrazovke. Platí, keď beží iba jeden tunel</string>
-    <string name="notification_connection_manual">Manuálne pripojenie</string>
-    <string name="notification_connection_auto">Automatický tunel</string>
+    <string name="fallback_tunnels">Tunely</string>
 </resources>

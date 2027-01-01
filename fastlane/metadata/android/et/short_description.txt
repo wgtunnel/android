@@ -1,1 +1,1 @@
-WireGuardi ja AmneziaWG VPN-klient automaattunnelduse ja lukustusega
+An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.

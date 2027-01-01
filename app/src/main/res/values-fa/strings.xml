@@ -6,8 +6,6 @@
     <string name="privacy_policy">مشاهده سیاست حفظ حریم خصوصی</string>
     <string name="okay">باشه</string>
     <string name="tunnel_on_ethernet">تونل روی اترنت</string>
-    <string name="prominent_background_location_message">این ویژگی برای فعال کردن نظارت بر SSID وای‌فای، حتی در زمان بسته بودن برنامه، به مجوز موقعیت مکانی در پس‌زمینه نیاز دارد. برای جزئیات بیشتر، لطفاً به سیاست حفظ حریم خصوصی که در صفحه پشتیبانی لینک شده است، مراجعه کنید.</string>
-    <string name="prominent_background_location_title">افشای موقعیت مکانی پس‌زمینه</string>
     <string name="thank_you">از استفاده شما از تونل WG متشکریم!</string>
     <string name="trusted_ssid_value_description">ارسال SSID</string>
     <string name="tunnel_name">نام تونل</string>
@@ -28,6 +26,7 @@
     <string name="rotate_keys">چرخاندن کلیدها</string>
     <string name="private_key">چرخاندن کلیدها</string>
     <string name="copy_public_key">کپی کردن کلید عمومی </string>
+    <string name="base64_key"></string>
     <string name="listen_port">پورت گوش دادن </string>
     <string name="random">(تصادفی) </string>
     <string name="optional">(اختیاری) </string>
@@ -69,6 +68,8 @@
     <string name="response_packet_magic_header">هدر جادویی بسته پاسخ </string>
     <string name="transport_packet_magic_header">هدر جادویی بسته انتقال </string>
     <string name="underload_packet_magic_header">هدر جادویی بسته را کمتر از حد بارگذاری کنید </string>
+    <string name="restart_at_boot">شروع به کار از ابتدای بوت</string>
+    <string name="vpn_denied_dialog_title"></string>
     <string name="vpn_settings">تنظیمات سیستم VPN </string>
     <string name="always_on_message">اجازه اتصال VPN رد شده است. لطفاً بررسی کنید </string>
     <string name="always_on_message2">مطمئن شوید که VPN همیشه روشن برای همه برنامه‌های دیگر خاموش است و دوباره امتحان کنید</string>
@@ -82,18 +83,23 @@
     <string name="light">نور </string>
     <string name="dark">تیره </string>
     <string name="language">زبان </string>
+    <string name="display_theme">Display theme</string>
     <string name="trusted_wifi_names">وای‌فای قابل اعتماد </string>
     <string name="add_wifi_name">نام وای‌فای را اضافه کنید </string>
     <string name="primary_tunnel">تونل پیش‌فرض</string>
     <string name="skip">پرش</string>
     <string name="use_wildcards">استفاده از کاراکترهای جایگزین قاعده </string>
     <string name="learn_more">بیشتر بدانید </string>
+    <string name="wildcards_active">وایلدکاردها فعال هستند</string>
     <string name="use_root_shell_for_wifi">برای دریافت اطلاعات وای‌فای از یک پوسته روت استفاده کنید و از نیاز به مجوزهای موقعیت مکانی جلوگیری کنید</string>
     <string name="start_auto">شروع تونل خودکار </string>
+    <string name="stop_auto">توقف تونل خودکار</string>
     <string name="monitoring_state_changes">نظارت بر تغییرات وضعیت </string>
     <string name="donate">به پروژه کمک مالی کنید </string>
     <string name="local_logging">ثبت وقایع محلی </string>
     <string name="stop_on_no_internet">توقف در صورت عدم اتصال به شبکه </string>
+    <string name="native_kill_switch">کلید قطع اضطراری داخلی</string>
+    <string name="allow_lan_traffic">اجازه دادن به ترافیک LAN</string>
     <string name="bypass_lan_for_kill_switch">دور زدن LAN برای کیل سوئیچ</string>
     <string name="stop">توقف</string>
     <string name="splt_tunneling">تونل کردن با تقسیم برنامه </string>
@@ -138,6 +144,7 @@
     <string name="service_running_error">سرویس اجرا نمی‌شود </string>
     <string name="select_all">انتخاب همه</string>
     <string name="export_success">صدور موفق بود</string>
+    <string name="export_success_downloads">با موفقیت به بخش دانلودها منتقل شد</string>
     <string name="download">دانلود </string>
     <string name="check_for_update">بررسی برای به‌روزرسانی </string>
     <string name="update_check_failed">بررسی به‌روزرسانی ناموفق بود. </string>
@@ -145,6 +152,8 @@
     <string name="latest_installed">شما در حال حاضر آخرین نسخه را اجرا می‌کنید.</string>
     <string name="update_download_failed">دانلود به‌روزرسانی ناموفق بود. </string>
     <string name="update_available">به‌روزرسانی موجود است! </string>
+    <string name="update">Update</string>
+    <string name="update_notification_message">نسخه %1$s در دسترس است.</string>
     <string name="download_and_install">دانلود و نصب </string>
     <string name="permission_required">مجوز لازم است </string>
     <string name="install_updated_permission">این برنامه برای نصب به‌روزرسانی‌ها به مجوز نیاز دارد.</string>
@@ -155,8 +164,13 @@
     <string name="show_qr">نمایش QR</string>
     <string name="done">انجام شد</string>
     <string name="wifi_detection_method">روش تشخیص وای فای </string>
+    <string name="_default">پیش‌فرض</string>
     <string name="legacy">قدمت</string>
+    <string name="root">ریشه</string>
     <string name="legacy_api_description">از یک روش منسوخ‌شده در اندروید ۱۲ برای دریافت اطلاعات وای‌فای استفاده کنید که درخواست‌های موقعیت مکانی را محدود می‌کند، اما ممکن است در دستگاه‌های جدیدتر به طور قابل اعتمادی کار نکند</string>
+    <string name="use_shell_via_shizuku">Use shell via Shizuku to get Wi-Fi information, preventing the need for
+        location permission on non-rooted devices
+    </string>
     <string name="use_android_recommended">از روش پیشنهادی اندروید برای دریافت اطلاعات وای‌فای، بر اساس نسخه اندروید، استفاده کنید</string>
     <string name="release_notes">یادداشت‌های انتشار </string>
     <string name="shizuku_not_detected">شیزوکو شناسایی نشد</string>
@@ -177,11 +191,13 @@
     <string name="backup_success">پشتیبان‌گیری تکمیل شد </string>
     <string name="restore_success">بازیابی تکمیل شد </string>
     <string name="restarting_app">برای اعمال تغییرات، برنامه را مجدداً راه‌اندازی کنید… </string>
+    <string name="restore_failed">بازیابی از نسخه پشتیبان انجام نشد.</string>
     <string name="backup_failed">ایجاد نسخه پشتیبان ناموفق بود.</string>
     <string name="backup_application">پشتیبان‌گیری از داده‌های برنامه </string>
     <string name="restore_application">بازیابی از نسخه پشتیبان</string>
     <string name="proxy">پروکسی </string>
     <string name="backend_mode">حالت برنامه</string>
+    <string name="selected">انتخاب شده</string>
     <string name="socks_5_proxy">پروکسی SOCKS5 </string>
     <string name="http_proxy">پروکسی HTTP </string>
     <string name="username">نام کاربری</string>
@@ -193,9 +209,11 @@
     <string name="socks_5_bind_address">آدرس اتصال SOCKS5</string>
     <string name="http_bind_address">آدرس اتصال HTTP</string>
     <string name="defaults_to_template">(پیش‌فرض %1$s است)</string>
+    <string name="dns_settings"></string>
     <string name="system">سیستم</string>
     <string name="doh">DNS روی HTTPS (DoH)</string>
     <string name="comma_separated">با کاما از هم جدا شده اند</string>
+    <string name="server_port"></string>
     <string name="new_tunnel">تونل جدید</string>
     <string name="read_failed">خواندن داده‌ها ناموفق بود.</string>
     <string name="config_error_template">پیکربندی بد. %1$s در مکان: %2$s.</string>
@@ -204,11 +222,11 @@
     <string name="tunnel_name_taken">نام تونل قبلاً استفاده شده است</string>
     <string name="mimic_quic">تقلید QUIC </string>
     <string name="mimic_dns">تقلید DNS</string>
+    <string name="mimic_sip"></string>
     <string name="active_tunnel_update_failed">به‌روزرسانی تونل فعال ناموفق بود</string>
     <string name="ddns_auto_update">DNS پویا (DDNS)</string>
     <string name="ddns_auto_update_description">به‌روزرسانی خودکار نقطه پایانی سرور هنگام تغییر IP آن</string>
     <string name="mode_disabled_template">این ویژگی در حالت %1$s در دسترس نیست.</string>
-    <string name="lockdown">تعطیلی </string>
     <string name="donate_title">اهدای مالی</string>
     <string name="crypto">آدرس‌های ارز دیجیتال </string>
     <string name="github_sponsors">حامیان مالی گیت‌هاب </string>
@@ -253,17 +271,21 @@
     <string name="monitoring">نظارت</string>
     <string name="tunnel_running_name_message">نام در حین فعال بودن تونل قابل تغییر نیست.</string>
     <string name="metered_tunnel">تونل اندازه‌گیری شده </string>
-    <string name="lockdown_settings">تنظیمات قفل‌گذاری </string>
+    <string name="dual_stack_description">Tunnels must support IPv4 and IPv6</string>
+    <string name="save_changes"></string>
     <string name="restart_message_template">ذخیره تغییرات باعث می‌شود %1$s دوباره راه‌اندازی شود، آیا مایل به ادامه هستید؟</string>
+    <string name="transport_packet_junk_size"></string>
     <!-- AmneziaWG 3.0 -->
     <!-- Tunnel states -->
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="restore_failed_invalid_file">بازیابی ناموفق بود. یک فایل پشتیبان معتبر انتخاب کنید (.sqlite3 یا sqlite3.aes)</string>
+    <string name="strict_split_notice_settings">تنظیمات </string>
     <string name="wildcard_wifi_desc">پشتیبانی از *، ؟ و ! برای قرار دادن در لیست سیاه</string>
     <string name="network_name_in_use">این نام یا الگوی شبکه قبلاً استفاده شده است</string>
     <string name="seamless_recovery_desc">در حین بازیابی از تغییرات DDNS، سوئیچ‌های شبکه و مشکلات NAT، محافظت را حفظ می‌کند.</string>
+    <string name="unreachable_stop">توقف</string>
+    <string name="fallback_tunnels">تونل‌ها</string>
     <string name="now_in_template">اکنون در %1$s</string>
     <string name="seamless_recovery_attempt_title">بازیابی یکپارچه
 </string>
@@ -275,15 +297,14 @@
     <string name="system_dns_only">فقط DNS سیستم</string>
     <string name="default_dns_desc">DNS ساده استاندارد از طریق تونل با استفاده از سرورهای DNS تونل</string>
     <string name="encrypted_dns_desc">DNS رمزگذاری شده از طریق تونل با استفاده از یک سرور سفارشی</string>
-    <string name="split_dns_desc">دامنه‌های پیشوند محلی به DNS سیستم تقسیم می‌شوند در حالی که سایر موارد از طریق گزینه‌های قابل تنظیم تونل می‌شوند.</string>
     <string name="system_dns_only_desc">تمام کوئری‌های DNS به سرورهای DNS سیستم ارسال می‌شوند و از تونل عبور می‌کنند.</string>
     <string name="protocol">پروتکل</string>
     <string name="tunnel_dns_mode">حالت تونل DNS</string>
     <string name="tunnel_dns">تونل DNS</string>
     <string name="use_tunnel_dns_servers">از سرورهای DNS تونلی استفاده کنید</string>
+    <string name="split_suffix_target_tunnel">تونل DNS</string>
+    <string name="transit_dns_allow">اجازه دادن</string>
     <string name="error_config_missing_dns">تونل %1$s فاقد سرورهای DNS مورد نیاز برای تنظیمات برنامه فعلی شما است.</string>
-    <string name="live_updates">به‌روزرسانی‌های زنده</string>
-    <string name="live_updates_desc">پیشرفت و وضعیت اتصال تونل فعال را در نوار وضعیت و صفحه قفل نمایش می‌دهد. فقط زمانی اعمال می‌شود که یک تونل در حال اجرا باشد</string>
-    <string name="notification_connection_manual">اتصال دستی</string>
     <string name="notification_connection_auto">تونل خودرو </string>
+    <string name="default_background">پیش‌فرض</string>
 </resources>

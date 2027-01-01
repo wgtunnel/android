@@ -1,17 +1,20 @@
-WG Tunnel ist ein WireGuard-VPN-Client, der Einfachheit und Zuverlässigkeit vereint und somit der ideale Client sowohl für Gelegenheitsnutzer als auch für Power-User ist.
-Egal, ob du einfach nur die Verbindung zu deinem VPN automatisieren möchtest oder ein Power-User mit fortgeschrittenen Datenschutzanforderungen bist, WG Tunnel bietet dir alles, was du brauchst.
+WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
 
-Funktionen:
+WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
 
-- **Auto-Tunneling:** Automatische Aktivierung von Tunneln basierend auf WLAN-SSID, Ethernet-Verbindungen oder mobilen Datennetzen.
--**Verzögerte Endpunktinitialisierung:** Zur Erhöhung der Zuverlässigkeit zum Schutz vor Datenlecks werden Endpunkte erst nach dem Aufbau des Tunnels aufgelöst und die Peers anschließend aktualisiert.
-- **Überwachungstools:** Echtzeit Handshake-Überwachung der Tunnel-Leistung.
-- **AmneziaWG-Integration:** Die Vollständige Unterstützung für AmneziaWG 2.0 bietet robusten Schutz vor Zensur.
-- **Split-Tunneling:** Flexible Unterstützung für das Routing bestimmter Apps oder Datenverkehr über das VPN.
-- **Lokaler Proxy-Modus:** WireGuard-Tunnel über einen lokalen SOCKS5 oder HTTP-Proxy gegenüber Browsern oder Firewall-Apps (wie AdGuard) bereitstellen.
-- **Sperrmodus:** Erweiterter Kill-Schalter, der den gesamten Datenverkehr blockiert, wenn der Tunnel ausgeschaltet ist.
-- **Schnellsteuerung:** Kachel für Schnelleinstellungen und Verknüpfungen auf dem Startbildschirm für einfaches Umschalten.
-- **Automatisierungsunterstützung:** Intentionsbasierte Automatisierung zur Steuerung von Tunneln und automatischem Tunneling aus Apps wie Tasker.
-- **Dynamische DNS-Verarbeitung:** Erkennt und aktualisiert die Endpunkte bei Änderungen der Server IP ohne Neustart des Tunnels.
-- **IPv6 Endpunkte:** Aktualisiert basierend auf Netzwerkbedingungen automatisch auf IPv6 Endpunkte oder fällt auf IPv4 zurück, ohne dass ein Neustart erforderlich ist.
-- **Android TV-Unterstützung:** Android TV-Unterstützung für fast alle App-Funktionen.
+Features
+
+• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
+• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
+• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
+• Multihop: Send a tunnel through another tunnel, on your device.
+• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
+• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
+• Split tunneling: Choose which apps use the tunnel.
+• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+
+Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+
+See every feature at wgtunnel.com/docs/features
+
+WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.

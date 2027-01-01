@@ -6,8 +6,6 @@
     <string name="privacy_policy">Politique de Confidentialité</string>
     <string name="okay">Ok</string>
     <string name="tunnel_on_ethernet">Tunnel sur Ethernet</string>
-    <string name="prominent_background_location_message">Cette fonctionnalité nécessite d\'autoriser les services de localisation en arrière-plan pour activer la surveillance du SSID Wi-Fi même lorsque l\'application est fermée. Pour plus de détails, veuillez consulter la politique de confidentialité disponible sur l\'écran d\'assistance.</string>
-    <string name="prominent_background_location_title">Divulgation de la localisation en arrière-plan</string>
     <string name="thank_you">Merci d\'utiliser WG Tunnel !</string>
     <string name="trusted_ssid_value_description">Envoyer le SSID</string>
     <string name="tunnel_name">Nom du tunnel</string>
@@ -188,8 +186,8 @@
     <string name="auto_tunnel_running">Auto-tunnel est en cours d\'exécution</string>
     <string name="auto_tunnel_not_running">Auto-tunnel ne fonctionne pas</string>
     <string name="tunnel_monitoring">Surveillance des tunnels</string>
-    <string name="backup_success">Sauvegarde réussie.</string>
-    <string name="restore_success">Restauration réussi.</string>
+    <string name="backup_success">Sauvegarde réussie. %1$s</string>
+    <string name="restore_success">Restauration réussi. %1$s</string>
     <string name="restarting_app">Redémarrage de l\'application pour appliquer les modifications…</string>
     <string name="restore_failed">La restauration à partir de la sauvegarde a échoué.</string>
     <string name="backup_failed">Échec de la création de la sauvegarde.</string>
@@ -210,7 +208,6 @@
     <string name="http_bind_address">Adresse de liaison HTTP</string>
     <string name="defaults_to_template">(valeur par défaut : %1$s)</string>
     <string name="dns_settings">Paramètres DNS</string>
-    <string name="locked_down">Confiné</string>
     <string name="system">Système</string>
     <string name="doh">DNS sur HTTPS (DoH)</string>
     <string name="comma_separated">Séparés par des virgules</string>
@@ -228,7 +225,6 @@
     <string name="ddns_auto_update">Mise à jour automatique du DNS dynamique</string>
     <string name="ddns_auto_update_description">Mise à jour automatique de l\'adresse IP en cas de modification du DDNS</string>
     <string name="mode_disabled_template">Cette fonctionnalité n\'est pas disponible en mode %1$s.</string>
-    <string name="lockdown">Confinement</string>
     <string name="donate_title">Faire un don</string>
     <string name="crypto">Adresses de cryptomonnaie</string>
     <string name="github_sponsors">GitHub Sponsors</string>
@@ -263,6 +259,7 @@
     <string name="unknown">Inconnu</string>
     <string name="no_network">Aucun réseau connecté</string>
     <string name="wifi">Wi-Fi</string>
+    <string name="network_security_label">Sécurité</string>
     <string name="text_too_large_for_qr">Le texte est trop grand pour afficher QR.</string>
     <string name="all_services_disabled">L\'auto-tunnel et les tunnels doivent être désactivés pour effectuer cette action.</string>
     <string name="ddns_success_message">Le point de terminaison DNS dynamique a été mis à jour avec succès.</string>
@@ -273,7 +270,6 @@
     <string name="monitoring">Suivi</string>
     <string name="tunnel_running_name_message">Le nom ne peut pas être modifié tant que le tunnel est actif.</string>
     <string name="metered_tunnel">Connexion mesurée</string>
-    <string name="lockdown_settings">Paramètres de confinement</string>
     <string name="dual_stack">Double pile</string>
     <string name="dual_stack_description">Les tunnels doivent prendre en charge les protocoles IPv4 et IPv6</string>
     <string name="save_changes">Enregistrer les modifications</string>
@@ -318,7 +314,6 @@
     <string name="dns_error_invalid_port">Le port doit être compris entre 1 et 65535</string>
     <string name="dns_error_invalid_ip_or_host">Adresse IP ou nom d\'hôte invalide</string>
     <string name="dns_endpoint_label">Point de terminaison du serveur DNS</string>
-    <string name="dns_endpoint_hint">IP, nom d\'hôte ou URL DoH</string>
     <string name="no_system_dns_information">Aucune information DNS système</string>
     <string name="private_dns_automatic">DNS privé : automatique</string>
     <string name="private_dns_hostname">DNS privé : nom d\'hôte (%1$s)</string>
@@ -330,6 +325,7 @@
     <string name="tunnel_state_disconnected">Déconnecté</string>
     <string name="tunnel_state_starting">Démarrage</string>
     <string name="status_template">statut : %1$s</string>
+    <string name="detail_recovery_attempts">Tentatives de récupération</string>
     <string name="uptime_template">durée de fonctionnement : %1$s</string>
     <string name="socks5_proxy_template">proxy socks5 : %1$s</string>
     <string name="socks5_proxy_protected_template">proxy socks5 : %1$s (protégé par mot de passe)</string>
@@ -337,6 +333,7 @@
     <string name="http_proxy_protected_template">proxy http : %1$s (protégé par mot de passe)</string>
     <string name="peer_template">pair : %1$s</string>
     <string name="handshake_template">négociation : %1$s</string>
+    <string name="peer_status_template">statut : %1$s</string>
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <string name="ipv4_fallback">Repli IPv4</string>
@@ -361,8 +358,8 @@
     <string name="excluded_apps">
         %1$s applications exclues
     </string>
-    <string name="error">Erreur</string>
     <string name="tunnel_globals">Paramètres globaux du tunnel</string>
+    <string name="strict_split_notice_settings">Réglages</string>
     <string name="screen_recording_protection">Protection contre l\'enregistrement d\'écran</string>
     <string name="security">Sécurité</string>
     <string name="statistics">Statistiques</string>
@@ -390,7 +387,6 @@
     <string name="metered_tunnel_desc">Marquer ce tunnel comme facturé pour que les applications le traitent comme des données mobiles</string>
     <string name="local_proxy">Proxy local</string>
     <string name="local_proxy_desc">Exposer le tunnel en tant que proxy SOCKS5/HTTP local</string>
-    <string name="lockdown_desc">Kill switch permanent qui bloque tout trafic hors tunnel</string>
     <string name="vpn_desc">Mode VPN système standard</string>
     <string name="stop_on_no_internet_desc">Arrêter le tunnel lorsque l\'appareil n\'a pas de connexion réseau</string>
     <string name="start_on_boot_desc">Démarrer automatiquement le tunnel automatique au démarrage</string>
@@ -398,9 +394,7 @@
     <string name="tunnel_globals_desc">Remplacements de configuration globale pour tous les tunnels</string>
     <string name="tunnel_configuration">Configuration du tunnel</string>
     <string name="amnezia_configuration">Configuration Amnezia</string>
-    <string name="screen_recording_protection_desc">Bloquer l\'enregistrement d\'écran sur les écrans contenant des données sensibles</string>
     <string name="app_lock">Verrouillage de l\'application</string>
-    <string name="app_lock_desc">Exiger un code PIN pour accéder à l\'application</string>
     <string name="app_shortcuts">Raccourcis d\'application</string>
     <string name="app_shortcuts_desc">Ajouter des actions rapides à l\'icône de l\'application</string>
     <string name="remote_control">Contrôle à distance</string>
@@ -413,7 +407,6 @@
     <string name="restore">Restaurer</string>
     <string name="hide_password">Masquer le mot de passe</string>
     <string name="restore_failed_wrong_password">Échec de la restauration. Mot de passe incorrect</string>
-    <string name="restore_failed_invalid_file">Échec de la restauration. Sélectionnez un fichier de sauvegarde valide (.sqlite3 ou .sqlite3.aes)</string>
     <string name="error_invalid_config_url">Ce lien a renvoyé un fichier de configuration invalide. Assurez-vous d\'utiliser un lien de téléchargement direct</string>
     <string name="local_network_permission_title">Accès au réseau local requis</string>
     <string name="local_network_permission_intro">WG Tunnel a besoin d\'accéder à votre réseau local pour que plusieurs fonctionnalités fonctionnent correctement.</string>
@@ -445,6 +438,8 @@
     <string name="tunnel_recovery">Récupération du tunnel</string>
     <string name="recovery_bounce_delay">Délai de récupération transparente</string>
     <string name="recovery_bounce_delay_desc">Seuil d\'échecs de négociation avant le déclenchement de la récupération transparente</string>
+    <string name="unreachable_stop">Arrête</string>
+    <string name="fallback_tunnels">Tunnels</string>
     <string name="now_in_template">Maintenant dans %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problème de connexion détecté. Récupération de %s…</string>
     <string name="seamless_recovery_attempt_title">Récupération transparente</string>
@@ -492,4 +487,6 @@
     <string name="notification_recovery_format">Tentatives de récupération : %1$d</string>
     <string name="notification_failure_tint">Avertissement de négociation</string>
     <string name="notification_failure_tint_desc">Teinter l\'icône de notification lorsqu\'un tunnel rencontre un échec de négociation</string>
+    <string name="errors_channel_name">Erreurs</string>
+    <string name="default_background">Par défaut</string>
 </resources>

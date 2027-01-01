@@ -6,8 +6,6 @@
     <string name="privacy_policy">Andmekaitsepõhimõtted</string>
     <string name="okay">Sobib</string>
     <string name="tunnel_on_ethernet">Loo tunnel kohtvõrgus</string>
-    <string name="prominent_background_location_message">See funktsionaalsus eeldab, et rakendusel on õigus asukoha ja WiFi SSID taustal tuvastamiseks, seda ka siis, kui rakendus on suletud. Lisateavet leiad Privaatsusreeglite lehelt, leitav Kasutajatoe vaatest.</string>
-    <string name="prominent_background_location_title">Teave taustal asukoha tuvastamise kohta</string>
     <string name="thank_you">Aitäh, et kasutad WG Tunnel rakendust!</string>
     <string name="trusted_ssid_value_description">Saada SSID</string>
     <string name="tunnel_name">Tunneli nimi</string>
@@ -181,8 +179,8 @@
     <string name="auto_tunnel_running">Tunneli automaatne käivitamine on kasutusel</string>
     <string name="auto_tunnel_not_running">Tunneli automaatne käivitamine pole kasutusel</string>
     <string name="tunnel_monitoring">Tunnelo monitooring</string>
-    <string name="backup_success">Varundus õnnestus.</string>
-    <string name="restore_success">Taastamine õnnestus.</string>
+    <string name="backup_success">Varundus õnnestus. %1$s</string>
+    <string name="restore_success">Taastamine õnnestus. %1$s</string>
     <string name="restarting_app">Muudatuste jõustamiseks taaskäivitan rakenduse…</string>
     <string name="restore_failed">Varukoopiast taastamine ei õnnestunud.</string>
     <string name="backup_failed">Varukoopia loomine ei õnnestunud.</string>
@@ -203,7 +201,6 @@
     <string name="http_bind_address">HTTP sidumisaadress</string>
     <string name="defaults_to_template">(vaikimisi %1$s)</string>
     <string name="dns_settings">Nimeserveri seadistused</string>
-    <string name="locked_down">Rakendus on lukustatud</string>
     <string name="system">Süsteemne</string>
     <string name="doh">DNS üle HTTPS-i (DoH)</string>
     <string name="comma_separated">Eraldatud komadega</string>
@@ -220,7 +217,6 @@
     <string name="ddns_auto_update">Nimelahenduse automaatne uuendamine</string>
     <string name="ddns_auto_update_description">IP-aadressi automaatne uuendus DDNS-i muudatuste puhul</string>
     <string name="mode_disabled_template">See funktsionaalsus pole kasutatav %1$s režiimis.</string>
-    <string name="lockdown">Lukusta rakendus</string>
     <string name="donate_title">Toeta rahaliselt</string>
     <string name="crypto">Krüptovääringute aadressid</string>
     <string name="github_sponsors">GitHubi sponsorid</string>
@@ -261,7 +257,6 @@
     <string name="monitoring">Monitooring</string>
     <string name="tunnel_running_name_message">Kui tunnel on aktiivne, siis nime ei saa muuta.</string>
     <string name="metered_tunnel">Mahupõhise ühenduse tunnel</string>
-    <string name="lockdown_settings">Rakenduse lukustuse seadistused</string>
     <string name="dual_stack">Kahepinuline</string>
     <string name="dual_stack_description">Tunnelid peavad toetama IPv4 ja IPv6 protokolle</string>
     <string name="save_changes">Salvesta muudatused</string>
@@ -283,8 +278,10 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Reaalajas värskendused</string>
-    <string name="live_updates_desc">Näitab aktiivse tunneli ühenduse edenemist ja olekut olekuribal ning lukustuskuval. Kehtib, kui töötab ainult üks tunnel</string>
-    <string name="notification_connection_manual">Käsitsi ühendus</string>
+    <string name="strict_split_notice_settings">Seadistused</string>
+    <string name="unreachable_stop">Peata</string>
+    <string name="fallback_tunnels">Tunnelid</string>
+    <string name="transit_dns_allow">Luba</string>
     <string name="notification_connection_auto">Automaatne tunneldus</string>
+    <string name="default_background">Vaikimisi meetod</string>
 </resources>
