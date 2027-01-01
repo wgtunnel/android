@@ -1,1 +1,1 @@
-Zaawansowany klient VPN typu open source dla serwerów WireGuard i AmneziaWG.
+Zaawansowany klient VPN open source dla serwerów WireGuard i AmneziaWG.
