@@ -17,7 +17,6 @@
     <string name="allowed_ips">IPs autorisées</string>
     <string name="endpoint">Point de sortie</string>
     <string name="name">Nom</string>
-    <string name="always_on_vpn_support">Autoriser le VPN permanent</string>
     <string name="vpn_on">VPN allumé</string>
     <string name="vpn_off">VPN éteint</string>
     <string name="create_import">Créer à partir de zéro</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Envoyer un mail…</string>
     <string name="docs_description">Lire la documentation</string>
     <string name="email_description">Envoyer un mail</string>
-    <string name="error_ssid_exists">Le SSID existe déjà</string>
     <string name="error_root_denied">Accès au shell en tant que root interdit</string>
     <string name="error_no_file_explorer">Aucun explorateur de fichier n\'est installé</string>
     <string name="auto_tunnel_title">Service de tunnel automatique</string>
@@ -90,7 +88,6 @@
     <string name="skip">Passer</string>
     <string name="use_wildcards">Utiliser les wildcards</string>
     <string name="learn_more">En savoir plus</string>
-    <string name="wildcards_active">Wildcards activé</string>
     <string name="use_root_shell_for_wifi">Utiliser un shell root pour obtenir les informations wifi, évitant ainsi d\'avoir besoin d\'autorisations pour accéder à la localisation</string>
     <string name="start_auto">Démarrer l\'auto-tunnel</string>
     <string name="stop_auto">Arrêter l\'auto-tunnel</string>
@@ -172,23 +169,18 @@
     <string name="use_android_recommended">Utilisez la méthode recommandée par Android pour obtenir les informations Wi-Fi, en fonction de la version d\'Android</string>
     <string name="release_notes">Notes de mise à jour</string>
     <string name="shizuku_not_detected">Shizuku non détectée</string>
-    <string name="sort">Trier</string>
     <string name="sort_by_latency">Trier par latence</string>
     <string name="pinging_servers">Ping des serveurs…</string>
     <string name="drag_handle">Poignée de glissement</string>
     <string name="move_up">Avancez</string>
     <string name="move_down">Descendre</string>
     <string name="tunnel">tunnel</string>
-    <string name="warning">Attention</string>
-    <string name="open_settings">Ouvrir les paramètres</string>
     <string name="fix">Corriger</string>
     <string name="start">Commencez</string>
     <string name="auto_tunnel_running">Auto-tunnel est en cours d\'exécution</string>
     <string name="auto_tunnel_not_running">Auto-tunnel ne fonctionne pas</string>
     <string name="tunnel_monitoring">Surveillance des tunnels</string>
     <string name="backup_success">Sauvegarde réussie. %1$s</string>
-    <string name="restore_success">Restauration réussi. %1$s</string>
-    <string name="restarting_app">Redémarrage de l\'application pour appliquer les modifications…</string>
     <string name="restore_failed">La restauration à partir de la sauvegarde a échoué.</string>
     <string name="backup_failed">Échec de la création de la sauvegarde.</string>
     <string name="backup_application">Sauvegarder les données de l\'application</string>
@@ -213,7 +205,6 @@
     <string name="comma_separated">Séparés par des virgules</string>
     <string name="server_port">Serveur:Port</string>
     <string name="new_tunnel">Nouveau tunnel</string>
-    <string name="read_failed">Échec de la lecture des données.</string>
     <string name="config_error_template">Configuration incorrecte. %1$s à l\'emplacement : %2$s.</string>
     <string name="ports_must_differ">Échec. Les serveurs proxy doivent utiliser des ports différents.</string>
     <string name="password_no_spaces">Le mot de passe ne doit pas contenir d\'espaces.</string>
@@ -261,7 +252,6 @@
     <string name="wifi">Wi-Fi</string>
     <string name="network_security_label">Sécurité</string>
     <string name="text_too_large_for_qr">Le texte est trop grand pour afficher QR.</string>
-    <string name="all_services_disabled">L\'auto-tunnel et les tunnels doivent être désactivés pour effectuer cette action.</string>
     <string name="ddns_success_message">Le point de terminaison DNS dynamique a été mis à jour avec succès.</string>
     <string name="aovpn_description">Permet à Android de démarrer des tunnels</string>
     <string name="tunnel_boot_description">Lancer le tunnel par défaut au démarrage</string>
@@ -281,7 +271,6 @@
     <string name="kill_switch">kill switch</string>
     <string name="translation">Traduction</string>
     <string name="help_translate">Aidez-nous à traduire l\'application</string>
-    <string name="info">Infos</string>
     <string name="already_donated">Déjà donné</string>
     <string name="already_donated_description">Désactive les futures demandes de dons</string>
     <string name="donation_prompt_prefix">Merci d\'utiliser WG Tunnel ! Si vous le pouvez, pensez à</string>
@@ -293,7 +282,6 @@
     <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Copier depuis</string>
     <string name="import_url_description">L\'URL doit être sécurisée et servir un fichier .conf.</string>
-    <string name="export_unsupported">L\'exportation n\'est pas prise en charge sur cet appareil</string>
     <string name="export_canceled">Exportation annulée</string>
     <string name="initializing">Initialisation…</string>
     <string name="network">Réseau</string>
@@ -323,7 +311,6 @@
     <string name="tunnel_state_connected">Connecté</string>
     <string name="tunnel_state_resolving_dns">Résolution DNS</string>
     <string name="tunnel_state_disconnected">Déconnecté</string>
-    <string name="tunnel_state_starting">Démarrage</string>
     <string name="status_template">statut : %1$s</string>
     <string name="detail_recovery_attempts">Tentatives de récupération</string>
     <string name="uptime_template">durée de fonctionnement : %1$s</string>
@@ -352,12 +339,6 @@
     <string name="vpn_permission_required">
         Autorisation VPN requise
     </string>
-    <string name="included_apps">
-        %1$s applications incluses
-    </string>
-    <string name="excluded_apps">
-        %1$s applications exclues
-    </string>
     <string name="tunnel_globals">Paramètres globaux du tunnel</string>
     <string name="strict_split_notice_settings">Réglages</string>
     <string name="screen_recording_protection">Protection contre l\'enregistrement d\'écran</string>
@@ -373,9 +354,6 @@
     <string name="more_options">Plus d\'options</string>
     <string name="error_socks5_port_unavailable">Le port SOCKS5 %1$d est déjà utilisé.\nVeuillez choisir un autre port.</string>
     <string name="error_http_port_unavailable">Le port d\'écoute HTTP %1$d est déjà utilisé.\nVeuillez choisir un autre port.</string>
-    <string name="errors">Erreurs</string>
-    <string name="events">Événements</string>
-    <string name="app">Application</string>
     <string name="stop_all">Tout arrêter</string>
     <string name="tunnel_state_establishing_connection">Établissement de la connexion</string>
     <string name="peer_endpoints">Points de terminaison des pairs</string>
@@ -391,9 +369,6 @@
     <string name="stop_on_no_internet_desc">Arrêter le tunnel lorsque l\'appareil n\'a pas de connexion réseau</string>
     <string name="start_on_boot_desc">Démarrer automatiquement le tunnel automatique au démarrage</string>
     <string name="local_logging_desc">Stockage local des journaux avec visionneuse en direct</string>
-    <string name="tunnel_globals_desc">Remplacements de configuration globale pour tous les tunnels</string>
-    <string name="tunnel_configuration">Configuration du tunnel</string>
-    <string name="amnezia_configuration">Configuration Amnezia</string>
     <string name="app_lock">Verrouillage de l\'application</string>
     <string name="app_shortcuts">Raccourcis d\'application</string>
     <string name="app_shortcuts_desc">Ajouter des actions rapides à l\'icône de l\'application</string>
@@ -440,11 +415,8 @@
     <string name="recovery_bounce_delay_desc">Seuil d\'échecs de négociation avant le déclenchement de la récupération transparente</string>
     <string name="unreachable_stop">Arrête</string>
     <string name="fallback_tunnels">Tunnels</string>
-    <string name="now_in_template">Maintenant dans %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problème de connexion détecté. Récupération de %s…</string>
-    <string name="seamless_recovery_attempt_title">Récupération transparente</string>
     <string name="seamless_recovery_attempt_message">Problème de connexion détecté. Tentative de récupération automatique.</string>
-    <string name="local_domain_suffixes">Suffixes de domaine locaux</string>
     <string name="domain_suffixes">Suffixes de domaine</string>
     <string name="encrypted_dns">DNS chiffré</string>
     <string name="split_dns">DNS scindé</string>
@@ -452,7 +424,6 @@
     <string name="default_dns_desc">DNS en clair standard via le tunnel utilisant les serveurs DNS du tunnel</string>
     <string name="encrypted_dns_desc">DNS chiffré via le tunnel utilisant un serveur personnalisé</string>
     <string name="split_dns_desc">Répartir la résolution par suffixe de domaine entre le DNS système et le DNS du tunnel</string>
-    <string name="system_dns_only_desc">Toutes les requêtes DNS sont envoyées aux serveurs DNS du système et contournent le tunnel</string>
     <string name="protocol">Protocole</string>
     <string name="tunnel_dns_mode">Mode DNS du tunnel</string>
     <string name="tunnel_dns">DNS du tunnel</string>
@@ -464,7 +435,6 @@
     <string name="split_suffix_target_desc_tunnel">Suffixes de domaine routés vers le DNS du tunnel. Toutes les autres requêtes utilisent le DNS système.</string>
     <string name="private_dns_enabled_warning">Le DNS privé est activé. Désactivez-le pour que le DNS du tunnel fonctionne correctement</string>
     <string name="transit_dns_policy">Requêtes DNS en transit</string>
-    <string name="transit_dns_policy_desc">Comment traiter les requêtes DNS en clair envoyées à un serveur autre que les serveurs DNS du tunnel</string>
     <string name="transit_dns_redirect">Rediriger</string>
     <string name="transit_dns_block">Bloquer</string>
     <string name="transit_dns_allow">Autoriser</string>
