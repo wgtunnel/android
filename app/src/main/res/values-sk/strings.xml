@@ -14,7 +14,6 @@
     <string name="allowed_ips">Povolené IP adresy</string>
     <string name="endpoint">Koncový bod</string>
     <string name="name">Meno</string>
-    <string name="always_on_vpn_support">Povoliť vždy zapnuté VPN</string>
     <string name="vpn_on">VPN zapnuté</string>
     <string name="vpn_off">VPN vypnuté</string>
     <string name="create_import">Vytvoriť od začiatku</string>
@@ -37,7 +36,6 @@
     <string name="email_chooser">Poslať e-mail…</string>
     <string name="docs_description">Prečítajte si dokumentáciu</string>
     <string name="email_description">Pošlite mi e-mail</string>
-    <string name="error_ssid_exists">SSID už existuje</string>
     <string name="error_root_denied">Prístup k root shell odmietnutý</string>
     <string name="error_no_file_explorer">Nie je nainštalovaný žiadny prehliadač súborov</string>
     <string name="auto_tunnel_title">Služba automatického tunela</string>
