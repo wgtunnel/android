@@ -1,17 +1,20 @@
-WG Tunnel WireGuard VPN bezero bat da, sinpletasunaren eta sendotasunaren arteko oreka lortzen duena, erabiltzaile arruntentzat zein erabiltzaile aurreratuentzat bezero ezin hobea bihurtuz.
-Zure VPNera noiz konektatu automatizatu nahi duzun edo pribatutasun-erabilera aurreratuak dituzun erabiltzaile aditua zaren, WG Tunnel-ek estaltzen zaitu.
+WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
 
-Ezaugarriak:
+WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
 
-- **Tunel Automatikoa:** Aktibatu tunelak automatikoki, zure gailuaren sare-xehetasun aktiboetan oinarrituta.
-- **Amaiera-puntuen Abiarazte Atzeratua:** Amaiera-puntuak modu seguruan ebazten ditu eta parekideak eguneratzen ditu tunela martxan jarri ondoren, abioan fidagarritasun eta ihes-babes hobea izateko.
-- **Eskuemate Monitorizazioa:** Eskuemateen denbora errealeko monitorizazioa, tunelaren osasunari buruzko berehalako informazioa emateko.
-- **AmneziaWG Euskarria:** AmneziaWG 2.0-rako euskarri osoa, zentsuraren aurkako babes sendoa emanez.
-- **Tunel Zatiketa:** Aplikazio edo trafiko jakinak VPNaren bidez bideratzeko euskarri malgua.
-- **Proxy Lokal Modua:** WireGuard tunelak SOCKS5 edo HTTP proxy lokal baten bidez erakusten ditu, arakatzaileei edo suebaki-aplikazioei (AdGuard bezalakoei) erabilgarri jartzeko.
-- **Blokeo Modua:** Aplikazio barneko "kill switch" aurreratua, tunela erorita dagoenean trafiko guztia blokeatzen duena.
-- **Kontrol Bizkorrak:** Ezarpen Azkarren fitxa eta hasierako pantailako lasterbideak, erraz aktibatzeko/desaktibatzeko.
-- **Urruneko Kontrol Euskarria:** "Intent" bidezko automatizazioa, tunelak eta tunel-automatikoa automatizazio-aplikazioetatik (Tasker bezalakoetatik) kontrolatzeko.
-- **DNS Dinamikoaren Kudeaketa:** Zerbitzariaren IP helbidea aldatzen denean amaiera-puntuak automatikoki detektatu eta eguneratzen ditu, berrabiarazi beharrik gabe.
-- **IPv6 Amaiera-puntuak:** IPv6 amaiera-puntuetara automatikoki igotzen da edo IPv4ra itzultzen da sare-baldintzen arabera, berrabiarazi beharrik gabe.
-- **Android TV Euskarria:** Android TVn ezaugarri ia guztientzako euskarri osoa.
+Features
+
+• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
+• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
+• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
+• Multihop: Send a tunnel through another tunnel, on your device.
+• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
+• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
+• Split tunneling: Choose which apps use the tunnel.
+• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+
+Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+
+See every feature at wgtunnel.com/docs/features
+
+WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
