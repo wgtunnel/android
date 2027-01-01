@@ -6,8 +6,6 @@
     <string name="privacy_policy">隱私政策</string>
     <string name="okay">確認</string>
     <string name="tunnel_on_ethernet">乙太網路上的隧道</string>
-    <string name="prominent_background_location_message">此功能需要背景位置存取權以啟用即使應用程式關閉也會持續執行的 Wi-Fi SSID 自動掃描。如果想知道更多資訊，請參閱支援頁面的隱私政策。</string>
-    <string name="prominent_background_location_title">背景定位披露</string>
     <string name="thank_you">感謝您使用 WG Tunnel！</string>
     <string name="trusted_ssid_value_description">提交 SSID</string>
     <string name="tunnel_name">隧道名稱</string>
@@ -178,8 +176,8 @@
     <string name="auto_tunnel_running">自動隧道管理正在執行</string>
     <string name="auto_tunnel_not_running">自動隧道管理未執行</string>
     <string name="tunnel_monitoring">隧道監測</string>
-    <string name="backup_success">備份成功。</string>
-    <string name="restore_success">還原成功。</string>
+    <string name="backup_success">備份成功。%1$s</string>
+    <string name="restore_success">還原成功。 %1$s</string>
     <string name="restarting_app">正在重啟應用程式以應用變更…</string>
     <string name="restore_failed">還原備份失敗。</string>
     <string name="backup_failed">建立備份失敗。</string>
@@ -200,7 +198,6 @@
     <string name="http_bind_address">HTTP 綁定位址</string>
     <string name="defaults_to_template">(預設為 %1$s)</string>
     <string name="dns_settings">DNS 設定</string>
-    <string name="locked_down">鎖定</string>
     <string name="system">系統</string>
     <string name="comma_separated">以逗號分隔</string>
     <string name="server_port">伺服器:連接埠</string>
@@ -217,7 +214,6 @@
     <string name="ddns_auto_update">動態 DNS 自動更新</string>
     <string name="ddns_auto_update_description">DDNS 變更時自動更新 IP</string>
     <string name="mode_disabled_template">此功能在 %1$s 模式下不可用。</string>
-    <string name="lockdown">鎖定</string>
     <string name="donate_title">捐款</string>
     <string name="crypto">加密貨幣地址</string>
     <string name="donation_thanks_intro">感謝您考慮向本專案捐款！</string>
@@ -255,7 +251,6 @@
     <string name="tunnel_mapping_description">Map tunnels as preferred by Wi-Fi name</string>
     <string name="monitoring">監測</string>
     <string name="tunnel_running_name_message">隧道正在使用時無法變更名稱。</string>
-    <string name="lockdown_settings">鎖定設定</string>
     <string name="dual_stack">雙堆疊</string>
     <string name="dual_stack_description">隧道必須支援 IPv4 和 IPv6</string>
     <string name="save_changes">儲存變更</string>
@@ -274,8 +269,10 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">即時更新</string>
-    <string name="live_updates_desc">在狀態列和鎖定畫面上顯示使用中隧道的連線進度和狀態。僅在執行單一隧道時適用</string>
-    <string name="notification_connection_manual">手動連線</string>
+    <string name="strict_split_notice_settings">設定</string>
+    <string name="unreachable_stop">停止</string>
+    <string name="fallback_tunnels">隧道清單</string>
+    <string name="transit_dns_allow">允許</string>
     <string name="notification_connection_auto">自動隧道管理</string>
+    <string name="default_background">預設</string>
 </resources>
