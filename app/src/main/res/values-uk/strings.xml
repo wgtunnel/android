@@ -17,7 +17,6 @@
     <string name="allowed_ips">Дозволені IP</string>
     <string name="endpoint">Кінцева точка</string>
     <string name="name">Ім\'я</string>
-    <string name="always_on_vpn_support">Дозволили Always-ON VPN</string>
     <string name="vpn_on">VPN увімк.</string>
     <string name="vpn_off">VPN вимк.</string>
     <string name="create_import">Створити з нуля</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Надіслати E-Mail…</string>
     <string name="docs_description">Переглянути документацію</string>
     <string name="email_description">Відправити email автору</string>
-    <string name="error_ssid_exists">SSID вже існує</string>
     <string name="error_root_denied">Рут-доступ заборонено</string>
     <string name="error_no_file_explorer">Не знайдено файловий менеджер</string>
     <string name="auto_tunnel_title">Сервіс автотунелювання</string>
@@ -91,7 +89,6 @@
     <string name="skip">Пропустити</string>
     <string name="use_wildcards">Використовувати підстановочні знаки в імені</string>
     <string name="learn_more">Дізнатись більше</string>
-    <string name="wildcards_active">Підстановочні знаки використовуються</string>
     <string name="use_root_shell_for_wifi">Використовувати рут-доступ для отримання імені мережі Wi-Fi</string>
     <string name="start_auto">Запустити автотунель</string>
     <string name="stop_auto">Зупинити автотунель</string>
@@ -186,7 +183,6 @@
     <string name="use_android_recommended">Використовувати рекомендований метод Android для отримання інформації про Wi-Fi залежно від версії системи.</string>
     <string name="release_notes">Примітки до випуску</string>
     <string name="shizuku_not_detected">Shizuku не виявлено</string>
-    <string name="sort">Сортування</string>
     <string name="sort_by_name"></string>
     <string name="sort_by_latency">Сортувати за затримкою</string>
     <string name="ping_servers">Пінгування серверів</string>
@@ -196,16 +192,12 @@
     <string name="move_up">Перемістити вгору</string>
     <string name="move_down">Перемістити вниз</string>
     <string name="tunnel">тунель</string>
-    <string name="warning">Попередження</string>
-    <string name="open_settings">Відкрити Параметри</string>
     <string name="fix">Виправлення</string>
     <string name="start">Запустити</string>
     <string name="auto_tunnel_running">Автоматичний тунель запущений</string>
     <string name="auto_tunnel_not_running">Автоматичний тунель не запущено</string>
     <string name="tunnel_monitoring">Моніторинг тунелю</string>
     <string name="backup_success">Рез. копіювання успішне. %1$s</string>
-    <string name="restore_success">Відновлення успішне. %1$s</string>
-    <string name="restarting_app">Перезапуск застосунку для застосування змін…</string>
     <string name="restore_failed">Не вдалося відновити дані з рез. копії.</string>
     <string name="backup_failed">Не вдалося створити резервну копію.</string>
     <string name="backup_application">Рез.коп. даних застосунку</string>
@@ -229,7 +221,6 @@
     <string name="comma_separated">Розділені комами</string>
     <string name="server_port">Сервер:Порт</string>
     <string name="new_tunnel">Новий тунель</string>
-    <string name="read_failed">Не вдалося прочитати дані.</string>
     <string name="config_error_template">Помилка конфігурації. %1$s в місці: %2$s.</string>
     <string name="ports_must_differ">Помилка. Проксі мають мати різні порти.</string>
     <string name="password_no_spaces">Пароль не може містити пробіли.</string>
@@ -273,7 +264,6 @@
     <string name="no_network">Відсутнє з’єднання</string>
     <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Текст завеликий для відображення QR-коду.</string>
-    <string name="all_services_disabled">Вимкніть автотунель та тунелі, щоб виконати цю дію.</string>
     <string name="ddns_success_message">Кінцева точка динамічного DNS успішно оновлена.</string>
     <string name="aovpn_description">Дозволити ОС запускати тунелі</string>
     <string name="tunnel_boot_description">Запускати тунель за замовчуванням під час завантаження</string>
@@ -294,7 +284,6 @@
     <string name="_continue">Продовжити</string>
     <string name="translation">Переклад</string>
     <string name="help_translate">Допоможіть перекласти застосунок</string>
-    <string name="info">Інформація</string>
     <string name="already_donated">Ви вже підтримали</string>
     <string name="already_donated_description">Більше не показувати нагадування про підтримку</string>
     <string name="donation_prompt_prefix">Дякуємо за використання WG Tunnel! Будемо вдячні за підтримку.</string>
@@ -306,7 +295,6 @@
     <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Копіювати з</string>
     <string name="import_url_description">URL-адреса має бути захищена та вести на .conf файл.</string>
-    <string name="export_unsupported">Експорт не підтримується на цьому пристрої</string>
     <string name="export_canceled">Експорт скасовано</string>
     <string name="initializing">Ініціалізація…</string>
     <string name="network">Мережа</string>
