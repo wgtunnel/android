@@ -2,7 +2,7 @@ O WG Tunnel é um cliente gratuito e de código aberto para WireGuard e AmneziaW
 
 O WG Tunnel não inclui servidores VPN. Para começar, importe uma configuração do seu provedor de VPN ou do seu próprio servidor. Novo no WireGuard? Veja wgtunnel.com/docs/getting-started
 
-Features
+Recursos
 
 • Túnel automático: ative, desative ou troque túneis de acordo com as condições da rede.
 • Kill switch: bloqueie todo o tráfego fora do túnel, mesmo quando nenhum túnel está em execução.
