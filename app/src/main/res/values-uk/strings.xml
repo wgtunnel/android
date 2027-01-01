@@ -6,8 +6,6 @@
     <string name="privacy_policy">Переглянути політику конфіденційності</string>
     <string name="okay">ОК</string>
     <string name="tunnel_on_ethernet">Тунелювати Ethernet</string>
-    <string name="prominent_background_location_message">Дана функція потребує фоновий доступ до служби геолокації для моніторингу назви мереж Wi-Fi навіть коли додаток закрито. Для отримання додаткової інформації прочитайте політику приватності на екрані Підтримки.</string>
-    <string name="prominent_background_location_title">Фонова передача геолокації</string>
     <string name="thank_you">Спасибі за використання WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Підтвердити SSID</string>
     <string name="tunnel_name">Ім\'я тунелю</string>
@@ -87,6 +85,7 @@
     <string name="language">Мова</string>
     <string name="display_theme">Тема</string>
     <string name="trusted_wifi_names">Довірені мережі Wi-Fi</string>
+    <string name="trusted_wifi_desc">Мережі Wi-Fi, які відключають тунель</string>
     <string name="add_wifi_name">Додати мережу Wi-Fi</string>
     <string name="primary_tunnel">Основний тунель</string>
     <string name="skip">Пропустити</string>
@@ -146,6 +145,7 @@
     <string name="service_running_error">Служба не запущена</string>
     <string name="select_all">Вибрати всі</string>
     <string name="export_success">Експорт успішний</string>
+    <string name="export_success_downloads">Експортовано успішно до завантажень</string>
     <string name="download">Завантаження</string>
     <string name="check_for_update">Перевірити оновлення</string>
     <string name="update_check_failed">Перевірка оновлень не вдалася.</string>
@@ -153,7 +153,22 @@
     <string name="latest_installed">Ви вже використовуєте останню версію.</string>
     <string name="update_download_failed">Не вдалося завантажити оновлення.</string>
     <string name="update_available">Доступне оновлення!</string>
+    <string name="update">Оновити</string>
+    <string name="update_notification_message">Доступна версія %1$s.</string>
     <string name="download_and_install">Завантажити та встановити</string>
+    <string name="downloading">Завантаження…</string>
+    <string name="cancel_download">Скасувати завантаження</string>
+    <string name="update_waiting_for_network">Очікування мережі…</string>
+    <string name="update_waiting_for_wifi">Чекаємо на Wi-Fi, це завантаження велике для мобільного інтернету</string>
+    <string name="update_download_background_hint">Ви можете закрити це, завантаження триває у фоновому режимі.</string>
+    <string name="update_ready_to_install">Оновлення готове</string>
+    <string name="update_ready_message">Натисніть, щоб встановити завантажене оновлення.</string>
+    <string name="downloading_update">Завантаження оновлення…</string>
+    <string name="update_download_failed_title">Не вдалося завантажити оновлення</string>
+    <string name="update_tap_to_install">Натисніть, щоб встановити</string>
+    <string name="update_tap_to_retry">Торкніться, щоб повторити спробу</string>
+    <string name="update_download_sizes">%1$s / %2$s</string>
+    <string name="update_download_percent">%1$d%% • %2$s</string>
     <string name="permission_required">Потрібен дозвіл</string>
     <string name="install_updated_permission">Цьому застосунку потрібен дозвіл на встановлення оновлень.</string>
     <string name="allow">Дозволити</string>
@@ -172,8 +187,11 @@
     <string name="release_notes">Примітки до випуску</string>
     <string name="shizuku_not_detected">Shizuku не виявлено</string>
     <string name="sort">Сортування</string>
+    <string name="sort_by_name"></string>
     <string name="sort_by_latency">Сортувати за затримкою</string>
+    <string name="ping_servers">Пінгування серверів</string>
     <string name="pinging_servers">Пінгування серверів…</string>
+    <string name="ping_unreachable">недоступно</string>
     <string name="drag_handle">Елемент перетягування</string>
     <string name="move_up">Перемістити вгору</string>
     <string name="move_down">Перемістити вниз</string>
@@ -185,8 +203,8 @@
     <string name="auto_tunnel_running">Автоматичний тунель запущений</string>
     <string name="auto_tunnel_not_running">Автоматичний тунель не запущено</string>
     <string name="tunnel_monitoring">Моніторинг тунелю</string>
-    <string name="backup_success">Рез. копіювання успішне.</string>
-    <string name="restore_success">Відновлення успішне.</string>
+    <string name="backup_success">Рез. копіювання успішне. %1$s</string>
+    <string name="restore_success">Відновлення успішне. %1$s</string>
     <string name="restarting_app">Перезапуск застосунку для застосування змін…</string>
     <string name="restore_failed">Не вдалося відновити дані з рез. копії.</string>
     <string name="backup_failed">Не вдалося створити резервну копію.</string>
@@ -207,7 +225,6 @@
     <string name="http_bind_address">Адреса прив\'язки HTTP</string>
     <string name="defaults_to_template">(за замовчуванням %1$s)</string>
     <string name="dns_settings">Налаштування DNS</string>
-    <string name="locked_down">Заблоковано</string>
     <string name="system">Система</string>
     <string name="comma_separated">Розділені комами</string>
     <string name="server_port">Сервер:Порт</string>
@@ -224,7 +241,6 @@
     <string name="ddns_auto_update">Автоматичне оновлення динамічного DNS</string>
     <string name="ddns_auto_update_description">Автоматичне оновлення IP-адреси при зміні налаштувань DDNS</string>
     <string name="mode_disabled_template">Ця функція недоступна в режимі %1$s.</string>
-    <string name="lockdown">Режим блокування</string>
     <string name="donate_title">Подяка</string>
     <string name="crypto">Адреси криптовалют</string>
     <string name="github_sponsors">Спонсори GitHub</string>
@@ -255,21 +271,26 @@
     <string name="mobile_data">Мобільні дані</string>
     <string name="unknown">Невідомо</string>
     <string name="no_network">Відсутнє з’єднання</string>
+    <string name="wifi">Wi-Fi</string>
     <string name="text_too_large_for_qr">Текст завеликий для відображення QR-коду.</string>
     <string name="all_services_disabled">Вимкніть автотунель та тунелі, щоб виконати цю дію.</string>
     <string name="ddns_success_message">Кінцева точка динамічного DNS успішно оновлена.</string>
     <string name="aovpn_description">Дозволити ОС запускати тунелі</string>
     <string name="tunnel_boot_description">Запускати тунель за замовчуванням під час завантаження</string>
     <string name="remote_key">Віддалений ключ</string>
+    <string name="rotate_remote_key">Оновити ключ</string>
+    <string name="remote_key_rotated">Віддалений ключ оновлено</string>
     <string name="tunnel_mapping_description">Відображати тунелі за назвою Wi-Fi</string>
     <string name="monitoring">Моніторинг</string>
     <string name="tunnel_running_name_message">Неможливо змінити назву, поки тунель активний.</string>
     <string name="metered_tunnel">Тунель з обмеженим трафіком</string>
-    <string name="lockdown_settings">Налаштування блокування</string>
     <string name="dual_stack">Подвійний стек</string>
     <string name="dual_stack_description">Тунелі мають підтримувати IPv4 та IPv6</string>
     <string name="save_changes">Зберегти зміни</string>
     <string name="restart_message_template">Збереження змін призведе до перезапуску %1$s. Бажаєте продовжити?</string>
+    <string name="restart_required">Потрібен перезапуск</string>
+    <string name="restart_to_apply_message">Активний тунель повинен бути перезапущений, щоб ці зміни набрали сили.</string>
+    <string name="save_and_restart">Зберегти та перезавантажити</string>
     <string name="_continue">Продовжити</string>
     <string name="translation">Переклад</string>
     <string name="help_translate">Допоможіть перекласти застосунок</string>
@@ -295,11 +316,14 @@
     <string name="ipv6_settings">Параметри IPv6</string>
     <string name="automation">Автоматизація</string>
     <!-- Tunnel states -->
+    <string name="peer_reason_unreachable">недоступно</string>
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Оновлення в реальному часі</string>
-    <string name="live_updates_desc">Показує перебіг підключення та стан активного тунелю в рядку стану та на екрані блокування. Діє, коли запущено лише один тунель</string>
-    <string name="notification_connection_manual">Ручне підключення</string>
+    <string name="strict_split_notice_settings">Налаштування</string>
+    <string name="unreachable_stop">Зупинити</string>
+    <string name="fallback_tunnels">Тунелі</string>
+    <string name="transit_dns_allow">Дозволити</string>
     <string name="notification_connection_auto">Автотунель</string>
+    <string name="default_background">За замовчуванням</string>
 </resources>
