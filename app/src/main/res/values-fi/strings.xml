@@ -4,7 +4,6 @@
     <string name="tunnels">Tunnelit</string>
     <string name="privacy_policy">Näytä tietosuojakäytäntö</string>
     <string name="okay">Okei</string>
-    <string name="prominent_background_location_message">Tämä toiminto vaatii taustapaikannusoikeuden, jotta Wi-Fi SSID:n seuranta on mahdollista myös sovelluksen ollessa suljettuna. Lisätietoja löydät Tuki-näkymään linkatusta tietosuojakäytännöstä.</string>
     <string name="thank_you">Kiitos WG Tunnelin käyttämisestä!</string>
     <string name="trusted_ssid_value_description">Tallenna SSID</string>
     <string name="tunnel_name">Tunnelin nimi</string>
@@ -86,8 +85,7 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">Live-päivitykset</string>
-    <string name="live_updates_desc">Näyttää aktiivisen tunnelin yhteyden edistymisen ja tilan tilarivillä ja lukitusnäytöllä. Voimassa, kun käynnissä on vain yksi tunneli</string>
-    <string name="notification_connection_manual">Manuaalinen yhteys</string>
-    <string name="notification_connection_auto">Automaattinen tunneli</string>
+    <string name="strict_split_notice_settings">Asetukset</string>
+    <string name="unreachable_stop">pysäytä</string>
+    <string name="fallback_tunnels">Tunnelit</string>
 </resources>
