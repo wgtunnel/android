@@ -13,7 +13,6 @@
     <string name="dns_servers">DNS-palvelimet</string>
     <string name="allowed_ips">Sallitut IP-osoitteet</string>
     <string name="name">Nimi</string>
-    <string name="always_on_vpn_support">Sall aina käytössä oleva VPN</string>
     <string name="vpn_on">VPN päällä</string>
     <string name="vpn_off">VPN pois päältä</string>
     <string name="create_import">Luo tyhjästä</string>
@@ -31,7 +30,6 @@
     <string name="email_chooser">Lähetä sähköposti…</string>
     <string name="docs_description">Lue dokumentaatio</string>
     <string name="email_description">Lähetä minulle sähköpostia</string>
-    <string name="error_ssid_exists">SSID on jo luettelossa</string>
     <string name="error_no_file_explorer">Tiedostonhallintasovellusta ei ole asennettuna</string>
     <string name="auto_tunnel_title">Automaattinen tunnelointipalvelu</string>
     <string name="delete_tunnel">Poista tunneli</string>
@@ -71,7 +69,6 @@
     <string name="skip">Ohita</string>
     <string name="use_wildcards">Käytä jokerimerkkiä nimissä</string>
     <string name="learn_more">Lue lisää</string>
-    <string name="wildcards_active">Jokerimerkit aktivoitu</string>
     <string name="start_auto">Käynnistä automaattinen tunnelointi</string>
     <string name="stop_auto">Kytke automaattinen tunnelointi pois päältä</string>
     <string name="donate">Lahjoita projektille</string>
