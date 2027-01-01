@@ -17,7 +17,6 @@
     <string name="allowed_ips">அனுமதிக்கப்பட்ட ஐபிக்கள்</string>
     <string name="endpoint">முனைப்புள்ளி</string>
     <string name="name">பெயர்</string>
-    <string name="always_on_vpn_support">எப்போதும் VPN ஐ அனுமதிக்கவும்</string>
     <string name="vpn_on">Vpn on</string>
     <string name="vpn_off">Vpn அணை</string>
     <string name="create_import">புதிதாக உருவாக்கவும்</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">மின்னஞ்சல் அனுப்புங்கள்…</string>
     <string name="docs_description">ஆவணத்தைப் படியுங்கள்</string>
     <string name="email_description">எனக்கு மின்னஞ்சல் அனுப்புங்கள்</string>
-    <string name="error_ssid_exists">SSID ஏற்கனவே உள்ளது</string>
     <string name="error_root_denied">ரூட் செல் மறுக்கப்பட்டது</string>
     <string name="error_no_file_explorer">கோப்பு எக்ச்ப்ளோரர் நிறுவப்படவில்லை</string>
     <string name="auto_tunnel_title">ஆட்டோ-டன்னல் பணி</string>
@@ -90,7 +88,6 @@
     <string name="skip">தவிர்</string>
     <string name="use_wildcards">வைல்டு கார்டுகள் என்ற பெயரைப் பயன்படுத்தவும்</string>
     <string name="learn_more">மேலும் அறிக</string>
-    <string name="wildcards_active">காடு கார்டுகள் செயலில்</string>
     <string name="use_root_shell_for_wifi">வைஃபை பெயரைப் பெற ரூட் செல்லைப் பயன்படுத்தவும்</string>
     <string name="start_auto">ஆட்டோ-டன்னல் தொடங்கவும்</string>
     <string name="stop_auto">ஆட்டோ-டன்னல் நிறுத்தவும்</string>
