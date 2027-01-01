@@ -3,7 +3,7 @@
     <string name="app_name" translatable="false">WG Tunnel</string>
     <string name="vpn_channel_id" translatable="false">VPN Channel</string>
     <string name="proxy_channel_id" translatable="false">Proxy Channel</string>
-    <string name="github_url" translatable="false">https://github.com/wgtunnel/wgtunnel/issues</string>
+    <string name="github_url" translatable="false">https://github.com/wgtunnel/android/issues</string>
     <string name="github_sponsors_url" translatable="false">https://github.com/sponsors/zaneschepke</string>
     <string name="kofi_url" translatable="false">https://ko-fi.com/zaneschepke</string>
     <string name="liberapay_url" translatable="false">https://liberapay.com/zaneschepke</string>
@@ -43,7 +43,7 @@
     <string name="effective_allowed_ips">Effective Allowed IPs: %1$s</string>
     <string name="endpoint">Endpoint</string>
     <string name="name">Name</string>
-    <string name="always_on_vpn_support">Allow Always-On VPN </string>
+    <string name="always_on_vpn_support">Allow Always-on VPN</string>
     <string name="db_name" translatable="false">wg-tunnel-db</string>
     <string name="vpn_on">VPN on</string>
     <string name="vpn_off">VPN off</string>
@@ -90,7 +90,6 @@
     <string name="email_chooser">Send an email…</string>
     <string name="docs_description">Read the docs</string>
     <string name="email_description">Send me an email</string>
-    <string name="error_ssid_exists">SSID already exists</string>
     <string name="error_root_denied">Root shell denied</string>
     <string name="error_no_file_explorer">No file explorer installed</string>
     <string name="choose_file_manager">Choose a file manager</string>
@@ -153,7 +152,6 @@
     <string name="skip">Skip</string>
     <string name="use_wildcards">Use rule wildcards</string>
     <string name="learn_more">Learn more</string>
-    <string name="wildcards_active">Wildcards active</string>
     <string name="use_root_shell_for_wifi">Use a root shell to get Wi-Fi information, preventing the need for location permissions</string>
     <string name="start_auto">Start auto-tunnel</string>
     <string name="stop_auto">Stop auto-tunnel</string>
@@ -261,7 +259,6 @@
     </string>
     <string name="release_notes">Release notes</string>
     <string name="shizuku_not_detected">Shizuku not detected</string>
-    <string name="sort">Sort</string>
     <string name="sort_by_name">Sort by name</string>
     <string name="sort_by_latency">Sort by latency</string>
     <string name="ping_servers">Ping servers</string>
@@ -271,8 +268,6 @@
     <string name="move_up">Move Up</string>
     <string name="move_down">Move Down</string>
     <string name="tunnel">tunnel</string>
-    <string name="warning">Warning</string>
-    <string name="open_settings">Open Settings</string>
     <string name="wifi_detection_not_set_up">Wi-Fi detection isn\'t set up</string>
     <string name="set_up">Set up</string>
     <string name="copy_network_name">Copy network name</string>
@@ -293,8 +288,6 @@
     <string name="auto_tunnel_not_running">Auto-tunnel is not running</string>
     <string name="tunnel_monitoring">Tunnel monitoring</string>
     <string name="backup_success">Backup success</string>
-    <string name="restore_success">Restore success</string>
-    <string name="restarting_app">Restarting app to apply changes…</string>
     <string name="restore_failed">Failed to restore from backup.</string>
     <string name="backup_failed">Failed to create backup.</string>
     <string name="backup_application">Backup application data</string>
@@ -333,7 +326,6 @@
     <string name="comma_separated">Comma separated</string>
     <string name="server_port">Server:Port</string>
     <string name="new_tunnel">New tunnel</string>
-    <string name="read_failed">Failed to read data.</string>
     <string name="config_error_template">Bad config. %1$s at location: %2$s.</string>
     <string name="ports_must_differ">Failed. Proxies must have different ports.</string>
     <string name="password_no_spaces">Password cannot have spaces</string>
@@ -418,7 +410,6 @@
     <string name="wifi_name_unavailable">Name unavailable</string>
     <string name="network_security_label">Security</string>
     <string name="text_too_large_for_qr">Text is too large to display QR.</string>
-    <string name="all_services_disabled">Auto-tunnel and tunnels must be disabled to perform this action.</string>
     <string name="ddns_success_message">Dynamic DNS endpoint successfully updated.</string>
     <string name="aovpn_description">Allows Android to start tunnels</string>
     <string name="tunnel_boot_description">Start the default tunnel on boot</string>
@@ -436,8 +427,8 @@
     <string name="not_applied_auto_tunnel_off">Not applied with auto-tunnel off</string>
     <string name="not_applied_fallback_off">Not applied with tunnel fallback off in auto-tunnel settings</string>
     <string name="not_applied_seamless_recovery_off">Requires seamless recovery</string>
-    <string name="transit_redirect_in_proxy_mode">Always Redirect in proxy mode</string>
-    <string name="transit_redirect_with_kill_switch">Always Redirect with kill switch on</string>
+    <string name="transit_redirect_in_proxy_mode">Always redirect in proxy mode</string>
+    <string name="transit_redirect_with_kill_switch">Always redirect with kill switch on</string>
     <string name="split_not_applied_kill_switch">Your app list is saved and applies again when you turn off the kill switch. Until then, every app uses the tunnel.</string>
     <string name="split_not_applied_proxy">Your app list is saved and applies again in VPN mode. In proxy mode, only apps set to use the proxy go through the tunnel.</string>
     <string name="dual_stack">Dual-stack</string>
@@ -451,7 +442,6 @@
     <string name="kill_switch">kill switch</string>
     <string name="translation">Translation</string>
     <string name="help_translate">Help translate the app</string>
-    <string name="info">Info</string>
     <string name="already_donated">Already donated</string>
     <string name="already_donated_description">Disables future donation prompts</string>
     <string name="donation_prompt_prefix">Thanks for using WG Tunnel! If you are able, please consider</string>
@@ -495,7 +485,6 @@
     <string name="show_system_apps">Show system apps</string>
     <string name="hide_system_apps">Hide system apps</string>
     <string name="split_tunneling">Split tunneling</string>
-    <string name="split_tunneling_desc">Route specific apps through or around this tunnel</string>
     <string name="split_tunnel_all_label">Tunnel all</string>
     <string name="split_tunnel_all_desc">Every app uses this tunnel</string>
     <string name="split_tunnel_include_label">Tunnel</string>
@@ -506,12 +495,9 @@
     <string name="select_apps_to_exclude">Select apps to exclude</string>
     <string name="split_mode">Split mode</string>
     <string name="split_mode_desc">Tunnel every app, or choose which apps to tunnel or bypass</string>
-    <string name="global_split_off">Each tunnel uses its own app list</string>
-    <string name="global_split_applies">Applies to every tunnel</string>
     <string name="example_import_url" translatable="false">https://123.com/tun.conf</string>
     <string name="fdroid_url" translatable="false">https://apt.izzysoft.de/fdroid/index/apk/com.zaneschepke.wireguardautotunnel</string>
     <string name="import_url_description">The URL must be secure and serve a .conf file.</string>
-    <string name="export_unsupported">Export is not supported on this device</string>
     <string name="export_canceled">Export canceled</string>
     <string name="initializing">Initializing…</string>
     <string name="network">Network</string>
@@ -547,7 +533,6 @@
     <string name="tunnel_state_failing">Failing</string>
     <string name="tunnel_state_disconnected">Disconnected</string>
     <string name="tunnel_state_disconnecting">Disconnecting</string>
-    <string name="tunnel_state_starting">Starting</string>
 
     <string name="status_template">status: %1$s</string>
     <string name="tunnel_details">Tunnel details</string>
@@ -584,7 +569,6 @@
     <string name="peer_reason_busy">server busy</string>
 
     <!-- Notification formatting -->
-    <string name="notification_tunnel_status_format" translatable="false">%1$s • %2$s</string>
 
     <!-- Informational notifications -->
     <string name="ipv4_fallback">IPv4 fallback</string>
@@ -608,13 +592,7 @@
         VPN permission required
     </string>
 
-    <string name="included_apps">
-        %1$s apps included
-    </string>
 
-    <string name="excluded_apps">
-        %1$s apps excluded
-    </string>
 
     <plurals name="apps_copied">
         <item quantity="one">Copied %d app</item>
@@ -707,10 +685,7 @@
     <string name="error_http_port_unavailable">HTTP listener port %1$d is already in use.\nPlease choose a different port.</string>
     <string name="events_channel_id" translatable="false">Events Channel</string>
     <string name="errors_channel_id" translatable="false">Errors Channel</string>
-    <string name="errors">Errors</string>
-    <string name="events">Events</string>
     <string name="app_channel_id" translatable="false">App Channel</string>
-    <string name="app">App</string>
     <string name="stop_all">Stop all</string>
     <string name="tunnel_state_establishing_connection">Establishing connection</string>
     <string name="peer_endpoints">Peer endpoints</string>
@@ -741,9 +716,6 @@
     <string name="stop_on_no_internet_desc">Stop the tunnel when the device has no network connection</string>
     <string name="start_on_boot_desc">Start auto-tunnel automatically on boot</string>
     <string name="local_logging_desc">Local log storage with live viewer</string>
-    <string name="tunnel_globals_desc">Global configuration overrides for all tunnels</string>
-    <string name="tunnel_configuration">Tunnel configuration</string>
-    <string name="amnezia_configuration">Amnezia configuration</string>
     <string name="screen_recording_protection_desc">Block screenshots and recording of screens with keys or server addresses</string>
     <string name="app_lock">App lock</string>
     <string name="app_lock_desc">Require unlocking to open the app</string>
@@ -862,13 +834,10 @@
     <string name="fallback_summary">Fall back to %s</string>
     <string name="fallback_summary_none">Fall back, no tunnels chosen</string>
     <string name="kill_switch_unreachable_stop">Tunnels set to stop when their server is unreachable keep retrying instead, and traffic stays blocked until they reconnect.</string>
-    <string name="now_in_template">Now in %1$s</string>
     <string name="fallback_switched_message">Switched to %2$s: %1$s is unreachable on this network</string>
     <string name="fallback_stopped_message">Stopped %1$s: unreachable on this network</string>
     <string name="snackbar_seamless_recovery_attempt">Connection issue detected. Recovering %s…</string>
-    <string name="seamless_recovery_attempt_title">Seamless Recovery</string>
     <string name="seamless_recovery_attempt_message">Connection issue detected. Attempting automatic recovery.</string>
-    <string name="local_domain_suffixes">Local domain suffixes</string>
     <string name="domain_suffixes">Domain suffixes</string>
     <string name="encrypted_dns">Encrypted DNS</string>
     <string name="split_dns">Split DNS</string>
@@ -876,7 +845,7 @@
     <string name="default_dns_desc">Standard plain DNS through the tunnel using the tunnel DNS servers</string>
     <string name="encrypted_dns_desc">Encrypted DNS through the tunnel using a custom server</string>
     <string name="split_dns_desc">Split resolution by domain suffix between system DNS and tunnel DNS</string>
-    <string name="system_dns_only_desc">All DNS queries are send to the system\'s DNS servers and bypass the tunnel</string>
+    <string name="system_dns_only_desc">All DNS queries are sent to the system\'s DNS servers and bypass the tunnel</string>
     <string name="protocol">Protocol</string>
     <string name="protocol_desc">The transport used for DNS requests through the tunnel</string>
     <string name="tunnel_dns_mode">Tunnel DNS mode</string>
@@ -889,10 +858,9 @@
     <string name="split_suffix_target_tunnel">Tunnel DNS</string>
     <string name="split_suffix_target_desc_system">Domain suffixes routed to system DNS. All other queries use tunnel DNS.</string>
     <string name="split_suffix_target_desc_tunnel">Domain suffixes routed to tunnel DNS. All other queries use system DNS.</string>
-    <string name="split_suffix_target_with_search_domains">%1$s, plus the tunnel\'s search domains</string>
     <string name="private_dns_enabled_warning">Private DNS is enabled. Disable it for tunnel DNS to work properly</string>
     <string name="transit_dns_policy">Transit DNS requests</string>
-    <string name="transit_dns_policy_desc">How to handle plain DNS request sent to a server different from the tunnel DNS servers</string>
+    <string name="transit_dns_policy_desc">How to handle plain DNS requests sent to a server different from the tunnel DNS servers</string>
     <string name="transit_dns_redirect">Redirect</string>
     <string name="transit_dns_redirect_desc">Intercepts and redirects these requests to the configured tunnel DNS servers and protocol</string>
     <string name="transit_dns_block">Block</string>
@@ -982,4 +950,5 @@
     <string name="accent_color">Accent color</string>
     <string name="use_system_colors">Use system colors</string>
     <string name="choose_accent_color">Choose accent color</string>
+    <string name="split_suffix_target_with_search_domains">%1$s, plus the tunnel\'s search domains</string>
 </resources>

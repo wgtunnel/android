@@ -1,1 +1,1 @@
-An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.
+WireGuard 및 AmneziaWG 서버를 위한 고급 오픈 소스 VPN 클라이언트.

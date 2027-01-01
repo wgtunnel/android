@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel என்பது WireGuard மற்றும் AmneziaWG க்கான இலவச, திறந்த மூல கிளையன்ட். இது உங்கள் நெட்வொர்க்கைப் பொறுத்து தானாக இணைகிறது, உங்கள் தரவைப் பாதுகாப்பாக வைக்கிறது, VPN தடைகளைக் கடக்க உதவுகிறது. விளம்பரங்கள் இல்லை, டிராக்கர்கள் இல்லை, கணக்கும் தேவையில்லை.
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel எந்த VPN சேவையகங்களையும் உள்ளடக்கவில்லை. தொடங்க, உங்கள் VPN வழங்குநரிடமிருந்தோ உங்கள் சொந்த சேவையகத்திலிருந்தோ ஒரு கட்டமைப்பை இறக்குமதி செய்யுங்கள். WireGuard க்குப் புதியவரா? wgtunnel.com/docs/getting-started ஐப் பாருங்கள்
 
-Features
+அம்சங்கள்
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• ஆட்டோ-டன்னல்: நெட்வொர்க் நிலைமைகளைப் பொறுத்து சுரங்கப்பாதைகளை இயக்கவும், முடக்கவும் அல்லது மாற்றவும்.
+• கில் சுவிட்ச்: எந்தச் சுரங்கப்பாதையும் இயங்காதபோதும், சுரங்கப்பாதைக்கு வெளியே உள்ள அனைத்து தரவையும் தடுக்கவும்.
+• AmneziaWG மறைப்பு: AmneziaWG மற்றும் நிலையான WireGuard சேவையகங்கள் இரண்டிலும் வேலை செய்யும் Amnezia மறைப்பு மூலம் VPN தடைகளைக் கடக்கவும்.
+• மல்டிஹாப்: உங்கள் சாதனத்திலேயே ஒரு சுரங்கப்பாதையை மற்றொரு சுரங்கப்பாதை வழியாக அனுப்பவும்.
+• மறையாக்கப்பட்ட மற்றும் பிளவு DNS: DNS க்கும் உங்கள் சேவையகத்தைத் தேடுவதற்கும் DoH அல்லது DoT ஐப் பயன்படுத்தவும், டொமைன்வாரியாக DNS ஐப் பிரிக்கவும், வழிதவறிய DNS கோரிக்கைகளைக் கட்டுப்படுத்தவும்.
+• நம்பகமான இணைப்புகள்: சுரங்கப்பாதை தொடங்கிய கணத்திலிருந்தே தரவு பாதுகாக்கப்படுகிறது. நெட்வொர்க் மாற்றங்கள், சேவையக முகவரி மாற்றங்கள் மற்றும் IPv6 தோல்விகளிலிருந்து பாதுகாப்பை இழக்காமல் சுரங்கப்பாதைகள் மீள்கின்றன.
+• பிளவு சுரங்கப்பாதை: எந்தப் பயன்பாடுகள் சுரங்கப்பாதையைப் பயன்படுத்த வேண்டும் எனத் தேர்ந்தெடுக்கவும்.
+• உள்ளூர் ப்ராக்ஸி: மற்றொரு VPN உடன் சேர்த்து இயக்க அல்லது மற்ற சாதனங்களுடன் பகிர, சுரங்கப்பாதையை உள்ளூர் SOCKS5 அல்லது HTTP ப்ராக்ஸியாகப் பயன்படுத்தவும்.
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+மேலும் விட்ஜெட், விரைவு அமைப்புகள் டைல்கள், பயன்பாட்டுக் குறுக்குவழிகள், Tasker மற்றும் MacroDroid தன்னியக்கம், பயன்பாட்டுப் பூட்டு, Android TV ஆதரவு மற்றும் பலவும் உள்ளன.
 
-See every feature at wgtunnel.com/docs/features
+அனைத்து அம்சங்களையும் wgtunnel.com/docs/features இல் பாருங்கள்
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel ஒரு சுயாதீனத் திட்டம், WireGuard அல்லது Amnezia உடன் தொடர்புடையது அல்ல. "WireGuard" என்பது Jason A. Donenfeld இன் பதிவுசெய்யப்பட்ட வர்த்தக முத்திரை.

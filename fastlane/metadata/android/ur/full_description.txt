@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel، WireGuard اور AmneziaWG کے لیے ایک مفت، اوپن سورس کلائنٹ ہے۔ یہ آپ کے نیٹ ورک کے مطابق خود بخود کنیکٹ ہوتا ہے، آپ کی ٹریفک کو محفوظ رکھتا ہے، اور VPN کی بندش سے بچنے میں مدد کرتا ہے۔ نہ اشتہارات، نہ ٹریکرز، اور نہ کسی اکاؤنٹ کی ضرورت۔
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel میں کوئی VPN سرور شامل نہیں ہے۔ شروع کرنے کے لیے اپنے VPN فراہم کنندہ یا اپنے سرور سے کنفیگ درآمد کریں۔ WireGuard میں نئے ہیں؟ دیکھیں wgtunnel.com/docs/getting-started
 
-Features
+خصوصیات
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• خودکار ٹنل: نیٹ ورک کی صورتحال کے مطابق ٹنلز آن، آف یا تبدیل کریں۔
+• کِل سوئچ: ٹنل سے باہر تمام ٹریفک بلاک کریں، چاہے کوئی ٹنل نہ چل رہی ہو۔
+• AmneziaWG مبہم کاری: Amnezia مبہم کاری کے ساتھ VPN کی بندش سے بچیں، جو AmneziaWG اور معیاری WireGuard دونوں سرورز پر کام کرتی ہے۔
+• ملٹی ہاپ: اپنے آلے پر ایک ٹنل کو دوسری ٹنل کے ذریعے بھیجیں۔
+• خفیہ اور سپلٹ DNS: DNS اور اپنے سرور کی تلاش کے لیے DoH یا DoT استعمال کریں، ڈومین کے لحاظ سے DNS تقسیم کریں، اور بھٹکی ہوئی DNS درخواستوں کو کنٹرول کریں۔
+• قابل اعتماد کنکشن: ٹنل شروع ہوتے ہی ٹریفک محفوظ ہو جاتی ہے۔ ٹنلز نیٹ ورک کی تبدیلیوں، سرور کے پتے کی تبدیلیوں اور IPv6 کی ناکامیوں سے تحفظ کھوئے بغیر بحال ہو جاتی ہیں۔
+• سپلٹ ٹنلنگ: منتخب کریں کہ کون سی ایپس ٹنل استعمال کریں۔
+• مقامی پراکسی: ٹنل کو مقامی SOCKS5 یا HTTP پراکسی کے طور پر استعمال کریں، تاکہ اسے کسی دوسری VPN کے ساتھ چلا سکیں یا دوسرے آلات کے ساتھ شیئر کر سکیں۔
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+اس کے علاوہ ویجیٹ، Quick Settings ٹائلز، ایپ شارٹ کٹس، Tasker اور MacroDroid آٹومیشن، ایپ لاک، Android TV سپورٹ اور بہت کچھ۔
 
-See every feature at wgtunnel.com/docs/features
+تمام خصوصیات دیکھیں: wgtunnel.com/docs/features
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel ایک آزاد پروجیکٹ ہے اور اس کا WireGuard یا Amnezia سے کوئی تعلق نہیں۔ "WireGuard"، Jason A. Donenfeld کا رجسٹرڈ ٹریڈ مارک ہے۔

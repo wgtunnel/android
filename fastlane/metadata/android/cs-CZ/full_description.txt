@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel je bezplatný open-source klient pro WireGuard a AmneziaWG. Připojuje se automaticky podle vaší sítě, chrání váš provoz a pomáhá obejít blokování VPN. Bez reklam, bez sledování a bez nutnosti zakládat účet.
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel neobsahuje žádné VPN servery. Pro začátek importujte konfiguraci od svého poskytovatele VPN nebo z vlastního serveru. S WireGuardem začínáte? Podívejte se na wgtunnel.com/docs/getting-started
 
-Features
+Funkce
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• Automatické tunelování: Zapínejte, vypínejte nebo přepínejte tunely podle stavu sítě.
+• Kill switch: Blokuje veškerý provoz mimo tunel, i když žádný tunel neběží.
+• Obfuskace AmneziaWG: Obejděte blokování VPN díky obfuskaci Amnezia, která funguje se servery AmneziaWG i standardními servery WireGuard.
+• Multihop: Veďte tunel přes jiný tunel přímo ve svém zařízení.
+• Šifrované a dělené DNS: Používejte DoH nebo DoT pro DNS i pro vyhledání vašeho serveru, rozdělujte DNS podle domén a mějte pod kontrolou zbloudilé DNS dotazy.
+• Spolehlivé připojení: Provoz je chráněn od okamžiku spuštění tunelu. Tunely se zotaví ze změn sítě, změn adresy serveru i selhání IPv6, aniž by ochrana vypadla.
+• Dělené tunelování: Vyberte, které aplikace budou tunel používat.
+• Lokální proxy: Používejte tunel jako lokální SOCKS5 nebo HTTP proxy, abyste ho mohli provozovat vedle jiné VPN nebo sdílet s dalšími zařízeními.
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+Nechybí ani widget, dlaždice rychlého nastavení, zkratky aplikace, automatizace přes Tasker a MacroDroid, zámek aplikace, podpora Android TV a mnohem více.
 
-See every feature at wgtunnel.com/docs/features
+Všechny funkce najdete na wgtunnel.com/docs/features
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel je nezávislý projekt a není nijak spojen s WireGuard ani Amnezia. „WireGuard“ je registrovaná ochranná známka Jasona A. Donenfelda.

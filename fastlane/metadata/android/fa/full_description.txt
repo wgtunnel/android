@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel یک کلاینت رایگان و متن‌باز برای WireGuard و AmneziaWG است. بر اساس شبکه شما به‌طور خودکار متصل می‌شود، ترافیک شما را محافظت‌شده نگه می‌دارد و به شما کمک می‌کند از مسدودسازی VPN عبور کنید. بدون تبلیغات، بدون ردیاب و بدون نیاز به حساب کاربری.
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel هیچ سرور VPN ای ندارد. برای شروع، یک پیکربندی از ارائه‌دهنده VPN یا سرور خودتان وارد کنید. با WireGuard تازه آشنا شده‌اید؟ به wgtunnel.com/docs/getting-started سر بزنید
 
-Features
+ویژگی‌ها
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• تونل خودکار: تونل‌ها را بر اساس شرایط شبکه روشن، خاموش یا جابه‌جا کنید.
+• کلید قطع اضطراری: همه ترافیک خارج از تونل را مسدود کنید، حتی وقتی هیچ تونلی در حال اجرا نیست.
+• مبهم‌سازی AmneziaWG: با مبهم‌سازی Amnezia که روی سرورهای AmneziaWG و سرورهای استاندارد WireGuard کار می‌کند، از مسدودسازی VPN عبور کنید.
+• چندپرشی: یک تونل را از طریق تونل دیگری، روی دستگاه خودتان، ارسال کنید.
+• DNS رمزگذاری‌شده و تفکیکی: از DoH یا DoT برای DNS و یافتن سرور خود استفاده کنید، DNS را بر اساس دامنه تفکیک کنید و درخواست‌های DNS سرگردان را کنترل کنید.
+• اتصال‌های پایدار: ترافیک از لحظه شروع تونل محافظت می‌شود. تونل‌ها پس از تغییرات شبکه، تغییر آدرس سرور و خرابی IPv6 بدون از دست دادن محافظت بازیابی می‌شوند.
+• تونل‌زنی تفکیکی: انتخاب کنید کدام برنامه‌ها از تونل استفاده کنند.
+• پروکسی محلی: از یک تونل به‌عنوان پروکسی محلی SOCKS5 یا HTTP استفاده کنید تا آن را در کنار VPN دیگری اجرا کنید یا با دستگاه‌های دیگر به اشتراک بگذارید.
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+همچنین شامل ابزارک، کاشی‌های تنظیمات سریع، میان‌برهای برنامه، خودکارسازی با Tasker و MacroDroid، قفل برنامه، پشتیبانی از Android TV و موارد دیگر است.
 
-See every feature at wgtunnel.com/docs/features
+همه ویژگی‌ها را در wgtunnel.com/docs/features ببینید
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel یک پروژه مستقل است و وابستگی‌ای به WireGuard یا Amnezia ندارد. «WireGuard» علامت تجاری ثبت‌شده Jason A. Donenfeld است.
