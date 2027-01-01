@@ -2,7 +2,7 @@ WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects
 
 WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
 
-Features
+Funkcje
 
 • Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
 • Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
@@ -17,4 +17,4 @@ Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDro
 
 See every feature at wgtunnel.com/docs/features
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. „WireGuard” jest zarejestrowanym znakiem towarowym Jasona A. Donenfelda.
