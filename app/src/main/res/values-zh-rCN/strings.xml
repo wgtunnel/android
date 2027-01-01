@@ -17,7 +17,6 @@
     <string name="allowed_ips">允许的 IP</string>
     <string name="endpoint">端点</string>
     <string name="name">名称</string>
-    <string name="always_on_vpn_support">允许 VPN 始终在线</string>
     <string name="vpn_on">VPN 已连接</string>
     <string name="vpn_off">VPN 已关闭</string>
     <string name="create_import">手动创建</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">发送邮件…</string>
     <string name="docs_description">阅读文档</string>
     <string name="email_description">给作者发邮件</string>
-    <string name="error_ssid_exists">SSID 已经存在</string>
     <string name="error_root_denied">root 权限未开启</string>
     <string name="error_no_file_explorer">没有安装任何的文件管理器</string>
     <string name="auto_tunnel_title">自动隧道服务</string>
@@ -97,7 +95,6 @@
     <string name="skip">取消</string>
     <string name="use_wildcards">使用名称通配符</string>
     <string name="learn_more">了解更多</string>
-    <string name="wildcards_active">启用通配符</string>
     <string name="use_root_shell_for_wifi">使用 root 权限的 shell 来获取 WiFi 信息，以防需要位置权限</string>
     <string name="start_auto">开启自动隧道</string>
     <string name="stop_auto">停止自动隧道</string>
@@ -195,7 +192,6 @@
     <string name="use_android_recommended">基于 Android 版本，使用系统推荐的获取 Wi-Fi 信息的方法</string>
     <string name="release_notes">发行日志</string>
     <string name="shizuku_not_detected">未检测到 Shizuku</string>
-    <string name="sort">排序</string>
     <string name="sort_by_name">按名称排序</string>
     <string name="sort_by_latency">按延迟排序</string>
     <string name="ping_servers">Ping 服务器</string>
@@ -206,16 +202,12 @@
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
     <string name="tunnel">隧道</string>
-    <string name="warning">警告</string>
-    <string name="open_settings">打开设置</string>
     <string name="fix">修复</string>
     <string name="start">启动</string>
     <string name="auto_tunnel_running">自动隧道运行中</string>
     <string name="auto_tunnel_not_running">自动隧道未运行</string>
     <string name="tunnel_monitoring">隧道监控</string>
     <string name="backup_success">成功备份：%1$s</string>
-    <string name="restore_success">成功恢复：%1$s</string>
-    <string name="restarting_app">正重启应用来应用更改…</string>
     <string name="restore_failed">未能从备份恢复。</string>
     <string name="backup_failed">创建备份失败。</string>
     <string name="backup_application">备份应用数据</string>
@@ -244,7 +236,6 @@
     <string name="comma_separated">英文逗号分隔</string>
     <string name="server_port">服务器：端口</string>
     <string name="new_tunnel">新隧道</string>
-    <string name="read_failed">读取数据失败。</string>
     <string name="config_error_template">错误的配置。位置：%2$s 处的 %1$s。</string>
     <string name="ports_must_differ">失败了。代理必须有不同的端口。</string>
     <string name="password_no_spaces">密码不能有空格。</string>
@@ -295,7 +286,6 @@
 Wi-Fi</string>
     <string name="network_security_label">安全</string>
     <string name="text_too_large_for_qr">文本过大无法显示二维码。</string>
-    <string name="all_services_disabled">要执行此操作必须禁用自动隧道和隧道。</string>
     <string name="ddns_success_message">成功更新了动态 DNS 端点。</string>
     <string name="aovpn_description">允许安卓系统启动隧道</string>
     <string name="tunnel_boot_description">开机时启动默认隧道</string>
@@ -319,7 +309,6 @@ Wi-Fi</string>
     <string name="kill_switch">紧急断连开关</string>
     <string name="translation">翻译</string>
     <string name="help_translate">帮忙翻译本应用</string>
-    <string name="info">信息</string>
     <string name="already_donated">已捐赠</string>
     <string name="already_donated_description">禁用未来捐赠提示</string>
     <string name="donation_prompt_prefix">感谢使用 WG Tunnel！如有能力，请考虑</string>
@@ -334,7 +323,6 @@ Wi-Fi</string>
     <string name="copy_from">复制从</string>
     <string name="show_system_apps">显示系统应用</string>
     <string name="hide_system_apps">隐藏系统应用</string>
-    <string name="split_tunneling_desc">特定应用通过此隧道或周围路由</string>
     <string name="split_tunnel_all_label">全部隧道</string>
     <string name="split_tunnel_all_desc">每个应用都使用这个隧道</string>
     <string name="split_tunnel_include_label">隧道</string>
@@ -346,10 +334,7 @@ Wi-Fi</string>
     <string name="select_apps_to_exclude">选择要排除的应用</string>
     <string name="split_mode">拆分模式</string>
     <string name="split_mode_desc">将所有应用都纳入隧道，或选择要纳入隧道或绕过的应用</string>
-    <string name="global_split_off">每个隧道都使用自己的应用列表</string>
-    <string name="global_split_applies">应用到每个隧道中</string>
     <string name="import_url_description">URL 必须是安全的并提供一个.conf 文件。</string>
-    <string name="export_unsupported">此设备不支持导出</string>
     <string name="export_canceled">已取消导出</string>
     <string name="initializing">初始化...</string>
     <string name="network">网络</string>
@@ -383,7 +368,6 @@ Wi-Fi</string>
     <string name="tunnel_state_connected">已连接</string>
     <string name="tunnel_state_resolving_dns">正在解析 DNS</string>
     <string name="tunnel_state_disconnected">已断开连接</string>
-    <string name="tunnel_state_starting">正在启动</string>
     <string name="status_template">状态：%1$s</string>
     <string name="detail_recovery_attempts">恢复尝试</string>
     <string name="recovery_attempts_template">恢复尝试： %1$d</string>
@@ -411,10 +395,6 @@ Wi-Fi</string>
     </string>
     <!-- Errors -->
     <string name="vpn_permission_required">        需要 VPN 权限
-    </string>
-    <string name="included_apps">        包括了 %1$s 个应用
-    </string>
-    <string name="excluded_apps">        排除了 %1$s 个应用
     </string>
     <plurals name="apps_tunneled">
         <item quantity="other">%d 应用程序隧道已连接</item>
@@ -447,9 +427,6 @@ Wi-Fi</string>
     <string name="more_options">更多选项</string>
     <string name="error_socks5_port_unavailable">SOCKS5 端口 %1$d 已被占用。\n请选择其他端口。</string>
     <string name="error_http_port_unavailable">HTTP 侦听端口 %1$d 已被占用。\n请选择其他端口。</string>
-    <string name="errors">错误</string>
-    <string name="events">事件</string>
-    <string name="app">应用</string>
     <string name="stop_all">全部停止</string>
     <string name="tunnel_state_establishing_connection">正在建立连接</string>
     <string name="peer_endpoints">节点端点</string>
@@ -466,9 +443,6 @@ Wi-Fi</string>
     <string name="stop_on_no_internet_desc">当设备没有网络连接时停止隧道连接</string>
     <string name="start_on_boot_desc">启动时自动启动自动隧道</string>
     <string name="local_logging_desc">支持实时查看的本地日志存储</string>
-    <string name="tunnel_globals_desc">针对所有隧道的全局配置覆盖</string>
-    <string name="tunnel_configuration">隧道配置</string>
-    <string name="amnezia_configuration">Amnezia 配置</string>
     <string name="app_lock">应用锁</string>
     <string name="app_shortcuts">应用快捷方式</string>
     <string name="app_shortcuts_desc">为应用图标添加快速操作</string>
@@ -519,11 +493,8 @@ Wi-Fi</string>
     <string name="recovery_bounce_delay_desc">无缝恢复触发前握手故障阈值</string>
     <string name="unreachable_stop">停止</string>
     <string name="fallback_tunnels">隧道列表</string>
-    <string name="now_in_template">当前位于 %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">检测到连接问题。正在恢复 %s……</string>
-    <string name="seamless_recovery_attempt_title">无缝漫游</string>
     <string name="seamless_recovery_attempt_message">检测到连接问题。尝试自动恢复。</string>
-    <string name="local_domain_suffixes">本地域名后缀</string>
     <string name="domain_suffixes">域名后缀</string>
     <string name="encrypted_dns">加密 DNS</string>
     <string name="split_dns">拆分 DNS</string>
@@ -531,7 +502,6 @@ Wi-Fi</string>
     <string name="default_dns_desc">通过使用隧道DNS服务器进行标准的普通DNS解析</string>
     <string name="encrypted_dns_desc">使用自定义服务器通过隧道加密 DNS</string>
     <string name="split_dns_desc">用域名后缀分割解析系统DNS和隧道DNS。</string>
-    <string name="system_dns_only_desc">所有DNS查询都发送到系统的DNS服务器并绕过隧道。</string>
     <string name="protocol">协议</string>
     <string name="protocol_desc">通过隧道传输DNS请求</string>
     <string name="tunnel_dns_mode">隧道DNS模式</string>
@@ -546,7 +516,6 @@ Wi-Fi</string>
     <string name="split_suffix_target_desc_tunnel">域名后缀路由到系统 DNS。所有其他查询都使用隧道DNS。</string>
     <string name="private_dns_enabled_warning">私密的DNS已启用。禁用隧道DNS以正常工作</string>
     <string name="transit_dns_policy">转发DNS请求</string>
-    <string name="transit_dns_policy_desc">如何处理发送到隧道DNS服务器以外的另一台服务器的普通DNS请求</string>
     <string name="transit_dns_redirect">重定向</string>
     <string name="transit_dns_redirect_desc">拦截并将这些请求重定向到已配置的隧道DNS服务器和协议</string>
     <string name="transit_dns_block">屏蔽</string>
