@@ -17,7 +17,6 @@
     <string name="allowed_ips">ნებადართული IP მისამართები</string>
     <string name="endpoint">საბოლოო წერტილი/მისამართი</string>
     <string name="name">სახელი</string>
-    <string name="always_on_vpn_support">ყოველთვის ჩართული VPN</string>
     <string name="vpn_on">VPN ჩართვა</string>
     <string name="vpn_off">VPN გამორთვა</string>
     <string name="create_import">ნოლიდან შექმნა</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">გაგზავნე მეილი…</string>
     <string name="docs_description">წაიკითხეთ დოკუმენტაცია</string>
     <string name="email_description">მომწერეთ მეილი</string>
-    <string name="error_ssid_exists">SSID უკვე დამატებულია</string>
     <string name="error_root_denied">ვერ მოვიპოვე Root გარემოცვა</string>
     <string name="yes">დიახ</string>
     <string name="open_issue">დააფიქსირე ხარვეზი</string>
