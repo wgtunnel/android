@@ -124,6 +124,7 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.components.DynamicTopAp
 import com.zaneschepke.wireguardautotunnel.ui.navigation.components.currentRouteAsNavbarState
 import com.zaneschepke.wireguardautotunnel.ui.navigation.functions.rememberNavController
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreen
+import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.detection.HomeDnsScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.detection.WifiDetectionMethodScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.disclosure.LocationDisclosureScreen
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.wifi.WifiSettingsScreen
@@ -845,6 +846,7 @@ class MainActivity : AppCompatActivity() {
                                                     entry<Route.WifiDetectionMethod> {
                                                         WifiDetectionMethodScreen()
                                                     }
+                                                    entry<Route.HomeDns> { HomeDnsScreen() }
                                                     entry<Route.Settings> { SettingsScreen() }
                                                     entry<Route.AndroidIntegrations> {
                                                         AndroidIntegrationsScreen()

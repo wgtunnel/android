@@ -92,4 +92,30 @@ class MigrationTest {
             assertEquals("theme $oldTheme", migrated, migrateTheme(oldTheme))
         }
     }
+
+    @Test
+    fun migrate52To53KeepsAutoTunnelSettings() {
+        val name = "home-dns"
+        helper.createDatabase(name, 52).apply {
+            execSQL(
+                "INSERT INTO auto_tunnel_settings (is_tunnel_enabled, trusted_network_ssids, " +
+                    "wifi_detection_method) VALUES (1, '[\"Home\"]', 3)",
+            )
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(name, 53, true)
+        db.query(
+                "SELECT is_tunnel_enabled, trusted_network_ssids, wifi_detection_method, " +
+                    "home_dns_hostname, home_dns_address FROM auto_tunnel_settings",
+            )
+            .use {
+                assertTrue(it.moveToFirst())
+                assertEquals(1, it.getInt(0))
+                assertEquals("[\"Home\"]", it.getString(1))
+                assertEquals(3, it.getInt(2))
+                assertEquals("", it.getString(3))
+                assertEquals("", it.getString(4))
+            }
+        db.close()
+    }
 }

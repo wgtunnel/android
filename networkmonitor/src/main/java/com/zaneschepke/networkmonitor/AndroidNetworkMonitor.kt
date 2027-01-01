@@ -22,6 +22,7 @@ import android.provider.Settings
 import android.system.OsConstants
 import co.touchlab.kermit.Logger
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.DEFAULT
+import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.DNS
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.LEGACY
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.ROOT
 import com.zaneschepke.networkmonitor.AndroidNetworkMonitor.WifiDetectionMethod.SHIZUKU
@@ -106,7 +107,10 @@ class AndroidNetworkMonitor(
         DEFAULT(0),
         LEGACY(1),
         ROOT(2),
-        SHIZUKU(3);
+        SHIZUKU(3),
+
+        // Never reads the SSID or BSSID, nor anything else Android counts as a location access
+        DNS(4);
 
         companion object {
             fun fromValue(value: Int): WifiDetectionMethod =
@@ -578,13 +582,18 @@ class AndroidNetworkMonitor(
         // selector publishes a disconnect so we seed from the current client network instead, and
         // emit Unknown only when there is nothing to keep.
         if (synchronized(reportedClientWifi) { reportedClientWifi.isEmpty() }) {
-            val seeded = findUnderlyingWifi()
+            val seeded = findUnderlyingWifi(detectionMethod)
             if (seeded != null) {
                 val [network, caps] = seeded
                 val snapshot = NetworkCapabilities(caps)
                 synchronized(reportedClientWifi) { reportedClientWifi[network] = snapshot }
                 trySend(TransportEvent.CapabilitiesChanged(network, snapshot))
-            } else if (wifiManager?.isWifiEnabled != true || !isWifiClientAssociated()) {
+            } else if (
+                wifiManager?.isWifiEnabled != true ||
+                    // The association check is a location access, and a callback corrects this
+                    detectionMethod == DNS ||
+                    !isWifiClientAssociated()
+            ) {
                 // Radio is down. Emit immediately so a re-register cannot keep a stale client.
                 // If the client is still associated, wait for the callback instead of publishing
                 // Unknown over a network that is still there.
@@ -782,6 +791,7 @@ class AndroidNetworkMonitor(
                             } ?: ""
                         parseWifiStatusOutput(raw)
                     }
+                    DNS -> WifiDetails(ANDROID_UNKNOWN_SSID, ANDROID_UNKNOWN_BSSID)
                 }
             } catch (e: CancellationException) {
                 // Only a cancellation from inside a lookup falls back, ours is rethrown
@@ -917,7 +927,9 @@ class AndroidNetworkMonitor(
     }
 
     @Suppress("DEPRECATION")
-    private fun findUnderlyingWifi(): Pair<Network, NetworkCapabilities>? {
+    private fun findUnderlyingWifi(
+        detectionMethod: WifiDetectionMethod,
+    ): Pair<Network, NetworkCapabilities>? {
         val cm = connectivityManager ?: return null
         val candidate =
             cm.allNetworks.firstNotNullOfOrNull { network ->
@@ -932,7 +944,13 @@ class AndroidNetworkMonitor(
             } ?: return null
         // If we're not connected to Wi-Fi as a client, a TRANSPORT_WIFI network can only be a
         // hotspot/AP interface the phone is serving
-        return candidate.takeIf { isClientWifi(it.first) }
+        return candidate.takeIf { [network, caps] ->
+            if (detectionMethod == DNS) {
+                // Without the association check, internet access is what sets a client apart
+                wifiManager?.isWifiEnabled == true &&
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            } else isClientWifi(network)
+        }
     }
 
     /**
@@ -1293,7 +1311,7 @@ class AndroidNetworkMonitor(
                             // as the capabilities won't have location restricted information
                             val oemFallbackWifiNetwork =
                                 if (isVpnActive && needsUnderlyingWifiFallback) {
-                                    findUnderlyingWifi()
+                                    findUnderlyingWifi(detectionMethod)
                                         ?.takeUnless { [network, caps] ->
                                             routedOverMobile(network, caps)
                                         }
@@ -1339,7 +1357,8 @@ class AndroidNetworkMonitor(
                                         source = NetworkSource.CACHED
                                         cached
                                     } else {
-                                        findUnderlyingWifi()?.let { [network, caps] ->
+                                        findUnderlyingWifi(detectionMethod)?.let { [network, caps]
+                                            ->
                                             source = NetworkSource.WIFI_SCAN
                                             buildWifiNetwork(
                                                 network,
@@ -1356,11 +1375,13 @@ class AndroidNetworkMonitor(
 
                 // Only store a Wi-Fi network if it has both a real SSID and BSSID
                 // This prevents lastKnownActiveNetwork from being updated with
-                // android default ssid bssid values, especially on VPN starts
+                // android default ssid bssid values, especially on VPN starts. DNS detection never
+                // has them, so there is nothing to lose.
                 if (
                     physicalNetwork is ActiveNetwork.Wifi &&
-                        physicalNetwork.ssid != ANDROID_UNKNOWN_SSID &&
-                        physicalNetwork.bssid != ANDROID_UNKNOWN_BSSID
+                        (detectionMethod == DNS ||
+                            (physicalNetwork.ssid != ANDROID_UNKNOWN_SSID &&
+                                physicalNetwork.bssid != ANDROID_UNKNOWN_BSSID))
                 ) {
                     lastKnownActiveNetwork.value = physicalNetwork
                 } else if (physicalNetwork !is ActiveNetwork.Wifi) {
@@ -1467,7 +1488,8 @@ class AndroidNetworkMonitor(
         // Generalized cache check for all detection mode
         // This prevents <unknown ssid> false positives during VPN starts
         if (
-            lastActive is ActiveNetwork.Wifi &&
+            detectionMethod != DNS &&
+                lastActive is ActiveNetwork.Wifi &&
                 lastActive.networkId == currentNetworkId &&
                 lastActive.ssid != ANDROID_UNKNOWN_SSID &&
                 lastActive.bssid != ANDROID_UNKNOWN_BSSID
@@ -1499,6 +1521,7 @@ class AndroidNetworkMonitor(
                 // Already read with the SSID, a second WifiInfo read would be another location
                 // access
                 LEGACY -> securityType
+                DNS -> null
                 else -> wifiManager?.getLegacySecurityType()
             }
 

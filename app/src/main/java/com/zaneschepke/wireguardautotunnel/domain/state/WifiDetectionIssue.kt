@@ -1,5 +1,6 @@
 package com.zaneschepke.wireguardautotunnel.domain.state
 
+import com.zaneschepke.networkmonitor.PrivateDnsMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 
 enum class WifiDetectionIssue {
@@ -7,7 +8,9 @@ enum class WifiDetectionIssue {
     LOCATION_SERVICES,
     SHIZUKU_NOT_RUNNING,
     SHIZUKU_PERMISSION,
-    ROOT_DENIED;
+    ROOT_DENIED,
+    HOME_DNS_NOT_SET,
+    PRIVATE_DNS;
 
     companion object {
         fun of(
@@ -16,6 +19,8 @@ enum class WifiDetectionIssue {
             locationServicesEnabled: Boolean?,
             shizuku: ShizukuStatus,
             rootGranted: Boolean?,
+            homeDnsSet: Boolean,
+            privateDnsMode: PrivateDnsMode?,
         ): WifiDetectionIssue? =
             when (method) {
                 WifiDetectionMethod.DEFAULT,
@@ -32,6 +37,13 @@ enum class WifiDetectionIssue {
                         ShizukuStatus.READY -> null
                     }
                 WifiDetectionMethod.ROOT -> if (rootGranted == false) ROOT_DENIED else null
+                WifiDetectionMethod.DNS ->
+                    when {
+                        !homeDnsSet -> HOME_DNS_NOT_SET
+                        // Lookups go to the chosen provider, never to the home DNS server
+                        privateDnsMode == PrivateDnsMode.HOSTNAME -> PRIVATE_DNS
+                        else -> null
+                    }
             }
     }
 }

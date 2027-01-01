@@ -11,21 +11,28 @@ import com.wgtunnel.backend.autotunnel.AutoTunnelReconciler
 import com.wgtunnel.backend.model.BackendMode
 import com.wgtunnel.backend.state.BackendStatus
 import com.zaneschepke.networkmonitor.ActiveNetwork
+import com.zaneschepke.networkmonitor.DnsInfo
 import com.zaneschepke.networkmonitor.StableNetworkEngine
 import com.zaneschepke.networkmonitor.VpnState
+import com.zaneschepke.networkmonitor.dns.DnsProbe
+import com.zaneschepke.networkmonitor.dns.homeDnsChecks
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.detection.WifiDetectionAccess
 import com.zaneschepke.wireguardautotunnel.core.orchestration.TunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.di.Dispatcher
 import com.zaneschepke.wireguardautotunnel.domain.enums.NotificationAction
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
+import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.domain.model.AutoTunnelSettings
+import com.zaneschepke.wireguardautotunnel.domain.model.HomeDnsTarget
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.hasWifiRules
+import com.zaneschepke.wireguardautotunnel.domain.model.homeDnsTarget
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.GeneralSettingRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.TunnelRepository
 import com.zaneschepke.wireguardautotunnel.domain.state.AutoTunnelState
+import com.zaneschepke.wireguardautotunnel.domain.state.HomeDnsVerdict
 import com.zaneschepke.wireguardautotunnel.domain.state.WifiDetectionIssue
 import com.zaneschepke.wireguardautotunnel.domain.state.toDomain
 import com.zaneschepke.wireguardautotunnel.notification.AndroidNotificationService
@@ -39,6 +46,7 @@ import com.zaneschepke.wireguardautotunnel.util.extensions.to
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -46,11 +54,15 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import org.koin.android.ext.android.inject
@@ -75,6 +87,7 @@ class AutoTunnelService : LifecycleService() {
     private val backend: Backend by inject()
     private val autoTunnelEvents: AutoTunnelEvents by inject()
     private val detectionAccess: WifiDetectionAccess by inject()
+    private val dnsProbe: DnsProbe by inject()
 
     // Kept out of the network flow, so a VPN change never restarts its settle. Shared, as the auto
     // tunnel state has more than one collector.
@@ -99,6 +112,44 @@ class AutoTunnelService : LifecycleService() {
             host = AndroidAutoTunnelHost(tunnelCoordinator, tunnelsRepository, autoTunnelEvents),
             startupSettle = STARTUP_SETTLE_MS.milliseconds,
         )
+    }
+
+    // Kept out of the network flow, so a check never delays or restarts its settle. Shared, as the
+    // auto tunnel state has more than one collector.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val homeDnsVerdict: Flow<HomeDnsVerdict?> by lazy {
+        combine(
+                networkEngine.stableState.mapNotNull { it?.state },
+                autoTunnelRepository.flow,
+            ) { state, settings ->
+                val wifi = state.activeNetwork as? ActiveNetwork.Wifi
+                HomeDnsCheck(
+                    network = wifi?.network,
+                    networkId = wifi?.networkId,
+                    dnsInfo = state.underlyingDnsInfo,
+                    target =
+                        settings.homeDnsTarget.takeIf {
+                            settings.wifiDetectionMethod == WifiDetectionMethod.DNS
+                        },
+                )
+            }
+            .distinctUntilChanged()
+            .transformLatest { (val network, val networkId, val target) ->
+                if (network == null || networkId == null || target == null) {
+                    emit(null)
+                    return@transformLatest
+                }
+                val checks = homeDnsChecks {
+                    dnsProbe.probe(network, target.hostname, target.address).also {
+                        log.i { "Home DNS lookup on Wi-Fi $networkId: $it" }
+                    }
+                }
+                emitAll(checks.map { HomeDnsVerdict(networkId, it) })
+            }
+            .onStart { emit(null) }
+            .distinctUntilChanged()
+            .onEach { log.i { "Home DNS verdict: $it" } }
+            .shareIn(lifecycleScope, SharingStarted.WhileSubscribed(), replay = 1)
     }
 
     private val androidAutoProjecting: Flow<Boolean> by lazy {
@@ -173,6 +224,7 @@ class AutoTunnelService : LifecycleService() {
                     otherVpnActive = otherVpn,
                 )
             }
+            .combine(homeDnsVerdict) { state, verdict -> state.copy(homeDnsVerdict = verdict) }
             .distinctUntilChanged()
     }
 
@@ -227,7 +279,9 @@ class AutoTunnelService : LifecycleService() {
         tunnelCoordinator.awaitReady()
         tunnelCoordinator.userOverrideListener = { reconciler.notifyUserOverride() }
         stateHolder.vpnRevokedListener = { reconciler.notifyVpnRevoked() }
-        reconciler.start(autoTunnelStateFlow.map { it.toCore() })
+        reconciler.start(
+            autoTunnelStateFlow.filterNot { it.isHomeDnsPending }.map { it.toCore() },
+        )
         try {
             awaitCancellation()
         } finally {
@@ -288,6 +342,8 @@ class AutoTunnelService : LifecycleService() {
                         locationServicesEnabled = networkState.locationServicesEnabled,
                         shizuku = shizuku,
                         rootGranted = rootGranted,
+                        homeDnsSet = settings.homeDnsTarget != null,
+                        privateDnsMode = networkState.privateDnsMode,
                     )
                     .takeIf { settings.hasWifiRules(tunnels) }
             }
@@ -311,6 +367,14 @@ class AutoTunnelService : LifecycleService() {
                 )
             }
     }
+
+    // A new network, new DNS servers on it or a new target each need a new check
+    private data class HomeDnsCheck(
+        val network: Network?,
+        val networkId: String?,
+        val dnsInfo: DnsInfo,
+        val target: HomeDnsTarget?,
+    )
 
     /**
      * Below Android 11 a VPN's owner isn't shown. VPN networks that were up while we ran a VPN

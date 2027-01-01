@@ -53,6 +53,7 @@ fun WifiDetectionMethod.asTitleString(context: Context): String {
         WifiDetectionMethod.LEGACY -> context.getString(R.string.legacy)
         WifiDetectionMethod.ROOT -> context.getString(R.string.root)
         WifiDetectionMethod.SHIZUKU -> context.getString(R.string.shizuku)
+        WifiDetectionMethod.DNS -> context.getString(R.string.home_dns)
     }
 }
 
@@ -62,6 +63,7 @@ fun WifiDetectionMethod.to(): AndroidNetworkMonitor.WifiDetectionMethod {
         WifiDetectionMethod.LEGACY -> AndroidNetworkMonitor.WifiDetectionMethod.LEGACY
         WifiDetectionMethod.ROOT -> AndroidNetworkMonitor.WifiDetectionMethod.ROOT
         WifiDetectionMethod.SHIZUKU -> AndroidNetworkMonitor.WifiDetectionMethod.SHIZUKU
+        WifiDetectionMethod.DNS -> AndroidNetworkMonitor.WifiDetectionMethod.DNS
     }
 }
 
@@ -70,6 +72,7 @@ fun WifiDetectionMethod.asDescriptionString(context: Context): String? {
         WifiDetectionMethod.LEGACY -> context.getString(R.string.legacy_api_description)
         WifiDetectionMethod.ROOT -> context.getString(R.string.use_root_shell_for_wifi)
         WifiDetectionMethod.SHIZUKU -> context.getString(R.string.use_shell_via_shizuku)
+        WifiDetectionMethod.DNS -> context.getString(R.string.home_dns_method_desc)
         WifiDetectionMethod.DEFAULT -> context.getString(R.string.use_android_recommended)
     }
 }
@@ -267,4 +270,6 @@ val WifiDetectionIssue.labelRes: Int
             WifiDetectionIssue.SHIZUKU_PERMISSION ->
                 R.string.wifi_detection_issue_shizuku_permission
             WifiDetectionIssue.ROOT_DENIED -> R.string.wifi_detection_issue_root
+            WifiDetectionIssue.HOME_DNS_NOT_SET -> R.string.wifi_detection_issue_home_dns
+            WifiDetectionIssue.PRIVATE_DNS -> R.string.wifi_detection_issue_private_dns
         }

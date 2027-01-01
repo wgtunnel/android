@@ -4,7 +4,8 @@ enum class WifiDetectionMethod(val value: Int) {
     DEFAULT(0),
     LEGACY(1),
     ROOT(2),
-    SHIZUKU(3);
+    SHIZUKU(3),
+    DNS(4);
 
     fun needsLocationPermissions(): Boolean {
         return this == LEGACY || this == DEFAULT

@@ -73,7 +73,9 @@ fun WifiDetectionMethodScreen(viewModel: AutoTunnelViewModel = koinViewModel()) 
                 onClick = {
                     val issue = uiState.detectionIssueFor(method)
                     // Already picked, so fix what it still needs
-                    if (selected && issue != null && method.needsLocationPermissions()) setUp(issue)
+                    if (method == WifiDetectionMethod.DNS) navController.push(Route.HomeDns)
+                    else if (selected && issue != null && method.needsLocationPermissions())
+                        setUp(issue)
                     else viewModel.setWifiDetectionMethod(method)
                 },
                 selected = selected,

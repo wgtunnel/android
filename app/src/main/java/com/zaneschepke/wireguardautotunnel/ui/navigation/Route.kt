@@ -152,6 +152,13 @@ sealed class Route : NavKey {
 
     @Keep
     @Serializable
+    data object HomeDns : Route(), SecureRoute {
+        override val requiresProtection: Boolean
+            get() = true
+    }
+
+    @Keep
+    @Serializable
     data object WifiPreferences : Route(), SecureRoute {
         override val requiresProtection: Boolean
             get() = true
@@ -215,6 +222,7 @@ enum class Tab(
                 is Route.SplitTunnel -> TUNNELS
                 is Route.AutoTunnel,
                 Route.WifiDetectionMethod,
+                Route.HomeDns,
                 Route.WifiPreferences,
                 is Route.WifiRules,
                 Route.LocationDisclosure -> AUTOTUNNEL

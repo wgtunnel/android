@@ -40,4 +40,6 @@ data class AutoTunnelSettings(
     val isRespectOtherVpnEnabled: Boolean = false,
     @ColumnInfo(name = "is_tunnel_fallback_enabled", defaultValue = "1")
     val isTunnelFallbackEnabled: Boolean = true,
+    @ColumnInfo(name = "home_dns_hostname", defaultValue = "") val homeDnsHostname: String = "",
+    @ColumnInfo(name = "home_dns_address", defaultValue = "") val homeDnsAddress: String = "",
 )

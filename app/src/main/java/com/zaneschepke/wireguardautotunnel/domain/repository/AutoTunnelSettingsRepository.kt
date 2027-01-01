@@ -23,4 +23,7 @@ interface AutoTunnelSettingsRepository {
     suspend fun updateTunnelFallback(enabled: Boolean)
 
     suspend fun updateWifiStopDelay(seconds: Int)
+
+    /** Saves the home DNS check and makes it the Wi-Fi detection method */
+    suspend fun useHomeDns(hostname: String, address: String)
 }

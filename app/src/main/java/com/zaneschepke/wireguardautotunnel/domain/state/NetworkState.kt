@@ -2,6 +2,7 @@ package com.zaneschepke.wireguardautotunnel.domain.state
 
 import com.zaneschepke.networkmonitor.ActiveNetwork
 import com.zaneschepke.networkmonitor.ConnectivityState
+import com.zaneschepke.networkmonitor.PrivateDnsMode
 
 data class NetworkState(
     val activeNetwork: ActiveNetwork = ActiveNetwork.Disconnected(),
@@ -9,6 +10,7 @@ data class NetworkState(
     val locationPermissionGranted: Boolean = false,
     // Has a network that can actually transfer data (not suspended)
     val hasUsableNetwork: Boolean = false,
+    val privateDnsMode: PrivateDnsMode = PrivateDnsMode.OFF,
 )
 
 fun ConnectivityState.toDomain(): NetworkState {
@@ -18,5 +20,6 @@ fun ConnectivityState.toDomain(): NetworkState {
         locationPermissionGranted = this.locationPermissionsGranted,
         locationServicesEnabled = this.locationServicesEnabled,
         hasUsableNetwork = hasUsableNetwork(),
+        privateDnsMode = underlyingDnsInfo.privateDnsMode,
     )
 }

@@ -14,6 +14,7 @@ import com.zaneschepke.wireguardautotunnel.ui.navigation.Route
 import com.zaneschepke.wireguardautotunnel.ui.state.AutoTunnelUiState
 import com.zaneschepke.wireguardautotunnel.util.extensions.labelRes
 import com.zaneschepke.wireguardautotunnel.util.extensions.launchLocationServicesSettings
+import com.zaneschepke.wireguardautotunnel.util.extensions.launchNetworkAndInternetSettings
 
 @Composable
 fun WifiDetectionNotice(
@@ -44,6 +45,8 @@ fun rememberWifiDetectionSetUp(): (WifiDetectionIssue) -> Unit {
             WifiDetectionIssue.SHIZUKU_NOT_RUNNING,
             WifiDetectionIssue.SHIZUKU_PERMISSION,
             WifiDetectionIssue.ROOT_DENIED -> navController.push(Route.WifiDetectionMethod)
+            WifiDetectionIssue.HOME_DNS_NOT_SET -> navController.push(Route.HomeDns)
+            WifiDetectionIssue.PRIVATE_DNS -> context.launchNetworkAndInternetSettings()
         }
     }
 }

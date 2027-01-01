@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Filter1
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.PublicOff
@@ -28,7 +29,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.zaneschepke.wireguardautotunnel.R
+import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiStopDelay
+import com.zaneschepke.wireguardautotunnel.domain.model.homeDnsTarget
 import com.zaneschepke.wireguardautotunnel.ui.LocalNavController
 import com.zaneschepke.wireguardautotunnel.ui.common.button.RowLink
 import com.zaneschepke.wireguardautotunnel.ui.common.button.SurfaceRow
@@ -66,6 +69,8 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
     if (uiState.isLoading) return
 
     val wildcardEnabled = uiState.autoTunnelSettings.isWildcardsEnabled
+    // Names and BSSIDs are never known then, so nothing that goes by them applies
+    val usesHomeDns = uiState.autoTunnelSettings.wifiDetectionMethod == WifiDetectionMethod.DNS
 
     // Use hints from ViewModel
     val ssidHint = rememberRotatingHint(viewModel.ssidHints, wildcardEnabled)
@@ -80,6 +85,7 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
             AutoTunnelScreenSideEffect.SSID_SAVED -> currentSsidText = ""
             AutoTunnelScreenSideEffect.LOCATION_NEEDED ->
                 navController.push(Route.LocationDisclosure)
+            AutoTunnelScreenSideEffect.HOME_DNS_SAVED -> Unit
         }
     }
 
@@ -106,68 +112,87 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
                 },
                 onClick = { navController.push(Route.WifiDetectionMethod) },
             )
-            SurfaceRow(
-                leading = { Icon(Icons.Outlined.Filter1, contentDescription = null) },
-                title = stringResource(R.string.use_wildcards),
-                description = { DescriptionText(stringResource(R.string.wildcard_desc)) },
-                link =
-                    RowLink(
-                        text = stringResource(R.string.learn_more),
-                        url = stringResource(R.string.docs_wildcards),
-                    ),
-                trailing = {
-                    ThemedSwitch(
-                        checked = uiState.autoTunnelSettings.isWildcardsEnabled,
-                        onClick = { viewModel.setWildcardsEnabled(it) },
-                    )
-                },
-                onClick = {
-                    viewModel.setWildcardsEnabled(!uiState.autoTunnelSettings.isWildcardsEnabled)
-                },
-            )
+            if (usesHomeDns) {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.Dns, contentDescription = null) },
+                    title = stringResource(R.string.home_dns),
+                    description = {
+                        DescriptionText(
+                            uiState.autoTunnelSettings.homeDnsTarget?.let {
+                                "${it.hostname} → ${it.address.hostAddress}"
+                            } ?: stringResource(R.string.wifi_detection_issue_home_dns),
+                        )
+                    },
+                    onClick = { navController.push(Route.HomeDns) },
+                )
+            } else {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.Filter1, contentDescription = null) },
+                    title = stringResource(R.string.use_wildcards),
+                    description = { DescriptionText(stringResource(R.string.wildcard_desc)) },
+                    link =
+                        RowLink(
+                            text = stringResource(R.string.learn_more),
+                            url = stringResource(R.string.docs_wildcards),
+                        ),
+                    trailing = {
+                        ThemedSwitch(
+                            checked = uiState.autoTunnelSettings.isWildcardsEnabled,
+                            onClick = { viewModel.setWildcardsEnabled(it) },
+                        )
+                    },
+                    onClick = {
+                        viewModel.setWildcardsEnabled(
+                            !uiState.autoTunnelSettings.isWildcardsEnabled,
+                        )
+                    },
+                )
+            }
         }
         Column {
             GroupLabel(
                 stringResource(R.string.wifi_rules),
                 Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
             )
-            NetworkRuleInput(
-                inputTitle = stringResource(R.string.trusted_wifi_names),
-                placeholder = ssidHint,
-                rules = uiState.autoTunnelSettings.trustedNetworkSSIDs,
-                onDelete = { viewModel.removeTrustedNetworkName(it) },
-                currentText = currentSsidText,
-                onValueChange = { currentSsidText = it },
-                onSave = { ssid -> viewModel.saveTrustedNetworkName(ssid) },
-                suggestion = uiState.currentSsid,
-                supportingContent = {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        DescriptionText(stringResource(R.string.trusted_wifi_desc))
-                        if (uiState.autoTunnelSettings.isWildcardsEnabled) {
-                            DescriptionText(stringResource(R.string.wildcard_wifi_desc))
+            if (!usesHomeDns) {
+                NetworkRuleInput(
+                    inputTitle = stringResource(R.string.trusted_wifi_names),
+                    placeholder = ssidHint,
+                    rules = uiState.autoTunnelSettings.trustedNetworkSSIDs,
+                    onDelete = { viewModel.removeTrustedNetworkName(it) },
+                    currentText = currentSsidText,
+                    onValueChange = { currentSsidText = it },
+                    onSave = { ssid -> viewModel.saveTrustedNetworkName(ssid) },
+                    suggestion = uiState.currentSsid,
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            DescriptionText(stringResource(R.string.trusted_wifi_desc))
+                            if (uiState.autoTunnelSettings.isWildcardsEnabled) {
+                                DescriptionText(stringResource(R.string.wildcard_wifi_desc))
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
 
-            NetworkRuleInput(
-                inputTitle = stringResource(R.string.trusted_bssid),
-                rules = uiState.autoTunnelSettings.trustedNetworkBSSIDs,
-                onDelete = { viewModel.removeTrustedBssid(it) },
-                currentText = currentBssidText,
-                onValueChange = { currentBssidText = it },
-                onSave = { bssid -> viewModel.saveTrustedBssid(bssid) },
-                suggestion = uiState.currentBssid,
-                supportingContent = {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        DescriptionText(stringResource(R.string.trusted_bssid_desc))
-                        if (uiState.autoTunnelSettings.isWildcardsEnabled) {
-                            DescriptionText(stringResource(R.string.wildcard_bssid_desc))
+                NetworkRuleInput(
+                    inputTitle = stringResource(R.string.trusted_bssid),
+                    rules = uiState.autoTunnelSettings.trustedNetworkBSSIDs,
+                    onDelete = { viewModel.removeTrustedBssid(it) },
+                    currentText = currentBssidText,
+                    onValueChange = { currentBssidText = it },
+                    onSave = { bssid -> viewModel.saveTrustedBssid(bssid) },
+                    suggestion = uiState.currentBssid,
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            DescriptionText(stringResource(R.string.trusted_bssid_desc))
+                            if (uiState.autoTunnelSettings.isWildcardsEnabled) {
+                                DescriptionText(stringResource(R.string.wildcard_bssid_desc))
+                            }
                         }
-                    }
-                },
-                placeholder = bssidHint,
-            )
+                    },
+                    placeholder = bssidHint,
+                )
+            }
 
             SurfaceRow(
                 leading = { Icon(Icons.Outlined.PublicOff, contentDescription = null) },
@@ -224,14 +249,16 @@ fun WifiSettingsScreen(viewModel: AutoTunnelViewModel = koinViewModel()) {
                     DescriptionText(stringResource(R.string.wifi_without_internet_as_mobile_desc))
                 },
             )
-            SurfaceRow(
-                leading = { Icon(Icons.Outlined.Map, contentDescription = null) },
-                title = stringResource(R.string.tunnel_mapping),
-                description = {
-                    DescriptionText(stringResource(R.string.tunnel_mapping_description))
-                },
-                onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.WIFI)) },
-            )
+            if (!usesHomeDns) {
+                SurfaceRow(
+                    leading = { Icon(Icons.Outlined.Map, contentDescription = null) },
+                    title = stringResource(R.string.tunnel_mapping),
+                    description = {
+                        DescriptionText(stringResource(R.string.tunnel_mapping_description))
+                    },
+                    onClick = { navController.push(Route.TunnelPicker(TunnelPickerKind.WIFI)) },
+                )
+            }
         }
     }
 }
