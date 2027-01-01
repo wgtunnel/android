@@ -17,7 +17,6 @@
     <string name="allowed_ips">Baimendutako IPak</string>
     <string name="endpoint">Amaiera-puntua</string>
     <string name="name">Izena</string>
-    <string name="always_on_vpn_support">Baimendu beti-aktibo VPNa </string>
     <string name="vpn_on">VPNa aktibo</string>
     <string name="vpn_off">VPNa itzalita</string>
     <string name="create_import">Sortu hutsetik</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Bidali mezu elektronikoa…</string>
     <string name="docs_description">Irakurri dokumentazioa</string>
     <string name="email_description">Bidali mezu elektronikoa</string>
-    <string name="error_ssid_exists">SSIDa jadanik existitzen da</string>
     <string name="error_root_denied">Root shell-a ukatuta</string>
     <string name="error_no_file_explorer">Ez dago fitxategi-esploratzailerik instalatuta</string>
     <string name="auto_tunnel_title">Tunel automatikoaren zerbitzua</string>
@@ -89,7 +87,6 @@
     <string name="skip">Saltatu</string>
     <string name="use_wildcards">Erabili komodinak arauetan</string>
     <string name="learn_more">Ikasi gehiago</string>
-    <string name="wildcards_active">Komodinak aktibo</string>
     <string name="use_root_shell_for_wifi">Erabili root shell bat Wi-Fi informazioa lortzeko, kokapen-baimenen beharra saihestuz</string>
     <string name="start_auto">Abiarazi tunel automatikoa</string>
     <string name="stop_auto">Gelditu tunel automatikoa</string>
@@ -170,23 +167,18 @@
     </string>
     <string name="release_notes">Bertsioaren oharrak</string>
     <string name="shizuku_not_detected">Shizuku ez da detektatu</string>
-    <string name="sort">Ordenatu</string>
     <string name="sort_by_latency">Ordenatu latentziaren arabera</string>
     <string name="pinging_servers">Zerbitzariei ping egiten…</string>
     <string name="drag_handle">Arrastatzeko heldulekua</string>
     <string name="move_up">Eraman gora</string>
     <string name="move_down">Eraman behera</string>
     <string name="tunnel">tunela</string>
-    <string name="warning">Abisua</string>
-    <string name="open_settings">Ireki ezarpenak</string>
     <string name="fix">Konpondu</string>
     <string name="start">Hasi</string>
     <string name="auto_tunnel_running">Tunel automatikoa martxan dago</string>
     <string name="auto_tunnel_not_running">Tunel automatikoa ez dago martxan</string>
     <string name="tunnel_monitoring">Tunelaren monitorizazioa</string>
     <string name="backup_success">Babeskopia ongi egin da</string>
-    <string name="restore_success">Berrezarpena ongi egin da</string>
-    <string name="restarting_app">Aplikazioa berrabiarazten aldaketak aplikatzeko…</string>
     <string name="restore_failed">Babeskopiatik berrezarpenak huts egin du.</string>
     <string name="backup_failed">Babeskopia sortzeak huts egin du.</string>
     <string name="backup_application">Egin aplikazioaren datuen babeskopia</string>
@@ -211,7 +203,6 @@
     <string name="comma_separated">Kakotxaz bereizita</string>
     <string name="server_port">Zerbitzaria:Ataka</string>
     <string name="new_tunnel">Tunel berria</string>
-    <string name="read_failed">Datuak irakurtzeak huts egin du.</string>
     <string name="config_error_template">Konfigurazio okerra. %1$s honako kokapenean: %2$s.</string>
     <string name="ports_must_differ">Huts egin du. Proxy-ek ataka desberdinak izan behar dituzte.</string>
     <string name="password_no_spaces">Pasahitzak ezin du zuriunerik izan</string>
@@ -257,7 +248,6 @@
     <string name="no_network">Ez dago sarerik konektatuta</string>
     <string name="network_security_label">Segurtasuna</string>
     <string name="text_too_large_for_qr">Testua handiegia da QR gisa bistaratzeko.</string>
-    <string name="all_services_disabled">Tunel automatikoa eta tunelak desgaituta egon behar dute ekintza hau gauzatzeko.</string>
     <string name="ddns_success_message">DNS dinamikoaren amaiera-puntua ongi eguneratu da.</string>
     <string name="aovpn_description">Androidek tunelak abiarazi ahal izatea baimentzen du</string>
     <string name="tunnel_boot_description">Abiarazi tunel lehenetsia abioan</string>
@@ -274,7 +264,6 @@
     <string name="kill_switch">kill switch-a</string>
     <string name="translation">Itzulpena</string>
     <string name="help_translate">Lagundu aplikazioa itzultzen</string>
-    <string name="info">Informazioa</string>
     <string name="already_donated">Jadanik dohaintza egin dut</string>
     <string name="already_donated_description">Etorkizuneko dohaintza-eskaerak desgaitzen ditu</string>
     <string name="donation_prompt_prefix">Eskerrik asko WG Tunnel erabiltzeagatik! Ahal baduzu, kontuan hartu</string>
@@ -286,7 +275,6 @@
     <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Kopiatu hemendik</string>
     <string name="import_url_description">URLak seguru izan behar du eta .conf fitxategi bat eskaini behar du.</string>
-    <string name="export_unsupported">Esportazioa ez da onartzen gailu honetan</string>
     <string name="export_canceled">Esportazioa bertan behera utzi da</string>
     <string name="initializing">Hasieratzen…</string>
     <string name="network">Sarea</string>
@@ -316,7 +304,6 @@
     <string name="tunnel_state_connected">Konektatuta</string>
     <string name="tunnel_state_resolving_dns">DNSa ebazten</string>
     <string name="tunnel_state_disconnected">Deskonektatuta</string>
-    <string name="tunnel_state_starting">Hasten</string>
     <string name="status_template">egoera: %1$s</string>
     <string name="uptime_template">funtzionamendu-denbora: %1$s</string>
     <string name="peer_template">parekidea: %1$s</string>
@@ -340,12 +327,6 @@
     <string name="vpn_permission_required">
         VPN baimena beharrezkoa
     </string>
-    <string name="included_apps">
-        %1$s aplikazio sartuta
-    </string>
-    <string name="excluded_apps">
-        %1$s aplikazio baztertuta
-    </string>
     <string name="tunnel_globals">Tunelaren ezarpen globalak</string>
     <string name="strict_split_notice_settings">Ezarpenak</string>
     <string name="screen_recording_protection">Pantaila-grabazioaren babesa</string>
@@ -361,9 +342,6 @@
     <string name="more_options">Aukera gehiago</string>
     <string name="error_socks5_port_unavailable">SOCKS5 %1$d ataka jadanik erabilita dago.\nAukeratu beste ataka bat.</string>
     <string name="error_http_port_unavailable">HTTP entzute-ataka %1$d jadanik erabilita dago.\nAukeratu beste ataka bat.</string>
-    <string name="errors">Erroreak</string>
-    <string name="events">Gertaerak</string>
-    <string name="app">Aplikazioa</string>
     <string name="stop_all">Gelditu guztiak</string>
     <string name="tunnel_state_establishing_connection">Konexioa ezartzen</string>
     <string name="peer_endpoints">Parekideen amaiera-puntuak</string>
@@ -377,9 +355,6 @@
     <string name="stop_on_no_internet_desc">Gelditu tunela gailuak sare-konexiorik ez duenean</string>
     <string name="start_on_boot_desc">Abiarazi tunel automatikoa automatikoki abioan</string>
     <string name="local_logging_desc">Erregistro lokalen biltegiratzea zuzeneko ikustailearekin</string>
-    <string name="tunnel_globals_desc">Tunel guztientzako konfigurazio globalaren gainidazketak</string>
-    <string name="tunnel_configuration">Tunelaren konfigurazioa</string>
-    <string name="amnezia_configuration">Amnezia konfigurazioa</string>
     <string name="app_lock">Aplikazioaren blokeoa</string>
     <string name="app_shortcuts">Aplikazioaren lasterbideak</string>
     <string name="app_shortcuts_desc">Gehitu ekintza bizkorrak aplikazioaren ikonoari</string>
@@ -423,17 +398,13 @@
     <string name="seamless_recovery_desc">Babesa mantentzen du DDNS aldaketetatik, sare-aldaketetatik eta NAT arazoetatik berreskuratzean</string>
     <string name="unreachable_stop">Gelditu</string>
     <string name="fallback_tunnels">Tunelak</string>
-    <string name="now_in_template">Orain %1$s(e)n</string>
     <string name="snackbar_seamless_recovery_attempt">Konexio-arazoa detektatu da. %s berreskuratzen…</string>
-    <string name="seamless_recovery_attempt_title">Berreskurapen jarraitua</string>
     <string name="seamless_recovery_attempt_message">Konexio-arazoa detektatu da. Berreskurapen automatikoa saiatzen.</string>
-    <string name="local_domain_suffixes">Domeinu lokalaren atzizkiak</string>
     <string name="encrypted_dns">DNS enkriptatua</string>
     <string name="split_dns">DNS zatitua</string>
     <string name="system_dns_only">Sistemaren DNSa soilik</string>
     <string name="default_dns_desc">DNS arrunt estandarra tunelaren bidez, tunelaren DNS zerbitzariak erabiliz</string>
     <string name="encrypted_dns_desc">DNS enkriptatua tunelaren bidez, zerbitzari pertsonalizatu bat erabiliz</string>
-    <string name="system_dns_only_desc">DNS kontsulta guztiak sistemaren DNS zerbitzarietara bidaltzen dira, tunela saihestuz</string>
     <string name="protocol">Protokoloa</string>
     <string name="tunnel_dns_mode">Tunelaren DNS modua</string>
     <string name="tunnel_dns">Tunelaren DNSa</string>
