@@ -1,1 +1,1 @@
-一個支援 WireGuard 和 AmneziaWG 並帶有自動隧道管理、鎖定模式和代理功能的 VPN 用戶端。
+An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.
