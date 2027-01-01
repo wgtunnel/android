@@ -17,7 +17,6 @@
     <string name="allowed_ips">許可IPアドレス</string>
     <string name="endpoint">エンドポイント</string>
     <string name="name">名前</string>
-    <string name="always_on_vpn_support">常時VPN接続を許可</string>
     <string name="vpn_on">VPNオン</string>
     <string name="vpn_off">VPNオフ</string>
     <string name="create_import">最初から作成する</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">メールを送る…</string>
     <string name="docs_description">ドキュメントを読む</string>
     <string name="email_description">メールを送る</string>
-    <string name="error_ssid_exists">SSIDはすでに存在します</string>
     <string name="error_root_denied">root シェルの使用が拒否されました</string>
     <string name="error_no_file_explorer">ファイルエクスプローラーはインストールされていません</string>
     <string name="auto_tunnel_title">自動トンネルサービス</string>
@@ -97,7 +95,6 @@
     <string name="skip">スキップ</string>
     <string name="use_wildcards">ワイルドカードを使う</string>
     <string name="learn_more">詳細を見る</string>
-    <string name="wildcards_active">ワイルドカードが有効</string>
     <string name="use_root_shell_for_wifi">root シェルで Wi-Fi 情報を取得し、位置情報の権限を不要にします</string>
     <string name="start_auto">自動接続を開始</string>
     <string name="stop_auto">自動接続を停止</string>
@@ -194,7 +191,6 @@
     <string name="use_android_recommended">Android のバージョンに応じた推奨方法で Wi-Fi 情報を取得します</string>
     <string name="release_notes">リリースノート</string>
     <string name="shizuku_not_detected">Shizuku が検出されませんでした</string>
-    <string name="sort">並べ替え</string>
     <string name="sort_by_name">名前順</string>
     <string name="sort_by_latency">応答時間順</string>
     <string name="ping_servers">サーバーに ping を送信</string>
@@ -204,16 +200,12 @@
     <string name="move_up">上へ移動</string>
     <string name="move_down">下へ移動</string>
     <string name="tunnel">トンネル</string>
-    <string name="warning">警告</string>
-    <string name="open_settings">設定を開く</string>
     <string name="fix">修正</string>
     <string name="start">開始</string>
     <string name="auto_tunnel_running">トンネル自動接続は実行中です</string>
     <string name="auto_tunnel_not_running">トンネル自動接続は停止中です</string>
     <string name="tunnel_monitoring">トンネルの監視</string>
     <string name="backup_success">バックアップしました</string>
-    <string name="restore_success">復元しました</string>
-    <string name="restarting_app">変更を適用するためアプリを再起動中…</string>
     <string name="restore_failed">バックアップから復元できませんでした。</string>
     <string name="backup_failed">バックアップを作成できませんでした。</string>
     <string name="backup_application">アプリデータをバックアップ</string>
@@ -242,7 +234,6 @@
     <string name="comma_separated">コンマ区切り</string>
     <string name="server_port">サーバー:ポート</string>
     <string name="new_tunnel">新しいトンネル</string>
-    <string name="read_failed">データを読み込めませんでした。</string>
     <string name="config_error_template">設定が正しくありません。%2$s にある %1$s を確認してください。</string>
     <string name="ports_must_differ">プロキシには異なるポートを指定してください。</string>
     <string name="password_no_spaces">パスワードに空白は使用できません</string>
@@ -291,7 +282,6 @@
     <string name="wifi">Wi-Fi</string>
     <string name="network_security_label">セキュリティ</string>
     <string name="text_too_large_for_qr">テキストが長すぎるため QR コードを表示できません。</string>
-    <string name="all_services_disabled">この操作を行うには自動接続とすべてのトンネルを停止してください。</string>
     <string name="ddns_success_message">ダイナミック DNS のエンドポイントを更新しました。</string>
     <string name="aovpn_description">Android によるトンネルの起動を許可します</string>
     <string name="tunnel_boot_description">端末の起動時に既定のトンネルを開始します</string>
@@ -313,7 +303,6 @@
     <string name="kill_switch">キルスイッチ</string>
     <string name="translation">翻訳</string>
     <string name="help_translate">アプリの翻訳に協力</string>
-    <string name="info">情報</string>
     <string name="already_donated">寄付済み</string>
     <string name="already_donated_description">今後は寄付の案内を表示しません</string>
     <string name="donation_prompt_prefix">WG Tunnel をご利用いただきありがとうございます。よろしければ、</string>
@@ -328,7 +317,6 @@
     <string name="copy_from">コピー元</string>
     <string name="show_system_apps">システムアプリを表示</string>
     <string name="hide_system_apps">システムアプリを非表示</string>
-    <string name="split_tunneling_desc">指定したアプリの通信をトンネル経由にするか、トンネルを迂回させます</string>
     <string name="split_tunnel_all_label">すべてトンネル経由</string>
     <string name="split_tunnel_all_desc">すべてのアプリがこのトンネルを使います</string>
     <string name="split_tunnel_include_label">トンネル経由</string>
@@ -339,10 +327,7 @@
     <string name="select_apps_to_exclude">トンネルを迂回するアプリを選択</string>
     <string name="split_mode">分割モード</string>
     <string name="split_mode_desc">すべてのアプリをトンネル経由にするか、トンネルを使うアプリまたは迂回するアプリを選びます</string>
-    <string name="global_split_off">各トンネルのアプリ一覧を使います</string>
-    <string name="global_split_applies">すべてのトンネルに適用されます</string>
     <string name="import_url_description">HTTPS で .conf ファイルを直接取得できる URL を指定してください。</string>
-    <string name="export_unsupported">この端末では書き出しに対応していません</string>
     <string name="export_canceled">書き出しをキャンセルしました</string>
     <string name="initializing">初期化中…</string>
     <string name="network">ネットワーク</string>
@@ -375,7 +360,6 @@
     <string name="tunnel_state_connected">接続済み</string>
     <string name="tunnel_state_resolving_dns">DNS 名前解決中</string>
     <string name="tunnel_state_disconnected">切断済み</string>
-    <string name="tunnel_state_starting">起動中</string>
     <string name="status_template">状態：%1$s</string>
     <string name="detail_recovery_attempts">復旧試行</string>
     <string name="uptime_template">稼働時間：%1$s</string>
@@ -397,8 +381,6 @@
     <string name="notification_dynamic_dns_message">ダイナミック DNS の変更に伴い %1$s を更新しました</string>
     <!-- Errors -->
     <string name="vpn_permission_required">VPN の権限が必要です</string>
-    <string name="included_apps">%1$s 個のアプリを対象に追加</string>
-    <string name="excluded_apps">%1$s 個のアプリを対象から除外</string>
     <plurals name="apps_tunneled">
         <item quantity="other">%d 個のアプリがトンネル経由</item>
     </plurals>
@@ -430,9 +412,6 @@
     <string name="more_options">その他のオプション</string>
     <string name="error_socks5_port_unavailable">SOCKS5 ポート %1$d はすでに使用されています。\n別のポートを選択してください。</string>
     <string name="error_http_port_unavailable">HTTP の待ち受けポート %1$d は使用中です。 別のポートを指定してください。</string>
-    <string name="errors">エラー</string>
-    <string name="events">イベント</string>
-    <string name="app">アプリ</string>
     <string name="stop_all">すべて停止</string>
     <string name="tunnel_state_establishing_connection">接続を確立中</string>
     <string name="peer_endpoints">ピアのエンドポイント</string>
@@ -448,9 +427,6 @@
     <string name="stop_on_no_internet_desc">端末がネットワークに接続されていない場合はトンネルを停止します</string>
     <string name="start_on_boot_desc">端末の起動時に自動接続を開始します</string>
     <string name="local_logging_desc">ログを端末に保存し、リアルタイムで表示します</string>
-    <string name="tunnel_globals_desc">すべてのトンネルに適用する上書き設定</string>
-    <string name="tunnel_configuration">トンネル設定</string>
-    <string name="amnezia_configuration">Amnezia 設定</string>
     <string name="app_lock">アプリロック</string>
     <string name="app_shortcuts">アプリのショートカット</string>
     <string name="app_shortcuts_desc">アプリアイコンにクイック操作を追加します</string>
@@ -501,11 +477,8 @@
     <string name="recovery_bounce_delay_desc">ハンドシェイクに失敗してからシームレス復旧を開始するまでのしきい値</string>
     <string name="unreachable_stop">停止</string>
     <string name="fallback_tunnels">VPNトンネル</string>
-    <string name="now_in_template">現在のグループ：%1$s</string>
     <string name="snackbar_seamless_recovery_attempt">接続の問題を検出しました。%s を復旧しています…</string>
-    <string name="seamless_recovery_attempt_title">シームレス復旧</string>
     <string name="seamless_recovery_attempt_message">接続の問題を検出しました。自動復旧を試みています。</string>
-    <string name="local_domain_suffixes">ローカルドメインのサフィックス</string>
     <string name="domain_suffixes">ドメインサフィックス</string>
     <string name="encrypted_dns">暗号化 DNS</string>
     <string name="split_dns">スプリット DNS</string>
@@ -513,7 +486,6 @@
     <string name="default_dns_desc">トンネルの DNS サーバーを使い、トンネル経由で暗号化せずに名前解決します</string>
     <string name="encrypted_dns_desc">指定した DNS サーバーを使い、トンネル経由で暗号化 DNS を使用します</string>
     <string name="split_dns_desc">ドメインサフィックスに応じてシステム DNS とトンネル DNS を使い分けます</string>
-    <string name="system_dns_only_desc">すべての DNS クエリをシステムの DNS サーバーに送り、トンネルを経由しません</string>
     <string name="protocol">プロトコル</string>
     <string name="protocol_desc">トンネル経由の DNS クエリに使用する通信方式</string>
     <string name="tunnel_dns_mode">トンネルの DNS モード</string>
@@ -528,7 +500,6 @@
     <string name="split_suffix_target_desc_tunnel">対象ドメインはトンネル DNS で名前解決します。それ以外はシステム DNS を使用します。</string>
     <string name="private_dns_enabled_warning">プライベート DNS が有効です。トンネル DNS を正しく使うには無効にしてください</string>
     <string name="transit_dns_policy">別のサーバー宛ての DNS クエリ</string>
-    <string name="transit_dns_policy_desc">トンネルの DNS サーバー以外に送信された暗号化されていない DNS クエリの扱いを指定します</string>
     <string name="transit_dns_redirect">転送</string>
     <string name="transit_dns_redirect_desc">該当するクエリを捕捉し、設定したトンネルの DNS サーバーとプロトコルで処理します</string>
     <string name="transit_dns_block">遮断</string>
