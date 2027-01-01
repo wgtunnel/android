@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel 是一款免费、开源的 WireGuard 和 AmneziaWG 客户端。它会根据您的网络自动连接，全程保护您的流量，并帮助您突破 VPN 封锁。无广告、无跟踪器，也无需注册账户。 It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel 不包含任何 VPN 服务器。从您的 VPN 提供商或您自己的服务器导入配置即可开始使用。初次接触 WireGuard？请参阅 wgtunnel.com/docs/getting-started Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
 
-Features
+功能
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• 自动隧道：根据网络状况开启、关闭或切换隧道。
+• 紧急断连开关：阻止隧道外的所有流量，即使没有隧道在运行。
+• AmneziaWG 混淆：借助 Amnezia 混淆突破 VPN 封锁，兼容 AmneziaWG 和标准 WireGuard 服务器。
+• 多跳：在您的设备上让一个隧道经由另一个隧道传输。
+• 加密 DNS 与分流 DNS：使用 DoH 或 DoT 进行 DNS 查询和服务器地址解析，按域名分流 DNS，并管控游离的 DNS 请求。
+• 可靠连接：隧道启动的那一刻起流量即受保护。隧道可从网络变化、服务器地址变化和 IPv6 故障中自动恢复，全程不中断保护。 Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
+• 分流：选择哪些应用使用隧道。
+• 本地代理：将隧道用作本地 SOCKS5 或 HTTP 代理，可与其他 VPN 同时运行，或共享给其他设备。
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+此外还有小部件、快捷设置图块、应用快捷方式、Tasker 和 MacroDroid 自动化、应用锁、Android TV 支持等更多功能。
 
-See every feature at wgtunnel.com/docs/features
+查看全部功能：wgtunnel.com/docs/features
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel 是一个独立项目，与 WireGuard 或 Amnezia 无关联。“WireGuard”是 Jason A. Donenfeld 的注册商标。 "WireGuard" is a registered trademark of Jason A. Donenfeld.
