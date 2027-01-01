@@ -15,6 +15,18 @@ platform :android do
     File.file?(path) && !File.read(path).strip.empty?
   end
 
+  # Crowdin exports untranslated parts of a description in English, so a locale with any line
+  # identical to en-US isn't fully translated. Headings and URLs that read the same in other
+  # languages are too short to count.
+  def listing_untranslated?(src_dir, default_dir)
+    %w[short_description.txt full_description.txt].any? do |name|
+      default_lines = File.readlines(File.join(default_dir, name)).map(&:strip)
+      File.readlines(File.join(src_dir, name)).map(&:strip).any? do |line|
+        line.split.size >= 3 && default_lines.include?(line)
+      end
+    end
+  end
+
   def play_listing_source_dir
     File.expand_path("metadata/android", FastlaneCore::FastlaneFolder.path)
   end
@@ -38,6 +50,10 @@ platform :android do
       end
       if locale == "en-US" && !missing.empty?
         UI.user_error!("Default locale en-US is incomplete (#{missing.join(', ')})")
+      end
+      if locale != "en-US" && listing_untranslated?(src_dir, File.join(source, "en-US"))
+        UI.important("Skipping partly untranslated Play locale #{locale}")
+        next
       end
 
       FileUtils.cp_r(src_dir, File.join(dest, locale))
