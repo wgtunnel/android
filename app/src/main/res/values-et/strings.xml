@@ -17,7 +17,6 @@
     <string name="allowed_ips">Lubatud IP-aadressid</string>
     <string name="endpoint">Otspunkt</string>
     <string name="name">Nimi</string>
-    <string name="always_on_vpn_support">Luba alaliselt sisse lülitatud VPN</string>
     <string name="vpn_on">VPN on kasutusel</string>
     <string name="vpn_off">VPN pole kasutusel</string>
     <string name="create_import">Loo algusest</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Saada e-kiri…</string>
     <string name="docs_description">Loe dokumentatsiooni</string>
     <string name="email_description">Saada mulle e-kiri</string>
-    <string name="error_ssid_exists">SSID on juba olemas</string>
     <string name="error_root_denied">Juurkasutaja õigustes kest on keelatud</string>
     <string name="error_no_file_explorer">Failihaldurit pole paigaldatud</string>
     <string name="auto_tunnel_title">Tunneli automaatne loomine</string>
@@ -90,7 +88,6 @@
     <string name="skip">Jäta vahele</string>
     <string name="use_wildcards">Kasuta nimedes metamärke</string>
     <string name="learn_more">Lisateave</string>
-    <string name="wildcards_active">Metamärgid on kasutusel</string>
     <string name="use_root_shell_for_wifi">WiFi teabe tuvastamiseks võid kasutada ka juurkasutaja õigustes kesta - siis puudub vajadus asukoha tuvastamise õiguse kasutamiseks</string>
     <string name="start_auto">Käivita automaatne tunneldus</string>
     <string name="stop_auto">Peata automaatne tunneldus</string>
@@ -168,20 +165,15 @@
     <string name="use_android_recommended">Kasuta versioonikohast Androidi soovitatud meetodit WiFi teabe kogumiseks</string>
     <string name="release_notes">Muudatuste logi</string>
     <string name="shizuku_not_detected">Shizukut ei õnnestu tuvastada</string>
-    <string name="sort">Järjesta</string>
     <string name="drag_handle">Käepide sikutamiseks</string>
     <string name="move_up">Liiguta ülespoole</string>
     <string name="move_down">Liiguta allapoole</string>
-    <string name="warning">Hoiatus</string>
-    <string name="open_settings">Ava seadistused</string>
     <string name="fix">Paranda</string>
     <string name="start">Käivita</string>
     <string name="auto_tunnel_running">Tunneli automaatne käivitamine on kasutusel</string>
     <string name="auto_tunnel_not_running">Tunneli automaatne käivitamine pole kasutusel</string>
     <string name="tunnel_monitoring">Tunnelo monitooring</string>
     <string name="backup_success">Varundus õnnestus. %1$s</string>
-    <string name="restore_success">Taastamine õnnestus. %1$s</string>
-    <string name="restarting_app">Muudatuste jõustamiseks taaskäivitan rakenduse…</string>
     <string name="restore_failed">Varukoopiast taastamine ei õnnestunud.</string>
     <string name="backup_failed">Varukoopia loomine ei õnnestunud.</string>
     <string name="backup_application">Varunda rakenduse andmed</string>
@@ -205,7 +197,6 @@
     <string name="doh">DNS üle HTTPS-i (DoH)</string>
     <string name="comma_separated">Eraldatud komadega</string>
     <string name="new_tunnel">Uus tunnel</string>
-    <string name="read_failed">Andmete lugemine ei õnnestunud.</string>
     <string name="config_error_template">Vigane seadistus. %1$s asukohas: %2$s.</string>
     <string name="ports_must_differ">Ei õnnestunud. Proksidel peavad olema erinevad pordid.</string>
     <string name="password_no_spaces">Salasõnas ei tohi olla tühikuid.</string>
@@ -248,7 +239,6 @@
     <string name="no_network">Võrguühendus puudub</string>
     <string name="wifi">WiFi</string>
     <string name="text_too_large_for_qr">Tekst on liiga mahukas QR-koodi kuvamiseks.</string>
-    <string name="all_services_disabled">Selle tegevuse jaoks peab automaatne tunneldus ja tunnelid olema lülitatud välja.</string>
     <string name="ddns_success_message">Dünaamilise nimelahenduse otspunkti uuendamine õnnestus.</string>
     <string name="aovpn_description">Luba Androidil käivitada tunneleid</string>
     <string name="tunnel_boot_description">Seadme käivitamisel käivita ka vaikimisi tunnel</string>
@@ -265,7 +255,6 @@
     <string name="kill_switch">kiirpeatamine</string>
     <string name="translation">Tõlked</string>
     <string name="help_translate">Aita seda rakendust tõlkida</string>
-    <string name="info">Teave</string>
     <string name="already_donated">Juba annetasin</string>
     <string name="already_donated_description">Lülitab tulevased annetuspalved välja</string>
     <string name="donation_prompt_prefix">Suur tänu, et toetad rakendust WG Tunnel! Kui sul on võimalik, siis</string>
