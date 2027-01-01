@@ -6,6 +6,8 @@
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="okay">OK</string>
     <string name="tunnel_on_ethernet">Tunel przez sieć ethernetową</string>
+    <string name="prominent_background_location_message">Android traktuje dane Wi-Fi, takie jak nazwa sieci i punkt dostępu, jako dokładną lokalizację, dlatego ich odczyt wymaga zezwolenia na lokalizację. Funkcja autotunelu również potrzebuje tego zezwolenia w tle, aby działać po zamknięciu aplikacji. Służy ono jedynie do decydowania, którego tunelu użyć.</string>
+    <string name="prominent_background_location_title">Lokalizacja w tle</string>
     <string name="thank_you">Dziękujemy za korzystanie z aplikacji WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Prześlij SSID</string>
     <string name="tunnel_name">Nazwa tunelu</string>
@@ -15,17 +17,27 @@
     <string name="dns_servers">Serwery DNS</string>
     <string name="peer">Peer</string>
     <string name="allowed_ips">Dozwolone adresy IP</string>
+    <string name="disallowed_ips">Niedozwolone adresy IP</string>
     <string name="endpoint">Punkt końcowy</string>
     <string name="name">Nazwa</string>
     <string name="always_on_vpn_support">Zezwalaj na stały VPN</string>
     <string name="vpn_on">Włącz VPN</string>
     <string name="vpn_off">Wyłącz VPN</string>
     <string name="create_import">Utwórz od nowa</string>
+    <string name="source_file">Plik</string>
+    <string name="source_qr">Kod QR</string>
     <string name="source_clipboard">Schowek</string>
+    <string name="source_url">Adres URL</string>
+    <string name="source_tunnel">Inny tunel</string>
     <string name="add_peer">Dodaj peera</string>
     <string name="interface_">Interfejs</string>
     <string name="rotate_keys">Rotuj klucze</string>
     <string name="rotate_keys_confirm">Wygenerować nowy klucz prywatny? Tunel przestaje się łączyć, dopóki serwer nie ma nowego klucza publicznego.</string>
+    <string name="error_not_conf_file">Plik nie jest w formacie .conf</string>
+    <string name="keys_updated">Zaktualizowano %1$s</string>
+    <string name="keys_updated_private_key">klucz prywatny</string>
+    <string name="no_new_keys">Nie znaleziono nowych kluczy</string>
+    <string name="replace_config">Zamień konfigurację</string>
     <string name="private_key">Klucz prywatny</string>
     <string name="copy_public_key">Skopiuj klucz publiczny</string>
     <string name="base64_key">Klucz Base64</string>
@@ -211,6 +223,8 @@
     <string name="tunnel">Tunel</string>
     <string name="warning">Ostrzeżenie</string>
     <string name="open_settings">Otwórz ustawienia</string>
+    <string name="set_up">Ustaw</string>
+    <string name="copy_network_name">Skopiuj nazwę sieci</string>
     <string name="fix">Napraw</string>
     <string name="start">Uruchom</string>
     <string name="auto_tunnel_running">Autotunel jest uruchomiony</string>
@@ -399,6 +413,8 @@
     <string name="detail_status_desc">Czy tunel jest połączony, w trakcie łączenia, czy też występują z nim problemy</string>
     <string name="detail_uptime">Czas pracy</string>
     <string name="detail_uptime_desc">Jak długo był uruchomiony tunel</string>
+    <string name="speed_per_second">%1$s/s</string>
+    <string name="transfer_with_speed">%1$s · %2$s</string>
     <string name="detail_recovery_attempts">Próby odzyskania</string>
     <string name="detail_peer">Szczegóły peera</string>
     <string name="detail_peer_desc">Każdego z peerów skrócony klucz publiczny, przesłane dane oraz ostatnia wymiana potwierdzeń</string>
@@ -451,6 +467,7 @@
     <string name="split_override_notice">Ta lista jest zapisywana i nieużywana, dopóki globalne dzielone tunele nie będą wyłączone.</string>
     <string name="global_override_notice">Niektóre wartości są zapisywane tutaj i nieużywane dopóki ich ustawienia globalne nie zostaną wyłączone.</string>
     <string name="none">Brak</string>
+    <string name="error">Błąd</string>
     <string name="tunnel_globals">Globalne zmienne tunelu</string>
     <string name="advanced">Zaawansowane</string>
     <string name="privacy_and_censorship">Prywatność i cenzura</string>
@@ -462,10 +479,17 @@
     <string name="packet_ttl_custom_value">Niestandardowy (%1$d)</string>
     <string name="system_default">Domyślny systemu</string>
     <string name="strict_split_notice_settings">Ustawienia</string>
+    <string name="strict_split_suggest_enable">Włącz</string>
+    <string name="no_thanks">Nie, dziękuję</string>
+    <string name="sections_and_more">%1$s i więcej</string>
+    <string name="state_on">Wł.</string>
+    <string name="state_off">Wył.</string>
     <string name="amnezia_for_all_tunnels">Amnezia dla wszystkich tuneli</string>
     <string name="amnezia_for_all_tunnels_desc">Użyj tych samych opcji Amnezia na każdym tunelu</string>
     <string name="amnezia_options_saved_until_enabled">Te opcje są zapisywane i nieużywane do czasu włączenia Amnezia dla wszystkich tuneli.</string>
+    <string name="for_all_tunnels">Dla wszystkich tuneli</string>
     <string name="split_tunneling_for_all_tunnels_desc">Użyj tego samego dzielonego tunelowania w każdym tunelu</string>
+    <string name="scripts">Skrypty</string>
     <string name="monitoring_and_recovery">Monitorowanie i odzyskiwanie</string>
     <string name="global_tunnel_dns">Serwery DNS dla wszystkich tuneli</string>
     <string name="global_tunnel_dns_desc">Zastąp serwery DNS każdego tunelu tą listą</string>
@@ -505,6 +529,7 @@
     <string name="metered_tunnel_desc">Oznacz tunel jako taryfikowany, aby aplikacje traktowały go, że używa danych sieci GSM.</string>
     <string name="local_proxy">Lokalne proxy</string>
     <string name="local_proxy_desc">Udostępnij tunel jako lokalny serwer proxy SOCKS5/HTTP</string>
+    <string name="restore_confirm_title">Przywróć z kopii zapasowej?</string>
     <string name="vpn_desc">Standardowy tryb ogólnosystemowy VPN</string>
     <string name="stop_on_no_internet_desc">Deaktywuj tunel, gdy nie ma internetu</string>
     <string name="start_on_boot_desc">Uruchom autotunel podczas startu urządzenia </string>
@@ -513,6 +538,7 @@
     <string name="tunnel_configuration">Konfiguracja tunelu</string>
     <string name="amnezia_configuration">Konfiguracja tunelu Amnezia </string>
     <string name="app_lock">Blokada aplikacji</string>
+    <string name="off">Wył.</string>
     <string name="app_shortcuts">Skróty aplikacji</string>
     <string name="app_shortcuts_desc">Dodaj szybkie działania do ikony aplikacji</string>
     <string name="remote_control">Zdalne sterowanie</string>
@@ -550,6 +576,7 @@
     <string name="trusted_bssid_desc">Punkty dostępu, które wyłączają tunel</string>
     <string name="wildcard_bssid_desc">Obsługuje * i ! w celu umieszczania na czarnej liście</string>
     <string name="captive_portal_desc">Utrzymuje tunele wyłączone do czasu ukończenia wewnętrznego portalu</string>
+    <string name="wifi_stop_delay">Opóźnienie zatrzymania Wi-Fi</string>
     <string name="add_bssid">Dodaj BSSID</string>
     <string name="mapped_rules_count">Reguły mapowania: %d</string>
     <string name="bssid_in_use">Ten BSSID lub wzorzec jest już używany</string>
@@ -584,6 +611,7 @@
     <string name="fallback_to">Wycofanie do</string>
     <string name="fallback_chosen_tunnels">Wybrane tunele</string>
     <string name="fallback_chosen_tunnels_desc">Do 3, sprawdzane w kolejności</string>
+    <string name="fallback_group">Dowolny tunel w %s</string>
     <string name="fallback_any_group">Dowolny tunel w grupie</string>
     <string name="fallback_no_groups">Utwórz najpierw grupę tuneli</string>
     <string name="fallback_group_desc">Próba w kolejności grupy</string>
@@ -647,6 +675,7 @@
     <string name="notification_failure_tint">Ostrzeżenie o wymianie potwierdzeń</string>
     <string name="notification_failure_tint_desc">Przyciemnij ikonę powiadomień, gdy tunel ma błąd wymiany potwierdzeń</string>
     <string name="errors_channel_name">Błędy</string>
+    <string name="auto_tunnel_chip">Automatycznie</string>
     <string name="add_group">Dodaj grupę</string>
     <string name="group_name">Nazwa grupy</string>
     <string name="rename_group">Zmień nazwę grupy</string>
@@ -691,6 +720,8 @@
         <item quantity="many">Przenieś %d tuneli</item>
         <item quantity="other">Przenieś %d tuneli</item>
     </plurals>
+    <string name="widget_connect">Połącz</string>
+    <string name="widget_disconnect">Rozłącz</string>
     <string name="widget_kill_switch">Wyłącznik awaryjny</string>
     <string name="theme">Motyw</string>
     <string name="dark_background">Ciemne tło</string>
