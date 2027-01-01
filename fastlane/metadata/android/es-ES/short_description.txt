@@ -1,1 +1,1 @@
-Un cliente VPN WireGuard alternativo con túnel automático, aislamiento y proxy.
+An advanced, open-source VPN client for your WireGuard & AmneziaWG servers.
