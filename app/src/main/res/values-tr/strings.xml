@@ -17,7 +17,6 @@
     <string name="allowed_ips">İzin verilen IP’ler</string>
     <string name="endpoint">Uç Nokta</string>
     <string name="name">Ad</string>
-    <string name="always_on_vpn_support">Her Zaman Açık VPN’e İzin Ver</string>
     <string name="vpn_on">VPN açık</string>
     <string name="vpn_off">VPN kapalı</string>
     <string name="create_import">Sıfırdan oluştur</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">E-posta gönder…</string>
     <string name="docs_description">Belgeleri oku</string>
     <string name="email_description">Bana e-posta gönder</string>
-    <string name="error_ssid_exists">SSID zaten mevcut</string>
     <string name="error_root_denied">Root kabuğu reddedildi</string>
     <string name="error_no_file_explorer">Dosya gezgini yüklü değil</string>
     <string name="auto_tunnel_title">Otomatik tünel servisi</string>
@@ -97,7 +95,6 @@
     <string name="skip">Atla</string>
     <string name="use_wildcards">İsim jokerlerini kullan</string>
     <string name="learn_more">Daha fazla bilgi</string>
-    <string name="wildcards_active">Jokerler etkin</string>
     <string name="use_root_shell_for_wifi">Wifi adını almak için root kabuğunu kullan</string>
     <string name="start_auto">Otomatik tüneli başlat</string>
     <string name="stop_auto">Otomatik tüneli durdur</string>
