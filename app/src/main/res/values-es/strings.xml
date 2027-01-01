@@ -17,7 +17,6 @@
     <string name="allowed_ips">IPs permitidas</string>
     <string name="endpoint">endpoint</string>
     <string name="name">Nombre</string>
-    <string name="always_on_vpn_support">Permitir VPN siempre activa</string>
     <string name="vpn_on">VPN habilitada</string>
     <string name="vpn_off">VPN deshabilitada</string>
     <string name="create_import">Crear desde cero</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">Enviar un email…</string>
     <string name="docs_description">Leer documentación</string>
     <string name="email_description">Envíame un email</string>
-    <string name="error_ssid_exists">SSID existente</string>
     <string name="error_root_denied">Shell root denegado</string>
     <string name="error_no_file_explorer">Explorador de archivos no instalado</string>
     <string name="auto_tunnel_title">Servicio de túnel automático</string>
@@ -97,7 +95,6 @@
     <string name="skip">Saltar</string>
     <string name="use_wildcards">Usar comodines de nombre</string>
     <string name="learn_more">Saber más</string>
-    <string name="wildcards_active">Comodines activos</string>
     <string name="use_root_shell_for_wifi">Utilizar la shell root para obtener el nombre de la red Wi-Fi, evitando la necesidad de los permisos de ubicación</string>
     <string name="start_auto">Iniciar túnel automático</string>
     <string name="stop_auto">Detener túnel automático</string>
@@ -194,7 +191,6 @@
     <string name="use_android_recommended">Usar el método recomendado por Android para obtener la información de Wi-Fi, basado en la versión de Android</string>
     <string name="release_notes">Notas de la versión</string>
     <string name="shizuku_not_detected">Shizuku no detectado</string>
-    <string name="sort">Ordenar</string>
     <string name="sort_by_name">Ordenar por nombre</string>
     <string name="sort_by_latency">Ordenar por latencia</string>
     <string name="ping_servers">Ping servers</string>
@@ -204,16 +200,12 @@
     <string name="move_up">Mover hacia arriba</string>
     <string name="move_down">Mover hacia abajo</string>
     <string name="tunnel">túnel</string>
-    <string name="warning">Aviso</string>
-    <string name="open_settings">Abrir configuración</string>
     <string name="fix">Solucionar</string>
     <string name="start">Iniciar</string>
     <string name="auto_tunnel_running">El túnel automático está activo</string>
     <string name="auto_tunnel_not_running">El túnel automático no está activo</string>
     <string name="tunnel_monitoring">Monitoreo del túnel</string>
     <string name="backup_success">Copia de seguridad realizada con éxito. %1$s</string>
-    <string name="restore_success">Restauración completada. %1$s</string>
-    <string name="restarting_app">Reiniciando la app para aplicar los cambios…</string>
     <string name="restore_failed">No se pudo restaurar la copia de seguridad.</string>
     <string name="backup_failed">No se pudo crear la copia de seguridad.</string>
     <string name="backup_application">Crear copia de los datos de la app</string>
@@ -242,7 +234,6 @@
     <string name="comma_separated">Separado por comas</string>
     <string name="server_port">Servidor:Puerto</string>
     <string name="new_tunnel">Nuevo túnel</string>
-    <string name="read_failed">Error al leer los datos.</string>
     <string name="config_error_template">Configuración inválida. %1$s en la ubicación: %2$s.</string>
     <string name="ports_must_differ">Error. Los proxies deben tener puertos diferentes.</string>
     <string name="password_no_spaces">La contraseña no puede contener espacios.</string>
@@ -291,7 +282,6 @@
     <string name="wifi">Wi-Fi</string>
     <string name="network_security_label">Seguridad</string>
     <string name="text_too_large_for_qr">El texto es demasiado grande para mostrar el QR.</string>
-    <string name="all_services_disabled">El túnel automático y el resto de túneles deben ser desactivados para realizar esta operación.</string>
     <string name="ddns_success_message">Endpoint del DNS dinámico actualizado correctamente.</string>
     <string name="aovpn_description">Permite a Android iniciar túneles</string>
     <string name="tunnel_boot_description">Iniciar el túnel predeterminado al inicio</string>
@@ -313,7 +303,6 @@
     <string name="kill_switch">Interruptor de apagado</string>
     <string name="translation">Traducción</string>
     <string name="help_translate">Ayuda a traducir la app</string>
-    <string name="info">Información</string>
     <string name="already_donated">Ya he donado</string>
     <string name="already_donated_description">Desactiva recordatorios de donación</string>
     <string name="donation_prompt_prefix">¡Gracias por usar WG Tunnel! Si puedes, por favor considera</string>
@@ -328,7 +317,6 @@
     <string name="copy_from">Copiar de</string>
     <string name="show_system_apps">Mostrar aplicaciones del sistema</string>
     <string name="hide_system_apps">Ocultar aplicaciones del sistema</string>
-    <string name="split_tunneling_desc">Enrutar aplicaciones específicas a través o alrededor de este túnel</string>
     <string name="split_tunnel_all_label">Todo por el túnel </string>
     <string name="split_tunnel_all_desc">Todas las aplicaciones utilizan este túnel</string>
     <string name="split_tunnel_include_label">Túnel</string>
@@ -338,10 +326,7 @@
     <string name="select_apps_to_include">Seleccionar aplicaciones para incluir</string>
     <string name="select_apps_to_exclude">Seleccione aplicaciones a excluir</string>
     <string name="split_mode">Modo dividido </string>
-    <string name="global_split_off">Cada túnel utiliza su propia lista de aplicaciones</string>
-    <string name="global_split_applies">Se aplica a cada túnel</string>
     <string name="import_url_description">La URL debe ser segura y estar en un archivo .conf.</string>
-    <string name="export_unsupported">En este dispositivo no se admite la exportación</string>
     <string name="export_canceled">Exportación cancelada</string>
     <string name="initializing">Iniciando…</string>
     <string name="network">Red</string>
@@ -374,7 +359,6 @@
     <string name="tunnel_state_connected">Conectado</string>
     <string name="tunnel_state_resolving_dns">Resolviendo DNS</string>
     <string name="tunnel_state_disconnected">Desconectado</string>
-    <string name="tunnel_state_starting">Iniciando</string>
     <string name="status_template">Estado: %1$s</string>
     <string name="uptime_template">Tiempo activo: %1$s</string>
     <string name="socks5_proxy_template">proxy de socks5: %1$s</string>
@@ -402,12 +386,6 @@
     <!-- Errors -->
     <string name="vpn_permission_required">
         Se requiere permiso VPN
-    </string>
-    <string name="included_apps">
-        %1$s aplicaciones incluidas
-    </string>
-    <string name="excluded_apps">
-        %1$s aplicaciones excluidas
     </string>
     <plurals name="apps_tunneled">
         <item quantity="one">%d aplicaciones túneladas</item>
@@ -442,9 +420,6 @@
     <string name="more_options">Más opciones </string>
     <string name="error_socks5_port_unavailable">SOCKS5 port %1$d está en uso.\nPor favor, elija un puerto diferente.</string>
     <string name="error_http_port_unavailable">HTTP listener port %1$d está en uso.\nPor favor, elija un puerto diferente.</string>
-    <string name="errors">Errores</string>
-    <string name="events">Eventos</string>
-    <string name="app">Aplicación</string>
     <string name="stop_all">Detener todo</string>
     <string name="tunnel_state_establishing_connection">Estableciendo conexión</string>
     <string name="peer_endpoints">Peer endpoints</string>
@@ -460,9 +435,6 @@
     <string name="stop_on_no_internet_desc">Detener el túnel cuando el dispositivo no tiene conexión de red</string>
     <string name="start_on_boot_desc">Inicie el túnel automático en el arranque</string>
     <string name="local_logging_desc">Almacenamiento de registro local con vista en vivo</string>
-    <string name="tunnel_globals_desc">Sustituye la configuración global para todos los túneles</string>
-    <string name="tunnel_configuration">Configuración de túnel</string>
-    <string name="amnezia_configuration">Configuración de Amnezia</string>
     <string name="app_lock">Bloqueo de aplicación</string>
     <string name="app_shortcuts">Accesos directos</string>
     <string name="app_shortcuts_desc">Añadir acciones rápidas al icono de la aplicación</string>
@@ -507,11 +479,8 @@
     <string name="seamless_recovery_desc">Mantiene protección mientras se recupera de cambios DDNS, interruptores de red y problemas NAT</string>
     <string name="unreachable_stop">Detener</string>
     <string name="fallback_tunnels">Túneles</string>
-    <string name="now_in_template">Ahora en %1$s</string>
     <string name="snackbar_seamless_recovery_attempt">Problema de conexión detectado. Recuperando %s...</string>
-    <string name="seamless_recovery_attempt_title">Recuperación sin fugas</string>
     <string name="seamless_recovery_attempt_message">Se detectó un problema de conexión. Intentando recuperarla automáticamente.</string>
-    <string name="local_domain_suffixes">Sufijos de dominio locales</string>
     <string name="domain_suffixes">Sufijos de dominio</string>
     <string name="encrypted_dns">DNS Cifrado</string>
     <string name="split_dns">DNS dividido</string>
@@ -519,7 +488,6 @@
     <string name="default_dns_desc">DNS normal plano a través del túnel utilizando los servidores DNS del túnel</string>
     <string name="encrypted_dns_desc">DNS cifrado a través del túnel utilizando un servidor personalizado</string>
     <string name="split_dns_desc">Resolución dividida por sufijo de dominio entre DNS del sistema y DNS del túnel</string>
-    <string name="system_dns_only_desc">Todas las consultas de DNS se envían a los servidores DNS del sistema y no pasan por el túnel</string>
     <string name="protocol">Protocolo</string>
     <string name="tunnel_dns_mode">Modo DNS del túnel</string>
     <string name="tunnel_dns">DNS de túnel</string>
