@@ -6,8 +6,6 @@
     <string name="privacy_policy">رازداری کی پالیسی دیکھیں</string>
     <string name="okay">ٹھیک ہے۔</string>
     <string name="tunnel_on_ethernet">ای تھرنیٹ پر ٹنل</string>
-    <string name="prominent_background_location_message">اس فیچر کو ایپلیکیشن بند ہونے کے باوجود بھی وای فائی ایس ایس آی ڈی مانیٹرنگ کو فعال کرنے کے لیے پس منظر لوکیشن کی اجازت درکار ہے۔ مزید تفصیلات کے لیے، براہ کرم سپورٹ اسکرین پر منسلک رازداری کی پالیسی دیکھیں۔</string>
-    <string name="prominent_background_location_title">پس منظر لوکیشن کا انکشاف</string>
     <string name="thank_you">ڈبلیو جی ٹنل استعمال کرنے کا شکریہ!</string>
     <string name="trusted_ssid_value_description">ایس ایس آی ڈی جمع کروائیں</string>
     <string name="tunnel_name">ٹنل کا نام</string>
@@ -182,8 +180,8 @@
     <string name="auto_tunnel_running">آٹو ٹنل چل رہا ہے</string>
     <string name="auto_tunnel_not_running">آٹو ٹنل نہیں چل رہا ہے</string>
     <string name="tunnel_monitoring">ٹنل کی نگرانی</string>
-    <string name="backup_success">بیک اپ کامیاب۔</string>
-    <string name="restore_success">بحالی کامیاب۔</string>
+    <string name="backup_success">بیک اپ کامیاب۔ %1$s</string>
+    <string name="restore_success">بحالی کامیاب۔ %1$s</string>
     <string name="restarting_app">تبدیلیاں لاگو کرنے کے لیے ایپ کو دوبارہ شروع کیا جا رہا ہے…</string>
     <string name="restore_failed">بیک اپ سے بحالی ناکام۔</string>
     <string name="backup_failed">بیک اپ بنانے میں ناکام۔</string>
@@ -204,7 +202,6 @@
     <string name="http_bind_address">ایچ‌ٹی‌ٹی‌پی پابند پتہ</string>
     <string name="defaults_to_template">(%1$s پر پہلے سے طے شدہ)</string>
     <string name="dns_settings">ڈی‌این‌ایس ترتیبات</string>
-    <string name="locked_down">لاک ڈاؤن</string>
     <string name="system">سسٹم</string>
     <string name="doh">ایچ‌ٹی‌ٹی‌پی‌ایس پر ڈی‌این‌ایس (ڈی‌او‌ایچ)</string>
     <string name="comma_separated">کوما الگ شدہ</string>
@@ -222,7 +219,6 @@
     <string name="ddns_auto_update">متحرک ڈی‌این‌ایس خودکار تازہ کاری</string>
     <string name="ddns_auto_update_description">ڈی‌ڈی‌این‌ایس تبدیلیوں پر آئی‌پی کی خودکار تازہ کاری کرتا ہے</string>
     <string name="mode_disabled_template">فیچر %1$s موڈ میں دستیاب نہیں ہے۔</string>
-    <string name="lockdown">لاک ڈاؤن</string>
     <string name="donate_title">عطیہ کریں</string>
     <string name="crypto">کریپٹو کرنسی کے پتے</string>
     <string name="github_sponsors">گٹ‌ہب سپانسرز</string>
@@ -239,8 +235,10 @@
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
-    <string name="live_updates">براہ راست اپ ڈیٹس</string>
-    <string name="live_updates_desc">فعال ٹنل کی کنکشن کی پیش رفت اور حیثیت اسٹیٹس بار اور لاک اسکرین پر دکھاتا ہے۔ صرف اس وقت لاگو ہوتا ہے جب ایک ٹنل چل رہا ہو</string>
-    <string name="notification_connection_manual">دستی کنکشن</string>
+    <string name="strict_split_notice_settings">ترتیبات</string>
+    <string name="unreachable_stop">روکیں</string>
+    <string name="fallback_tunnels">ٹنلز</string>
+    <string name="transit_dns_allow">اجازت دیں</string>
     <string name="notification_connection_auto">خودکار ٹنل</string>
+    <string name="default_background">طے شدہ</string>
 </resources>
