@@ -1,20 +1,20 @@
-WG Tunnel is a free, open-source client for WireGuard and AmneziaWG. It connects automatically based on your network, keeps your traffic protected, and helps you get past VPN blocking. No ads, no trackers, and no account needed.
+WG Tunnel은 WireGuard와 AmneziaWG를 위한 무료 오픈 소스 클라이언트입니다. 네트워크에 따라 자동으로 연결하고, 트래픽을 안전하게 보호하며, VPN 차단을 우회할 수 있도록 도와줍니다. 광고도, 추적기도 없고 계정도 필요 없습니다.
 
-WG Tunnel doesn't include any VPN servers. Import a config from your VPN provider or your own server to get started. New to WireGuard? See wgtunnel.com/docs/getting-started
+WG Tunnel에는 VPN 서버가 포함되어 있지 않습니다. VPN 제공업체나 직접 운영하는 서버의 설정을 가져와 시작하세요. WireGuard가 처음이신가요? wgtunnel.com/docs/getting-started 를 참고하세요
 
-Features
+기능
 
-• Auto-tunneling: Turn tunnels on, off, or switch them based on network conditions.
-• Kill switch: Block all traffic outside the tunnel, even when no tunnel is running.
-• AmneziaWG obfuscation: Get past VPN blocking with Amnezia obfuscation that works on AmneziaWG and standard WireGuard servers.
-• Multihop: Send a tunnel through another tunnel, on your device.
-• Encrypted and split DNS: Use DoH or DoT for DNS and for looking up your server, split DNS by domain, and control stray DNS requests.
-• Reliable connections: Traffic is protected from the moment a tunnel starts. Tunnels recover from network changes, server address changes, and IPv6 failures without dropping protection.
-• Split tunneling: Choose which apps use the tunnel.
-• Local proxy: Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
+• 자동 터널: 네트워크 상황에 따라 터널을 켜고 끄거나 전환합니다.
+• 킬 스위치: 실행 중인 터널이 없을 때에도 터널 밖의 모든 트래픽을 차단합니다.
+• AmneziaWG 난독화: AmneziaWG 및 표준 WireGuard 서버에서 동작하는 Amnezia 난독화로 VPN 차단을 우회합니다.
+• 멀티홉: 기기에서 터널을 다른 터널을 거쳐 전송합니다.
+• 암호화 및 분할 DNS: DNS와 서버 주소 조회에 DoH 또는 DoT를 사용하고, 도메인별로 DNS를 분할하며, 엉뚱한 곳으로 가는 DNS 요청을 제어합니다.
+• 안정적인 연결: 터널이 시작되는 순간부터 트래픽이 보호됩니다. 네트워크 변경, 서버 주소 변경, IPv6 장애가 발생해도 보호가 끊기지 않고 터널이 복구됩니다.
+• 분할 터널링: 터널을 사용할 앱을 선택합니다.
+• 로컬 프록시: 터널을 로컬 SOCKS5 또는 HTTP 프록시로 사용하여 다른 VPN과 함께 실행하거나 다른 기기와 공유합니다.
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+이 밖에도 위젯, 빠른 설정 타일, 앱 바로가기, Tasker 및 MacroDroid 자동화, 앱 잠금, Android TV 지원 등을 제공합니다.
 
-See every feature at wgtunnel.com/docs/features
+모든 기능은 wgtunnel.com/docs/features 에서 확인하세요
 
-WG Tunnel is an independent project and isn't affiliated with WireGuard or Amnezia. "WireGuard" is a registered trademark of Jason A. Donenfeld.
+WG Tunnel은 독립 프로젝트이며 WireGuard 또는 Amnezia와 관련이 없습니다. "WireGuard"는 Jason A. Donenfeld의 등록 상표입니다.
