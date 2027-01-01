@@ -1,6 +1,5 @@
 package com.zaneschepke.wireguardautotunnel.ui.screens.tunnels.components
 
-import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
@@ -14,6 +13,7 @@ import com.zaneschepke.wireguardautotunnel.domain.model.DisplaySettings
 import com.zaneschepke.wireguardautotunnel.ui.theme.AlertRed
 import com.zaneschepke.wireguardautotunnel.util.extensions.abbreviateKey
 import com.zaneschepke.wireguardautotunnel.util.extensions.toAgoDisplay
+import com.zaneschepke.wireguardautotunnel.util.extensions.transferText
 
 @Composable
 fun PeerStatisticsSection(peer: ActivePeer, now: Long, display: DisplaySettings) {
@@ -21,9 +21,9 @@ fun PeerStatisticsSection(peer: ActivePeer, now: Long, display: DisplaySettings)
     val style = MaterialTheme.typography.bodySmall
     val color = MaterialTheme.colorScheme.outline
 
-    val rx = Formatter.formatFileSize(context, peer.rxBytes ?: 0L)
+    val rx = context.transferText(peer.rxBytes ?: 0L, peer.rxBytesPerSecond)
 
-    val tx = Formatter.formatFileSize(context, peer.txBytes ?: 0L)
+    val tx = context.transferText(peer.txBytes ?: 0L, peer.txBytesPerSecond)
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (display.showPeerDetails) {

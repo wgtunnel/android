@@ -245,8 +245,14 @@ class AppProvider(
             origin = tunnelOriginHolder.origins.value[id],
             rxBytes = peers.sumOf { it.rxBytes ?: 0L },
             txBytes = peers.sumOf { it.txBytes ?: 0L },
+            rxBytesPerSecond = peers.sumOfKnown { it.rxBytesPerSecond },
+            txBytesPerSecond = peers.sumOfKnown { it.txBytesPerSecond },
             recoveryAttempts = activeTunnel.recoveryAttempts,
             lockdown = lockdown,
         )
     }
 }
+
+/** The sum of the values that are known, or null when none are. */
+private fun <T> List<T>.sumOfKnown(value: (T) -> Long?): Long? =
+    mapNotNull(value).takeIf { it.isNotEmpty() }?.sum()

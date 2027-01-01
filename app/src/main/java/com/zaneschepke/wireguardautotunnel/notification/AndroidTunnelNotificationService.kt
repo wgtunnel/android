@@ -1,6 +1,5 @@
 package com.zaneschepke.wireguardautotunnel.notification
 
-import android.text.format.Formatter
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -11,6 +10,7 @@ import com.zaneschepke.wireguardautotunnel.notification.AndroidNotificationServi
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService.Companion.TUNNEL_ERROR_NOTIFICATION_ID
 import com.zaneschepke.wireguardautotunnel.notification.NotificationService.Companion.TUNNEL_MESSAGES_NOTIFICATION_ID
 import com.zaneschepke.wireguardautotunnel.ui.state.DisplayTunnelState
+import com.zaneschepke.wireguardautotunnel.util.extensions.transferText
 
 class AndroidTunnelNotificationService(private val notificationService: NotificationService) :
     TunnelNotificationService {
@@ -175,8 +175,8 @@ class AndroidTunnelNotificationService(private val notificationService: Notifica
             parts +=
                 context.getString(
                     R.string.notification_transfer_format,
-                    Formatter.formatFileSize(context, line.rxBytes),
-                    Formatter.formatFileSize(context, line.txBytes),
+                    context.transferText(line.rxBytes, line.rxBytesPerSecond),
+                    context.transferText(line.txBytes, line.txBytesPerSecond),
                 )
         }
         if (options.showRecovery && line.recoveryAttempts > 0) {

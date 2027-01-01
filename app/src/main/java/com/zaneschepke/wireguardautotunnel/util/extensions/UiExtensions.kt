@@ -4,6 +4,7 @@ import android.content.Context
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
+import android.text.format.Formatter
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallSplit
@@ -204,6 +205,14 @@ fun ActiveTunnel.statusText(context: Context): String {
         R.string.status_template,
         DisplayTunnelState.from(this).asLocalizedString(context),
     )
+}
+
+/** A byte total, followed by the current speed once it's known, like "1.2 GB · 5.0 MB/s". */
+fun Context.transferText(bytes: Long, bytesPerSecond: Long?): String {
+    val total = Formatter.formatFileSize(this, bytes)
+    bytesPerSecond ?: return total
+    val speed = getString(R.string.speed_per_second, Formatter.formatFileSize(this, bytesPerSecond))
+    return getString(R.string.transfer_with_speed, total, speed)
 }
 
 fun ActiveTunnel.uptimeText(context: Context, now: Long): String? {

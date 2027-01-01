@@ -556,6 +556,8 @@
     <string name="detail_status_desc">Whether the tunnel is connected, connecting or having trouble</string>
     <string name="detail_uptime">Uptime</string>
     <string name="detail_uptime_desc">How long the tunnel has been running</string>
+    <string name="speed_per_second">%1$s/s</string>
+    <string name="transfer_with_speed">%1$s · %2$s</string>
     <string name="detail_recovery_attempts">Recovery attempts</string>
     <string name="detail_recovery_attempts_desc">How many times seamless recovery has restarted the tunnel. Shown after the first restart</string>
     <string name="detail_peer">Peer details</string>

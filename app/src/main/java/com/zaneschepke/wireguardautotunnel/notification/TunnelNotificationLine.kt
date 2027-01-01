@@ -12,6 +12,9 @@ data class TunnelNotificationLine(
     val origin: TunnelActionSource?,
     val rxBytes: Long = 0L,
     val txBytes: Long = 0L,
+    // Null until the peers' speeds are known
+    val rxBytesPerSecond: Long? = null,
+    val txBytesPerSecond: Long? = null,
     val recoveryAttempts: Int = 0,
     val lockdown: Boolean = false,
 )
