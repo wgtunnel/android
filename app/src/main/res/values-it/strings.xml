@@ -17,7 +17,6 @@
     <string name="allowed_ips">IP consentiti</string>
     <string name="endpoint">Endpoint</string>
     <string name="name">Nome</string>
-    <string name="always_on_vpn_support">Permetti VPN sempre attiva</string>
     <string name="vpn_on">VPN attiva</string>
     <string name="vpn_off">VPN disattivata</string>
     <string name="create_import">Crea da zero</string>
@@ -42,7 +41,6 @@
     <string name="email_chooser">Invia una email…</string>
     <string name="docs_description">Leggi la documentazione</string>
     <string name="email_description">Inviami una email (in inglese)</string>
-    <string name="error_ssid_exists">L\'SSID esiste già</string>
     <string name="error_root_denied">Shell di root negata</string>
     <string name="error_no_file_explorer">Nessun gestore file installato</string>
     <string name="auto_tunnel_title">Servizio tunneling automatico</string>
@@ -100,7 +98,6 @@
     <string name="skip">Salta</string>
     <string name="use_wildcards">Abilita caratteri jolly</string>
     <string name="learn_more">Approfondisci</string>
-    <string name="wildcards_active">Caratteri jolly attivi</string>
     <string name="use_root_shell_for_wifi">Utilizzare una shell root per ottenere le informazioni Wi-Fi, evitando la necessità dell\'autorizzazioni della posizione</string>
     <string name="start_auto">Avvia tunnel automatico</string>
     <string name="stop_auto">Ferma tunnel automatico</string>
@@ -199,7 +196,6 @@
     <string name="use_android_recommended">Utilizza il metodo consigliato da Android per ottenere le informazioni Wi-Fi, in base alla versione di Android.</string>
     <string name="release_notes">Note di rilascio</string>
     <string name="shizuku_not_detected">Shizuku non rilevato</string>
-    <string name="sort">Ordina</string>
     <string name="sort_by_name">Ordina per nome</string>
     <string name="sort_by_latency">Ordina per latenza</string>
     <string name="ping_servers">Ping dei server</string>
@@ -209,16 +205,12 @@
     <string name="move_up">Sposta su</string>
     <string name="move_down">Sposta giù</string>
     <string name="tunnel">tunnel</string>
-    <string name="warning">Attenzione</string>
-    <string name="open_settings">Apri impostazioni</string>
     <string name="fix">Correggi</string>
     <string name="start">Avvia</string>
     <string name="auto_tunnel_running">Auto-tunnel attivo</string>
     <string name="auto_tunnel_not_running">Auto-tunnel non è in esecuzione</string>
     <string name="tunnel_monitoring">Monitoraggio tunnel</string>
     <string name="backup_success">Bakcup riuscito. %1$s</string>
-    <string name="restore_success">Ripristino riuscito. %1$s</string>
-    <string name="restarting_app">Riavviando l\'app per applicare le modifiche…</string>
     <string name="restore_failed">Impossibile ripristinare dal backup.</string>
     <string name="backup_failed">Impossibile creare il backup.</string>
     <string name="backup_application">Backup dati applicazione</string>
@@ -248,7 +240,6 @@
     <string name="comma_separated">Separati da virgola</string>
     <string name="server_port">Server:Porta</string>
     <string name="new_tunnel">Nuovo tunnel</string>
-    <string name="read_failed">Impossibile leggere i dati.</string>
     <string name="config_error_template">Configurazione sbagliata. %1$s in posizione: %2$s.</string>
     <string name="ports_must_differ">Fallito. I proxy devono avere porte differenti.</string>
     <string name="password_no_spaces">La password non può contenere spazi.</string>
@@ -299,7 +290,6 @@
     <string name="wifi">Wi-Fi</string>
     <string name="network_security_label">Sicurezza</string>
     <string name="text_too_large_for_qr">Il testo è troppo grande per visualizzare il QR.</string>
-    <string name="all_services_disabled">Per eseguire questa operazione è necessario disattivare Auto-tunnel e tunnel.</string>
     <string name="ddns_success_message">Endpoint DNS dinamico aggiornato con successo.</string>
     <string name="aovpn_description">Consente ad Android di avviare tunnel</string>
     <string name="tunnel_boot_description">Avvia il tunnel predefinito all\'avvio</string>
@@ -325,7 +315,6 @@
     <string name="kill_switch">kill switch</string>
     <string name="translation">Traduzione</string>
     <string name="help_translate">Aiuta a tradurre l\'app</string>
-    <string name="info">Info</string>
     <string name="already_donated">Già donato</string>
     <string name="already_donated_description">Disattiva le richieste di donazioni future</string>
     <string name="donation_prompt_prefix">Grazie per aver usato WG Tunnel! Se siete in grado, si prega di considerare</string>
@@ -340,7 +329,6 @@
     <string name="copy_from">Copia da</string>
     <string name="show_system_apps">Mostra app di sistema</string>
     <string name="hide_system_apps">Nascondi app di sistema</string>
-    <string name="split_tunneling_desc">Fai passare app specifiche attraverso questo tunnel o al di fuori di esso</string>
     <string name="split_tunnel_all_label">Tutte nel tunnel</string>
     <string name="split_tunnel_all_desc">Tutte le app usano questo tunnel</string>
     <string name="split_tunnel_include_label">Tunnel</string>
@@ -351,10 +339,7 @@
     <string name="select_apps_to_exclude">Seleziona le app da escludere</string>
     <string name="split_mode">Modalità split</string>
     <string name="split_mode_desc">Usa il tunnel per tutte le app, oppure scegli quali app lo usano e quali lo aggirano</string>
-    <string name="global_split_off">Ogni tunnel usa il proprio elenco di app</string>
-    <string name="global_split_applies">Vale per tutti i tunnel</string>
     <string name="import_url_description">L\'URL deve essere sicuro e fornire un file .conf.</string>
-    <string name="export_unsupported">Esportazione non supportata su questo dispositivo</string>
     <string name="export_canceled">Esportazione annullata</string>
     <string name="initializing">Inizializzazione…</string>
     <string name="network">Rete</string>
@@ -388,7 +373,6 @@
     <string name="tunnel_state_connected">Connesso</string>
     <string name="tunnel_state_resolving_dns">Risoluzione DNS</string>
     <string name="tunnel_state_disconnected">Disconnesso</string>
-    <string name="tunnel_state_starting">Avvio in corso</string>
     <string name="status_template">stato: %1$s</string>
     <string name="tunnel_details">Dettagli del tunnel</string>
     <string name="tunnel_details_desc">Scegli cosa mostrare sotto un tunnel in esecuzione nella schermata principale</string>
@@ -421,8 +405,6 @@
     <string name="notification_dynamic_dns_message">%1$s aggiornato dopo una modifica del DNS dinamico</string>
     <!-- Errors -->
     <string name="vpn_permission_required">Permesso VPN richiesto</string>
-    <string name="included_apps">%1$s app incluse</string>
-    <string name="excluded_apps">%1$s app escluse</string>
     <plurals name="apps_tunneled">
         <item quantity="one">%d app nel tunnel</item>
         <item quantity="other">%d app nel tunnel</item>
@@ -471,9 +453,6 @@
     <string name="more_options">Altre opzioni</string>
     <string name="error_socks5_port_unavailable">La porta SOCKS5 %1$d è già in uso.\nScegli un\'altra porta.</string>
     <string name="error_http_port_unavailable">La porta di ascolto HTTP %1$d è già in uso.\nScegli un\'altra porta.</string>
-    <string name="errors">Errori</string>
-    <string name="events">Eventi</string>
-    <string name="app">App</string>
     <string name="stop_all">Ferma tutti</string>
     <string name="tunnel_state_establishing_connection">Connessione in corso</string>
     <string name="peer_endpoints">Endpoint dei peer</string>
@@ -494,9 +473,6 @@
     <string name="stop_on_no_internet_desc">Ferma il tunnel quando il dispositivo non ha una connessione di rete</string>
     <string name="start_on_boot_desc">Avvia il tunnel automatico all\'accensione del dispositivo</string>
     <string name="local_logging_desc">Archiviazione locale dei log con visualizzazione in tempo reale</string>
-    <string name="tunnel_globals_desc">Impostazioni globali che hanno la precedenza sulla configurazione di tutti i tunnel</string>
-    <string name="tunnel_configuration">Configurazione del tunnel</string>
-    <string name="amnezia_configuration">Configurazione Amnezia</string>
     <string name="app_lock">Blocco app</string>
     <string name="app_shortcuts">Scorciatoie dell\'app</string>
     <string name="app_shortcuts_desc">Aggiungi azioni rapide all\'icona dell\'app</string>
@@ -575,13 +551,10 @@
     <string name="fallback_tunnels">Tunnel</string>
     <string name="fallback_add_another">Aggiungi un altro tunnel di riserva</string>
     <string name="fallback_summary_none">Passa a un altro tunnel, nessuno scelto</string>
-    <string name="now_in_template">Ora in %1$s</string>
     <string name="fallback_switched_message">Passaggio a %2$s: %1$s è irraggiungibile su questa rete</string>
     <string name="fallback_stopped_message">%1$s fermato: irraggiungibile su questa rete</string>
     <string name="snackbar_seamless_recovery_attempt">Problema di connessione rilevato. Recupero %s…</string>
-    <string name="seamless_recovery_attempt_title">Recupero senza interruzioni</string>
     <string name="seamless_recovery_attempt_message">Problema di connessione rilevato. Tentativo di recupero automatico.</string>
-    <string name="local_domain_suffixes">Suffissi di dominio locali</string>
     <string name="domain_suffixes">Suffissi di dominio</string>
     <string name="encrypted_dns">DNS criptato</string>
     <string name="split_dns">Split DNS</string>
@@ -589,7 +562,6 @@
     <string name="default_dns_desc">DNS standard in chiaro attraverso il tunnel, con i server DNS del tunnel</string>
     <string name="encrypted_dns_desc">DNS cifrato attraverso il tunnel, con un server personalizzato</string>
     <string name="split_dns_desc">Dividi la risoluzione tra DNS di sistema e DNS del tunnel in base al suffisso di dominio</string>
-    <string name="system_dns_only_desc">Tutte le richieste DNS sono inviate ai server DNS del sistema e bypassano il tunnel</string>
     <string name="protocol">Protocollo</string>
     <string name="protocol_desc">Il trasporto usato per le richieste DNS attraverso il tunnel</string>
     <string name="tunnel_dns_mode">Modalità DNS del tunnel</string>
@@ -602,10 +574,8 @@
     <string name="split_suffix_target_tunnel">DNS del tunnel</string>
     <string name="split_suffix_target_desc_system">I suffissi di dominio vengono instradati al DNS di sistema. Tutte le altre richieste usano il DNS del tunnel.</string>
     <string name="split_suffix_target_desc_tunnel">I suffissi di dominio vengono instradati al DNS del tunnel. Tutte le altre richieste usano il DNS di sistema.</string>
-    <string name="split_suffix_target_with_search_domains">%1$s, più i domini di ricerca del tunnel</string>
     <string name="private_dns_enabled_warning">Il DNS privato è attivo. Disattivalo perché il DNS del tunnel funzioni correttamente</string>
     <string name="transit_dns_policy">Richieste DNS in transito</string>
-    <string name="transit_dns_policy_desc">Come gestire le richieste DNS in chiaro inviate a un server diverso dai server DNS del tunnel</string>
     <string name="transit_dns_redirect">Reindirizza</string>
     <string name="transit_dns_redirect_desc">Intercetta queste richieste e le reindirizza ai server DNS e al protocollo configurati per il tunnel</string>
     <string name="transit_dns_block">Blocca</string>
@@ -678,4 +648,5 @@
     <string name="accent_color">Colore principale</string>
     <string name="use_system_colors">Usa i colori di sistema</string>
     <string name="choose_accent_color">Scegli il colore principale</string>
+    <string name="split_suffix_target_with_search_domains">%1$s, più i domini di ricerca del tunnel</string>
 </resources>
