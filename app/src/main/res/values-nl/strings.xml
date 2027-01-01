@@ -17,7 +17,6 @@
     <string name="allowed_ips">Toegestane IPs</string>
     <string name="endpoint">Eindpunt</string>
     <string name="name">Naam</string>
-    <string name="always_on_vpn_support">Altijd-aan VPN toestaan</string>
     <string name="vpn_on">VPN aan</string>
     <string name="vpn_off">VPN uit</string>
     <string name="create_import">Nieuw beginnen</string>
@@ -39,7 +38,6 @@
     <string name="email_chooser">Stuur een email…</string>
     <string name="docs_description">Lees de documentatie</string>
     <string name="email_description">Stuur mij een email</string>
-    <string name="error_ssid_exists">SSID bestaat al</string>
     <string name="error_root_denied">Root toegang geweigerd</string>
     <string name="error_no_file_explorer">Geen bestandsverkenner geïnstalleerd</string>
     <string name="delete_tunnel">Tunnel verwijderen</string>
@@ -84,7 +82,6 @@
     <string name="skip">Overslaan</string>
     <string name="use_wildcards">Gebruik wildcards in naam</string>
     <string name="learn_more">Lees meer</string>
-    <string name="wildcards_active">Wildcards actief</string>
     <string name="use_root_shell_for_wifi">Gebruik root shell om wifi naam te bepalen, zodat locatie toestemmingen niet nodig zijn</string>
     <string name="monitoring_state_changes">Monitor statuswijzigingen</string>
     <string name="donate">Doneer aan project</string>
@@ -157,19 +154,14 @@
     <string name="use_shell_via_shizuku">Gebruik schil via Shizuku om Wi-Fi informatie te verkrijgen, zodat locatie toestemming niet nodig is op toestellen die niet geroot zijn</string>
     <string name="use_android_recommended">Gebruik Android aanbevolen methode om Wi-Fi intormatie te verzamelen, gebaseerd op Android versie</string>
     <string name="shizuku_not_detected">Shizuku niet gedetecteerd</string>
-    <string name="sort">Sorteer</string>
     <string name="drag_handle">Sleep Handle</string>
     <string name="move_up">Naar Boven</string>
     <string name="move_down">Naar Beneden</string>
-    <string name="warning">Waarschuwing</string>
-    <string name="open_settings">Open Instellingen</string>
     <string name="fix">Herstel</string>
     <string name="auto_tunnel_running">Auto-tunnel is actief</string>
     <string name="auto_tunnel_not_running">Auto-tunnel is niet actief</string>
     <string name="tunnel_monitoring">Tunnel bekijken</string>
     <string name="backup_success">Backup succesvol. %1$s</string>
-    <string name="restore_success">Herstel succesvol. %1$s</string>
-    <string name="restarting_app">App wordt herstart om veranderingen in te voeren…</string>
     <string name="restore_failed">Herstel van backup mislukt.</string>
     <string name="backup_failed">Backup maken mislukt.</string>
     <string name="backup_application">Backup applicatie data</string>
@@ -189,7 +181,6 @@
     <string name="system">Systeem</string>
     <string name="comma_separated">Komma gescheiden</string>
     <string name="new_tunnel">Nieuwe tunnel</string>
-    <string name="read_failed">Informatie lezen mislukt.</string>
     <string name="config_error_template">Onjuiste configuratie. %1$s op locatie: %2$s.</string>
     <string name="ports_must_differ">Mislukt. Proxyservers moeten verschillende poorten hebben.</string>
     <string name="password_no_spaces">Wachtwoord mag geen spaties bevatten.</string>
@@ -226,7 +217,6 @@
     <string name="no_network">Geen netwerk verbonden</string>
     <string name="network_security_label">Beveiliging</string>
     <string name="text_too_large_for_qr">Tekst is te lang om een QR te tonen.</string>
-    <string name="all_services_disabled">Auto-tunnel and tunnels moeten uitgeschakeld zijn om deze actie uit te voeren.</string>
     <string name="ddns_success_message">Het Dynamic DNS endpoint is succesvol bijgewerkt.</string>
     <string name="aovpn_description">Staat Android toe om tunnels te starten</string>
     <string name="tunnel_boot_description">Start de standaard tunnel bij opstarten</string>
@@ -259,7 +249,6 @@
     <!-- Tunnel states -->
     <string name="tunnel_state_connected">Verbonden</string>
     <string name="tunnel_state_disconnected">Verbinding verbroken</string>
-    <string name="tunnel_state_starting">Starten</string>
     <!-- Notification formatting -->
     <!-- Informational notifications -->
     <!-- Errors -->
