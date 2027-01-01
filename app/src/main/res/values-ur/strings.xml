@@ -17,7 +17,6 @@
     <string name="allowed_ips">اجازت یافتہ آئی پی</string>
     <string name="endpoint">اختتامی نقطہ</string>
     <string name="name">نام</string>
-    <string name="always_on_vpn_support">ہمیشہ آن وی پی این کی اجازت دیں</string>
     <string name="vpn_on">وی پی این آن</string>
     <string name="vpn_off">وی پی این آف</string>
     <string name="create_import">شروع سے تخلیق کریں</string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">ای میل بھیجیں…</string>
     <string name="docs_description">دستاویزات پڑھیں</string>
     <string name="email_description">مجھے ایک ای میل بھیجیں</string>
-    <string name="error_ssid_exists">ایس ایس آی ڈی پہلے سے موجود ہے</string>
     <string name="error_root_denied">روٹ شیل سے انکار کر دیا گیا</string>
     <string name="error_no_file_explorer">کوئی فائل ایکسپلورر انسٹال نہیں ہے</string>
     <string name="auto_tunnel_title">خودکار ٹنل سروس</string>
@@ -90,7 +88,6 @@
     <string name="skip">نظر انداز</string>
     <string name="use_wildcards">نام وائلڈ کارڈ استعمال کریں</string>
     <string name="learn_more">مزید جانیں</string>
-    <string name="wildcards_active">وائلڈ کارڈز فعال</string>
     <string name="use_root_shell_for_wifi">وائی فائی کی معلومات حاصل کرنے کے لیے روٹ شیل کا استعمال کریں، مقام کی اجازت کی ضرورت کو روکتے ہوئے</string>
     <string name="start_auto">خودکار ٹنل چلائیں</string>
     <string name="stop_auto">خودکار ٹنل روکیں</string>
@@ -168,21 +165,16 @@
     <string name="use_android_recommended">اینڈرائیڈ ورژن کی بنیاد پر وائی فائی کی معلومات حاصل کرنے کے لیے اینڈرائیڈ کا تجویز کردہ طریقہ استعمال کریں</string>
     <string name="release_notes">ریلیز نوٹس</string>
     <string name="shizuku_not_detected">شیزوکو کا پتہ نہیں چلا</string>
-    <string name="sort">چھانٹ</string>
     <string name="drag_handle">ہینڈل کو گھسیٹیں</string>
     <string name="move_up">اوپر منتقل کریں</string>
     <string name="move_down">نیچے منتقل کریں</string>
     <string name="tunnel">ٹنل</string>
-    <string name="warning">وارننگ</string>
-    <string name="open_settings">ترتیبات کھولیں</string>
     <string name="fix">ٹھیک کریں</string>
     <string name="start">شروع کریں</string>
     <string name="auto_tunnel_running">آٹو ٹنل چل رہا ہے</string>
     <string name="auto_tunnel_not_running">آٹو ٹنل نہیں چل رہا ہے</string>
     <string name="tunnel_monitoring">ٹنل کی نگرانی</string>
     <string name="backup_success">بیک اپ کامیاب۔ %1$s</string>
-    <string name="restore_success">بحالی کامیاب۔ %1$s</string>
-    <string name="restarting_app">تبدیلیاں لاگو کرنے کے لیے ایپ کو دوبارہ شروع کیا جا رہا ہے…</string>
     <string name="restore_failed">بیک اپ سے بحالی ناکام۔</string>
     <string name="backup_failed">بیک اپ بنانے میں ناکام۔</string>
     <string name="backup_application">ایپلیکیشن ڈیٹا کا بیک اپ</string>
@@ -207,7 +199,6 @@
     <string name="comma_separated">کوما الگ شدہ</string>
     <string name="server_port">سرور:پورٹ</string>
     <string name="new_tunnel">نئی ٹنل</string>
-    <string name="read_failed">ڈیٹا پڑھنے میں ناکام۔</string>
     <string name="config_error_template">خراب ترتیب۔ %1$s مقام پر: %2$s۔</string>
     <string name="ports_must_differ">ناکام۔ پراکسیوں کے پاس مختلف پورٹس ہونے چاہئیں۔</string>
     <string name="password_no_spaces">پاس ورڈ میں خالی جگہیں نہیں ہوسکتی ہیں۔</string>
