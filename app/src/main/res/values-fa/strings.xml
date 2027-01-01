@@ -17,7 +17,6 @@
     <string name="allowed_ips">آی‌پی‌های مجاز </string>
     <string name="endpoint">نقطه پایانی </string>
     <string name="name">نام</string>
-    <string name="always_on_vpn_support">اجازه دهید VPN همیشه روشن باشد </string>
     <string name="vpn_on">وی پی ان روشن </string>
     <string name="vpn_off">وی پی ان خاموش</string>
     <string name="create_import">از ابتدا ایجاد کنید </string>
@@ -40,7 +39,6 @@
     <string name="email_chooser">ارسال ایمیل… </string>
     <string name="docs_description">مستندات را بخوانید </string>
     <string name="email_description">برای من ایمیل بفرست </string>
-    <string name="error_ssid_exists">SSID از قبل وجود دارد </string>
     <string name="error_root_denied">پوسته ریشه رد شد </string>
     <string name="error_no_file_explorer">هیچ فایل اکسپلورری نصب نشده است </string>
     <string name="auto_tunnel_title">سرویس تونل خودکار </string>
@@ -90,7 +88,6 @@
     <string name="skip">پرش</string>
     <string name="use_wildcards">استفاده از کاراکترهای جایگزین قاعده </string>
     <string name="learn_more">بیشتر بدانید </string>
-    <string name="wildcards_active">وایلدکاردها فعال هستند</string>
     <string name="use_root_shell_for_wifi">برای دریافت اطلاعات وای‌فای از یک پوسته روت استفاده کنید و از نیاز به مجوزهای موقعیت مکانی جلوگیری کنید</string>
     <string name="start_auto">شروع تونل خودکار </string>
     <string name="stop_auto">توقف تونل خودکار</string>
@@ -174,23 +171,18 @@
     <string name="use_android_recommended">از روش پیشنهادی اندروید برای دریافت اطلاعات وای‌فای، بر اساس نسخه اندروید، استفاده کنید</string>
     <string name="release_notes">یادداشت‌های انتشار </string>
     <string name="shizuku_not_detected">شیزوکو شناسایی نشد</string>
-    <string name="sort">مرتب کردن</string>
     <string name="sort_by_latency">مرتب کردن بر اساس تأخیر </string>
     <string name="pinging_servers">پینگ سرورها… </string>
     <string name="drag_handle">دستگیره هدایت</string>
     <string name="move_up">حرکت به بالا</string>
     <string name="move_down">حرکت به پایین</string>
     <string name="tunnel">تونل </string>
-    <string name="warning">هشدار</string>
-    <string name="open_settings">تنظیمات را باز کنید</string>
     <string name="fix">تعمیر</string>
     <string name="start">شروع</string>
     <string name="auto_tunnel_running">تونل خودکار در حال اجرا است</string>
     <string name="auto_tunnel_not_running">تونل خودکار اجرا نمی‌شود </string>
     <string name="tunnel_monitoring">نظارت بر تونل </string>
     <string name="backup_success">پشتیبان‌گیری تکمیل شد </string>
-    <string name="restore_success">بازیابی تکمیل شد </string>
-    <string name="restarting_app">برای اعمال تغییرات، برنامه را مجدداً راه‌اندازی کنید… </string>
     <string name="restore_failed">بازیابی از نسخه پشتیبان انجام نشد.</string>
     <string name="backup_failed">ایجاد نسخه پشتیبان ناموفق بود.</string>
     <string name="backup_application">پشتیبان‌گیری از داده‌های برنامه </string>
@@ -215,7 +207,6 @@
     <string name="comma_separated">با کاما از هم جدا شده اند</string>
     <string name="server_port"></string>
     <string name="new_tunnel">تونل جدید</string>
-    <string name="read_failed">خواندن داده‌ها ناموفق بود.</string>
     <string name="config_error_template">پیکربندی بد. %1$s در مکان: %2$s.</string>
     <string name="ports_must_differ">ناموفق. پروکسی‌ها باید پورت‌های متفاوتی داشته باشند. </string>
     <string name="password_no_spaces">رمز عبور نمی‌تواند فاصله داشته باشد </string>
@@ -262,7 +253,6 @@
     <string name="no_network">شبکه‌ای متصل نیست </string>
     <string name="wifi">وای فای</string>
     <string name="text_too_large_for_qr">متن برای نمایش QR خیلی بزرگ است. </string>
-    <string name="all_services_disabled">برای انجام این عمل، تونل خودکار و تونل‌ها باید غیرفعال باشند.</string>
     <string name="ddns_success_message">نقطه پایانی DNS پویا با موفقیت به‌روزرسانی شد.</string>
     <string name="aovpn_description">به اندروید اجازه می‌دهد تونل‌ها را شروع کند </string>
     <string name="tunnel_boot_description">تونل پیش‌فرض را در بوت شروع کنید </string>
@@ -286,18 +276,13 @@
     <string name="seamless_recovery_desc">در حین بازیابی از تغییرات DDNS، سوئیچ‌های شبکه و مشکلات NAT، محافظت را حفظ می‌کند.</string>
     <string name="unreachable_stop">توقف</string>
     <string name="fallback_tunnels">تونل‌ها</string>
-    <string name="now_in_template">اکنون در %1$s</string>
-    <string name="seamless_recovery_attempt_title">بازیابی یکپارچه
-</string>
     <string name="seamless_recovery_attempt_message">مشکل اتصال شناسایی شد. در حال تلاش برای بازیابی خودکار هستم.
 </string>
-    <string name="local_domain_suffixes">پسوندهای دامنه محلی</string>
     <string name="encrypted_dns">DNS رمزگذاری شده</string>
     <string name="split_dns">تقسیم DNS</string>
     <string name="system_dns_only">فقط DNS سیستم</string>
     <string name="default_dns_desc">DNS ساده استاندارد از طریق تونل با استفاده از سرورهای DNS تونل</string>
     <string name="encrypted_dns_desc">DNS رمزگذاری شده از طریق تونل با استفاده از یک سرور سفارشی</string>
-    <string name="system_dns_only_desc">تمام کوئری‌های DNS به سرورهای DNS سیستم ارسال می‌شوند و از تونل عبور می‌کنند.</string>
     <string name="protocol">پروتکل</string>
     <string name="tunnel_dns_mode">حالت تونل DNS</string>
     <string name="tunnel_dns">تونل DNS</string>
