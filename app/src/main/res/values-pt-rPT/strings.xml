@@ -6,6 +6,11 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="okay">OK</string>
     <string name="tunnel_on_ethernet">Túnel na ethernet</string>
+    <string name="prominent_background_location_message">O Android trata os detalhes do Wi-Fi, como o nome da rede e o ponto de acesso, como localização exata, por isso lê-los requer a permissão de localização. O túnel automático também precisa dela em segundo plano para continuar a funcionar com a aplicação fechada. Só é usada para decidir que túnel utilizar.</string>
+    <string name="location_hint_precise_background">Quando for pedido, escolha &lt;b&gt;Exata&lt;/b&gt; e depois &lt;b&gt;Permitir sempre&lt;/b&gt;.</string>
+    <string name="location_hint_background">Quando for pedido, permita a localização e depois escolha &lt;b&gt;Permitir sempre&lt;/b&gt;.</string>
+    <string name="location_hint_foreground">Quando for pedido, escolha &lt;b&gt;Permitir&lt;/b&gt;.</string>
+    <string name="prominent_background_location_title">Localização em segundo plano</string>
     <string name="thank_you">Obrigado por usar o WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Envie o SSID</string>
     <string name="tunnel_name">Nome do Túnel</string>
@@ -15,13 +20,38 @@
     <string name="dns_servers">Servidores DNS</string>
     <string name="peer">Par</string>
     <string name="allowed_ips">IPs Permitidos</string>
+    <string name="disallowed_ips">IPs Não Permitidos</string>
+    <string name="disallowed_ips_description">Intervalos a manter fora do túnel, como a sua LAN</string>
+    <string name="effective_allowed_ips">IPs Permitidos efetivos: %1$s</string>
+    <string name="endpoint">Endpoint</string>
     <string name="name">Nome</string>
     <string name="always_on_vpn_support">Permitir VPN sempre ligada</string>
     <string name="vpn_on">VPN ligada</string>
     <string name="vpn_off">VPN desligada</string>
     <string name="create_import">Criar do zero</string>
+    <string name="add_tunnel_description">Importa um ficheiro .conf ou um zip de ficheiros .conf, ou cria um novo túnel do zero.</string>
+    <string name="source_file">Ficheiro</string>
+    <string name="source_qr">Código QR</string>
+    <string name="source_clipboard">Área de transferência</string>
+    <string name="source_url">URL</string>
+    <string name="source_tunnel">Outro túnel</string>
     <string name="add_peer">Adicionar par</string>
+    <string name="interface_">Interface</string>
     <string name="rotate_keys">Renovar chaves</string>
+    <string name="rotate_keys_confirm">Gerar uma nova chave privada? O túnel deixa de ligar até o servidor ter a nova chave pública.</string>
+    <string name="update_keys">Atualizar chaves</string>
+    <string name="update_keys_description">Atualiza a chave privada e as chaves dos pares a partir de uma nova configuração. Os pares são associados por ordem e tudo o resto fica igual.</string>
+    <string name="key_mismatch_title">Atualizar chaves mesmo assim?</string>
+    <string name="key_mismatch_message">Esta configuração pode ser de outro túnel.</string>
+    <string name="error_not_conf_file">O ficheiro não é .conf</string>
+    <string name="keys_updated">Atualizado: %1$s</string>
+    <string name="keys_updated_private_key">chave privada</string>
+    <string name="keys_updated_peer_public_key">chave pública do par %1$s</string>
+    <string name="keys_updated_peer_preshared_key">chave pré-partilhada do par %1$s</string>
+    <string name="no_new_keys">Nenhuma chave nova encontrada</string>
+    <string name="replace_config">Substituir configuração</string>
+    <string name="replace_config_description">Substitui a configuração deste túnel por uma nova. Todas as outras configurações do túnel ficam iguais.</string>
+    <string name="config_replaced">Configuração substituída</string>
     <string name="private_key">Chave privada</string>
     <string name="copy_public_key">Copiar chave pública</string>
     <string name="base64_key">Chave base64</string>
@@ -33,6 +63,8 @@
     <string name="persistent_keepalive">Keepalive persistente</string>
     <string name="cancel">Cancelar</string>
     <string name="unknown_error">Ocorreu um erro desconhecido</string>
+    <string name="mode_change_failed">Não foi possível mudar o modo da aplicação, tente novamente</string>
+    <string name="lockdown_apply_failed">Não foi possível aplicar as configurações do interruptor de desligamento, tente novamente</string>
     <string name="tunnel_on_wifi">Túnel em Wi-Fi</string>
     <string name="email_subject">Apoio para o WG Tunnel</string>
     <string name="email_chooser">Enviar um email…</string>
@@ -40,6 +72,7 @@
     <string name="email_description">Envie-me um email</string>
     <string name="error_root_denied">Shell Root negado</string>
     <string name="error_no_file_explorer">Nenhum explorador de ficheiros instalado</string>
+    <string name="choose_file_manager">Escolha um gestor de ficheiros</string>
     <string name="auto_tunnel_title">Serviço de túnel automático</string>
     <string name="delete_tunnel">Apagar túnel</string>
     <string name="delete_tunnel_message">Tem a certeza de que quer apagar os túneis selecionados?</string>
@@ -61,6 +94,10 @@
     <string name="junk_packet_maximum_size">Tamanho máximo de pacote-lixo</string>
     <string name="init_packet_junk_size">Tamanho de lixo do pacote inicial</string>
     <string name="response_packet_junk_size">Tamanho de lixo do pacote de resposta</string>
+    <string name="init_packet_magic_header">Cabeçalho mágico do pacote inicial</string>
+    <string name="response_packet_magic_header">Cabeçalho mágico do pacote de resposta</string>
+    <string name="transport_packet_magic_header">Cabeçalho mágico do pacote de transporte</string>
+    <string name="underload_packet_magic_header">Cabeçalho mágico do pacote de subcarga</string>
     <string name="restart_at_boot">Iniciar no arranque</string>
     <string name="vpn_denied_dialog_title">Permissão negada</string>
     <string name="vpn_settings">Configurações de VPN do sistema</string>
@@ -69,6 +106,7 @@
     <string name="root_accepted">Shell root aceite</string>
     <string name="show_amnezia_properties">Mostrar propriedades de Amnezia</string>
     <string name="never">Nunca</string>
+    <string name="logs">Registos</string>
     <string name="appearance">Aparência</string>
     <string name="notifications">Notificações</string>
     <string name="automatic">Automático</string>
@@ -77,7 +115,20 @@
     <string name="language">Idioma</string>
     <string name="display_theme">Tema</string>
     <string name="trusted_wifi_names">Wi-Fi confiável</string>
+    <string name="trusted_wifi_desc">Redes Wi-Fi que desativam o túnel</string>
     <string name="add_wifi_name">Adicionar nome Wi-Fi</string>
+    <string name="primary_tunnel">Túnel predefinido</string>
+    <string name="entry_tunnel">Túnel de entrada</string>
+    <string name="exit_tunnel">Túnel de saída</string>
+    <string name="entry_tunnel_desc">Enviar este túnel através de outro túnel.</string>
+    <string name="entry_tunnel_none">Nenhum</string>
+    <string name="entry_tunnel_none_desc">Usar este túnel sozinho.</string>
+    <string name="entry_tunnel_add_another">Adicione outro túnel para usar como entrada.</string>
+    <string name="multihop_entry_includes_ignored">As aplicações encaminhadas por %1$s não são usadas em multihop</string>
+    <string name="multihop_no_apps_left">%1$s contorna todas as aplicações encaminhadas aqui, por isso este túnel não vai iniciar</string>
+    <string name="multihop_entry_for_notice">Este túnel é a entrada de %1$s. As aplicações que o contornam aqui também o contornam lá, e as aplicações encaminhadas aqui não são usadas para ele.</string>
+    <string name="multihop_no_apps_left_error">Não é possível iniciar %1$s: o seu túnel de entrada contorna todas as aplicações que encaminha.</string>
+    <string name="via_entry">via %1$s</string>
     <string name="skip">Saltar</string>
     <string name="use_wildcards">Usar caracteres universais nas regras</string>
     <string name="learn_more">Saber mais</string>
@@ -94,6 +145,10 @@
     <string name="stop">Parar</string>
     <string name="splt_tunneling">Tunelamento dividido por aplicação</string>
     <string name="show_scripts">Mostrar scripts</string>
+    <string name="pre_up">Pre up</string>
+    <string name="post_up">Post up</string>
+    <string name="pre_down">Pre down</string>
+    <string name="post_down">Post down</string>
     <string name="quick_actions">Ações rápidas</string>
     <string name="hide_amnezia_properties">Ocultar propriedades Amnezia</string>
     <string name="hide_scripts">Ocultar scripts</string>
@@ -101,69 +156,6 @@
     <string name="remove_amnezia_compatibility">Remover compatibilidade Amnezia</string>
     <string name="exclude_lan">Excluir LAN</string>
     <string name="include_lan">Incluir LAN</string>
-    <!-- AmneziaWG 3.0 -->
-    <!-- Tunnel states -->
-    <!-- Notification formatting -->
-    <!-- Informational notifications -->
-    <!-- Errors -->
-    <string name="strict_split_notice_settings">Configurações</string>
-    <string name="unreachable_stop">Parar</string>
-    <string name="fallback_tunnels">Túneis</string>
-    <string name="prominent_background_location_message">O Android trata os detalhes do Wi-Fi, como o nome da rede e o ponto de acesso, como localização exata, por isso lê-los requer a permissão de localização. O túnel automático também precisa dela em segundo plano para continuar a funcionar com a aplicação fechada. Só é usada para decidir que túnel utilizar.</string>
-    <string name="location_hint_precise_background">Quando for pedido, escolha &lt;b>Exata&lt;/b> e depois &lt;b>Permitir sempre&lt;/b>.</string>
-    <string name="location_hint_background">Quando for pedido, permita a localização e depois escolha &lt;b>Permitir sempre&lt;/b>.</string>
-    <string name="location_hint_foreground">Quando for pedido, escolha &lt;b>Permitir&lt;/b>.</string>
-    <string name="prominent_background_location_title">Localização em segundo plano</string>
-    <string name="disallowed_ips">IPs Não Permitidos</string>
-    <string name="disallowed_ips_description">Intervalos a manter fora do túnel, como a sua LAN</string>
-    <string name="effective_allowed_ips">IPs Permitidos efetivos: %1$s</string>
-    <string name="endpoint">Endpoint</string>
-    <string name="add_tunnel_description">Importa um ficheiro .conf ou um zip de ficheiros .conf, ou cria um novo túnel do zero.</string>
-    <string name="source_file">Ficheiro</string>
-    <string name="source_qr">Código QR</string>
-    <string name="source_clipboard">Área de transferência</string>
-    <string name="source_url">URL</string>
-    <string name="source_tunnel">Outro túnel</string>
-    <string name="interface_">Interface</string>
-    <string name="rotate_keys_confirm">Gerar uma nova chave privada? O túnel deixa de ligar até o servidor ter a nova chave pública.</string>
-    <string name="update_keys">Atualizar chaves</string>
-    <string name="update_keys_description">Atualiza a chave privada e as chaves dos pares a partir de uma nova configuração. Os pares são associados por ordem e tudo o resto fica igual.</string>
-    <string name="key_mismatch_title">Atualizar chaves mesmo assim?</string>
-    <string name="key_mismatch_message">Esta configuração pode ser de outro túnel.</string>
-    <string name="error_not_conf_file">O ficheiro não é .conf</string>
-    <string name="keys_updated">Atualizado: %1$s</string>
-    <string name="keys_updated_private_key">chave privada</string>
-    <string name="keys_updated_peer_public_key">chave pública do par %1$s</string>
-    <string name="keys_updated_peer_preshared_key">chave pré-partilhada do par %1$s</string>
-    <string name="no_new_keys">Nenhuma chave nova encontrada</string>
-    <string name="replace_config">Substituir configuração</string>
-    <string name="replace_config_description">Substitui a configuração deste túnel por uma nova. Todas as outras configurações do túnel ficam iguais.</string>
-    <string name="config_replaced">Configuração substituída</string>
-    <string name="mode_change_failed">Não foi possível mudar o modo da aplicação, tente novamente</string>
-    <string name="lockdown_apply_failed">Não foi possível aplicar as configurações do interruptor de desligamento, tente novamente</string>
-    <string name="choose_file_manager">Escolha um gestor de ficheiros</string>
-    <string name="init_packet_magic_header">Cabeçalho mágico do pacote inicial</string>
-    <string name="response_packet_magic_header">Cabeçalho mágico do pacote de resposta</string>
-    <string name="transport_packet_magic_header">Cabeçalho mágico do pacote de transporte</string>
-    <string name="underload_packet_magic_header">Cabeçalho mágico do pacote de subcarga</string>
-    <string name="logs">Registos</string>
-    <string name="trusted_wifi_desc">Redes Wi-Fi que desativam o túnel</string>
-    <string name="primary_tunnel">Túnel predefinido</string>
-    <string name="entry_tunnel">Túnel de entrada</string>
-    <string name="exit_tunnel">Túnel de saída</string>
-    <string name="entry_tunnel_desc">Enviar este túnel através de outro túnel.</string>
-    <string name="entry_tunnel_none">Nenhum</string>
-    <string name="entry_tunnel_none_desc">Usar este túnel sozinho.</string>
-    <string name="entry_tunnel_add_another">Adicione outro túnel para usar como entrada.</string>
-    <string name="multihop_entry_includes_ignored">As aplicações encaminhadas por %1$s não são usadas em multihop</string>
-    <string name="multihop_no_apps_left">%1$s contorna todas as aplicações encaminhadas aqui, por isso este túnel não vai iniciar</string>
-    <string name="multihop_entry_for_notice">Este túnel é a entrada de %1$s. As aplicações que o contornam aqui também o contornam lá, e as aplicações encaminhadas aqui não são usadas para ele.</string>
-    <string name="multihop_no_apps_left_error">Não é possível iniciar %1$s: o seu túnel de entrada contorna todas as aplicações que encaminha.</string>
-    <string name="via_entry">via %1$s</string>
-    <string name="pre_up">Pre up</string>
-    <string name="post_up">Post up</string>
-    <string name="pre_down">Pre down</string>
-    <string name="post_down">Post down</string>
     <string name="tunnel_control">Controlo do túnel</string>
     <string name="auto_tunnel">Túnel automático</string>
     <string name="add_from_url">Adicionar a partir de URL</string>
@@ -398,6 +390,7 @@
     <string name="cookie_packet_junk_size">Tamanho de lixo do pacote de cookie</string>
     <string name="transport_packet_junk_size">Tamanho de lixo do pacote de transporte</string>
     <string name="special_junk_packet">Pacote-lixo especial</string>
+    <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Copiar de</string>
     <string name="copy_app_list">Copiar lista de aplicações</string>
     <string name="paste_app_list">Colar lista de aplicações</string>
@@ -445,6 +438,7 @@
     <string name="private_dns_hostname">DNS privado: nome de anfitrião (%1$s)</string>
     <string name="system_dns_servers">Servidores: %1$s</string>
     <string name="no_system_dns_detected">Nenhum DNS do sistema detetado</string>
+    <!-- Tunnel states -->
     <string name="tunnel_state_connected">Ligado</string>
     <string name="tunnel_state_resolving_dns">A resolver DNS</string>
     <string name="tunnel_state_failing">Com falhas</string>
@@ -483,12 +477,15 @@
     <string name="peer_reason_send_failed">falha no envio</string>
     <string name="peer_reason_rejected">rejeitado</string>
     <string name="peer_reason_busy">servidor ocupado</string>
+    <!-- Notification formatting -->
+    <!-- Informational notifications -->
     <string name="ipv4_fallback">Recurso a IPv4</string>
     <string name="ipv6_recovery">Recuperação de IPv6</string>
     <string name="dynamic_dns_update">Atualização de DNS dinâmico</string>
     <string name="notification_ipv4_fallback_message">%1$s mudou para conectividade IPv4</string>
     <string name="notification_ipv6_recovery_message">%1$s recuperou a conectividade IPv6</string>
     <string name="notification_dynamic_dns_message">%1$s atualizado após alteração do DNS dinâmico</string>
+    <!-- Errors -->
     <string name="vpn_permission_required">É necessária a permissão de VPN</string>
     <plurals name="apps_copied">
         <item quantity="one">%d aplicação copiada</item>
@@ -540,6 +537,7 @@
     <string name="strict_split_notice_title">O tunelamento dividido estrito está ativo</string>
     <string name="strict_split_notice_body">As aplicações excluídas da VPN já não podem enviar tráfego pelo túnel para descobrir o endereço IP do seu servidor VPN. Esse endereço pode ser usado para detetar a sua VPN e bloqueá-la.</string>
     <string name="strict_split_notice_limits">O ping através do túnel não vai funcionar e o tráfego cuja aplicação não pode ser identificada é bloqueado. Pode desativar isto nas configurações Avançadas.</string>
+    <string name="strict_split_notice_settings">Configurações</string>
     <string name="strict_split_suggest_title">Ativar o tunelamento dividido estrito?</string>
     <string name="strict_split_suggest_body">As aplicações excluídas da VPN podem enviar tráfego pelo túnel para descobrir o endereço IP do seu servidor VPN. Esse endereço pode ser usado para detetar a sua VPN e bloqueá-la. O tunelamento dividido estrito impede isto.</string>
     <string name="strict_split_suggest_limits">O ping através do túnel não vai funcionar e o tráfego cuja aplicação não pode ser identificada é bloqueado. Os túneis em execução voltam a ligar-se para o aplicar.</string>
@@ -693,6 +691,7 @@
     <string name="unreachable_keep_retrying_desc">A recuperação continua a tentar voltar a ligar</string>
     <string name="unreachable_fall_back">Recorrer a alternativa</string>
     <string name="unreachable_fall_back_desc">Mudar para outro túnel</string>
+    <string name="unreachable_stop">Parar</string>
     <string name="unreachable_stop_desc">Parar o túnel até a rede mudar</string>
     <string name="unreachable_stop_kill_switch">Indisponível com o interruptor de desligamento ativo. O túnel continua a tentar.</string>
     <string name="failover_after_recovery">Após uma tentativa de recuperação</string>
@@ -706,6 +705,7 @@
     <string name="fallback_any_group">Qualquer túnel de um grupo</string>
     <string name="fallback_no_groups">Crie primeiro um grupo de túneis</string>
     <string name="fallback_group_desc">Tentados pela ordem do grupo</string>
+    <string name="fallback_tunnels">Túneis</string>
     <string name="fallback_add_another">Adicione outro túnel como alternativa</string>
     <string name="fallback_summary">Recorrer a %s</string>
     <string name="fallback_summary_none">Recorrer a alternativa, nenhum túnel escolhido</string>
