@@ -61,5 +61,7 @@ fun DnsSettings.toTunnelDnsConfigOrNull(config: Config): TunnelDnsConfig? =
             localSuffixes = localSuffixes,
             foreignDnsPolicy = transitDnsPolicy.toCore(),
             splitMode = splitSuffixTarget.toCore(),
+            upstreamResolver = tunnelDnsResolver,
+            serverName = tunnelDnsServerName,
         )
         .toTunnelDnsConfig(config)
