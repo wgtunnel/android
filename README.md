@@ -163,6 +163,15 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>6631 words</b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/martinellimarco"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17936585/medium/3e4a64d969fa19dca9cda5134eb75ace.png" />
+          <br />
+          <sub><b>Marco Martinelli</b></sub>
+          <br />
+          <sub><b>(martinellimarco)</b></sub></a>
+        <br />
+        <sub><b>5639 words</b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/gustvroch"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18012629/medium/3d1956df7495a5738f711d82b2e4f374.jpeg" />
           <br />
           <sub><b>Gustavo Rocha</b></sub>
@@ -172,20 +181,11 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>5564 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/martinellimarco"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17936585/medium/3e4a64d969fa19dca9cda5134eb75ace.png" />
-          <br />
-          <sub><b>Marco Martinelli</b></sub>
-          <br />
-          <sub><b>(martinellimarco)</b></sub></a>
-        <br />
-        <sub><b>5268 words</b></sub>
-      </td>
-      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Matthaiks"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13139078/medium/27126ff13e6785d239e4cf1d47016adc.png" />
           <br />
           <sub><b>Matthaiks</b></sub></a>
         <br />
-        <sub><b>2650 words</b></sub>
+        <sub><b>3021 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/sosboy-san"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/18007463/medium/097318a3b23c3de1eb32ef09893be3a5.png" />
@@ -235,7 +235,7 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <br />
           <sub><b>(EvanTechDev)</b></sub></a>
         <br />
-        <sub><b>1120 words</b></sub>
+        <sub><b>1136 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Kachelkaiser"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14763406/medium/41a6a5b4c31c125385ed16dc64bcdc3e.jpg" />
@@ -272,6 +272,15 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
         <sub><b>950 words</b></sub>
       </td>
       <td align="center" valign="top">
+        <a href="https://crowdin.com/profile/ppac"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14481388/medium/a640e3856ebc6794ff424b663627bf6f.png" />
+          <br />
+          <sub><b>Philip</b></sub>
+          <br />
+          <sub><b>(ppac)</b></sub></a>
+        <br />
+        <sub><b>682 words</b></sub>
+      </td>
+      <td align="center" valign="top">
         <a href="https://crowdin.com/profile/Vladimir15426"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/13545542/medium/93cab74a19ac4bb535527f31f2d1199b_default.png" />
           <br />
           <sub><b>Vladimir</b></sub>
@@ -304,15 +313,6 @@ Help translate WG Tunnel on [Crowdin](https://translate.wgtunnel.com/project/wgt
           <sub><b>(zlronron159)</b></sub></a>
         <br />
         <sub><b>320 words</b></sub>
-      </td>
-      <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/ppac"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/14481388/medium/a640e3856ebc6794ff424b663627bf6f.png" />
-          <br />
-          <sub><b>Philip</b></sub>
-          <br />
-          <sub><b>(ppac)</b></sub></a>
-        <br />
-        <sub><b>273 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/YuryKomar"><img alt="logo" width="32" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17782179/medium/687a5b3ebd16654bef045ab89c24d237_default.png" />
