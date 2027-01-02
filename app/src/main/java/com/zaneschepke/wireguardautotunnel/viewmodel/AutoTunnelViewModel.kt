@@ -1,14 +1,19 @@
 package com.zaneschepke.wireguardautotunnel.viewmodel
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.dokar.sonner.ToastType
+import com.zaneschepke.networkmonitor.ActiveNetwork
 import com.zaneschepke.networkmonitor.NetworkMonitor
 import com.zaneschepke.networkmonitor.StableNetworkEngine
+import com.zaneschepke.networkmonitor.dns.DnsProbe
+import com.zaneschepke.networkmonitor.dns.DnsProbeResult
 import com.zaneschepke.wireguardautotunnel.R
 import com.zaneschepke.wireguardautotunnel.core.detection.WifiDetectionAccess
 import com.zaneschepke.wireguardautotunnel.core.orchestration.AutoTunnelCoordinator
 import com.zaneschepke.wireguardautotunnel.domain.enums.TunnelMode
 import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
+import com.zaneschepke.wireguardautotunnel.domain.model.HomeDnsTarget
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.repository.AppStateRepository
 import com.zaneschepke.wireguardautotunnel.domain.repository.AutoTunnelSettingsRepository
@@ -21,11 +26,17 @@ import com.zaneschepke.wireguardautotunnel.service.ServiceManager
 import com.zaneschepke.wireguardautotunnel.service.autotunnel.AutoTunnelStateHolder
 import com.zaneschepke.wireguardautotunnel.ui.screens.autotunnel.AutoTunnelScreenSideEffect
 import com.zaneschepke.wireguardautotunnel.ui.state.AutoTunnelUiState
+import com.zaneschepke.wireguardautotunnel.ui.state.HomeDnsTest
 import com.zaneschepke.wireguardautotunnel.util.BssidUtils.isValidBssidPattern
 import com.zaneschepke.wireguardautotunnel.util.BssidUtils.normalizeBssid
 import com.zaneschepke.wireguardautotunnel.util.StringValue
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.launch
 import org.orbitmvi.orbit.OrbitContainerHost
 import org.orbitmvi.orbit.viewmodel.orbitContainer
 
@@ -40,6 +51,7 @@ class AutoTunnelViewModel(
     private val autoTunnelStateHolder: AutoTunnelStateHolder,
     private val appStateRepository: AppStateRepository,
     private val detectionAccess: WifiDetectionAccess,
+    private val dnsProbe: DnsProbe,
 ) :
     OrbitContainerHost<AutoTunnelUiState, AutoTunnelUiState, AutoTunnelScreenSideEffect>,
     ViewModel() {
@@ -330,8 +342,49 @@ class AutoTunnelViewModel(
                     postSideEffect(AutoTunnelScreenSideEffect.LOCATION_NEEDED)
                 }
             }
+            // Picked by saving its settings, as it can't work without them
+            WifiDetectionMethod.DNS -> return@intent
         }
         autoTunnelRepository.upsert(state.autoTunnelSettings.copy(wifiDetectionMethod = method))
+    }
+
+    private val _homeDnsTest = MutableStateFlow<HomeDnsTest?>(null)
+    val homeDnsTest: StateFlow<HomeDnsTest?> = _homeDnsTest.asStateFlow()
+    private var homeDnsTestJob: Job? = null
+
+    /** Checks the current Wi-Fi without saving anything */
+    fun testHomeDns(target: HomeDnsTarget) {
+        homeDnsTestJob?.cancel()
+        homeDnsTestJob = viewModelScope.launch {
+            val network =
+                (stableNetworkEngine.stableState.value?.state?.activeNetwork as? ActiveNetwork.Wifi)
+                    ?.network
+            if (network == null) {
+                _homeDnsTest.value = HomeDnsTest.NO_WIFI
+                return@launch
+            }
+            _homeDnsTest.value = HomeDnsTest.RUNNING
+            _homeDnsTest.value =
+                when (dnsProbe.probe(network, target.hostname, target.address)) {
+                    DnsProbeResult.MATCH -> HomeDnsTest.HOME
+                    DnsProbeResult.MISMATCH -> HomeDnsTest.OTHER_ANSWER
+                    DnsProbeResult.ERROR,
+                    DnsProbeResult.TIMEOUT -> HomeDnsTest.NO_ANSWER
+                }
+        }
+    }
+
+    fun clearHomeDnsTest() {
+        homeDnsTestJob?.cancel()
+        _homeDnsTest.value = null
+    }
+
+    fun saveHomeDns(target: HomeDnsTarget) = intent {
+        autoTunnelRepository.useHomeDns(
+            target.hostname,
+            target.address.hostAddress.orEmpty(),
+        )
+        postSideEffect(AutoTunnelScreenSideEffect.HOME_DNS_SAVED)
     }
 
     fun refreshDetection() {

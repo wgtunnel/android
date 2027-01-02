@@ -23,6 +23,8 @@ fun Entity.toDomain(): Domain =
         wifiStopDelaySec = wifiStopDelaySec,
         isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
         isTunnelFallbackEnabled = isTunnelFallbackEnabled,
+        homeDnsHostname = homeDnsHostname,
+        homeDnsAddress = homeDnsAddress,
     )
 
 fun Domain.toEntity(): Entity =
@@ -45,4 +47,6 @@ fun Domain.toEntity(): Entity =
         wifiStopDelaySec = wifiStopDelaySec,
         isRespectOtherVpnEnabled = isRespectOtherVpnEnabled,
         isTunnelFallbackEnabled = isTunnelFallbackEnabled,
+        homeDnsHostname = homeDnsHostname,
+        homeDnsAddress = homeDnsAddress,
     )

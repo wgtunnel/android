@@ -7,6 +7,7 @@ import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 import com.zaneschepke.wireguardautotunnel.domain.model.AutoTunnelSettings
 import com.zaneschepke.wireguardautotunnel.domain.model.TunnelConfig
 import com.zaneschepke.wireguardautotunnel.domain.model.hasWifiRules
+import com.zaneschepke.wireguardautotunnel.domain.model.homeDnsTarget
 import com.zaneschepke.wireguardautotunnel.domain.state.ShizukuStatus
 import com.zaneschepke.wireguardautotunnel.domain.state.WifiDetectionIssue
 import com.zaneschepke.wireguardautotunnel.domain.state.WifiDetectionStatus
@@ -43,6 +44,8 @@ data class AutoTunnelUiState(
             locationServicesEnabled = connectivityState?.locationServicesEnabled,
             shizuku = shizukuStatus,
             rootGranted = rootGranted,
+            homeDnsSet = autoTunnelSettings.homeDnsTarget != null,
+            privateDnsMode = connectivityState?.underlyingDnsInfo?.privateDnsMode,
         )
 
     fun detectionStatusFor(method: WifiDetectionMethod): WifiDetectionStatus? {
@@ -65,5 +68,6 @@ data class AutoTunnelUiState(
                     connectivityState.locationServicesEnabled
             WifiDetectionMethod.SHIZUKU -> shizukuStatus == ShizukuStatus.READY
             WifiDetectionMethod.ROOT -> rootGranted == true
+            WifiDetectionMethod.DNS -> autoTunnelSettings.homeDnsTarget != null
         }
 }

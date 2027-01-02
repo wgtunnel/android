@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import com.zaneschepke.wireguardautotunnel.data.entity.AutoTunnelSettings
+import com.zaneschepke.wireguardautotunnel.domain.enums.WifiDetectionMethod
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -33,6 +34,12 @@ interface AutoTunnelSettingsDao {
 
     @Query("UPDATE auto_tunnel_settings SET is_tunnel_fallback_enabled = :enabled")
     suspend fun updateTunnelFallback(enabled: Boolean)
+
+    @Query(
+        "UPDATE auto_tunnel_settings SET home_dns_hostname = :hostname, " +
+            "home_dns_address = :address, wifi_detection_method = :method",
+    )
+    suspend fun updateHomeDns(hostname: String, address: String, method: WifiDetectionMethod)
 
     @Query("UPDATE auto_tunnel_settings SET wifi_stop_delay_sec = :seconds")
     suspend fun updateWifiStopDelay(seconds: Int)

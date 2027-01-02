@@ -36,7 +36,8 @@ fun WifiRulesScreen(tunnelId: Int, viewModel: AutoTunnelViewModel = koinViewMode
         when (it) {
             AutoTunnelScreenSideEffect.BSSID_SAVED -> currentBssidText = ""
             AutoTunnelScreenSideEffect.SSID_SAVED -> currentSsidText = ""
-            AutoTunnelScreenSideEffect.LOCATION_NEEDED -> Unit
+            AutoTunnelScreenSideEffect.LOCATION_NEEDED,
+            AutoTunnelScreenSideEffect.HOME_DNS_SAVED -> Unit
         }
     }
 

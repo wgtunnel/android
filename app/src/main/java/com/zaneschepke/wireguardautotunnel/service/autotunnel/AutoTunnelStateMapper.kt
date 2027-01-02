@@ -24,8 +24,8 @@ fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
                         is ActiveNetwork.Cellular -> AutoTunnelNetworkType.CELLULAR
                         is ActiveNetwork.Disconnected -> AutoTunnelNetworkType.DISCONNECTED
                     },
-                ssid = wifi?.ssid.orEmpty(),
-                bssid = wifi?.bssid.orEmpty(),
+                ssid = if (usesHomeDns) homeDnsSsid(wifi) else wifi?.ssid.orEmpty(),
+                bssid = if (usesHomeDns) "" else wifi?.bssid.orEmpty(),
                 hasUsableNetwork = confirmedHasUsableNetwork,
                 // Debounced. Reacts to detected immediately but only cleared once false has
                 // held stable for a duration
@@ -41,20 +41,42 @@ fun AutoTunnelState.toCore(): AutoTunnelSnapshot {
                 isTunnelOnWifiEnabled = settings.isTunnelOnWifiEnabled,
                 isTunnelOnEthernetEnabled = settings.isTunnelOnEthernetEnabled,
                 isTunnelOnMobileDataEnabled = settings.isTunnelOnMobileDataEnabled,
-                isWildcardsEnabled = settings.isWildcardsEnabled,
+                isWildcardsEnabled = settings.isWildcardsEnabled && !usesHomeDns,
                 isStopOnNoInternetEnabled = settings.isStopOnNoInternetEnabled,
                 disableTunnelOnCaptivePortal = settings.disableTunnelOnCaptivePortal,
-                trustedNetworkSsids = settings.trustedNetworkSSIDs,
-                trustedNetworkBssids = settings.trustedNetworkBSSIDs,
+                trustedNetworkSsids =
+                    if (usesHomeDns) listOf(HOME_DNS_SSID) else settings.trustedNetworkSSIDs,
+                trustedNetworkBssids =
+                    if (usesHomeDns) emptyList() else settings.trustedNetworkBSSIDs,
                 wifiStopDelay = settings.wifiStopDelaySec.seconds,
                 respectOtherVpn = settings.isRespectOtherVpnEnabled,
                 isFallbackEnabled = settings.isTunnelFallbackEnabled,
             ),
-        tunnels = tunnels.map { it.toCore(tunnels) },
+        tunnels =
+            tunnels.map {
+                val tunnel = it.toCore(tunnels)
+                // Tunnels are mapped by names DNS detection never knows
+                if (usesHomeDns) {
+                    tunnel.copy(tunnelNetworks = emptyList(), tunnelBssids = emptyList())
+                } else tunnel
+            },
         // Proxy mode doesn't use Android's VPN, so it runs alongside another VPN
         otherVpnActive = otherVpnActive && tunnelMode == TunnelMode.VPN,
     )
 }
+
+/**
+ * Core only trusts a Wi-Fi by its name, so DNS detection gives it one. Other networks each get
+ * their own, so a user override or an unreachable tunnel doesn't carry over from one to the next.
+ */
+private fun AutoTunnelState.homeDnsSsid(wifi: ActiveNetwork.Wifi?): String =
+    when {
+        wifi == null -> ""
+        isHomeWifi -> HOME_DNS_SSID
+        else -> "away:${wifi.networkId}"
+    }
+
+private const val HOME_DNS_SSID = "home"
 
 private fun TunnelConfig.toCore(tunnels: List<TunnelConfig>): AutoTunnelTunnel {
     return AutoTunnelTunnel(
