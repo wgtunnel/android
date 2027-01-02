@@ -17,4 +17,4 @@ WG Tunnel 不包含任何 VPN 服务器。从您的 VPN 提供商或您自己的
 
 查看全部功能：wgtunnel.com/docs/features
 
-WG Tunnel 是一个独立项目，与 WireGuard 或 Amnezia 无关联。“WireGuard”是 Jason A. Donenfeld 的注册商标。
+WG Tunnel 是一个独立项目，与 WireGuard 或 Amnezia 无关联。 “WireGuard”是 Jason A. Donenfeld 的注册商标。

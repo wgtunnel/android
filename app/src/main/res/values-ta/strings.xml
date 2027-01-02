@@ -6,6 +6,11 @@
     <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="okay">சரி</string>
     <string name="tunnel_on_ethernet">ஈத்தர்நெட்டில் சுரங்கப்பாதை</string>
+    <string name="prominent_background_location_message">Android, நெட்வொர்க் பெயர் மற்றும் அணுகல் புள்ளி போன்ற வைஃபை விவரங்களைத் துல்லியமான இருப்பிடமாகக் கருதுகிறது, எனவே அவற்றைப் படிக்க இருப்பிட இசைவு தேவை. பயன்பாடு மூடப்பட்டிருக்கும்போதும் ஆட்டோ-டன்னல் தொடர்ந்து செயல்பட, பின்னணியிலும் இந்த இசைவு தேவை. எந்தச் சுரங்கப்பாதையைப் பயன்படுத்துவது என்பதைத் தீர்மானிக்க மட்டுமே இது பயன்படுத்தப்படுகிறது.</string>
+    <string name="location_hint_precise_background">கேட்கும்போது, &lt;b&gt;துல்லியமானது&lt;/b&gt; என்பதைத் தேர்ந்தெடுத்து, பின்னர் &lt;b&gt;எப்போதும் அனுமதி&lt;/b&gt; என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="location_hint_background">கேட்கும்போது, இருப்பிடத்தை அனுமதித்து, பின்னர் &lt;b&gt;எப்போதும் அனுமதி&lt;/b&gt; என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="location_hint_foreground">கேட்கும்போது, &lt;b&gt;அனுமதி&lt;/b&gt; என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="prominent_background_location_title">பின்னணி இருப்பிடம்</string>
     <string name="thank_you">WG Tunnel ஐப் பயன்படுத்துவதற்கு நன்றி!</string>
     <string name="trusted_ssid_value_description">SSID ஐ சமர்ப்பிக்கவும்</string>
     <string name="tunnel_name">சுரங்கப்பாதை பெயர்</string>
@@ -15,15 +20,38 @@
     <string name="dns_servers">DNS சேவையகங்கள்</string>
     <string name="peer">ஒப்பி</string>
     <string name="allowed_ips">அனுமதிக்கப்பட்ட IPகள்</string>
+    <string name="disallowed_ips">அனுமதிக்கப்படாத IPகள்</string>
+    <string name="disallowed_ips_description">உங்கள் LAN போன்று, சுரங்கப்பாதைக்கு வெளியே வைக்க வேண்டிய வரம்புகள்</string>
+    <string name="effective_allowed_ips">நடைமுறையில் அனுமதிக்கப்பட்ட IPகள்: %1$s</string>
     <string name="endpoint">முனைப்புள்ளி</string>
     <string name="name">பெயர்</string>
     <string name="always_on_vpn_support">எப்போதும் இயங்கும் VPN ஐ அனுமதி</string>
     <string name="vpn_on">VPN இயக்கத்தில்</string>
     <string name="vpn_off">VPN முடக்கத்தில்</string>
     <string name="create_import">புதிதாக உருவாக்கவும்</string>
+    <string name="add_tunnel_description">.conf கோப்பு அல்லது .conf கோப்புகளின் zip-ஐ இறக்குமதி செய்கிறது, அல்லது புதிதாக ஒரு சுரங்கப்பாதையை உருவாக்குகிறது.</string>
+    <string name="source_file">கோப்பு</string>
+    <string name="source_qr">QR குறியீடு</string>
+    <string name="source_clipboard">கிளிப்போர்டு</string>
+    <string name="source_url">URL</string>
+    <string name="source_tunnel">மற்றொரு சுரங்கப்பாதை</string>
     <string name="add_peer">ஒப்பியைச் சேர்</string>
     <string name="interface_">இடைமுகம்</string>
     <string name="rotate_keys">விசைகளை சுழற்றுங்கள்</string>
+    <string name="rotate_keys_confirm">புதிய தனிப்பட்ட விசையை உருவாக்கவா? சேவையகத்தில் புதிய பொது விசை சேர்க்கப்படும் வரை சுரங்கப்பாதை இணைக்காது.</string>
+    <string name="update_keys">விசைகளைப் புதுப்பி</string>
+    <string name="update_keys_description">புதிய கட்டமைப்பிலிருந்து தனிப்பட்ட விசையையும் ஒப்பி விசைகளையும் புதுப்பிக்கிறது. ஒப்பிகள் வரிசைப்படி பொருத்தப்படும், மற்ற அனைத்தும் அப்படியே இருக்கும்.</string>
+    <string name="key_mismatch_title">இருந்தாலும் விசைகளைப் புதுப்பிக்கவா?</string>
+    <string name="key_mismatch_message">இந்தக் கட்டமைப்பு வேறொரு சுரங்கப்பாதைக்கானதாக இருக்கலாம்.</string>
+    <string name="error_not_conf_file">கோப்பு ஒரு .conf அல்ல</string>
+    <string name="keys_updated">%1$s புதுப்பிக்கப்பட்டது</string>
+    <string name="keys_updated_private_key">தனிப்பட்ட விசை</string>
+    <string name="keys_updated_peer_public_key">ஒப்பி %1$s பொது விசை</string>
+    <string name="keys_updated_peer_preshared_key">ஒப்பி %1$s முன் பகிரப்பட்ட விசை</string>
+    <string name="no_new_keys">புதிய விசைகள் எதுவும் இல்லை</string>
+    <string name="replace_config">கட்டமைப்பை மாற்று</string>
+    <string name="replace_config_description">இந்தச் சுரங்கப்பாதையின் கட்டமைப்பைப் புதியதைக் கொண்டு மாற்றுகிறது. மற்ற அனைத்து சுரங்கப்பாதை அமைப்புகளும் அப்படியே இருக்கும்.</string>
+    <string name="config_replaced">கட்டமைப்பு மாற்றப்பட்டது</string>
     <string name="private_key">தனிப்பட்ட விசை</string>
     <string name="copy_public_key">பொது விசையை நகலெடுக்கவும்</string>
     <string name="base64_key">base64 விசை</string>
@@ -35,6 +63,8 @@
     <string name="persistent_keepalive">தொடர்ச்சியான கீப்அலிவ்</string>
     <string name="cancel">ரத்துசெய்</string>
     <string name="unknown_error">தெரியாத பிழை ஏற்பட்டது</string>
+    <string name="mode_change_failed">பயன்பாட்டுப் பயன்முறையை மாற்ற முடியவில்லை, மீண்டும் முயற்சிக்கவும்</string>
+    <string name="lockdown_apply_failed">கில் சுவிட்ச் அமைப்புகளைப் பயன்படுத்த முடியவில்லை, மீண்டும் முயற்சிக்கவும்</string>
     <string name="tunnel_on_wifi">வைஃபையில் சுரங்கப்பாதை</string>
     <string name="email_subject">WG Tunnel உதவி</string>
     <string name="email_chooser">மின்னஞ்சல் அனுப்புங்கள்…</string>
@@ -42,6 +72,7 @@
     <string name="email_description">எனக்கு மின்னஞ்சல் அனுப்புங்கள்</string>
     <string name="error_root_denied">ரூட் ஷெல் மறுக்கப்பட்டது</string>
     <string name="error_no_file_explorer">கோப்பு மேலாளர் எதுவும் நிறுவப்படவில்லை</string>
+    <string name="choose_file_manager">கோப்பு மேலாளரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="auto_tunnel_title">ஆட்டோ-டன்னல் சேவை</string>
     <string name="delete_tunnel">சுரங்கப்பாதையை நீக்கு</string>
     <string name="delete_tunnel_message">தேர்ந்தெடுத்த சுரங்கப்பாதைகளை நிச்சயமாக நீக்க விரும்புகிறீர்களா?</string>
@@ -84,8 +115,20 @@
     <string name="language">மொழி</string>
     <string name="display_theme">காட்சித் தீம்</string>
     <string name="trusted_wifi_names">நம்பகமான வைஃபை</string>
+    <string name="trusted_wifi_desc">சுரங்கப்பாதையை முடக்கும் வைஃபை நெட்வொர்க்குகள்</string>
     <string name="add_wifi_name">வைஃபை பெயரைச் சேர்க்கவும்</string>
     <string name="primary_tunnel">இயல்புநிலை சுரங்கப்பாதை</string>
+    <string name="entry_tunnel">நுழைவு சுரங்கப்பாதை</string>
+    <string name="exit_tunnel">வெளியேறும் சுரங்கப்பாதை</string>
+    <string name="entry_tunnel_desc">இந்தச் சுரங்கப்பாதையை மற்றொரு சுரங்கப்பாதை வழியாக அனுப்பவும்.</string>
+    <string name="entry_tunnel_none">ஏதுமில்லை</string>
+    <string name="entry_tunnel_none_desc">இந்தச் சுரங்கப்பாதையைத் தனியாகப் பயன்படுத்தவும்.</string>
+    <string name="entry_tunnel_add_another">நுழைவாகப் பயன்படுத்த மற்றொரு சுரங்கப்பாதையைச் சேர்க்கவும்.</string>
+    <string name="multihop_entry_includes_ignored">%1$s இல் சுரங்கப்பாதை வழியே செல்லும் பயன்பாடுகள் மல்டிஹாப்பில் பயன்படுத்தப்படாது</string>
+    <string name="multihop_no_apps_left">இங்கே சுரங்கப்பாதை வழியே செல்லும் ஒவ்வொரு பயன்பாட்டையும் %1$s தவிர்க்கிறது, எனவே இந்தச் சுரங்கப்பாதை தொடங்காது</string>
+    <string name="multihop_entry_for_notice">இந்தச் சுரங்கப்பாதை %1$s இன் நுழைவு. இங்கே தவிர்க்கப்படும் பயன்பாடுகள் அதையும் தவிர்க்கும், இங்கே சுரங்கப்பாதை வழியே செல்லும் பயன்பாடுகள் அதற்குப் பயன்படுத்தப்படாது.</string>
+    <string name="multihop_no_apps_left_error">%1$s ஐத் தொடங்க முடியாது: அதன் நுழைவு சுரங்கப்பாதை, அது சுரங்கப்பாதை வழியே அனுப்பும் ஒவ்வொரு பயன்பாட்டையும் தவிர்க்கிறது.</string>
+    <string name="via_entry">%1$s வழியாக</string>
     <string name="skip">தவிர்</string>
     <string name="use_wildcards">விதி வைல்டுகார்டுகளைப் பயன்படுத்து</string>
     <string name="learn_more">மேலும் அறிக</string>
@@ -118,8 +161,11 @@
     <string name="add_from_url">URL இலிருந்து சேர்</string>
     <string name="enter_config_url">கட்டமைப்பு URL ஐ உள்ளிடவும்</string>
     <string name="error_download_failed">கட்டமைப்பைப் பதிவிறக்குவதில் தோல்வி</string>
+    <string name="wg_url_confirm_message">%1$s இலிருந்து சுரங்கப்பாதைகளைச் சேர்க்க விரும்புகிறீர்களா? நம்பகமற்ற VPN உடன் ஒருபோதும் இணைக்க வேண்டாம்!</string>
     <string name="save">சேமி</string>
     <string name="search">தேடல்</string>
+    <string name="clear">அழி</string>
+    <string name="no_tunnels_match">பொருந்தும் சுரங்கப்பாதைகள் இல்லை</string>
     <string name="select">தேர்ந்தெடு</string>
     <string name="join_telegram">Telegram சமூகத்தில் சேரவும்</string>
     <string name="join_matrix">Matrix சமூகத்தில் சேரவும்</string>
@@ -133,12 +179,15 @@
     <string name="export_failed">ஏற்றுமதி தோல்வியடைந்தது</string>
     <string name="version_template">பதிப்பு: %1$s</string>
     <string name="flavor_template">உருவாக்க வகை: %1$s</string>
+    <string name="root_required_template">%1$s (ரூட் தேவை)</string>
+    <string name="recommended_template">%1$s  (பரிந்துரைக்கப்படுகிறது)</string>
     <string name="config_error">தவறான கட்டமைப்பு</string>
     <string name="dns_resolve_error">DNS தீர்வு தோல்வியடைந்தது</string>
     <string name="auth_error">அங்கீகரிக்கப்படவில்லை</string>
     <string name="service_running_error">சேவை இயங்கவில்லை</string>
     <string name="select_all">அனைத்தையும் தெரிவுசெய்</string>
     <string name="export_success">ஏற்றுமதி வெற்றிகரமாக முடிந்தது</string>
+    <string name="export_success_downloads">பதிவிறக்கங்கள் கோப்புறைக்கு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="download">பதிவிறக்கம்</string>
     <string name="check_for_update">புதுப்பிப்புக்கு சரிபார்க்கவும்</string>
     <string name="update_check_failed">புதுப்பிப்புச் சரிபார்ப்பு தோல்வியடைந்தது.</string>
@@ -146,73 +195,9 @@
     <string name="latest_installed">நீங்கள் ஏற்கனவே அண்மைக் கால பதிப்பை இயக்குகிறீர்கள்.</string>
     <string name="update_download_failed">புதுப்பிப்பு பதிவிறக்கம் தோல்வியடைந்தது.</string>
     <string name="update_available">புதுப்பிப்பு கிடைக்கிறது!</string>
-    <string name="download_and_install">பதிவிறக்கம் செய்து நிறுவவும்</string>
-    <string name="permission_required">இசைவு தேவை</string>
-    <string name="install_updated_permission">புதுப்பிப்புகளை நிறுவ இந்த பயன்பாட்டிற்கு இசைவு தேவை.</string>
-    <string name="allow">அனுமதி</string>
-    <string name="licenses">உரிமங்கள்</string>
-    <string name="update_check_unsupported">இந்த உருவாக்க வகைக்குப் புதுப்பிப்புச் சரிபார்ப்பு ஆதரிக்கப்படவில்லை.</string>
-    <!-- AmneziaWG 3.0 -->
-    <!-- Tunnel states -->
-    <!-- Notification formatting -->
-    <!-- Informational notifications -->
-    <!-- Errors -->
-    <string name="strict_split_notice_settings">அமைப்புகள்</string>
-    <string name="unreachable_stop">நிறுத்து</string>
-    <string name="fallback_tunnels">சுரங்கப்பாதைகள்</string>
-    <string name="transit_dns_allow">அனுமதி</string>
-    <string name="notification_connection_auto">ஆட்டோ-டன்னல்</string>
-    <string name="prominent_background_location_message">Android, நெட்வொர்க் பெயர் மற்றும் அணுகல் புள்ளி போன்ற வைஃபை விவரங்களைத் துல்லியமான இருப்பிடமாகக் கருதுகிறது, எனவே அவற்றைப் படிக்க இருப்பிட இசைவு தேவை. பயன்பாடு மூடப்பட்டிருக்கும்போதும் ஆட்டோ-டன்னல் தொடர்ந்து செயல்பட, பின்னணியிலும் இந்த இசைவு தேவை. எந்தச் சுரங்கப்பாதையைப் பயன்படுத்துவது என்பதைத் தீர்மானிக்க மட்டுமே இது பயன்படுத்தப்படுகிறது.</string>
-    <string name="location_hint_precise_background">கேட்கும்போது, &lt;b>துல்லியமானது&lt;/b> என்பதைத் தேர்ந்தெடுத்து, பின்னர் &lt;b>எப்போதும் அனுமதி&lt;/b> என்பதைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="location_hint_background">கேட்கும்போது, இருப்பிடத்தை அனுமதித்து, பின்னர் &lt;b>எப்போதும் அனுமதி&lt;/b> என்பதைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="location_hint_foreground">கேட்கும்போது, &lt;b>அனுமதி&lt;/b> என்பதைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="prominent_background_location_title">பின்னணி இருப்பிடம்</string>
-    <string name="disallowed_ips">அனுமதிக்கப்படாத IPகள்</string>
-    <string name="disallowed_ips_description">உங்கள் LAN போன்று, சுரங்கப்பாதைக்கு வெளியே வைக்க வேண்டிய வரம்புகள்</string>
-    <string name="effective_allowed_ips">நடைமுறையில் அனுமதிக்கப்பட்ட IPகள்: %1$s</string>
-    <string name="add_tunnel_description">.conf கோப்பு அல்லது .conf கோப்புகளின் zip-ஐ இறக்குமதி செய்கிறது, அல்லது புதிதாக ஒரு சுரங்கப்பாதையை உருவாக்குகிறது.</string>
-    <string name="source_file">கோப்பு</string>
-    <string name="source_qr">QR குறியீடு</string>
-    <string name="source_clipboard">கிளிப்போர்டு</string>
-    <string name="source_url">URL</string>
-    <string name="source_tunnel">மற்றொரு சுரங்கப்பாதை</string>
-    <string name="rotate_keys_confirm">புதிய தனிப்பட்ட விசையை உருவாக்கவா? சேவையகத்தில் புதிய பொது விசை சேர்க்கப்படும் வரை சுரங்கப்பாதை இணைக்காது.</string>
-    <string name="update_keys">விசைகளைப் புதுப்பி</string>
-    <string name="update_keys_description">புதிய கட்டமைப்பிலிருந்து தனிப்பட்ட விசையையும் ஒப்பி விசைகளையும் புதுப்பிக்கிறது. ஒப்பிகள் வரிசைப்படி பொருத்தப்படும், மற்ற அனைத்தும் அப்படியே இருக்கும்.</string>
-    <string name="key_mismatch_title">இருந்தாலும் விசைகளைப் புதுப்பிக்கவா?</string>
-    <string name="key_mismatch_message">இந்தக் கட்டமைப்பு வேறொரு சுரங்கப்பாதைக்கானதாக இருக்கலாம்.</string>
-    <string name="error_not_conf_file">கோப்பு ஒரு .conf அல்ல</string>
-    <string name="keys_updated">%1$s புதுப்பிக்கப்பட்டது</string>
-    <string name="keys_updated_private_key">தனிப்பட்ட விசை</string>
-    <string name="keys_updated_peer_public_key">ஒப்பி %1$s பொது விசை</string>
-    <string name="keys_updated_peer_preshared_key">ஒப்பி %1$s முன் பகிரப்பட்ட விசை</string>
-    <string name="no_new_keys">புதிய விசைகள் எதுவும் இல்லை</string>
-    <string name="replace_config">கட்டமைப்பை மாற்று</string>
-    <string name="replace_config_description">இந்தச் சுரங்கப்பாதையின் கட்டமைப்பைப் புதியதைக் கொண்டு மாற்றுகிறது. மற்ற அனைத்து சுரங்கப்பாதை அமைப்புகளும் அப்படியே இருக்கும்.</string>
-    <string name="config_replaced">கட்டமைப்பு மாற்றப்பட்டது</string>
-    <string name="mode_change_failed">பயன்பாட்டுப் பயன்முறையை மாற்ற முடியவில்லை, மீண்டும் முயற்சிக்கவும்</string>
-    <string name="lockdown_apply_failed">கில் சுவிட்ச் அமைப்புகளைப் பயன்படுத்த முடியவில்லை, மீண்டும் முயற்சிக்கவும்</string>
-    <string name="choose_file_manager">கோப்பு மேலாளரைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="trusted_wifi_desc">சுரங்கப்பாதையை முடக்கும் வைஃபை நெட்வொர்க்குகள்</string>
-    <string name="entry_tunnel">நுழைவு சுரங்கப்பாதை</string>
-    <string name="exit_tunnel">வெளியேறும் சுரங்கப்பாதை</string>
-    <string name="entry_tunnel_desc">இந்தச் சுரங்கப்பாதையை மற்றொரு சுரங்கப்பாதை வழியாக அனுப்பவும்.</string>
-    <string name="entry_tunnel_none">ஏதுமில்லை</string>
-    <string name="entry_tunnel_none_desc">இந்தச் சுரங்கப்பாதையைத் தனியாகப் பயன்படுத்தவும்.</string>
-    <string name="entry_tunnel_add_another">நுழைவாகப் பயன்படுத்த மற்றொரு சுரங்கப்பாதையைச் சேர்க்கவும்.</string>
-    <string name="multihop_entry_includes_ignored">%1$s இல் சுரங்கப்பாதை வழியே செல்லும் பயன்பாடுகள் மல்டிஹாப்பில் பயன்படுத்தப்படாது</string>
-    <string name="multihop_no_apps_left">இங்கே சுரங்கப்பாதை வழியே செல்லும் ஒவ்வொரு பயன்பாட்டையும் %1$s தவிர்க்கிறது, எனவே இந்தச் சுரங்கப்பாதை தொடங்காது</string>
-    <string name="multihop_entry_for_notice">இந்தச் சுரங்கப்பாதை %1$s இன் நுழைவு. இங்கே தவிர்க்கப்படும் பயன்பாடுகள் அதையும் தவிர்க்கும், இங்கே சுரங்கப்பாதை வழியே செல்லும் பயன்பாடுகள் அதற்குப் பயன்படுத்தப்படாது.</string>
-    <string name="multihop_no_apps_left_error">%1$s ஐத் தொடங்க முடியாது: அதன் நுழைவு சுரங்கப்பாதை, அது சுரங்கப்பாதை வழியே அனுப்பும் ஒவ்வொரு பயன்பாட்டையும் தவிர்க்கிறது.</string>
-    <string name="via_entry">%1$s வழியாக</string>
-    <string name="wg_url_confirm_message">%1$s இலிருந்து சுரங்கப்பாதைகளைச் சேர்க்க விரும்புகிறீர்களா? நம்பகமற்ற VPN உடன் ஒருபோதும் இணைக்க வேண்டாம்!</string>
-    <string name="clear">அழி</string>
-    <string name="no_tunnels_match">பொருந்தும் சுரங்கப்பாதைகள் இல்லை</string>
-    <string name="root_required_template">%1$s (ரூட் தேவை)</string>
-    <string name="recommended_template">%1$s  (பரிந்துரைக்கப்படுகிறது)</string>
-    <string name="export_success_downloads">பதிவிறக்கங்கள் கோப்புறைக்கு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
     <string name="update">புதுப்பி</string>
     <string name="update_notification_message">பதிப்பு %1$s கிடைக்கிறது.</string>
+    <string name="download_and_install">பதிவிறக்கம் செய்து நிறுவவும்</string>
     <string name="downloading">பதிவிறக்குகிறது…</string>
     <string name="install">நிறுவு</string>
     <string name="cancel_download">பதிவிறக்கத்தை ரத்துசெய்</string>
@@ -228,6 +213,11 @@
     <string name="update_tap_to_retry">மீண்டும் முயல தட்டவும்</string>
     <string name="update_download_sizes">%1$s / %2$s</string>
     <string name="update_download_percent">%1$d%% · %2$s</string>
+    <string name="permission_required">இசைவு தேவை</string>
+    <string name="install_updated_permission">புதுப்பிப்புகளை நிறுவ இந்த பயன்பாட்டிற்கு இசைவு தேவை.</string>
+    <string name="allow">அனுமதி</string>
+    <string name="licenses">உரிமங்கள்</string>
+    <string name="update_check_unsupported">இந்த உருவாக்க வகைக்குப் புதுப்பிப்புச் சரிபார்ப்பு ஆதரிக்கப்படவில்லை.</string>
     <string name="darker">அதிக இருண்ட</string>
     <string name="show_qr">QR காட்டு</string>
     <string name="done">முடிந்தது</string>
@@ -400,6 +390,7 @@
     <string name="cookie_packet_junk_size">குக்கீ பாக்கெட் குப்பை அளவு</string>
     <string name="transport_packet_junk_size">போக்குவரத்து பாக்கெட் குப்பை அளவு</string>
     <string name="special_junk_packet">சிறப்புக் குப்பை பாக்கெட்</string>
+    <!-- AmneziaWG 3.0 -->
     <string name="copy_from">இதிலிருந்து நகலெடு</string>
     <string name="copy_app_list">பயன்பாட்டுப் பட்டியலை நகலெடு</string>
     <string name="paste_app_list">பயன்பாட்டுப் பட்டியலை ஒட்டு</string>
@@ -447,6 +438,7 @@
     <string name="private_dns_hostname">தனிப்பட்ட DNS: ஹோஸ்ட்பெயர் (%1$s)</string>
     <string name="system_dns_servers">சேவையகங்கள்: %1$s</string>
     <string name="no_system_dns_detected">கணினி DNS எதுவும் கண்டறியப்படவில்லை</string>
+    <!-- Tunnel states -->
     <string name="tunnel_state_connected">இணைக்கப்பட்டது</string>
     <string name="tunnel_state_resolving_dns">DNS தீர்க்கிறது</string>
     <string name="tunnel_state_failing">தோல்வியடைகிறது</string>
@@ -485,12 +477,15 @@
     <string name="peer_reason_send_failed">அனுப்ப முடியவில்லை</string>
     <string name="peer_reason_rejected">நிராகரிக்கப்பட்டது</string>
     <string name="peer_reason_busy">சேவையகம் பிஸியாக உள்ளது</string>
+    <!-- Notification formatting -->
+    <!-- Informational notifications -->
     <string name="ipv4_fallback">IPv4 மாற்று</string>
     <string name="ipv6_recovery">IPv6 மீட்பு</string>
     <string name="dynamic_dns_update">டைனமிக் DNS புதுப்பிப்பு</string>
     <string name="notification_ipv4_fallback_message">%1$s, IPv4 இணைப்புக்கு மாறியது</string>
     <string name="notification_ipv6_recovery_message">%1$s, IPv6 இணைப்பை மீட்டெடுத்தது</string>
     <string name="notification_dynamic_dns_message">டைனமிக் DNS மாற்றத்திற்குப் பிறகு %1$s புதுப்பிக்கப்பட்டது</string>
+    <!-- Errors -->
     <string name="vpn_permission_required">VPN இசைவு தேவை</string>
     <plurals name="apps_copied">
         <item quantity="one">%d பயன்பாடு நகலெடுக்கப்பட்டது</item>
@@ -542,6 +537,7 @@
     <string name="strict_split_notice_title">கண்டிப்பான பிளவு சுரங்கப்பாதை இயக்கத்தில் உள்ளது</string>
     <string name="strict_split_notice_body">VPN இலிருந்து விலக்கப்பட்ட பயன்பாடுகள் இனி உங்கள் VPN சேவையகத்தின் IP முகவரியை அறிய சுரங்கப்பாதை வழியாகத் தரவை அனுப்ப முடியாது. அந்த முகவரியைக் கொண்டு உங்கள் VPN ஐக் கண்டறிந்து தடுக்க முடியும்.</string>
     <string name="strict_split_notice_limits">சுரங்கப்பாதை வழியாக பிங் வேலை செய்யாது, எந்தப் பயன்பாட்டினுடையது என அடையாளம் காண முடியாத தரவு தடுக்கப்படும். மேம்பட்ட அமைப்புகளில் இதை முடக்கலாம்.</string>
+    <string name="strict_split_notice_settings">அமைப்புகள்</string>
     <string name="strict_split_suggest_title">கண்டிப்பான பிளவு சுரங்கப்பாதையை இயக்கவா?</string>
     <string name="strict_split_suggest_body">VPN இலிருந்து விலக்கப்பட்ட பயன்பாடுகள் உங்கள் VPN சேவையகத்தின் IP முகவரியை அறிய சுரங்கப்பாதை வழியாகத் தரவை அனுப்ப முடியும். அந்த முகவரியைக் கொண்டு உங்கள் VPN ஐக் கண்டறிந்து தடுக்க முடியும். கண்டிப்பான பிளவு சுரங்கப்பாதை இதைத் தடுக்கிறது.</string>
     <string name="strict_split_suggest_limits">சுரங்கப்பாதை வழியாக பிங் வேலை செய்யாது, எந்தப் பயன்பாட்டினுடையது என அடையாளம் காண முடியாத தரவு தடுக்கப்படும். இதைப் பயன்படுத்த இயங்கும் சுரங்கப்பாதைகள் மீண்டும் இணையும்.</string>
@@ -695,6 +691,7 @@
     <string name="unreachable_keep_retrying_desc">மீட்பு தொடர்ந்து மீண்டும் இணைக்க முயலும்</string>
     <string name="unreachable_fall_back">மாற்றுக்கு மாறு</string>
     <string name="unreachable_fall_back_desc">மற்றொரு சுரங்கப்பாதைக்கு மாறவும்</string>
+    <string name="unreachable_stop">நிறுத்து</string>
     <string name="unreachable_stop_desc">நெட்வொர்க் மாறும் வரை சுரங்கப்பாதையை நிறுத்தவும்</string>
     <string name="unreachable_stop_kill_switch">கில் சுவிட்ச் இயக்கத்தில் இருக்கும்போது கிடைக்காது. சுரங்கப்பாதை தொடர்ந்து முயலும்.</string>
     <string name="failover_after_recovery">ஒரு மீட்பு முயற்சிக்குப் பிறகு</string>
@@ -708,6 +705,7 @@
     <string name="fallback_any_group">ஒரு குழுவில் உள்ள ஏதேனும் சுரங்கப்பாதை</string>
     <string name="fallback_no_groups">முதலில் ஒரு சுரங்கப்பாதைக் குழுவை உருவாக்கவும்</string>
     <string name="fallback_group_desc">குழுவின் வரிசைப்படி முயலப்படும்</string>
+    <string name="fallback_tunnels">சுரங்கப்பாதைகள்</string>
     <string name="fallback_add_another">மாற்றாகப் பயன்படுத்த மற்றொரு சுரங்கப்பாதையைச் சேர்க்கவும்</string>
     <string name="fallback_summary">%s க்கு மாறும்</string>
     <string name="fallback_summary_none">மாற்றுக்கு மாறும், சுரங்கப்பாதைகள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
@@ -743,6 +741,7 @@
     <string name="transit_dns_redirect_desc">இந்தக் கோரிக்கைகளை இடைமறித்து, கட்டமைக்கப்பட்ட சுரங்கப்பாதை DNS சேவையகங்கள் மற்றும் நெறிமுறைக்குத் திசைதிருப்புகிறது</string>
     <string name="transit_dns_block">தடு</string>
     <string name="transit_dns_block_desc">கோரிக்கையைக் கைவிடு</string>
+    <string name="transit_dns_allow">அனுமதி</string>
     <string name="transit_dns_allow_desc">கோரிக்கையை மாற்றமின்றி அனுமதி</string>
     <string name="error_config_missing_dns">உங்கள் தற்போதைய பயன்பாட்டு அமைப்புகளுக்குத் தேவையான DNS சேவையகங்கள் சுரங்கப்பாதை %1$s இல் இல்லை</string>
     <string name="active_tunnel_updated">செயலில் உள்ள சுரங்கப்பாதை புதுப்பிக்கப்பட்டது</string>
@@ -750,6 +749,7 @@
     <string name="live_updates">நேரடிப் புதுப்பிப்புகள்</string>
     <string name="live_updates_desc">சுரங்கப்பாதை அறிவிப்பை நிலைப் பட்டியில் பொருத்தவும்</string>
     <string name="notification_connection_manual">கைமுறை</string>
+    <string name="notification_connection_auto">ஆட்டோ-டன்னல்</string>
     <string name="notification_show_origin">இணைப்பு மூலம்</string>
     <string name="notification_show_origin_desc">சுரங்கப்பாதை கைமுறையாகவா ஆட்டோ-டன்னலாலா தொடங்கப்பட்டது எனக் காட்டவும்</string>
     <string name="notification_show_transfer">பரிமாற்றப் புள்ளிவிவரங்கள்</string>

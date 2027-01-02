@@ -1,6 +1,6 @@
 WG Tunnel は、WireGuard と AmneziaWG に対応した無料のオープンソースクライアントです。ネットワークに応じて自動で接続し、通信を保護し、VPN の遮断を回避します。広告なし、トラッカーなし、アカウント登録も不要です。
 
-WG Tunnel には VPN サーバーは含まれていません。VPN プロバイダーまたはご自身のサーバーの設定ファイルを読み込んで始めましょう。WireGuard が初めての方は wgtunnel.com/docs/getting-started をご覧ください
+WG Tunnel には VPN サーバーは含まれていません。 VPN プロバイダーまたはご自身のサーバーの設定ファイルを読み込んで始めましょう。 WireGuard が初めての方は wgtunnel.com/docs/getting-started をご覧ください
 
 主な機能
 
@@ -17,4 +17,4 @@ WG Tunnel には VPN サーバーは含まれていません。VPN プロバイ�
 
 すべての機能は wgtunnel.com/docs/features でご確認いただけます
 
-WG Tunnel は独立したプロジェクトであり、WireGuard や Amnezia とは提携していません。「WireGuard」は Jason A. Donenfeld の登録商標です。
+WG Tunnel は独立したプロジェクトであり、WireGuard や Amnezia とは提携していません。 「WireGuard」は Jason A. Donenfeld の登録商標です。

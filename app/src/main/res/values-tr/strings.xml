@@ -6,6 +6,11 @@
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="okay">Tamam</string>
     <string name="tunnel_on_ethernet">Ethernet üzerinde tünel</string>
+    <string name="prominent_background_location_message">Android, ağ adı ve erişim noktası gibi Wi-Fi bilgilerini hassas konum olarak kabul eder, bu yüzden bunları okumak konum izni gerektirir. Otomatik tünelin uygulama kapalıyken de çalışmaya devam edebilmesi için bu izne arka planda da ihtiyacı vardır. Bu bilgi yalnızca hangi tünelin kullanılacağına karar vermek için kullanılır.</string>
+    <string name="location_hint_precise_background">Sorulduğunda &lt;b&gt;Hassas&lt;/b&gt; seçeneğini, ardından &lt;b&gt;Her zaman izin ver&lt;/b&gt; seçeneğini seçin.</string>
+    <string name="location_hint_background">Sorulduğunda konuma izin verin, ardından &lt;b&gt;Her zaman izin ver&lt;/b&gt; seçeneğini seçin.</string>
+    <string name="location_hint_foreground">Sorulduğunda &lt;b&gt;İzin ver&lt;/b&gt; seçeneğini seçin.</string>
+    <string name="prominent_background_location_title">Arka planda konum</string>
     <string name="thank_you">WG Tunnel’i kullandığınız için teşekkürler!</string>
     <string name="trusted_ssid_value_description">SSID Gönder</string>
     <string name="tunnel_name">Tünel Adı</string>
@@ -15,15 +20,38 @@
     <string name="dns_servers">DNS sunucuları</string>
     <string name="peer">Eş</string>
     <string name="allowed_ips">İzin verilen IP’ler</string>
+    <string name="disallowed_ips">İzin verilmeyen IP’ler</string>
+    <string name="disallowed_ips_description">LAN’ınız gibi tünel dışında tutulacak aralıklar</string>
+    <string name="effective_allowed_ips">Geçerli izin verilen IP’ler: %1$s</string>
     <string name="endpoint">Uç Nokta</string>
     <string name="name">Ad</string>
     <string name="always_on_vpn_support">Her Zaman Açık VPN’e İzin Ver</string>
     <string name="vpn_on">VPN açık</string>
     <string name="vpn_off">VPN kapalı</string>
     <string name="create_import">Sıfırdan oluştur</string>
+    <string name="add_tunnel_description">Bir .conf dosyasını veya .conf dosyaları içeren bir zip’i içe aktarır ya da sıfırdan yeni bir tünel oluşturur.</string>
+    <string name="source_file">Dosya</string>
+    <string name="source_qr">QR kodu</string>
+    <string name="source_clipboard">Pano</string>
+    <string name="source_url">URL</string>
+    <string name="source_tunnel">Başka bir tünel</string>
     <string name="add_peer">Eş ekle</string>
     <string name="interface_">Arayüz</string>
     <string name="rotate_keys">Anahtarları yenile</string>
+    <string name="rotate_keys_confirm">Yeni bir özel anahtar oluşturulsun mu? Sunucu yeni genel anahtara sahip olana kadar tünel bağlanamaz.</string>
+    <string name="update_keys">Anahtarları güncelle</string>
+    <string name="update_keys_description">Özel anahtarı ve eş anahtarlarını yeni bir yapılandırmadan günceller. Eşler sırayla eşleştirilir, diğer her şey aynı kalır.</string>
+    <string name="key_mismatch_title">Anahtarlar yine de güncellensin mi?</string>
+    <string name="key_mismatch_message">Bu yapılandırma farklı bir tünele ait olabilir.</string>
+    <string name="error_not_conf_file">Dosya .conf değil</string>
+    <string name="keys_updated">%1$s güncellendi</string>
+    <string name="keys_updated_private_key">özel anahtar</string>
+    <string name="keys_updated_peer_public_key">%1$s eşinin genel anahtarı</string>
+    <string name="keys_updated_peer_preshared_key">%1$s eşinin ön paylaşımlı anahtarı</string>
+    <string name="no_new_keys">Yeni anahtar bulunamadı</string>
+    <string name="replace_config">Yapılandırmayı değiştir</string>
+    <string name="replace_config_description">Bu tünelin yapılandırmasını yenisiyle değiştirir. Diğer tüm tünel ayarları aynı kalır.</string>
+    <string name="config_replaced">Yapılandırma değiştirildi</string>
     <string name="private_key">Özel anahtar</string>
     <string name="copy_public_key">Genel anahtarı kopyala</string>
     <string name="base64_key">Base64 anahtarı</string>
@@ -35,6 +63,8 @@
     <string name="persistent_keepalive">Kalıcı canlı tutma</string>
     <string name="cancel">İptal</string>
     <string name="unknown_error">Bilinmeyen bir hata oluştu</string>
+    <string name="mode_change_failed">Uygulama modu değiştirilemedi, lütfen tekrar deneyin</string>
+    <string name="lockdown_apply_failed">Kill switch ayarları uygulanamadı, lütfen tekrar deneyin</string>
     <string name="tunnel_on_wifi">Wi-Fi’da tünel</string>
     <string name="email_subject">WG Tunnel Desteği</string>
     <string name="email_chooser">E-posta gönder…</string>
@@ -42,6 +72,7 @@
     <string name="email_description">Bana e-posta gönder</string>
     <string name="error_root_denied">Root kabuğu reddedildi</string>
     <string name="error_no_file_explorer">Dosya gezgini yüklü değil</string>
+    <string name="choose_file_manager">Bir dosya yöneticisi seçin</string>
     <string name="auto_tunnel_title">Otomatik tünel servisi</string>
     <string name="delete_tunnel">Tüneli sil</string>
     <string name="delete_tunnel_message">Seçili tünelleri silmek istediğinizden emin misiniz?</string>
@@ -88,10 +119,15 @@
     <string name="add_wifi_name">Wi-Fi adı ekle</string>
     <string name="primary_tunnel">Varsayılan tünel</string>
     <string name="entry_tunnel">Giriş tüneli</string>
+    <string name="exit_tunnel">Çıkış tüneli</string>
     <string name="entry_tunnel_desc">Bu tüneli başka bir tünelin içinden geçirin.</string>
     <string name="entry_tunnel_none">Hiçbiri</string>
     <string name="entry_tunnel_none_desc">Bu tüneli tek başına kullanın.</string>
     <string name="entry_tunnel_add_another">Giriş tüneli olarak kullanmak üzere başka bir tünel ekleyin.</string>
+    <string name="multihop_entry_includes_ignored">%1$s tünelinin tünellenen uygulamaları çoklu atlamada kullanılmaz</string>
+    <string name="multihop_no_apps_left">%1$s, burada tünellenen tüm uygulamaları atladığı için bu tünel başlamayacak</string>
+    <string name="multihop_entry_for_notice">Bu tünel, %1$s için giriş tünelidir. Burada atlanan uygulamalar onu da atlar ve burada tünellenen uygulamalar onun için kullanılmaz.</string>
+    <string name="multihop_no_apps_left_error">%1$s başlatılamıyor: giriş tüneli, tünellediği tüm uygulamaları atlıyor.</string>
     <string name="via_entry">%1$s aracılığıyla</string>
     <string name="skip">Atla</string>
     <string name="use_wildcards">Kural jokerlerini kullan</string>
@@ -128,6 +164,8 @@
     <string name="wg_url_confirm_message">%1$s\'den tünel eklemek istediğinizden emin misiniz? Güvenilmeyen bir VPN\'e asla bağlanmayın!</string>
     <string name="save">Kaydet</string>
     <string name="search">Ara</string>
+    <string name="clear">Temizle</string>
+    <string name="no_tunnels_match">Eşleşen tünel yok</string>
     <string name="select">Seç</string>
     <string name="join_telegram">Telegram topluluğuna katıl</string>
     <string name="join_matrix">Matrix topluluğuna katıl</string>
@@ -140,6 +178,7 @@
     <string name="camera_permission_required">Kamera izni gerekli</string>
     <string name="export_failed">Dışa aktarma başarısız</string>
     <string name="version_template">Sürüm: %1$s</string>
+    <string name="flavor_template">Sürüm türü: %1$s</string>
     <string name="root_required_template">%1$s (root gerekli)</string>
     <string name="recommended_template">%1$s (önerilen)</string>
     <string name="config_error">Hatalı yapılandırma</string>
@@ -165,55 +204,6 @@
     <string name="update_waiting_for_network">Ağ bağlantısı bekleniyor...</string>
     <string name="update_waiting_for_wifi">Wi-Fi bekleniyor, bu indirme mobil veri için çok büyük.</string>
     <string name="update_download_retrying">İndirme kesintiye uğradı, tekrar deneniyor...</string>
-    <!-- AmneziaWG 3.0 -->
-    <!-- Tunnel states -->
-    <!-- Notification formatting -->
-    <!-- Informational notifications -->
-    <!-- Errors -->
-    <string name="none">Hiçbiri</string>
-    <string name="strict_split_notice_settings">Ayarlar</string>
-    <string name="unreachable_stop">Durdur</string>
-    <string name="fallback_tunnels">Tüneller</string>
-    <string name="notification_connection_auto">Otomatik tünel</string>
-    <string name="prominent_background_location_message">Android, ağ adı ve erişim noktası gibi Wi-Fi bilgilerini hassas konum olarak kabul eder, bu yüzden bunları okumak konum izni gerektirir. Otomatik tünelin uygulama kapalıyken de çalışmaya devam edebilmesi için bu izne arka planda da ihtiyacı vardır. Bu bilgi yalnızca hangi tünelin kullanılacağına karar vermek için kullanılır.</string>
-    <string name="location_hint_precise_background">Sorulduğunda &lt;b>Hassas&lt;/b> seçeneğini, ardından &lt;b>Her zaman izin ver&lt;/b> seçeneğini seçin.</string>
-    <string name="location_hint_background">Sorulduğunda konuma izin verin, ardından &lt;b>Her zaman izin ver&lt;/b> seçeneğini seçin.</string>
-    <string name="location_hint_foreground">Sorulduğunda &lt;b>İzin ver&lt;/b> seçeneğini seçin.</string>
-    <string name="prominent_background_location_title">Arka planda konum</string>
-    <string name="disallowed_ips">İzin verilmeyen IP’ler</string>
-    <string name="disallowed_ips_description">LAN’ınız gibi tünel dışında tutulacak aralıklar</string>
-    <string name="effective_allowed_ips">Geçerli izin verilen IP’ler: %1$s</string>
-    <string name="add_tunnel_description">Bir .conf dosyasını veya .conf dosyaları içeren bir zip’i içe aktarır ya da sıfırdan yeni bir tünel oluşturur.</string>
-    <string name="source_file">Dosya</string>
-    <string name="source_qr">QR kodu</string>
-    <string name="source_clipboard">Pano</string>
-    <string name="source_url">URL</string>
-    <string name="source_tunnel">Başka bir tünel</string>
-    <string name="rotate_keys_confirm">Yeni bir özel anahtar oluşturulsun mu? Sunucu yeni genel anahtara sahip olana kadar tünel bağlanamaz.</string>
-    <string name="update_keys">Anahtarları güncelle</string>
-    <string name="update_keys_description">Özel anahtarı ve eş anahtarlarını yeni bir yapılandırmadan günceller. Eşler sırayla eşleştirilir, diğer her şey aynı kalır.</string>
-    <string name="key_mismatch_title">Anahtarlar yine de güncellensin mi?</string>
-    <string name="key_mismatch_message">Bu yapılandırma farklı bir tünele ait olabilir.</string>
-    <string name="error_not_conf_file">Dosya .conf değil</string>
-    <string name="keys_updated">%1$s güncellendi</string>
-    <string name="keys_updated_private_key">özel anahtar</string>
-    <string name="keys_updated_peer_public_key">%1$s eşinin genel anahtarı</string>
-    <string name="keys_updated_peer_preshared_key">%1$s eşinin ön paylaşımlı anahtarı</string>
-    <string name="no_new_keys">Yeni anahtar bulunamadı</string>
-    <string name="replace_config">Yapılandırmayı değiştir</string>
-    <string name="replace_config_description">Bu tünelin yapılandırmasını yenisiyle değiştirir. Diğer tüm tünel ayarları aynı kalır.</string>
-    <string name="config_replaced">Yapılandırma değiştirildi</string>
-    <string name="mode_change_failed">Uygulama modu değiştirilemedi, lütfen tekrar deneyin</string>
-    <string name="lockdown_apply_failed">Kill switch ayarları uygulanamadı, lütfen tekrar deneyin</string>
-    <string name="choose_file_manager">Bir dosya yöneticisi seçin</string>
-    <string name="exit_tunnel">Çıkış tüneli</string>
-    <string name="multihop_entry_includes_ignored">%1$s tünelinin tünellenen uygulamaları çoklu atlamada kullanılmaz</string>
-    <string name="multihop_no_apps_left">%1$s, burada tünellenen tüm uygulamaları atladığı için bu tünel başlamayacak</string>
-    <string name="multihop_entry_for_notice">Bu tünel, %1$s için giriş tünelidir. Burada atlanan uygulamalar onu da atlar ve burada tünellenen uygulamalar onun için kullanılmaz.</string>
-    <string name="multihop_no_apps_left_error">%1$s başlatılamıyor: giriş tüneli, tünellediği tüm uygulamaları atlıyor.</string>
-    <string name="clear">Temizle</string>
-    <string name="no_tunnels_match">Eşleşen tünel yok</string>
-    <string name="flavor_template">Sürüm türü: %1$s</string>
     <string name="update_download_background_hint">Bunu kapatabilirsiniz, indirme arka planda devam eder.</string>
     <string name="update_ready_to_install">Güncelleme hazır</string>
     <string name="update_ready_message">İndirilen güncellemeyi yüklemek için dokunun.</string>
@@ -400,6 +390,7 @@
     <string name="cookie_packet_junk_size">Çerez paketi çöp boyutu</string>
     <string name="transport_packet_junk_size">Taşıma paketi çöp boyutu</string>
     <string name="special_junk_packet">Özel çöp paketi</string>
+    <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Şuradan kopyala</string>
     <string name="copy_app_list">Uygulama listesini kopyala</string>
     <string name="paste_app_list">Uygulama listesini yapıştır</string>
@@ -447,6 +438,7 @@
     <string name="private_dns_hostname">Özel DNS: ana bilgisayar adı (%1$s)</string>
     <string name="system_dns_servers">Sunucular: %1$s</string>
     <string name="no_system_dns_detected">Sistem DNS’i algılanmadı</string>
+    <!-- Tunnel states -->
     <string name="tunnel_state_connected">Bağlı</string>
     <string name="tunnel_state_resolving_dns">DNS çözümleniyor</string>
     <string name="tunnel_state_failing">Sorunlu</string>
@@ -485,12 +477,15 @@
     <string name="peer_reason_send_failed">gönderme başarısız</string>
     <string name="peer_reason_rejected">reddedildi</string>
     <string name="peer_reason_busy">sunucu meşgul</string>
+    <!-- Notification formatting -->
+    <!-- Informational notifications -->
     <string name="ipv4_fallback">IPv4’e geri dönüş</string>
     <string name="ipv6_recovery">IPv6 kurtarma</string>
     <string name="dynamic_dns_update">Dinamik DNS güncellemesi</string>
     <string name="notification_ipv4_fallback_message">%1$s IPv4 bağlantısına geçti</string>
     <string name="notification_ipv6_recovery_message">%1$s IPv6 bağlantısını yeniden kazandı</string>
     <string name="notification_dynamic_dns_message">%1$s, Dinamik DNS değişikliğinden sonra güncellendi</string>
+    <!-- Errors -->
     <string name="vpn_permission_required">VPN izni gerekli</string>
     <plurals name="apps_copied">
         <item quantity="one">%d uygulama kopyalandı</item>
@@ -525,6 +520,7 @@
     <string name="managed_globally">Genel olarak yönetiliyor</string>
     <string name="split_override_notice">Bu liste kaydedildi ve genel bölünmüş tünelleme kapatılana kadar kullanılmaz.</string>
     <string name="global_override_notice">Buradaki bazı değerler kaydedildi ve ilgili genel ayarlar kapatılana kadar kullanılmaz.</string>
+    <string name="none">Hiçbiri</string>
     <string name="error">Hata</string>
     <string name="tunnel_globals">Genel tünel ayarları</string>
     <string name="advanced">Gelişmiş</string>
@@ -541,6 +537,7 @@
     <string name="strict_split_notice_title">Katı bölünmüş tünelleme açık</string>
     <string name="strict_split_notice_body">VPN’den hariç tutulan uygulamalar artık VPN sunucunuzun IP adresini öğrenmek için tünel üzerinden trafik gönderemez. Bu adres, VPN’inizi tespit edip engellemek için kullanılabilir.</string>
     <string name="strict_split_notice_limits">Tünel üzerinden ping çalışmaz ve uygulaması belirlenemeyen trafik engellenir. Bunu Gelişmiş ayarlardan kapatabilirsiniz.</string>
+    <string name="strict_split_notice_settings">Ayarlar</string>
     <string name="strict_split_suggest_title">Katı bölünmüş tünelleme açılsın mı?</string>
     <string name="strict_split_suggest_body">VPN’den hariç tutulan uygulamalar, VPN sunucunuzun IP adresini öğrenmek için tünel üzerinden trafik gönderebilir. Bu adres, VPN’inizi tespit edip engellemek için kullanılabilir. Katı bölünmüş tünelleme bunu engeller.</string>
     <string name="strict_split_suggest_limits">Tünel üzerinden ping çalışmaz ve uygulaması belirlenemeyen trafik engellenir. Uygulamak için çalışan tüneller yeniden bağlanır.</string>
@@ -694,6 +691,7 @@
     <string name="unreachable_keep_retrying_desc">Kurtarma yeniden bağlanmayı denemeye devam eder</string>
     <string name="unreachable_fall_back">Yedeğe geç</string>
     <string name="unreachable_fall_back_desc">Başka bir tünele geç</string>
+    <string name="unreachable_stop">Durdur</string>
     <string name="unreachable_stop_desc">Ağ değişene kadar tüneli durdur</string>
     <string name="unreachable_stop_kill_switch">Kill switch açıkken kullanılamaz. Tünel denemeye devam eder.</string>
     <string name="failover_after_recovery">Bir kurtarma denemesinden sonra</string>
@@ -707,6 +705,7 @@
     <string name="fallback_any_group">Bir gruptaki herhangi bir tünel</string>
     <string name="fallback_no_groups">Önce bir tünel grubu oluşturun</string>
     <string name="fallback_group_desc">Grubun sırasına göre denenir</string>
+    <string name="fallback_tunnels">Tüneller</string>
     <string name="fallback_add_another">Yedek olarak geçilecek başka bir tünel ekleyin</string>
     <string name="fallback_summary">%s tüneline geç</string>
     <string name="fallback_summary_none">Yedeğe geç, tünel seçilmedi</string>
@@ -750,6 +749,7 @@
     <string name="live_updates">Canlı güncellemeler</string>
     <string name="live_updates_desc">Tünel bildirimini durum çubuğuna sabitle</string>
     <string name="notification_connection_manual">Manuel</string>
+    <string name="notification_connection_auto">Otomatik tünel</string>
     <string name="notification_show_origin">Bağlantı kaynağı</string>
     <string name="notification_show_origin_desc">Tünelin manuel olarak mı yoksa otomatik tünel tarafından mı başlatıldığını göster</string>
     <string name="notification_show_transfer">Aktarım istatistikleri</string>
