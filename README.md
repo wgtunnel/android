@@ -40,7 +40,7 @@ Auto-tunneling, multihop, a tunnel-independent kill switch, encrypted and split 
 
 ## Features
 
-- **Auto-tunneling:** Turn tunnels on, off, or switch them based on network conditions.
+- **Auto-tunneling:** Turn tunnels on, off, or switch them based on network conditions, and fall back to another tunnel when a server is unreachable.
 - **Kill switch:** Block all traffic outside the tunnel, even when no tunnel is running.
 - **AmneziaWG obfuscation:** Resist DPI-based blocking, with obfuscation that works on AmneziaWG and standard WireGuard servers.
 - **Multihop:** Send a tunnel through another tunnel, on your device.
@@ -49,7 +49,9 @@ Auto-tunneling, multihop, a tunnel-independent kill switch, encrypted and split 
 - **Split tunneling:** Choose which apps use the tunnel.
 - **Local proxy:** Use a tunnel as a local SOCKS5 or HTTP proxy, to run it alongside another VPN or share it with other devices.
 
-Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more. See the [full feature list](https://wgtunnel.com/docs/features) on the website.
+Also includes a widget, Quick Settings tiles, app shortcuts, Tasker and MacroDroid automation, app lock, Android TV support, and more.
+
+**[See the full feature list on the website →](https://wgtunnel.com/docs/features)**
 
 WG Tunnel doesn't include any VPN servers. You'll need a WireGuard or AmneziaWG config from your VPN provider or your own server. See [Getting Started](https://wgtunnel.com/docs/getting-started) to set up your first tunnel.
 
