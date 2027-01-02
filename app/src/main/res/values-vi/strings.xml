@@ -4,6 +4,13 @@
     <string name="tunnels">Tunnel</string>
     <string name="tunnel_mobile_data">Tunnel trên dữ liệu di động</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="okay">OK</string>
+    <string name="tunnel_on_ethernet">Tunnel trên Ethernet</string>
+    <string name="prominent_background_location_message">Android coi thông tin Wi-Fi, như tên mạng và điểm truy cập, là vị trí chính xác, nên cần quyền vị trí để đọc chúng. Tunnel tự động cũng cần quyền này ở chế độ nền để tiếp tục hoạt động khi ứng dụng đã đóng. Thông tin này chỉ dùng để quyết định tunnel nào sẽ được sử dụng.</string>
+    <string name="location_hint_precise_background">Khi được hỏi, hãy chọn &lt;b&gt;Chính xác&lt;/b&gt;, sau đó chọn &lt;b&gt;Luôn cho phép&lt;/b&gt;.</string>
+    <string name="location_hint_background">Khi được hỏi, hãy cho phép vị trí, sau đó chọn &lt;b&gt;Luôn cho phép&lt;/b&gt;.</string>
+    <string name="location_hint_foreground">Khi được hỏi, hãy chọn &lt;b&gt;Cho phép&lt;/b&gt;.</string>
+    <string name="prominent_background_location_title">Vị trí ở chế độ nền</string>
     <string name="thank_you">Cảm ơn vì đã sử dụng WG Tunnel!</string>
     <string name="trusted_ssid_value_description">Gửi SSID</string>
     <string name="tunnel_name">Tên tunnel</string>
@@ -11,28 +18,15 @@
     <string name="public_key">Khóa công khai</string>
     <string name="addresses">Địa chỉ IP</string>
     <string name="dns_servers">Máy chủ DNS</string>
-    <string name="name">Tên</string>
-    <string name="always_on_vpn_support">Cho phép VPN luôn bật</string>
-    <string name="vpn_on">VPN bật</string>
-    <!-- AmneziaWG 3.0 -->
-    <!-- Tunnel states -->
-    <!-- Notification formatting -->
-    <!-- Informational notifications -->
-    <!-- Errors -->
-    <string name="fallback_tunnels">Tunnel</string>
-    <string name="okay">OK</string>
-    <string name="tunnel_on_ethernet">Tunnel trên Ethernet</string>
-    <string name="prominent_background_location_message">Android coi thông tin Wi-Fi, như tên mạng và điểm truy cập, là vị trí chính xác, nên cần quyền vị trí để đọc chúng. Tunnel tự động cũng cần quyền này ở chế độ nền để tiếp tục hoạt động khi ứng dụng đã đóng. Thông tin này chỉ dùng để quyết định tunnel nào sẽ được sử dụng.</string>
-    <string name="location_hint_precise_background">Khi được hỏi, hãy chọn &lt;b>Chính xác&lt;/b>, sau đó chọn &lt;b>Luôn cho phép&lt;/b>.</string>
-    <string name="location_hint_background">Khi được hỏi, hãy cho phép vị trí, sau đó chọn &lt;b>Luôn cho phép&lt;/b>.</string>
-    <string name="location_hint_foreground">Khi được hỏi, hãy chọn &lt;b>Cho phép&lt;/b>.</string>
-    <string name="prominent_background_location_title">Vị trí ở chế độ nền</string>
     <string name="peer">Peer</string>
     <string name="allowed_ips">IP được phép</string>
     <string name="disallowed_ips">IP không được phép</string>
     <string name="disallowed_ips_description">Các dải địa chỉ nằm ngoài tunnel, như mạng LAN của bạn</string>
     <string name="effective_allowed_ips">IP được phép thực tế: %1$s</string>
     <string name="endpoint">Endpoint</string>
+    <string name="name">Tên</string>
+    <string name="always_on_vpn_support">Cho phép VPN luôn bật</string>
+    <string name="vpn_on">VPN bật</string>
     <string name="vpn_off">VPN tắt</string>
     <string name="create_import">Tạo mới từ đầu</string>
     <string name="add_tunnel_description">Nhập tệp .conf hoặc tệp zip chứa các tệp .conf, hoặc tạo tunnel mới từ đầu.</string>
@@ -396,6 +390,7 @@
     <string name="cookie_packet_junk_size">Kích thước rác gói cookie</string>
     <string name="transport_packet_junk_size">Kích thước rác gói truyền tải</string>
     <string name="special_junk_packet">Gói rác đặc biệt</string>
+    <!-- AmneziaWG 3.0 -->
     <string name="copy_from">Sao chép từ</string>
     <string name="copy_app_list">Sao chép danh sách ứng dụng</string>
     <string name="paste_app_list">Dán danh sách ứng dụng</string>
@@ -443,6 +438,7 @@
     <string name="private_dns_hostname">DNS riêng tư: tên máy chủ (%1$s)</string>
     <string name="system_dns_servers">Máy chủ: %1$s</string>
     <string name="no_system_dns_detected">Không phát hiện DNS hệ thống</string>
+    <!-- Tunnel states -->
     <string name="tunnel_state_connected">Đã kết nối</string>
     <string name="tunnel_state_resolving_dns">Đang phân giải DNS</string>
     <string name="tunnel_state_failing">Đang gặp lỗi</string>
@@ -481,12 +477,15 @@
     <string name="peer_reason_send_failed">gửi thất bại</string>
     <string name="peer_reason_rejected">bị từ chối</string>
     <string name="peer_reason_busy">máy chủ bận</string>
+    <!-- Notification formatting -->
+    <!-- Informational notifications -->
     <string name="ipv4_fallback">Chuyển sang IPv4</string>
     <string name="ipv6_recovery">Khôi phục IPv6</string>
     <string name="dynamic_dns_update">Cập nhật DNS động</string>
     <string name="notification_ipv4_fallback_message">%1$s đã chuyển sang kết nối IPv4</string>
     <string name="notification_ipv6_recovery_message">%1$s đã khôi phục kết nối IPv6</string>
     <string name="notification_dynamic_dns_message">%1$s đã cập nhật sau khi DNS động thay đổi</string>
+    <!-- Errors -->
     <string name="vpn_permission_required">Cần quyền VPN</string>
     <plurals name="apps_copied">
         <item quantity="other">Đã sao chép %d ứng dụng</item>
@@ -699,6 +698,7 @@
     <string name="fallback_any_group">Bất kỳ tunnel nào trong một nhóm</string>
     <string name="fallback_no_groups">Hãy tạo nhóm tunnel trước</string>
     <string name="fallback_group_desc">Thử theo thứ tự của nhóm</string>
+    <string name="fallback_tunnels">Tunnel</string>
     <string name="fallback_add_another">Thêm một tunnel khác để dự phòng</string>
     <string name="fallback_summary">Chuyển dự phòng sang %s</string>
     <string name="fallback_summary_none">Chuyển dự phòng, chưa chọn tunnel</string>
