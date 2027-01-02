@@ -31,7 +31,7 @@ workflows:
         - 'gradle/actions@v6.5.0'
     '.github/workflows/publish-play-listing.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.351.0'
+        - 'ruby/setup-ruby@v1.353.0'
     '.github/workflows/publish-zapstore.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
@@ -41,7 +41,7 @@ workflows:
         - 'kaliber5/action-get-release@v1.0.0'
         - 'peter-evans/repository-dispatch@v4.0.1'
         - 'requarks/changelog-action@v1.12.0'
-        - 'ruby/setup-ruby@v1.351.0'
+        - 'ruby/setup-ruby@v1.353.0'
         - 'softprops/action-gh-release@v3.1.1'
     '.github/workflows/screenshots.yml':
         - 'actions/checkout@v7.0.1'
@@ -113,9 +113,9 @@ dependencies:
         commit: 'sha1-bb0f257cc9bf3b652c06448c67233d79121e9cf9'
         owner_id: 16729233
         repo_id: 450329078
-    'ruby/setup-ruby@v1.351.0':
-        ref: 'v1.351.0'
-        commit: 'sha1-c04864c8440636611d91260c6d4f607989d5d39e'
+    'ruby/setup-ruby@v1.353.0':
+        ref: 'v1.353.0'
+        commit: 'sha1-34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b'
         owner_id: 210414
         repo_id: 231208785
     'softprops/action-gh-release@v3.1.1':
