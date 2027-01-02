@@ -1,0 +1,10 @@
+What's new:
+- Lockdown is now a kill switch that works in every mode
+- Auto-tunnel can fall back to other tunnels when a server is unreachable
+- Option to leave another VPN app running instead of auto-tunnel taking over
+- Theme now has separate mode, dark background and accent color options
+- Per-peer health and current speed
+- Replace a tunnel's config or update its keys from a new config
+- AdGuard integration for proxy tunnels
+- Stronger backup encryption
+- Translation updates and various fixes
